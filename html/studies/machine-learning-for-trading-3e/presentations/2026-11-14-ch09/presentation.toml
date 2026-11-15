@@ -19,3 +19,8 @@ content_review = "agent-support/reviews/2026-11-14-ml4t-ch09-content.json"
 # 덱 본문을 작성할 때 검토 기록을 채운다. 리포트 단독에는 적용하지 않는다.
 deck_quality = "report-teaching-v1"
 deck_review = "agent-support/reviews/2026-11-14-ml4t-ch09-deck-content.json"
+
+# 공식 덱(index.html)은 그대로 두고, 발표자가 실제 발표에 쓴 인터랙티브 덱을 함께 보존한다.
+[[retained_alternate_html]]
+path = "ch09_slides.html"
+reason = "발표자가 2026-11-14 발표에 사용한 인터랙티브 덱(노트북 결과 그림·시뮬레이션 포함). 공식 study-deck-v1 덱과 별도로 보존한다."
