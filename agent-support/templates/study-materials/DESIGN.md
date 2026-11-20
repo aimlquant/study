@@ -4,7 +4,7 @@
 노트북을 만드는 반복 작업을 규격화한다. Claude Code 와 Codex 가 같은 CLI 를 호출하므로
 두 에이전트의 결과가 갈리지 않는다.
 
-- 기준 완성본: `materials/aiml/active/knowledge-graphs-and-llms-in-action/chapter_03_create_your_first_knowledge_graph_from_ontologies/src/ch03/03_chapter_guide.ipynb`
+- 기준 완성본: `materials/aiml/archive/knowledge-graphs-and-llms-in-action/chapter_03_create_your_first_knowledge_graph_from_ontologies/src/ch03/03_chapter_guide.ipynb`
 - 절차 정본: `agent-support/procedures/study-materials.md`
 - 리포트·발표자료는 별도다. `study-presentation` 스킬을 쓴다.
 

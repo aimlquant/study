@@ -5,7 +5,7 @@
 결과가 갈리지 않는다.
 
 - 설계 규칙: `agent-support/templates/study-materials/DESIGN.md`
-- 기준 완성본: `materials/aiml/active/knowledge-graphs-and-llms-in-action/chapter_03_create_your_first_knowledge_graph_from_ontologies/src/ch03/03_chapter_guide.ipynb`
+- 기준 완성본: `materials/aiml/archive/knowledge-graphs-and-llms-in-action/chapter_03_create_your_first_knowledge_graph_from_ontologies/src/ch03/03_chapter_guide.ipynb`
   그리고 같은 교재 `chapter_04_.../src/ch04/04_chapter_guide.ipynb`
 - 리포트·발표자료는 이 절차가 아니다. `study-presentation` 스킬을 쓴다.
 
