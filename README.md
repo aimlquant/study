@@ -53,7 +53,7 @@ html/             # GitHub Pages 배포 산출물
 스터디는 매주 토요일 Webex에서 진행한다. 발표자와 접속 링크가 미정인 회차는
 확정되는 대로 갱신한다. 모바일에 최적화된 일정은 각 스터디의 GitHub Pages에서 볼 수 있다.
 
-- [Quant 전체 일정](https://aimlquant.github.io/study/studies/machine-learning-for-trading-3e/#schedule): 08:00–09:00, 2026-09-05~2027-04-03
+- [Quant 전체 일정](https://aimlquant.github.io/study/studies/machine-learning-for-trading-3e/#schedule): 08:00–09:00, 2026-09-05~2027-04-10
 - [AI/ML 종료 과정 일정](https://aimlquant.github.io/study/studies/knowledge-graphs-and-llms-in-action/#schedule): 09:00–10:00, 2026-07-25~2026-10-31
 - Quant 발표자: 태영, 핀조이 (미정 25회). 9월 5일 오리엔테이션과 마지막 전권 회고는 참석자 전원
 - 종료된 스터디: [머신 트레이딩](https://aimlquant.github.io/study/studies/machine-trading/) 2026-07-25~2026-08-29, 08:00–09:00. 발표자 정훈, 종훈, 태호, 태영, 핀조이, 원미
@@ -87,25 +87,25 @@ html/             # GitHub Pages 배포 산출물
 | 2026-11-07 | 08:00–09:00 | Chapter 8 | 태영 | 종료 | [회차](https://aimlquant.github.io/study/sessions/2026-11-07-ml4t-ch08/) |
 | 2026-11-07 | 09:00–10:00 | 운영회의 · 관심 주제 소개와 다음 과정 정하기 | 참석자 전원 | 종료 | [회차](https://aimlquant.github.io/study/sessions/2026-11-07-operations-meeting/) |
 | 2026-11-14 | 08:00–09:00 | Chapter 9 | 원미 | 종료 | [회차](https://aimlquant.github.io/study/sessions/2026-11-14-ml4t-ch09/) |
-| 2026-11-21 | 08:00–09:00 | Chapter 10 | 송종훈 | [접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=m0c4a8462e78d773a710d8a04a81ad39b) | [회차](https://aimlquant.github.io/study/sessions/2026-11-21-ml4t-ch10/) |
-| 2026-11-28 | 08:00–09:00 | Chapter 11 | 핀조이 | [접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=mdbaa139c2c9b16c1c40b9a4786b964b3) | [회차](https://aimlquant.github.io/study/sessions/2026-11-28-ml4t-ch11/) |
-| 2026-12-05 | 08:00–09:00 | Chapter 12 | 이문창 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-05-ml4t-ch12/) |
-| 2026-12-12 | 08:00–09:00 | Chapter 13 | 정세훈 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-12-ml4t-ch13/) |
-| 2026-12-19 | 08:00–09:00 | Chapter 14 | 한재연 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-19-ml4t-ch14/) |
-| 2026-12-26 | 08:00–09:00 | Chapter 15 | 원미 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-26-ml4t-ch15/) |
-| 2027-01-02 | 08:00–09:00 | Chapter 16 | 이종훈 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-02-ml4t-ch16/) |
-| 2027-01-09 | 08:00–09:00 | Chapter 17 | 김태호 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-09-ml4t-ch17/) |
-| 2027-01-16 | 08:00–09:00 | Chapter 18 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-16-ml4t-ch18/) |
-| 2027-01-23 | 08:00–09:00 | Chapter 19 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-23-ml4t-ch19/) |
-| 2027-01-30 | 08:00–09:00 | Chapter 20 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-30-ml4t-ch20/) |
-| 2027-02-13 | 08:00–09:00 | Chapter 21 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-02-13-ml4t-ch21/) |
-| 2027-02-20 | 08:00–09:00 | Chapter 22 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-02-20-ml4t-ch22/) |
-| 2027-02-27 | 08:00–09:00 | Chapter 23 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-02-27-ml4t-ch23/) |
-| 2027-03-06 | 08:00–09:00 | Chapter 24 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-06-ml4t-ch24/) |
-| 2027-03-13 | 08:00–09:00 | Chapter 25 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-13-ml4t-ch25/) |
-| 2027-03-20 | 08:00–09:00 | Chapter 26 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-20-ml4t-ch26/) |
-| 2027-03-27 | 08:00–09:00 | Chapter 27 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-27-ml4t-ch27/) |
-| 2027-04-03 | 08:00–09:00 | 전권 회고 | 참석자 전원 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-04-03-ml4t-retrospective/) |
+| 2026-11-28 | 08:00–09:00 | Chapter 10 | 송종훈 | [접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=mdbaa139c2c9b16c1c40b9a4786b964b3) | [회차](https://aimlquant.github.io/study/sessions/2026-11-21-ml4t-ch10/) |
+| 2026-12-05 | 08:00–09:00 | Chapter 11 | 핀조이 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-11-28-ml4t-ch11/) |
+| 2026-12-12 | 08:00–09:00 | Chapter 12 | 이문창 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-05-ml4t-ch12/) |
+| 2026-12-19 | 08:00–09:00 | Chapter 13 | 정세훈 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-12-ml4t-ch13/) |
+| 2026-12-26 | 08:00–09:00 | Chapter 14 | 한재연 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-19-ml4t-ch14/) |
+| 2027-01-02 | 08:00–09:00 | Chapter 15 | 원미 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-26-ml4t-ch15/) |
+| 2027-01-09 | 08:00–09:00 | Chapter 16 | 이종훈 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-02-ml4t-ch16/) |
+| 2027-01-16 | 08:00–09:00 | Chapter 17 | 김태호 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-09-ml4t-ch17/) |
+| 2027-01-23 | 08:00–09:00 | Chapter 18 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-16-ml4t-ch18/) |
+| 2027-01-30 | 08:00–09:00 | Chapter 19 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-23-ml4t-ch19/) |
+| 2027-02-13 | 08:00–09:00 | Chapter 20 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-30-ml4t-ch20/) |
+| 2027-02-20 | 08:00–09:00 | Chapter 21 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-02-13-ml4t-ch21/) |
+| 2027-02-27 | 08:00–09:00 | Chapter 22 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-02-20-ml4t-ch22/) |
+| 2027-03-06 | 08:00–09:00 | Chapter 23 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-02-27-ml4t-ch23/) |
+| 2027-03-13 | 08:00–09:00 | Chapter 24 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-06-ml4t-ch24/) |
+| 2027-03-20 | 08:00–09:00 | Chapter 25 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-13-ml4t-ch25/) |
+| 2027-03-27 | 08:00–09:00 | Chapter 26 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-20-ml4t-ch26/) |
+| 2027-04-03 | 08:00–09:00 | Chapter 27 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-27-ml4t-ch27/) |
+| 2027-04-10 | 08:00–09:00 | 전권 회고 | 참석자 전원 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-04-03-ml4t-retrospective/) |
 
 ### 운영 회차 (정본 목록은 [운영 페이지](https://aimlquant.github.io/operations/))
 
