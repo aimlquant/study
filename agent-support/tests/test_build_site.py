@@ -930,7 +930,12 @@ class RealBookRegistryTest(unittest.TestCase):
             self.assertIn("접속 링크: 추후 공지", detail)
             self.assertIn("<h2>발표자료</h2>", detail)
             self.assertIn("<h2>스터디 영상</h2>", detail)
-            self.assertNotIn("<iframe", detail)
+            url = lecture.get("official_video_url")
+            if url and lecture.get("video_embed_allowed", True):
+                self.assertIn(f'https://www.youtube.com/embed/{url.rsplit("=", 1)[1]}', detail)
+            else:
+                self.assertNotIn("<iframe", detail)
+            self.assertNotIn(f"/blob/main/html/sessions/{session_id}/index.html", detail)
             for reading in lecture.get("readings", []):
                 link = 'href="' + build_site.html.escape(reading["url"]) + '"'
                 self.assertNotIn(link, page)

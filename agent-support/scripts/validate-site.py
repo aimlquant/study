@@ -11,6 +11,7 @@ import sys
 import tomllib
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -20,6 +21,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_REGISTRY = REPO_ROOT / "agent-support" / "studies.toml"
 DEFAULT_SITE = REPO_ROOT / "html"
 SLUG_RE = re.compile(r"^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$")
+PRIVATE_PUBLIC_ASSET_RE = re.compile(r"paperflow|restful3\.store|\.ts\.net\b", re.IGNORECASE)
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_SESSION_BYTES = 30 * 1024 * 1024
 SUPPORTED_ARTIFACTS = {"report", "slides"}
@@ -2713,6 +2715,10 @@ def validate_reference(
         return
 
     parsed = urlparse(stripped)
+    host = (parsed.hostname or "").lower().rstrip(".")
+    if host in {"localhost", "127.0.0.1", "::1"} or host.endswith((".localhost", ".local", ".internal")):
+        errors.append(f"internal link in public page: {html_path}")
+        return
     scheme = parsed.scheme.lower()
     if scheme in {"mailto", "tel"}:
         return
@@ -2790,9 +2796,11 @@ def validate_files(site: Path, errors: list[str]) -> None:
             errors.append(
                 f"file exceeds {MAX_FILE_BYTES // 1024 // 1024} MiB: {path}"
             )
-        if not path.is_file() or path.suffix.lower() not in {".css", ".html", ".js", ".svg"}:
+        if not path.is_file() or path.suffix.lower() not in {".css", ".html", ".js", ".json", ".svg"}:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
+        if PRIVATE_PUBLIC_ASSET_RE.search(unquote(unescape(text))):
+            errors.append(f"private service reference in public asset: {path}")
         if MERGE_MARKER_RE.search(text):
             errors.append(f"unresolved merge marker in public asset: {path}")
         if path.suffix.lower() == ".css" and STANDALONE_CSS_PLUS_RE.search(text):

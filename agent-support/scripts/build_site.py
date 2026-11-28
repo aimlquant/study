@@ -12,7 +12,7 @@ import tomllib
 from collections import Counter
 from datetime import date, time
 from pathlib import Path, PurePosixPath
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
@@ -169,13 +169,12 @@ def validate_course(course: object, study_id: str) -> None:
     if not isinstance(course, dict):
         raise ValueError(f"study {study_id} must declare [studies.course]")
     require_slug(course.get("session_prefix"), f"course session prefix for {study_id}")
-    for key in ("title", "term", "language_ko", "official_url", "study_url"):
+    for key in ("title", "term", "language_ko", "official_url"):
         if not isinstance(course.get(key), str) or not course[key].strip():
             raise ValueError(f"study {study_id} course field is missing: {key}")
-    for key in ("official_url", "study_url"):
-        parsed = urlsplit(course[key])
-        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
-            raise ValueError(f"study {study_id} course {key} must be an HTTPS URL")
+    parsed = urlsplit(course["official_url"])
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError(f"study {study_id} official course URL must be an HTTPS URL")
     instructors = course.get("instructors")
     if not isinstance(instructors, list) or not instructors or any(not isinstance(name, str) or not name.strip() for name in instructors):
         raise ValueError(f"study {study_id} course must list instructors")
@@ -187,6 +186,13 @@ def validate_course(course: object, study_id: str) -> None:
         for key in ("title", "title_ko"):
             if not isinstance(lecture.get(key), str) or not lecture[key].strip():
                 raise ValueError(f"study {study_id} lecture {key} is missing")
+        slides_url = lecture.get("slides_url")
+        if slides_url is not None:
+            url = urlsplit(slides_url)
+            if url.scheme != "https" or not url.hostname or url.username or url.password:
+                raise ValueError(f"study {study_id} slides must link to a public HTTPS source")
+        if type(lecture.get("video_embed_allowed", True)) is not bool:
+            raise ValueError(f"study {study_id} video_embed_allowed must be a boolean")
         official_video = lecture.get("official_video_url")
         if official_video is not None and (
             not isinstance(official_video, str)
@@ -195,10 +201,8 @@ def validate_course(course: object, study_id: str) -> None:
             raise ValueError(f"study {study_id} official lecture video must be a YouTube watch URL")
         for reading in lecture.get("readings", []):
             url = urlsplit(reading.get("url", ""))
-            if (url.scheme, url.netloc) != ("https", "paper.restful3.store") or not re.fullmatch(
-                r"/viewer/by-id/[A-Za-z0-9:._-]+", unquote(url.path)
-            ) or url.query != "v=easy&lang=ko" or url.fragment:
-                raise ValueError(f"study {study_id} reading must link to its Korean PaperFlow explainer")
+            if url.scheme != "https" or not url.hostname or url.username or url.password:
+                raise ValueError(f"study {study_id} reading must link to a public HTTPS source")
             if not isinstance(reading.get("title"), str) or not reading["title"].strip():
                 raise ValueError(f"study {study_id} reading title is missing")
 
@@ -889,11 +893,11 @@ def course_sessions(study: dict) -> list[dict]:
     ]
 
 
-def course_session_materials(course: dict, lecture: dict) -> tuple[str, str, str]:
-    lecture_url = html.escape(f'{course["study_url"]}lectures/{lecture["number"]:02d}/')
+def course_session_materials(lecture: dict) -> tuple[str, str, str]:
+    slides_url = lecture.get("slides_url")
     slides = (
-        f'<a class="button button--secondary" href="{lecture_url}slides.pdf">강의 슬라이드 ↗</a>'
-        if lecture.get("slides") else '<p class="empty">교안 준비 중입니다.</p>'
+        f'<a class="button button--secondary" href="{html.escape(slides_url)}">Stanford 원본 슬라이드 ↗</a>'
+        if slides_url else '<p class="empty">교안 준비 중입니다.</p>'
     )
     links = "".join(
         f'<li><a href="{html.escape(reading["url"])}">{html.escape(reading["title"])}</a></li>'
@@ -901,7 +905,6 @@ def course_session_materials(course: dict, lecture: dict) -> tuple[str, str, str
     )
     readings = (
         f'\n      <h3>읽을거리</h3>\n'
-        f'      <p class="section-intro">제목을 누르면 PaperFlow 한국어 해설이 열립니다. 로그인 후 볼 수 있습니다.</p>\n'
         f'      <ul>{links}</ul>'
         if links else ""
     )
@@ -910,14 +913,20 @@ def course_session_materials(course: dict, lecture: dict) -> tuple[str, str, str
         f'<a class="button button--secondary" href="{html.escape(official_video)}">YouTube에서 강의 영상 보기 ↗</a>'
         if official_video else '<p>공개 YouTube 강의 영상이 아직 없습니다.</p>'
     )
-    subtitled_link = (
-        f'<a class="button button--secondary" href="{lecture_url}index.html">한·영 자막으로 보기 (로그인) ↗</a>'
-        if lecture.get("subtitled_video") else ""
-    )
+    player = ""
+    if official_video:
+        if lecture.get("video_embed_allowed", True):
+            video_id = official_video.rsplit("=", 1)[1]
+            player = f"""      <div class="video">
+        <iframe src="https://www.youtube.com/embed/{video_id}" title="Stanford 강의 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+"""
+        else:
+            player = "      <p>이 영상은 YouTube에서만 재생됩니다.</p>\n"
     reference = f"""    <section class="session-reference">
       <h2>참고 해설 영상</h2>
       <h3>Stanford 강의 영상</h3>
-      <div class="actions">{official_link}{subtitled_link}</div>
+{player}      <div class="actions">{official_link}</div>
     </section>
 """
     return slides, readings, reference
@@ -1198,8 +1207,7 @@ def render_files(
         <div><dt>시간대</dt><dd>{html.escape(study["timezone"])}</dd></div>"""
         )
         actions_html = (
-            f'<a class="button" href="{html.escape(course["study_url"])}">교재 자료</a>\n'
-            '        <a class="button button--secondary" href="#schedule">전체 일정</a>'
+            '<a class="button button--secondary" href="#schedule">전체 일정</a>'
             if course else
             f'<a class="button" href="{html.escape(materials_url)}">교재 자료</a>\n'
             f'        <a class="button button--secondary" href="{html.escape(study["source_repository"])}">이전 저장소</a>'
@@ -1354,7 +1362,7 @@ def render_files(
     </section>'''
         readings = ""
         if "lecture" in session:
-            artifacts, readings, reference_section = course_session_materials(study["course"], session["lecture"])
+            artifacts, readings, reference_section = course_session_materials(session["lecture"])
         if session["date"]:
             when = (
                 f'{session["date"]} · {session.get("start_time", study["start_time"])}'

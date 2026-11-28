@@ -149,19 +149,18 @@ instructors = ["Diyi Yang", "Michael Ryan", "John Yang"]
 term = "Stanford University · 2026년 가을 학기"
 language_ko = "영어"
 official_url = "https://cs329z.stanford.edu/"
-study_url = "https://report.restful3.store/sites-static/cs329z-self-study/"
 
 [[studies.course.lectures]]
 number = 1
 title = "Introduction — What Are Agentic Systems?"
 title_ko = "에이전트 시스템이란?"
 official_video_url = "https://www.youtube.com/watch?v=DGI4vucR71w"
-subtitled_video = true
-slides = true
+video_embed_allowed = false
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf"
 readings = [
-  { title = "모델에서 복합 AI 시스템으로", url = "https://paper.restful3.store/viewer/by-id/cs329z:01?v=easy&lang=ko" },
-  { title = "LLM 기반 자율 에이전트의 계획·기억·도구 사용", url = "https://paper.restful3.store/viewer/by-id/pfmcp-9d8b9eadd3c8-lilianweng.github.io.pdf?v=easy&lang=ko" },
-  { title = "현실에서 쓸모 있는 AI 에이전트", url = "https://paper.restful3.store/viewer/by-id/cs329z:03?v=easy&lang=ko" },
+  { title = "Zaharia et al. \"The Shift from Models to Compound AI Systems.\" BAIR Blog (2024).", url = "https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/" },
+  { title = "Weng. \"LLM Powered Autonomous Agents.\" Lil'Log (2023).", url = "https://lilianweng.github.io/posts/2023-06-23-agent/" },
+  { title = "Kapoor et al. \"AI Agents That Matter.\" TMLR (2025).", url = "https://arxiv.org/abs/2407.01502" },
 ]
 
 [[studies.course.lectures]]
@@ -169,12 +168,12 @@ number = 2
 title = "LLMs for Builders"
 title_ko = "개발자를 위한 대규모 언어 모델"
 official_video_url = "https://www.youtube.com/watch?v=Vr1NzH8bT44"
-subtitled_video = true
-slides = true
+video_embed_allowed = false
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf"
 readings = [
-  { title = "트랜스포머는 시퀀스를 어떻게 처리합니까?", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A1706.03762?v=easy&lang=ko" },
-  { title = "선형 어텐션은 어떻게 트랜스포머의 자기회귀 예측을 가속합니까?", url = "https://paper.restful3.store/viewer/by-id/cs329z:05?v=easy&lang=ko" },
-  { title = "AI 에이전트를 위한 효과적인 컨텍스트 엔지니어링 — 다음 호출에는 무엇을 보여 줄까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:06?v=easy&lang=ko" },
+  { title = "Vaswani et al. \"Attention Is All You Need.\" NeurIPS (2017).", url = "https://arxiv.org/abs/1706.03762" },
+  { title = "Katharopoulos et al. \"Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention.\" ICML (2020).", url = "https://arxiv.org/abs/2006.16236" },
+  { title = "Rajasekaran et al. \"Effective Context Engineering for AI Agents.\" Anthropic (2025).", url = "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" },
 ]
 
 [[studies.course.lectures]]
@@ -182,12 +181,11 @@ number = 3
 title = "Retrieval-Augmented Generation (RAG)"
 title_ko = "검색 증강 생성(RAG)"
 official_video_url = "https://www.youtube.com/watch?v=psLc-46GqY0"
-subtitled_video = true
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf"
 readings = [
-  { title = "지식 집약적 자연어 처리 과제를 위한 검색 증강 생성 해설", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2005.11401?v=easy&lang=ko" },
-  { title = "공개 영역 질의응답을 위한 밀집 구절 검색 해설", url = "https://paper.restful3.store/viewer/by-id/cs329z:08?v=easy&lang=ko" },
-  { title = "ColBERT: BERT의 문맥화된 지연 상호작용을 이용한 구절 검색 해설", url = "https://paper.restful3.store/viewer/by-id/cs329z:09?v=easy&lang=ko" },
+  { title = "Lewis et al. \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.\" NeurIPS (2020).", url = "https://arxiv.org/abs/2005.11401" },
+  { title = "Karpukhin et al. \"Dense Passage Retrieval for Open-Domain Question Answering.\" EMNLP (2020).", url = "https://arxiv.org/abs/2004.04906" },
+  { title = "Khattab & Zaharia. \"ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT.\" SIGIR (2020).", url = "https://arxiv.org/abs/2004.12832" },
 ]
 
 [[studies.course.lectures]]
@@ -195,12 +193,11 @@ number = 4
 title = "Tool Use & Function Calling"
 title_ko = "도구 사용과 함수 호출"
 official_video_url = "https://www.youtube.com/watch?v=s0S38lz6O7M"
-subtitled_video = true
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf"
 readings = [
-  { title = "Toolformer — 언어 모델은 어느 순간에 계산기를 꺼내야 할지 어떻게 배웁니까?", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2302.04761?v=easy&lang=ko" },
-  { title = "Gorilla — 요청에 맞는 API 호출을 고르는 법", url = "https://paper.restful3.store/viewer/by-id/cs329z:11?v=easy&lang=ko" },
-  { title = "모델 컨텍스트 프로토콜 규격 — 누가 무엇을 제공하고 누가 승인합니까?", url = "https://paper.restful3.store/viewer/by-id/cs329z:12?v=easy&lang=ko" },
+  { title = "Schick et al. \"Toolformer: Language Models Can Teach Themselves to Use Tools.\" NeurIPS (2023).", url = "https://arxiv.org/abs/2302.04761" },
+  { title = "Patil et al. \"Gorilla: Large Language Model Connected with Massive APIs.\" NeurIPS (2024).", url = "https://arxiv.org/abs/2305.15334" },
+  { title = "Model Context Protocol Specification, revision 2025-06-18. modelcontextprotocol.io (2025).", url = "https://modelcontextprotocol.io/specification/2025-06-18" },
 ]
 
 [[studies.course.lectures]]
@@ -208,12 +205,11 @@ number = 5
 title = "Frameworks & Orchestration"
 title_ko = "프레임워크와 작업 흐름 조율"
 official_video_url = "https://www.youtube.com/watch?v=q0Q-Hy8TTps"
-subtitled_video = true
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf"
 readings = [
-  { title = "DSPy — 여러 언어 모델 호출에 쓸 프롬프트는 어떻게 함께 학습할까?", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2310.03714?v=easy&lang=ko" },
-  { title = "LangGraph 개요 — 상태를 가진 작업은 어디서 다시 시작할까?", url = "https://paper.restful3.store/viewer/by-id/cs329z:14?v=easy&lang=ko" },
-  { title = "하네스세 — 같은 모델을 쓰는데 왜 비용이 달라질까?", url = "https://paper.restful3.store/viewer/by-id/cs329z:15?v=easy&lang=ko" },
+  { title = "Khattab et al. \"DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines.\" ICLR (2024).", url = "https://arxiv.org/abs/2310.03714" },
+  { title = "LangChain. \"LangGraph Overview.\" LangChain Docs.", url = "https://docs.langchain.com/oss/python/langgraph/overview" },
+  { title = "Arena.ai. \"HarnessTax: How Much Does the Harness Matter for Coding Agents?\" Arena Blog (2026).", url = "https://arena.ai/blog/coding-agents-harness-tax" },
 ]
 
 [[studies.course.lectures]]
@@ -221,14 +217,13 @@ number = 6
 title = "Agent Design Patterns & Scaffolds"
 title_ko = "에이전트 설계 패턴과 실행 구조"
 official_video_url = "https://www.youtube.com/watch?v=JC_pLC5EX_w"
-subtitled_video = true
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf"
 readings = [
-  { title = "ReAct: 언어 모델은 어떻게 행동하고 관찰하며 추론하는가", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2210.03629?v=easy&lang=ko" },
-  { title = "효과적인 에이전트 만들기 해설", url = "https://paper.restful3.store/viewer/by-id/pfmcp-5b9570a371f5-www.anthropic.com.pdf?v=easy&lang=ko" },
-  { title = "컨텍스트 엔지니어링 해설", url = "https://paper.restful3.store/viewer/by-id/cs329z:18?v=easy&lang=ko" },
-  { title = "Reflexion 해설", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2303.11366?v=easy&lang=ko" },
-  { title = "CodeAct 해설", url = "https://paper.restful3.store/viewer/by-id/cs329z:20?v=easy&lang=ko" },
+  { title = "Yao et al. \"ReAct: Synergizing Reasoning and Acting in Language Models.\" ICLR (2023).", url = "https://arxiv.org/abs/2210.03629" },
+  { title = "Schluntz & Zhang. \"Building Effective AI Agents.\" Anthropic (2024).", url = "https://www.anthropic.com/engineering/building-effective-agents" },
+  { title = "LangChain. \"Context Engineering.\" LangChain Blog (2025).", url = "https://www.langchain.com/blog/context-engineering-for-agents" },
+  { title = "Shinn et al. \"Reflexion: Language Agents with Verbal Reinforcement Learning.\" NeurIPS (2023).", url = "https://arxiv.org/abs/2303.11366" },
+  { title = "Wang et al. \"Executable Code Actions Elicit Better LLM Agents.\" ICML (2024).", url = "https://arxiv.org/abs/2402.01030" },
 ]
 
 [[studies.course.lectures]]
@@ -236,12 +231,11 @@ number = 7
 title = "Agent Memory Architectures"
 title_ko = "에이전트 메모리 구조"
 official_video_url = "https://www.youtube.com/watch?v=qh5tP6PBZ6U"
-subtitled_video = true
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf"
 readings = [
-  { title = "언어 에이전트를 위한 인지 아키텍처 — CoALA 해설", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2309.02427?v=easy&lang=ko" },
-  { title = "MemGPT 해설 — 오래된 대화를 찾아 읽는 언어 모델", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2310.08560?v=easy&lang=ko" },
-  { title = "생성형 에이전트 해설 — 스몰빌의 파티에는 어떻게 사람들이 모였을까요?", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2304.03442?v=easy&lang=ko" },
+  { title = "Sumers et al. \"Cognitive Architectures for Language Agents.\" TMLR (2024).", url = "https://arxiv.org/abs/2309.02427" },
+  { title = "Packer et al. \"MemGPT: Towards LLMs as Operating Systems.\" arXiv (2023).", url = "https://arxiv.org/abs/2310.08560" },
+  { title = "Park et al. \"Generative Agents: Interactive Simulacra of Human Behavior.\" UIST (2023).", url = "https://arxiv.org/abs/2304.03442" },
 ]
 
 [[studies.course.lectures]]
@@ -249,12 +243,11 @@ number = 8
 title = "Multi-Agent Systems"
 title_ko = "멀티에이전트 시스템"
 official_video_url = "https://www.youtube.com/watch?v=TlX_ft_PQIM"
-subtitled_video = true
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf"
 readings = [
-  { title = "AutoGen — 여러 에이전트가 대화로 일을 나누는 방법", url = "https://paper.restful3.store/viewer/by-id/cs329z:24?v=easy&lang=ko" },
-  { title = "다중 에이전트 LLM 시스템은 왜 실패하는가? — 틀린 답에서 실패가 생긴 단계로", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2503.13657?v=easy&lang=ko" },
-  { title = "에이전트 시스템의 확장 원리를 찾아서 — 팀을 꾸리면 언제 성능이 오를까요?", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2512.08296?v=easy&lang=ko" },
+  { title = "Wu et al. \"AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation.\" COLM (2024).", url = "https://arxiv.org/abs/2308.08155" },
+  { title = "Cemri et al. \"Why Do Multi-Agent LLM Systems Fail?\" NeurIPS Datasets & Benchmarks (2025).", url = "https://arxiv.org/abs/2503.13657" },
+  { title = "Kim et al. \"Towards a Science of Scaling Agent Systems.\" arXiv (2025).", url = "https://arxiv.org/abs/2512.08296" },
 ]
 
 [[studies.course.lectures]]
@@ -262,12 +255,11 @@ number = 9
 title = "Optimization"
 title_ko = "에이전트 최적화"
 official_video_url = "https://www.youtube.com/watch?v=e_m99aR7_3Q"
-subtitled_video = true
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf"
 readings = [
-  { title = "GEPA — 한 번의 실행에서 점수 외에 무엇을 배울 수 있을까?", url = "https://paper.restful3.store/viewer/by-id/cs329z:27?v=easy&lang=ko" },
-  { title = "다단계 언어 모델 프로그램에서 지시문과 예시를 어떻게 함께 고를까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:28?v=easy&lang=ko" },
-  { title = "DeepSeekMath — 70억 매개변수 모델은 수학 문제를 어떻게 더 잘 풀게 됐을까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:29?v=easy&lang=ko" },
+  { title = "Agrawal et al. \"GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning.\" ICLR (2026).", url = "https://arxiv.org/abs/2507.19457" },
+  { title = "Opsahl-Ong et al. \"Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs.\" EMNLP (2024).", url = "https://arxiv.org/abs/2406.11695" },
+  { title = "Shao et al. \"DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.\" arXiv (2024).", url = "https://arxiv.org/abs/2402.03300" },
 ]
 
 [[studies.course.lectures]]
@@ -275,11 +267,10 @@ number = 10
 title = "Guest Lecture: Terminal-Bench"
 title_ko = "초청 강의 · Terminal-Bench"
 official_video_url = "https://www.youtube.com/watch?v=7GW-9ug2nvw"
-subtitled_video = true
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture10.pdf"
 readings = [
-  { title = "Terminal-Bench 4.1 성능표 읽기 — 쉬운 해설판", url = "https://paper.restful3.store/viewer/by-id/cs329z:30?v=easy&lang=ko" },
-  { title = "Terminal-Bench 2.0 해설 — 에이전트가 일을 끝냈는지는 무엇으로 판단할까요?", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2601.11868?v=easy&lang=ko" },
+  { title = "Terminal-Bench project site (leaderboard, tasks, and harness).", url = "https://www.tbench.ai/" },
+  { title = "Merrill et al. \"Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces.\" ICLR (2026).", url = "https://arxiv.org/abs/2601.11868" },
 ]
 
 [[studies.course.lectures]]
@@ -287,11 +278,10 @@ number = 11
 title = "What Data Do Agents Need?"
 title_ko = "에이전트에 필요한 데이터"
 official_video_url = "https://www.youtube.com/watch?v=HbgZFwWj4vY"
-subtitled_video = true
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf"
 readings = [
-  { title = "LLM 애플리케이션을 위한 데이터 플라이휠 해설", url = "https://paper.restful3.store/viewer/by-id/cs329z:32?v=easy&lang=ko" },
-  { title = "데이터 주석과 합성을 위한 대규모 언어 모델 해설", url = "https://paper.restful3.store/viewer/by-id/cs329z:33?v=easy&lang=ko" },
+  { title = "Shankar. \"Data Flywheels for LLM Applications.\" (2024).", url = "https://www.sh-reya.com/blog/ai-engineering-flywheel/" },
+  { title = "Tan et al. \"Large Language Models for Data Annotation and Synthesis: A Survey.\" EMNLP (2024).", url = "https://aclanthology.org/2024.emnlp-main.54/" },
 ]
 
 [[studies.course.lectures]]
@@ -299,11 +289,11 @@ number = 12
 title = "Data Selection & Quality"
 title_ko = "데이터 선택과 품질"
 official_video_url = "https://www.youtube.com/watch?v=y2cwbmOy12U"
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf"
 readings = [
-  { title = "SWE-smith 해설 — 수리 과제 5만 개를 어떻게 검증했을까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:34?v=easy&lang=ko" },
-  { title = "검증기는 누가 검증하는가? — LLM 채점기를 사람의 기준에 맞추는 EvalGen", url = "https://paper.restful3.store/viewer/by-id/cs329z:35?v=easy&lang=ko" },
-  { title = "LIMA: 정렬에는 적은 것이 더 낫다 — 예제 1,000개로 대형 모델을 비서로 만들기", url = "https://paper.restful3.store/viewer/by-id/cs329z:36?v=easy&lang=ko" },
+  { title = "Yang et al. \"SWE-smith: Scaling Data for Software Engineering Agents.\" NeurIPS D&B (2025).", url = "https://arxiv.org/abs/2504.21798" },
+  { title = "Shankar et al. \"Who Validates the Validators? Aligning LLM-Assisted Evaluation with Human Preferences.\" UIST (2024).", url = "https://arxiv.org/abs/2404.12272" },
+  { title = "Zhou et al. \"LIMA: Less Is More for Alignment.\" NeurIPS (2023).", url = "https://arxiv.org/abs/2305.11206" },
 ]
 
 [[studies.course.lectures]]
@@ -311,23 +301,23 @@ number = 13
 title = "Evaluation Fundamentals & Benchmark Design"
 title_ko = "평가의 기초와 벤치마크 설계"
 official_video_url = "https://www.youtube.com/watch?v=_iVIugwpiUI"
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf"
 readings = [
-  { title = "에이전트 벤치마크 점수를 믿으려면 무엇을 확인해야 할까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:37?v=easy&lang=ko" },
-  { title = "어떤 벤치마크가 언어 모델을 더 발전시킬까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:38?v=easy&lang=ko" },
-  { title = "적은 문항으로 전체 벤치마크 점수를 어떻게 추정할까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:39?v=easy&lang=ko" },
+  { title = "Zhu et al. \"Establishing Best Practices for Building Rigorous Agentic Benchmarks.\" (2025).", url = "https://arxiv.org/abs/2507.02825" },
+  { title = "Press. \"How to Build Good Language Modeling Benchmarks.\" (2024).", url = "https://ofir.io/How-to-Build-Good-Language-Modeling-Benchmarks/" },
+  { title = "Polo et al. \"tinyBenchmarks: Evaluating LLMs with Fewer Examples.\" ICML (2024).", url = "https://arxiv.org/abs/2402.14992" },
 ]
 
 [[studies.course.lectures]]
 number = 15
 title = "LLM-as-Judge & Evaluation Infrastructure"
 title_ko = "언어 모델을 활용한 채점과 평가 인프라"
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf"
 readings = [
-  { title = "AI 에이전트 평가 해설 — “예약했습니다”라는 답변을 어떻게 채점할까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:40?v=easy&lang=ko" },
-  { title = "MT-Bench와 Chatbot Arena 해설 — 챗봇을 채점한 모델의 판단은 어떻게 검증할까요?", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2306.05685?v=easy&lang=ko" },
-  { title = "AutoMetrics 해설 — 좋아요에 이유가 적혀 있지 않다면 무엇을 채점할까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:42?v=easy&lang=ko" },
-  { title = "AutoLibra 해설 — 사용자의 한마디를 다음 실행에서도 쓸 수 있는 기준으로 바꾸기", url = "https://paper.restful3.store/viewer/by-id/cs329z:43?v=easy&lang=ko" },
+  { title = "Grace et al. \"Demystifying Evals for AI Agents.\" Anthropic (2026).", url = "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" },
+  { title = "Zheng et al. \"Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.\" NeurIPS (2023).", url = "https://arxiv.org/abs/2306.05685" },
+  { title = "Ryan et al. \"AutoMetrics: Approximate Human Judgements with Automatically Generated Evaluators.\" ICLR (2026).", url = "https://arxiv.org/abs/2512.17267" },
+  { title = "Zhu et al. \"AutoLibra: Agent Metric Induction from Open-Ended Human Feedback.\" ICLR (2026).", url = "https://openreview.net/forum?id=4BjGVZ7Bxn" },
 ]
 
 [[studies.course.lectures]]
@@ -335,21 +325,21 @@ number = 16
 title = "Guest Lecture: SWE-bench"
 title_ko = "초청 강의 · SWE-bench"
 readings = [
-  { title = "SWE-bench — 모델이 실제 저장소의 문제를 고쳤는지 어떻게 확인할까요?", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2310.06770?v=easy&lang=ko" },
+  { title = "Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024).", url = "https://arxiv.org/abs/2310.06770" },
 ]
 
 [[studies.course.lectures]]
 number = 17
 title = "Agent Safety & Guardrails"
 title_ko = "에이전트 안전과 보호 장치"
-slides = true
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf"
 readings = [
-  { title = "PrivacyLens: 행동하는 언어 모델의 프라이버시 규범 인식 평가 — 질문에는 맞게 답하고 행동에서는 새는 에이전트", url = "https://paper.restful3.store/viewer/by-id/cs329z:45?v=easy&lang=ko" },
-  { title = "시뮬레이션으로 LLM 에이전트의 프라이버시 위험 탐색하기 — 공격과 방어를 번갈아 키워 숨은 약점을 찾는 법", url = "https://paper.restful3.store/viewer/by-id/cs329z:46?v=easy&lang=ko" },
-  { title = "[해설] 강력한 비익명화 도구로서의 에이전트형 LLM: Anthropic Interviewer 데이터셋 참가자의 재식별", url = "https://paper.restful3.store/viewer/by-id/cs329z:47?v=easy&lang=ko" },
-  { title = "LLM 에이전트를 위한 맥락화된 프라이버시 방어 — 행동 직전에 귀띔하는 작은 지시자 모델", url = "https://paper.restful3.store/viewer/by-id/cs329z:48?v=easy&lang=ko" },
-  { title = "프롬프트 인젝션 이해하기: 최전선의 보안 과제 — 해설", url = "https://paper.restful3.store/viewer/by-id/cs329z:49?v=easy&lang=ko" },
-  { title = "Anthropic의 Responsible Scaling Policy 소개 — 해설", url = "https://paper.restful3.store/viewer/by-id/cs329z:50?v=easy&lang=ko" },
+  { title = "Shao et al. \"PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action.\" NeurIPS D&B (2024).", url = "https://arxiv.org/abs/2409.00138" },
+  { title = "Zhang & Yang. \"Searching for Privacy Risks in LLM Agents via Simulation.\" arXiv (2025).", url = "https://arxiv.org/abs/2508.10880" },
+  { title = "Li. \"Agentic LLMs as Powerful Deanonymizers.\" arXiv (2026).", url = "https://arxiv.org/abs/2601.05918" },
+  { title = "Wen et al. \"Contextualized Privacy Defense for LLM Agents.\" arXiv (2026).", url = "https://arxiv.org/abs/2603.02983" },
+  { title = "OpenAI. \"Understanding Prompt Injections: A Frontier Security Challenge.\" (2025).", url = "https://openai.com/index/prompt-injections/" },
+  { title = "Anthropic. \"Anthropic's Responsible Scaling Policy.\" (2023).", url = "https://www.anthropic.com/news/anthropics-responsible-scaling-policy" },
 ]
 
 [[studies.course.lectures]]
@@ -357,10 +347,10 @@ number = 20
 title = "Coding & Software Agents"
 title_ko = "코딩과 소프트웨어 에이전트"
 readings = [
-  { title = "언어 모델이 쓰는 개발 인터페이스를 설계하면 무엇이 달라질까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:51?v=easy&lang=ko" },
-  { title = "OpenHands는 소프트웨어 개발자 에이전트를 만드는 공용 작업대를 어떻게 설계했을까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:52?v=easy&lang=ko" },
-  { title = "Claude Code를 내 프로젝트에 맞추는 법", url = "https://paper.restful3.store/viewer/by-id/cs329z:53?v=easy&lang=ko" },
-  { title = "여러 세션에 걸쳐 에이전트가 개발을 이어 가려면", url = "https://paper.restful3.store/viewer/by-id/cs329z:54?v=easy&lang=ko" },
+  { title = "Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024).", url = "https://arxiv.org/abs/2405.15793" },
+  { title = "Wang et al. \"OpenHands: An Open Platform for AI Software Developers.\" ICLR (2025).", url = "https://arxiv.org/abs/2407.16741" },
+  { title = "Anthropic. \"Claude Code: Best Practices for Agentic Coding.\" (2025).", url = "https://www.anthropic.com/engineering/claude-code-best-practices" },
+  { title = "Young. \"Effective Harnesses for Long-Running Agents.\" Anthropic (2025).", url = "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" },
 ]
 
 [[studies.course.lectures]]
@@ -368,7 +358,7 @@ number = 21
 title = "Personal Agents"
 title_ko = "개인용 에이전트"
 readings = [
-  { title = "범용 사용자 모델은 화면에서 무엇을 배우고, 사용자는 무엇을 통제할 수 있을까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:55?v=easy&lang=ko" },
-  { title = "다음에 무엇을 할까요? 사람의 컴퓨터 사용 기록에서 배우는 LongNAP", url = "https://paper.restful3.store/viewer/by-id/cs329z:56?v=easy&lang=ko" },
-  { title = "OpenClaw 해설 — 내 컴퓨터의 비서를 채팅에서 만나는 방식", url = "https://paper.restful3.store/viewer/by-id/cs329z:57?v=easy&lang=ko" },
+  { title = "Shaikh et al. \"Creating General User Models from Computer Use.\" UIST (2025).", url = "https://arxiv.org/abs/2505.10831" },
+  { title = "Shaikh et al. \"Learning Next Action Predictors from Human-Computer Interaction.\" arXiv (2026).", url = "https://arxiv.org/abs/2603.05923" },
+  { title = "Steinberger. \"OpenClaw: Open-source proactive AI agent.\" (2025).", url = "https://github.com/openclaw/openclaw" },
 ]
