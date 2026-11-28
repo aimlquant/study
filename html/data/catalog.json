@@ -1808,7 +1808,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "Introduction — What Are Agentic Systems?"
+            "title": "Introduction — What Are Agentic Systems?",
+            "title_ko": "에이전트 시스템이란?"
           },
           {
             "number": 2,
@@ -1828,7 +1829,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "LLMs for Builders"
+            "title": "LLMs for Builders",
+            "title_ko": "개발자를 위한 대규모 언어 모델"
           },
           {
             "number": 3,
@@ -1848,7 +1850,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "Retrieval-Augmented Generation (RAG)"
+            "title": "Retrieval-Augmented Generation (RAG)",
+            "title_ko": "검색 증강 생성(RAG)"
           },
           {
             "number": 4,
@@ -1868,7 +1871,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "Tool Use & Function Calling"
+            "title": "Tool Use & Function Calling",
+            "title_ko": "도구 사용과 함수 호출"
           },
           {
             "number": 5,
@@ -1888,7 +1892,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "Frameworks & Orchestration"
+            "title": "Frameworks & Orchestration",
+            "title_ko": "프레임워크와 작업 흐름 조율"
           },
           {
             "number": 6,
@@ -1916,7 +1921,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "Agent Design Patterns & Scaffolds"
+            "title": "Agent Design Patterns & Scaffolds",
+            "title_ko": "에이전트 설계 패턴과 실행 구조"
           },
           {
             "number": 7,
@@ -1936,7 +1942,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "Agent Memory Architectures"
+            "title": "Agent Memory Architectures",
+            "title_ko": "에이전트 메모리 구조"
           },
           {
             "number": 8,
@@ -1956,7 +1963,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "Multi-Agent Systems"
+            "title": "Multi-Agent Systems",
+            "title_ko": "멀티에이전트 시스템"
           },
           {
             "number": 9,
@@ -1976,7 +1984,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "Optimization"
+            "title": "Optimization",
+            "title_ko": "에이전트 최적화"
           },
           {
             "number": 10,
@@ -1992,7 +2001,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "Guest Lecture: Terminal-Bench"
+            "title": "Guest Lecture: Terminal-Bench",
+            "title_ko": "초청 강의 · Terminal-Bench"
           },
           {
             "number": 11,
@@ -2008,7 +2018,8 @@
             ],
             "slides": true,
             "subtitled_video": true,
-            "title": "What Data Do Agents Need?"
+            "title": "What Data Do Agents Need?",
+            "title_ko": "에이전트에 필요한 데이터"
           },
           {
             "number": 12,
@@ -2027,7 +2038,8 @@
               }
             ],
             "slides": true,
-            "title": "Data Selection & Quality"
+            "title": "Data Selection & Quality",
+            "title_ko": "데이터 선택과 품질"
           },
           {
             "number": 13,
@@ -2046,11 +2058,13 @@
               }
             ],
             "slides": true,
-            "title": "Evaluation Fundamentals & Benchmark Design"
+            "title": "Evaluation Fundamentals & Benchmark Design",
+            "title_ko": "평가의 기초와 벤치마크 설계"
           },
           {
             "number": 14,
-            "title": "Fireside Chat with Andrew Ng"
+            "title": "Fireside Chat with Andrew Ng",
+            "title_ko": "앤드루 응과의 대담"
           },
           {
             "number": 15,
@@ -2073,7 +2087,8 @@
               }
             ],
             "slides": true,
-            "title": "LLM-as-Judge & Evaluation Infrastructure"
+            "title": "LLM-as-Judge & Evaluation Infrastructure",
+            "title_ko": "언어 모델을 활용한 채점과 평가 인프라"
           },
           {
             "number": 16,
@@ -2083,7 +2098,8 @@
                 "url": "https://paper.restful3.store/viewer/by-id/arxiv%3A2310.06770?v=easy&lang=ko"
               }
             ],
-            "title": "Guest Lecture: SWE-bench"
+            "title": "Guest Lecture: SWE-bench",
+            "title_ko": "초청 강의 · SWE-bench"
           },
           {
             "number": 17,
@@ -2114,7 +2130,8 @@
               }
             ],
             "slides": true,
-            "title": "Agent Safety & Guardrails"
+            "title": "Agent Safety & Guardrails",
+            "title_ko": "에이전트 안전과 보호 장치"
           },
           {
             "number": 20,
@@ -2136,7 +2153,8 @@
                 "url": "https://paper.restful3.store/viewer/by-id/cs329z:54?v=easy&lang=ko"
               }
             ],
-            "title": "Coding & Software Agents"
+            "title": "Coding & Software Agents",
+            "title_ko": "코딩과 소프트웨어 에이전트"
           },
           {
             "number": 21,
@@ -2154,14 +2172,17 @@
                 "url": "https://paper.restful3.store/viewer/by-id/cs329z:57?v=easy&lang=ko"
               }
             ],
-            "title": "Personal Agents"
+            "title": "Personal Agents",
+            "title_ko": "개인용 에이전트"
           },
           {
             "number": 22,
-            "title": "Final Project Demo Day"
+            "title": "Final Project Demo Day",
+            "title_ko": "최종 프로젝트 발표"
           }
         ],
         "official_url": "https://cs329z.stanford.edu/",
+        "session_prefix": "cs329z",
         "study_url": "https://report.restful3.store/sites-static/cs329z-self-study/",
         "term": "Stanford University · 2026년 가을 학기",
         "title": "CS 329Z: Engineering AI Agents"

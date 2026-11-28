@@ -913,12 +913,30 @@ class RealBookRegistryTest(unittest.TestCase):
         page = files[path]
         self.assertIn("다음 스터디", files[Path("index.html")])
         self.assertIn(f'href="studies/{course["slug"]}/"', files[Path("index.html")])
-        self.assertIn("스터디 일정</dt><dd>미정", page)
+        self.assertIn("일정</dt><dd>미정", page)
         self.assertNotIn("ISBN", page)
+        self.assertNotIn("<details", page)
         self.assertNotIn('id="aiml-schedule"', files[Path("index.html")])
-        for lecture in course["course"]["lectures"]:
+        self.assertEqual(page.count('class="schedule-row"'), 20)
+        config = course["course"]
+        count = 0
+        for lecture in config["lectures"]:
+            session_id = f'{config["session_prefix"]}-ch{lecture["number"]:02d}'
+            self.assertIn(f'href="../../sessions/{session_id}/"', page)
+            detail = files[Path("sessions") / session_id / "index.html"]
+            self.assertIn("SESSION ARCHIVE", detail)
+            self.assertIn("일정 미정", detail)
+            self.assertIn("발표: 미정", detail)
+            self.assertIn("접속 링크: 추후 공지", detail)
+            self.assertIn("<h2>발표자료</h2>", detail)
+            self.assertIn("<h2>스터디 영상</h2>", detail)
+            self.assertNotIn("<iframe", detail)
             for reading in lecture.get("readings", []):
-                self.assertIn('href="' + build_site.html.escape(reading["url"]) + '"', page)
+                link = 'href="' + build_site.html.escape(reading["url"]) + '"'
+                self.assertNotIn(link, page)
+                self.assertIn(link, detail)
+                count += 1
+        self.assertEqual(count, 57)
 
 
 class ArchivedStudyRenderingTest(unittest.TestCase):

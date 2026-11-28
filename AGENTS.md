@@ -72,3 +72,7 @@ ln -sfn ../study-materials materials   # 검증 뒤 rm materials
 HTML·CSS·SVG를 변경하면 실제 GitHub Pages 표시 크기의 데스크톱·모바일 렌더를
 확인한다. 텍스트 잘림, 불균형, 깨진 링크, 영상 프레임 비율을 DOM 검사만으로
 판정하지 않는다.
+
+새 교재·과정을 게시하기 전에는 [교재·회차 형식 대조](agent-support/procedures/study-lifecycle.md#교재회차-형식-대조)를
+거친다. 기존 교재·회차와 후보를 같은 화면 크기에서 나란히 캡처하고, 동의한 판의 캡처를
+짝 검토 근거에 붙인다.

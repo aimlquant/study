@@ -168,6 +168,7 @@ def validate_book(book: object, study_id: str) -> None:
 def validate_course(course: object, study_id: str) -> None:
     if not isinstance(course, dict):
         raise ValueError(f"study {study_id} must declare [studies.course]")
+    require_slug(course.get("session_prefix"), f"course session prefix for {study_id}")
     for key in ("title", "term", "language_ko", "official_url", "study_url"):
         if not isinstance(course.get(key), str) or not course[key].strip():
             raise ValueError(f"study {study_id} course field is missing: {key}")
@@ -183,8 +184,9 @@ def validate_course(course: object, study_id: str) -> None:
     if not numbers or any(type(n) is not int or n < 1 for n in numbers) or numbers != sorted(set(numbers)):
         raise ValueError(f"study {study_id} course lectures must have unique, ascending numbers")
     for lecture in lectures:
-        if not isinstance(lecture.get("title"), str) or not lecture["title"].strip():
-            raise ValueError(f"study {study_id} lecture title is missing")
+        for key in ("title", "title_ko"):
+            if not isinstance(lecture.get(key), str) or not lecture[key].strip():
+                raise ValueError(f"study {study_id} lecture {key} is missing")
         for reading in lecture.get("readings", []):
             url = urlsplit(reading.get("url", ""))
             if (url.scheme, url.netloc) != ("https", "paper.restful3.store") or not re.fullmatch(
@@ -711,13 +713,19 @@ def render_schedule_row(
         if chapters
         else ""
     )
+    date_label = str(session["date"]) if session["date"] else "미정"
+    time_label = (
+        f'{session.get("start_time", study["start_time"])}–{session.get("end_time", study["end_time"])}'
+        if session["date"] else "미정"
+    )
+    badge = status_label(session["status"]) if session["date"] else "미정"
     return f"""        <div class="schedule-row">
           <div class="schedule-when">
-            <strong>{html.escape(str(session["date"]))}</strong>
-            <span>{html.escape(session.get("start_time", study["start_time"]))}–{html.escape(session.get("end_time", study["end_time"]))}</span>
+            <strong>{html.escape(date_label)}</strong>
+            <span>{html.escape(time_label)}</span>
           </div>
           <div class="schedule-topic">
-            <span class="badge badge--{session["status"]}">{status_label(session["status"])}</span>{chapter_label}
+            <span class="badge badge--{session["status"]}">{badge}</span>{chapter_label}
             <a href="{prefix}sessions/{session["id"]}/">{html.escape(session["title"])}</a>
           </div>
           <div class="schedule-presenter"><span class="schedule-mobile-label">발표</span>{html.escape(presenter_label(session))}</div>
@@ -841,25 +849,6 @@ def render_book(study: dict) -> str:
 
 
 def render_course(course: dict) -> str:
-    lectures = []
-    for lecture in course["lectures"]:
-        number = lecture["number"]
-        title = html.escape(lecture["title"])
-        page_url = html.escape(f'{course["study_url"]}lectures/{number:02d}/index.html')
-        media = ["강의 영상·한영 자막"] if lecture.get("subtitled_video") else []
-        if lecture.get("slides"):
-            media.append("슬라이드")
-        resource = " · ".join(media) or "강의 자료"
-        links = "".join(
-            f'<li><a href="{html.escape(reading["url"])}">{html.escape(reading["title"])}</a></li>'
-            for reading in lecture.get("readings", [])
-        )
-        reading_list = f"<ul>{links}</ul>" if links else ""
-        lectures.append(
-            f"<details><summary>{number}강 · {title}</summary>"
-            f'<p><a href="{page_url}">{resource}</a></p>{reading_list}</details>'
-        )
-    lecture_html = "\n".join(lectures)
     return f"""    <section id="book">
       <h2>교재</h2>
       <article class="book">
@@ -867,19 +856,60 @@ def render_course(course: dict) -> str:
         <p class="book-imprint">{html.escape(", ".join(course["instructors"]))} · {html.escape(course["term"])}</p>
         <dl class="book-facts">
           <div><dt>언어</dt><dd>{html.escape(course["language_ko"])}</dd></div>
-          <div><dt>목차</dt><dd>강의 {len(lectures)}개</dd></div>
+          <div><dt>목차</dt><dd>강의 {len(course["lectures"])}개</dd></div>
         </dl>
         <div class="actions">
           <a class="button button--secondary" href="{html.escape(course["official_url"])}">Stanford 공식 강의 페이지 ↗</a>
         </div>
       </article>
     </section>
-    <section id="lectures">
-      <h2>강의와 읽을거리</h2>
-      <p class="section-intro">강의를 펼쳐 영상·자막과 슬라이드를 확인하세요. 읽을거리 제목을 누르면 PaperFlow 한국어 해설이 열립니다. 자료를 보려면 각 사이트에 로그인해야 합니다.</p>
-{lecture_html}
+"""
+
+
+def course_sessions(study: dict) -> list[dict]:
+    course = study["course"]
+    prefix = course["session_prefix"]
+    return [
+        {
+            "id": f'{prefix}-ch{lecture["number"]:02d}',
+            "study_id": study["id"],
+            "date": None,
+            "status": "scheduled",
+            "title": f'Chapter {lecture["number"]}. {lecture["title_ko"]}',
+            "chapters": [f'Chapter {lecture["number"]}'],
+            "lecture": lecture,
+        }
+        for lecture in course["lectures"]
+    ]
+
+
+def course_session_materials(course: dict, lecture: dict) -> tuple[str, str, str]:
+    lecture_url = html.escape(f'{course["study_url"]}lectures/{lecture["number"]:02d}/')
+    slides = (
+        f'<a class="button button--secondary" href="{lecture_url}slides.pdf">강의 슬라이드 ↗</a>'
+        if lecture.get("slides") else '<p class="empty">교안 준비 중입니다.</p>'
+    )
+    links = "".join(
+        f'<li><a href="{html.escape(reading["url"])}">{html.escape(reading["title"])}</a></li>'
+        for reading in lecture.get("readings", [])
+    )
+    readings = (
+        f'\n      <h3>읽을거리</h3>\n'
+        f'      <p class="section-intro">제목을 누르면 PaperFlow 한국어 해설이 열립니다. 로그인 후 볼 수 있습니다.</p>\n'
+        f'      <ul>{links}</ul>'
+        if links else ""
+    )
+    reference = (
+        f"""    <section class="session-reference">
+      <h2>참고 해설 영상</h2>
+      <h3>Stanford 강의 영상</h3>
+      <p>로그인 후 강의 영상과 한·영 자막을 볼 수 있습니다.</p>
+      <a class="button button--secondary" href="{lecture_url}index.html">강의 영상·자막 보기 ↗</a>
     </section>
 """
+        if lecture.get("subtitled_video") else ""
+    )
+    return slides, readings, reference
 
 
 def render_files(
@@ -891,6 +921,7 @@ def render_files(
     files[Path("materials") / "index.html"] = render_materials_gate(site)
     files[Path("404.html")] = render_not_found(site)
     study_by_id = {study["id"]: study for study in studies}
+    course_previews = {study["id"]: course_sessions(study) for study in studies if "course" in study}
     active_studies = [
         study for study in studies if study["status"] == "active"
     ]
@@ -1121,6 +1152,8 @@ def render_files(
             "../../materials/?p="
             + study["materials_path"].removeprefix("materials/")
         )
+        if study["status"] == "upcoming":
+            matching = course_previews.get(study["id"], [])
         schedule_rows = (
             "\n".join(
                 render_schedule_row(item, study, "../../")
@@ -1136,23 +1169,26 @@ def render_files(
             else ""
         )
         schedule_intro = (
-            "스터디 시작일과 회차를 정하면 이곳에 안내합니다."
+            "일시·발표자·접속 링크는 확정되는 대로 안내합니다. 회차 제목을 누르면 자료를 볼 수 있습니다."
             if study["status"] == "upcoming" else
             "발표 담당과 Webex 접속 링크를 확인하세요. 미정 항목은 확정되는 대로 갱신합니다."
         )
         course = study.get("course")
+        legacy_anchor = '<span id="lectures"></span>' if course else ""
         guide_html = render_course(course) if course else render_book(study)
         upcoming = study["status"] == "upcoming"
         facts_html = (
-            "<div><dt>스터디 일정</dt><dd>미정</dd></div>"
+            """<div><dt>기간</dt><dd>미정</dd></div>
+        <div><dt>일정</dt><dd>미정</dd></div>
+        <div><dt>시간대</dt><dd>미정</dd></div>"""
             if upcoming else
             f"""<div><dt>기간</dt><dd>{html.escape(study["start_date"])}–{html.escape(study["end_date"])}</dd></div>
         <div><dt>일정</dt><dd>{html.escape(study_schedule_label(study))}</dd></div>
         <div><dt>시간대</dt><dd>{html.escape(study["timezone"])}</dd></div>"""
         )
         actions_html = (
-            f'<a class="button" href="{html.escape(course["study_url"])}">강의 자료</a> '
-            '<a class="button button--secondary" href="#lectures">강의와 읽을거리</a>'
+            f'<a class="button" href="{html.escape(course["study_url"])}">교재 자료</a>\n'
+            '        <a class="button button--secondary" href="#schedule">전체 일정</a>'
             if course else
             f'<a class="button" href="{html.escape(materials_url)}">교재 자료</a>\n'
             f'        <a class="button button--secondary" href="{html.escape(study["source_repository"])}">이전 저장소</a>'
@@ -1175,7 +1211,7 @@ def render_files(
       </div>
     </header>
 {featured_video_section}{guide_html}
-    <section id="schedule">
+    <section id="schedule">{legacy_anchor}
       <h2>전체 일정</h2>
       <p class="section-intro">{schedule_intro}</p>
       <div class="schedule-board">
@@ -1197,7 +1233,7 @@ def render_files(
             canonical,
         )
 
-    for session in sessions:
+    for session in [*sessions, *(row for rows in course_previews.values() for row in rows)]:
         study = study_by_id[session["study_id"]]
         meeting_url = session.get("meeting_url")
         state = meeting_state(session)
@@ -1305,6 +1341,22 @@ def render_files(
       </div>
       <a class="button button--secondary" href="https://www.youtube.com/watch?v={extra_id}">YouTube에서 보기</a>
     </section>'''
+        readings = ""
+        if "lecture" in session:
+            artifacts, readings, reference_section = course_session_materials(study["course"], session["lecture"])
+        if session["date"]:
+            when = (
+                f'{session["date"]} · {session.get("start_time", study["start_time"])}'
+                f'–{session.get("end_time", study["end_time"])}'
+            )
+            venue = f'{study["venue"]} · {study["timezone"]}'
+        else:
+            when = "일정 미정"
+            venue = "미정"
+            video = """<div class="pending">
+        <strong>일정 미정</strong>
+        <p>스터디 일정이 정해지고 영상이 공개되면 이 페이지에서 연결합니다.</p>
+      </div>"""
         if session["status"] == "cancelled":
             meeting_access = '<p class="session-venue">휴강(취소)</p>'
         body = f"""    <header class="site-masthead">
@@ -1313,15 +1365,15 @@ def render_files(
     </header>
     <a class="back" href="../../studies/{study["slug"]}/">← {html.escape(study["title_ko"])}</a>
     <header class="page-header">
-      <p class="eyebrow">{html.escape(str(session["date"]))} · {html.escape(session.get("start_time", study["start_time"]))}–{html.escape(session.get("end_time", study["end_time"]))} · {html.escape(study["track"].upper())}</p>
+      <p class="eyebrow">{html.escape(when)} · {html.escape(study["track"].upper())}</p>
       <h1>{html.escape(session["title"])}</h1>
       <p class="lead">발표: {html.escape(presenters)}</p>
-      <p class="session-venue">장소: {html.escape(study["venue"])} · {html.escape(study["timezone"])}</p>
+      <p class="session-venue">장소: {html.escape(venue)}</p>
       {meeting_access}
     </header>
 {brief}    <section>
       <h2>발표자료</h2>
-      <div class="actions">{artifacts}</div>
+      <div class="actions">{artifacts}</div>{readings}
     </section>
 {reference_section}    <section>
       <h2>스터디 영상</h2>

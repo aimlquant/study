@@ -143,6 +143,7 @@ source_repository = "https://github.com/aimlquant/study-materials"
 source_commit = "fbfd7038256225903681d3bdeb1090921b4985d1"
 
 [studies.course]
+session_prefix = "cs329z"
 title = "CS 329Z: Engineering AI Agents"
 instructors = ["Diyi Yang", "Michael Ryan", "John Yang"]
 term = "Stanford University · 2026년 가을 학기"
@@ -153,6 +154,7 @@ study_url = "https://report.restful3.store/sites-static/cs329z-self-study/"
 [[studies.course.lectures]]
 number = 1
 title = "Introduction — What Are Agentic Systems?"
+title_ko = "에이전트 시스템이란?"
 subtitled_video = true
 slides = true
 readings = [
@@ -164,6 +166,7 @@ readings = [
 [[studies.course.lectures]]
 number = 2
 title = "LLMs for Builders"
+title_ko = "개발자를 위한 대규모 언어 모델"
 subtitled_video = true
 slides = true
 readings = [
@@ -175,6 +178,7 @@ readings = [
 [[studies.course.lectures]]
 number = 3
 title = "Retrieval-Augmented Generation (RAG)"
+title_ko = "검색 증강 생성(RAG)"
 subtitled_video = true
 slides = true
 readings = [
@@ -186,6 +190,7 @@ readings = [
 [[studies.course.lectures]]
 number = 4
 title = "Tool Use & Function Calling"
+title_ko = "도구 사용과 함수 호출"
 subtitled_video = true
 slides = true
 readings = [
@@ -197,6 +202,7 @@ readings = [
 [[studies.course.lectures]]
 number = 5
 title = "Frameworks & Orchestration"
+title_ko = "프레임워크와 작업 흐름 조율"
 subtitled_video = true
 slides = true
 readings = [
@@ -208,6 +214,7 @@ readings = [
 [[studies.course.lectures]]
 number = 6
 title = "Agent Design Patterns & Scaffolds"
+title_ko = "에이전트 설계 패턴과 실행 구조"
 subtitled_video = true
 slides = true
 readings = [
@@ -221,6 +228,7 @@ readings = [
 [[studies.course.lectures]]
 number = 7
 title = "Agent Memory Architectures"
+title_ko = "에이전트 메모리 구조"
 subtitled_video = true
 slides = true
 readings = [
@@ -232,6 +240,7 @@ readings = [
 [[studies.course.lectures]]
 number = 8
 title = "Multi-Agent Systems"
+title_ko = "멀티에이전트 시스템"
 subtitled_video = true
 slides = true
 readings = [
@@ -243,6 +252,7 @@ readings = [
 [[studies.course.lectures]]
 number = 9
 title = "Optimization"
+title_ko = "에이전트 최적화"
 subtitled_video = true
 slides = true
 readings = [
@@ -254,6 +264,7 @@ readings = [
 [[studies.course.lectures]]
 number = 10
 title = "Guest Lecture: Terminal-Bench"
+title_ko = "초청 강의 · Terminal-Bench"
 subtitled_video = true
 slides = true
 readings = [
@@ -264,6 +275,7 @@ readings = [
 [[studies.course.lectures]]
 number = 11
 title = "What Data Do Agents Need?"
+title_ko = "에이전트에 필요한 데이터"
 subtitled_video = true
 slides = true
 readings = [
@@ -274,6 +286,7 @@ readings = [
 [[studies.course.lectures]]
 number = 12
 title = "Data Selection & Quality"
+title_ko = "데이터 선택과 품질"
 slides = true
 readings = [
   { title = "SWE-smith 해설 — 수리 과제 5만 개를 어떻게 검증했을까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:34?v=easy&lang=ko" },
@@ -284,6 +297,7 @@ readings = [
 [[studies.course.lectures]]
 number = 13
 title = "Evaluation Fundamentals & Benchmark Design"
+title_ko = "평가의 기초와 벤치마크 설계"
 slides = true
 readings = [
   { title = "에이전트 벤치마크 점수를 믿으려면 무엇을 확인해야 할까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:37?v=easy&lang=ko" },
@@ -294,10 +308,12 @@ readings = [
 [[studies.course.lectures]]
 number = 14
 title = "Fireside Chat with Andrew Ng"
+title_ko = "앤드루 응과의 대담"
 
 [[studies.course.lectures]]
 number = 15
 title = "LLM-as-Judge & Evaluation Infrastructure"
+title_ko = "언어 모델을 활용한 채점과 평가 인프라"
 slides = true
 readings = [
   { title = "AI 에이전트 평가 해설 — “예약했습니다”라는 답변을 어떻게 채점할까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:40?v=easy&lang=ko" },
@@ -309,6 +325,7 @@ readings = [
 [[studies.course.lectures]]
 number = 16
 title = "Guest Lecture: SWE-bench"
+title_ko = "초청 강의 · SWE-bench"
 readings = [
   { title = "SWE-bench — 모델이 실제 저장소의 문제를 고쳤는지 어떻게 확인할까요?", url = "https://paper.restful3.store/viewer/by-id/arxiv%3A2310.06770?v=easy&lang=ko" },
 ]
@@ -316,6 +333,7 @@ readings = [
 [[studies.course.lectures]]
 number = 17
 title = "Agent Safety & Guardrails"
+title_ko = "에이전트 안전과 보호 장치"
 slides = true
 readings = [
   { title = "PrivacyLens: 행동하는 언어 모델의 프라이버시 규범 인식 평가 — 질문에는 맞게 답하고 행동에서는 새는 에이전트", url = "https://paper.restful3.store/viewer/by-id/cs329z:45?v=easy&lang=ko" },
@@ -329,6 +347,7 @@ readings = [
 [[studies.course.lectures]]
 number = 20
 title = "Coding & Software Agents"
+title_ko = "코딩과 소프트웨어 에이전트"
 readings = [
   { title = "언어 모델이 쓰는 개발 인터페이스를 설계하면 무엇이 달라질까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:51?v=easy&lang=ko" },
   { title = "OpenHands는 소프트웨어 개발자 에이전트를 만드는 공용 작업대를 어떻게 설계했을까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:52?v=easy&lang=ko" },
@@ -339,6 +358,7 @@ readings = [
 [[studies.course.lectures]]
 number = 21
 title = "Personal Agents"
+title_ko = "개인용 에이전트"
 readings = [
   { title = "범용 사용자 모델은 화면에서 무엇을 배우고, 사용자는 무엇을 통제할 수 있을까요?", url = "https://paper.restful3.store/viewer/by-id/cs329z:55?v=easy&lang=ko" },
   { title = "다음에 무엇을 할까요? 사람의 컴퓨터 사용 기록에서 배우는 LongNAP", url = "https://paper.restful3.store/viewer/by-id/cs329z:56?v=easy&lang=ko" },
@@ -348,3 +368,4 @@ readings = [
 [[studies.course.lectures]]
 number = 22
 title = "Final Project Demo Day"
+title_ko = "최종 프로젝트 발표"
