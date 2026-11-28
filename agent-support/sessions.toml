@@ -950,7 +950,7 @@ id = "cs329z-ch07"
 study_id = "cs329z-fall-2026"
 date = "2027-01-23"
 title = "Chapter 7. 에이전트 메모리 구조"
-presenters = []
+presenters = ["남재신"]
 chapters = ["Chapter 7"]
 status = "scheduled"
 

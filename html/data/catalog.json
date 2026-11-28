@@ -400,7 +400,9 @@
       "id": "cs329z-ch07",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch07/",
-      "presenters": [],
+      "presenters": [
+        "남재신"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 7. 에이전트 메모리 구조"
