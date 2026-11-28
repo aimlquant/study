@@ -172,9 +172,12 @@ def validate_course(course: object, study_id: str) -> None:
     for key in ("title", "term", "language_ko", "official_url"):
         if not isinstance(course.get(key), str) or not course[key].strip():
             raise ValueError(f"study {study_id} course field is missing: {key}")
-    parsed = urlsplit(course["official_url"])
-    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
-        raise ValueError(f"study {study_id} official course URL must be an HTTPS URL")
+    for key in ("official_url", "paper_video_url"):
+        if key not in course:
+            continue
+        parsed = urlsplit(course[key])
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise ValueError(f"study {study_id} course {key} must be an HTTPS URL")
     instructors = course.get("instructors")
     if not isinstance(instructors, list) or not instructors or any(not isinstance(name, str) or not name.strip() for name in instructors):
         raise ValueError(f"study {study_id} course must list instructors")
@@ -186,6 +189,16 @@ def validate_course(course: object, study_id: str) -> None:
         for key in ("title", "title_ko"):
             if not isinstance(lecture.get(key), str) or not lecture[key].strip():
                 raise ValueError(f"study {study_id} lecture {key} is missing")
+        code = lecture.get("code")
+        if code is not None:
+            if not isinstance(code, dict) or not isinstance(code.get("title"), str) or not code["title"].strip():
+                raise ValueError(f"study {study_id} code resource must have a title")
+            require_slug(code.get("slug"), f"course code resource for {study_id}")
+            url = urlsplit(code.get("original_url", ""))
+            if (url.scheme, url.netloc) != ("https", "github.com") or not re.fullmatch(
+                r"/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+", url.path
+            ) or url.query or url.fragment:
+                raise ValueError(f"study {study_id} code resource must link to its original GitHub repository")
         slides_url = lecture.get("slides_url")
         if slides_url is not None:
             url = urlsplit(slides_url)
@@ -859,6 +872,11 @@ def render_book(study: dict) -> str:
 
 
 def render_course(course: dict) -> str:
+    paper_video_url = course.get("paper_video_url")
+    paper_video_link = (
+        f'\n          <a class="button button--secondary" href="{html.escape(paper_video_url)}">논문 발표 과제 안내 ↗</a>'
+        if paper_video_url else ""
+    )
     return f"""    <section id="book">
       <h2>교재</h2>
       <article class="book">
@@ -869,7 +887,7 @@ def render_course(course: dict) -> str:
           <div><dt>목차</dt><dd>강의 {len(course["lectures"])}개</dd></div>
         </dl>
         <div class="actions">
-          <a class="button button--secondary" href="{html.escape(course["official_url"])}">Stanford 공식 강의 페이지 ↗</a>
+          <a class="button button--secondary" href="{html.escape(course["official_url"])}">Stanford 공식 강의 페이지 ↗</a>{paper_video_link}
         </div>
       </article>
     </section>
@@ -893,7 +911,7 @@ def course_sessions(study: dict) -> list[dict]:
     ]
 
 
-def course_session_materials(lecture: dict) -> tuple[str, str, str]:
+def course_session_materials(lecture: dict, study: dict, site: dict) -> tuple[str, str, str]:
     slides_url = lecture.get("slides_url")
     slides = (
         f'<a class="button button--secondary" href="{html.escape(slides_url)}">Stanford 원본 슬라이드 ↗</a>'
@@ -908,6 +926,17 @@ def course_session_materials(lecture: dict) -> tuple[str, str, str]:
         f'      <ul>{links}</ul>'
         if links else ""
     )
+    if code := lecture.get("code"):
+        repo = html.escape(site["repository"])
+        slug = html.escape(study["slug"])
+        folder = html.escape(code["slug"])
+        original_url = html.escape(code["original_url"])
+        readings += (
+            f'\n      <h3>{html.escape(code["title"])}</h3>\n'
+            f'      <div class="actions">'
+            f'<a class="button button--secondary" href="https://github.com/{repo}/tree/main/html/studies/{slug}/resources/{folder}">AIML Quant GitHub에서 보기 ↗</a>'
+            f'<a class="button button--secondary" href="{original_url}">Stanford 원본 저장소 ↗</a></div>'
+        )
     official_video = lecture.get("official_video_url")
     official_link = (
         f'<a class="button button--secondary" href="{html.escape(official_video)}">YouTube에서 강의 영상 보기 ↗</a>'
@@ -1362,7 +1391,7 @@ def render_files(
     </section>'''
         readings = ""
         if "lecture" in session:
-            artifacts, readings, reference_section = course_session_materials(session["lecture"])
+            artifacts, readings, reference_section = course_session_materials(session["lecture"], study, site)
         if session["date"]:
             when = (
                 f'{session["date"]} · {session.get("start_time", study["start_time"])}'

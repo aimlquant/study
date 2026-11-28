@@ -149,6 +149,7 @@ instructors = ["Diyi Yang", "Michael Ryan", "John Yang"]
 term = "Stanford University · 2026년 가을 학기"
 language_ko = "영어"
 official_url = "https://cs329z.stanford.edu/"
+paper_video_url = "https://web.stanford.edu/class/cs329z/assignments/paper_video.pdf"
 
 [[studies.course.lectures]]
 number = 1
@@ -190,6 +191,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 4
+code = { slug = "assignment1-harness", title = "과제 1 · 에이전트 하네스", original_url = "https://github.com/cs329z/assignment1-harness" }
 title = "Tool Use & Function Calling"
 title_ko = "도구 사용과 함수 호출"
 official_video_url = "https://www.youtube.com/watch?v=s0S38lz6O7M"
@@ -202,6 +204,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 5
+code = { slug = "lecture5-frameworks", title = "5장 프레임워크 실습 코드", original_url = "https://github.com/cs329z/lecture5-frameworks" }
 title = "Frameworks & Orchestration"
 title_ko = "프레임워크와 작업 흐름 조율"
 official_video_url = "https://www.youtube.com/watch?v=q0Q-Hy8TTps"
@@ -286,6 +289,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 12
+code = { slug = "assignment2-evals", title = "과제 2 · 평가 과제 만들기", original_url = "https://github.com/cs329z/assignment2-evals" }
 title = "Data Selection & Quality"
 title_ko = "데이터 선택과 품질"
 official_video_url = "https://www.youtube.com/watch?v=y2cwbmOy12U"

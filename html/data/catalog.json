@@ -1856,6 +1856,11 @@
             "title_ko": "검색 증강 생성(RAG)"
           },
           {
+            "code": {
+              "original_url": "https://github.com/cs329z/assignment1-harness",
+              "slug": "assignment1-harness",
+              "title": "과제 1 · 에이전트 하네스"
+            },
             "number": 4,
             "official_video_url": "https://www.youtube.com/watch?v=s0S38lz6O7M",
             "readings": [
@@ -1877,6 +1882,11 @@
             "title_ko": "도구 사용과 함수 호출"
           },
           {
+            "code": {
+              "original_url": "https://github.com/cs329z/lecture5-frameworks",
+              "slug": "lecture5-frameworks",
+              "title": "5장 프레임워크 실습 코드"
+            },
             "number": 5,
             "official_video_url": "https://www.youtube.com/watch?v=q0Q-Hy8TTps",
             "readings": [
@@ -2024,6 +2034,11 @@
             "title_ko": "에이전트에 필요한 데이터"
           },
           {
+            "code": {
+              "original_url": "https://github.com/cs329z/assignment2-evals",
+              "slug": "assignment2-evals",
+              "title": "과제 2 · 평가 과제 만들기"
+            },
             "number": 12,
             "official_video_url": "https://www.youtube.com/watch?v=y2cwbmOy12U",
             "readings": [
@@ -2176,6 +2191,7 @@
           }
         ],
         "official_url": "https://cs329z.stanford.edu/",
+        "paper_video_url": "https://web.stanford.edu/class/cs329z/assignments/paper_video.pdf",
         "session_prefix": "cs329z",
         "term": "Stanford University · 2026년 가을 학기",
         "title": "CS 329Z: Engineering AI Agents"

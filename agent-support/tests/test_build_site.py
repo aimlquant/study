@@ -953,6 +953,15 @@ class RealBookRegistryTest(unittest.TestCase):
         for number in (15, 16, 17, 20, 21):
             detail = files[Path(f"sessions/cs329z-ch{number:02d}/index.html")]
             self.assertIn("공개 YouTube 강의 영상이 아직 없습니다.", detail)
+        self.assertEqual(
+            {lecture["number"] for lecture in config["lectures"] if lecture.get("code")},
+            {4, 5, 12},
+        )
+        for lecture in config["lectures"]:
+            if code := lecture.get("code"):
+                detail = files[Path(f'sessions/cs329z-ch{lecture["number"]:02d}/index.html')]
+                self.assertIn(f'/resources/{code["slug"]}"', detail)
+                self.assertIn(f'href="{code["original_url"]}"', detail)
         self.assertEqual(count, 57)
 
 
