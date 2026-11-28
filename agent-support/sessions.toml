@@ -889,3 +889,165 @@ status = "scheduled"
 # 영상이 실제 public이 된 뒤에만 대상 회차에 다음 두 값을 함께 적용한다.
 # status = "video-public"
 # youtube_video_id = "123456789ab"
+
+[[sessions]]
+id = "cs329z-ch01"
+study_id = "cs329z-fall-2026"
+date = "2026-12-05"
+title = "Chapter 1. 에이전트 시스템이란?"
+presenters = []
+chapters = ["Chapter 1"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch02"
+study_id = "cs329z-fall-2026"
+date = "2026-12-12"
+title = "Chapter 2. 개발자를 위한 대규모 언어 모델"
+presenters = []
+chapters = ["Chapter 2"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch03"
+study_id = "cs329z-fall-2026"
+date = "2026-12-19"
+title = "Chapter 3. 검색 증강 생성(RAG)"
+presenters = []
+chapters = ["Chapter 3"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch04"
+study_id = "cs329z-fall-2026"
+date = "2026-12-26"
+title = "Chapter 4. 도구 사용과 함수 호출"
+presenters = []
+chapters = ["Chapter 4"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch05"
+study_id = "cs329z-fall-2026"
+date = "2027-01-02"
+title = "Chapter 5. 프레임워크와 작업 흐름 조율"
+presenters = []
+chapters = ["Chapter 5"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch06"
+study_id = "cs329z-fall-2026"
+date = "2027-01-09"
+title = "Chapter 6. 에이전트 설계 패턴과 실행 구조"
+presenters = []
+chapters = ["Chapter 6"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch07"
+study_id = "cs329z-fall-2026"
+date = "2027-01-16"
+title = "Chapter 7. 에이전트 메모리 구조"
+presenters = []
+chapters = ["Chapter 7"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch08"
+study_id = "cs329z-fall-2026"
+date = "2027-01-23"
+title = "Chapter 8. 멀티에이전트 시스템"
+presenters = []
+chapters = ["Chapter 8"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch09"
+study_id = "cs329z-fall-2026"
+date = "2027-01-30"
+title = "Chapter 9. 에이전트 최적화"
+presenters = []
+chapters = ["Chapter 9"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch10"
+study_id = "cs329z-fall-2026"
+date = "2027-02-13"
+title = "Chapter 10. 초청 강의 · Terminal-Bench"
+presenters = []
+chapters = ["Chapter 10"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch11"
+study_id = "cs329z-fall-2026"
+date = "2027-02-20"
+title = "Chapter 11. 에이전트에 필요한 데이터"
+presenters = []
+chapters = ["Chapter 11"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch12"
+study_id = "cs329z-fall-2026"
+date = "2027-02-27"
+title = "Chapter 12. 데이터 선택과 품질"
+presenters = []
+chapters = ["Chapter 12"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch13"
+study_id = "cs329z-fall-2026"
+date = "2027-03-06"
+title = "Chapter 13. 평가의 기초와 벤치마크 설계"
+presenters = []
+chapters = ["Chapter 13"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch15"
+study_id = "cs329z-fall-2026"
+date = "2027-03-13"
+title = "Chapter 15. 언어 모델을 활용한 채점과 평가 인프라"
+presenters = []
+chapters = ["Chapter 15"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch16"
+study_id = "cs329z-fall-2026"
+date = "2027-03-20"
+title = "Chapter 16. 초청 강의 · SWE-bench"
+presenters = []
+chapters = ["Chapter 16"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch17"
+study_id = "cs329z-fall-2026"
+date = "2027-03-27"
+title = "Chapter 17. 에이전트 안전과 보호 장치"
+presenters = []
+chapters = ["Chapter 17"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch20"
+study_id = "cs329z-fall-2026"
+date = "2027-04-03"
+title = "Chapter 20. 코딩과 소프트웨어 에이전트"
+presenters = []
+chapters = ["Chapter 20"]
+status = "scheduled"
+
+[[sessions]]
+id = "cs329z-ch21"
+study_id = "cs329z-fall-2026"
+date = "2027-04-10"
+title = "Chapter 21. 개인용 에이전트"
+presenters = []
+chapters = ["Chapter 21"]
+status = "scheduled"

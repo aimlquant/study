@@ -379,6 +379,11 @@ def load_model(
     sessions = sessions_data.get("sessions", [])
     if not isinstance(sessions, list):
         raise ValueError("sessions must be an array of tables")
+    course_chapters = {
+        row["id"]: (study["id"], row["chapters"])
+        for study in studies if "course" in study
+        for row in course_sessions(study)
+    }
     seen_sessions: set[str] = set()
     covered_chapters: dict[str, Counter[str]] = {
         study_id: Counter() for study_id in by_id
@@ -415,7 +420,10 @@ def load_model(
                 raise ValueError(
                     f"invalid url_date for {session_id}: {session.get('url_date')}"
                 ) from exc
-        if not session_id.startswith(f"{route_date.isoformat()}-"):
+        if session_id in course_chapters or ("course" in by_id[study_id] and kind == "study"):
+            if course_chapters.get(session_id) != (study_id, session.get("chapters")) or kind != "study":
+                raise ValueError(f"course session id does not match its chapter: {session_id}")
+        elif not session_id.startswith(f"{route_date.isoformat()}-"):
             raise ValueError(
                 f"session id must start with its date or url_date: {session_id}"
             )
@@ -643,8 +651,11 @@ def status_label(status: str) -> str:
     }[status]
 
 
-def presenter_label(session: dict) -> str:
-    return ", ".join(session.get("presenters", [])) or "미정"
+def presenter_label(session: dict, study: dict) -> str:
+    fallback = "미정"
+    if session["date"] and session["status"] == "scheduled" and "course" in study:
+        fallback = "선착순 모집 중"
+    return ", ".join(session.get("presenters", [])) or fallback
 
 
 def meeting_state(session: dict) -> str:
@@ -681,7 +692,7 @@ def render_session_card(
         '<div class="session-card-meta">'
         f'{chapter_meta}'
         f'<span>{html.escape(time_and_venue)}</span>'
-        f'<span>발표: {html.escape(presenter_label(session))}</span>'
+        f'<span>발표: {html.escape(presenter_label(session, study))}</span>'
         "</div>"
         "</a>"
     )
@@ -703,7 +714,7 @@ def render_home_video_card(
         <div class="home-video-copy">
           <p class="eyebrow">{html.escape(str(session["date"]))} · {html.escape(study["title_ko"])}</p>
           <h3><a href="{session_url}">{title}</a></h3>
-          <p>발표: {html.escape(presenter_label(session))}</p>
+          <p>발표: {html.escape(presenter_label(session, study))}</p>
           <div class="home-video-links">
             <a href="{session_url}">교안·발표자료 보기 →</a>
             <a href="{watch_url}">YouTube에서 보기 ↗</a>
@@ -751,7 +762,7 @@ def render_schedule_row(
             <span class="badge badge--{session["status"]}">{badge}</span>{chapter_label}
             <a href="{prefix}sessions/{session["id"]}/">{html.escape(session["title"])}</a>
           </div>
-          <div class="schedule-presenter"><span class="schedule-mobile-label">발표</span>{html.escape(presenter_label(session))}</div>
+          <div class="schedule-presenter"><span class="schedule-mobile-label">발표</span>{html.escape(presenter_label(session, study))}</div>
           <div class="schedule-meeting"><span class="schedule-mobile-label">접속</span>{meeting}</div>
         </div>"""
 
@@ -971,6 +982,9 @@ def render_files(
     files[Path("404.html")] = render_not_found(site)
     study_by_id = {study["id"]: study for study in studies}
     course_previews = {study["id"]: course_sessions(study) for study in studies if "course" in study}
+    course_lectures = {
+        row["id"]: row["lecture"] for rows in course_previews.values() for row in rows
+    }
     active_studies = [
         study for study in studies if study["status"] == "active"
     ]
@@ -1281,7 +1295,8 @@ def render_files(
             canonical,
         )
 
-    for session in [*sessions, *(row for rows in course_previews.values() for row in rows)]:
+    for session in [*sessions, *(row for study in studies if study["status"] == "upcoming"
+                         for row in course_previews.get(study["id"], []))]:
         study = study_by_id[session["study_id"]]
         meeting_url = session.get("meeting_url")
         state = meeting_state(session)
@@ -1331,7 +1346,7 @@ def render_files(
         <strong>취소된 회차</strong>
         <p>이 회차는 취소되었습니다. 변경된 일정은 스터디 목록에서 확인해 주세요.</p>
       </div>"""
-        presenters = presenter_label(session)
+        presenters = presenter_label(session, study)
         summary = session.get("summary")
         discussion_points = session.get("discussion_points", [])
         brief = ""
@@ -1390,8 +1405,10 @@ def render_files(
       <a class="button button--secondary" href="https://www.youtube.com/watch?v={extra_id}">YouTube에서 보기</a>
     </section>'''
         readings = ""
-        if "lecture" in session:
-            artifacts, readings, reference_section = course_session_materials(session["lecture"], study, site)
+        if lecture := course_lectures.get(session["id"]):
+            original_artifacts, readings, original_video = course_session_materials(lecture, study, site)
+            artifacts = original_artifacts + (artifacts if session.get("artifacts") else "")
+            reference_section = original_video + reference_section
         if session["date"]:
             when = (
                 f'{session["date"]} · {session.get("start_time", study["start_time"])}'

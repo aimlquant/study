@@ -734,7 +734,8 @@ class RealRegistryTest(unittest.TestCase):
         # 11/7 AI/ML 운영회의를 지식 그래프 과정의 마지막 회차로 붙였다.
         self.assertEqual(counts["kg-llm-in-action-2026"], 15)
         self.assertEqual(counts["machine-learning-for-trading-3e-2026"], 30)
-        self.assertEqual(len(sessions), 52)
+        self.assertEqual(counts["cs329z-fall-2026"], 18)
+        self.assertEqual(len(sessions), 70)
         status_by_id = {study["id"]: study["status"] for study in studies}
         self.assertEqual(status_by_id["machine-trading-2026"], "archived")
         self.assertEqual(
@@ -817,7 +818,7 @@ class RealRegistryTest(unittest.TestCase):
                 f"{session.get('end_time', study['end_time'])}",
                 row,
             )
-            self.assertIn(build_site.presenter_label(session), row)
+            self.assertIn(build_site.presenter_label(session, study), row)
             meeting_url = session.get("meeting_url")
             if meeting_url:
                 self.assertIn(meeting_url, row)
@@ -890,7 +891,7 @@ class RealBookRegistryTest(unittest.TestCase):
         )
 
         active = [study for study in studies if study["status"] == "active"]
-        self.assertEqual(len(active), 1)
+        self.assertEqual(len(active), 2)
         books = [study for study in studies if "book" in study]
         self.assertEqual(len(books), 3)
         for study in books:
@@ -900,23 +901,31 @@ class RealBookRegistryTest(unittest.TestCase):
                 self.assertTrue(book["store_url"].startswith("https://"))
                 self.assertTrue(book["publisher_url"].startswith("https://"))
 
-    def test_upcoming_course_uses_study_layout_without_scheduling_sessions(self) -> None:
+    def test_scheduled_course_keeps_stable_chapter_pages_and_official_resources(self) -> None:
         site, studies, sessions = build_site.load_model(
             build_site.DEFAULT_SITE_CONFIG,
             build_site.DEFAULT_STUDIES,
             build_site.DEFAULT_SESSIONS,
         )
-        course = next(study for study in studies if study["status"] == "upcoming")
-        self.assertFalse(any(session["study_id"] == course["id"] for session in sessions))
+        course = next(study for study in studies if study["id"] == "cs329z-fall-2026")
+        scheduled = {row["id"]: row for row in sessions if row["study_id"] == course["id"]}
+        quant_dates = {
+            str(row["date"]) for row in sessions
+            if row["study_id"] == "machine-learning-for-trading-3e-2026"
+            and row["kind"] == "study" and row["status"] != "cancelled"
+            and course["start_date"] <= str(row["date"]) <= course["end_date"]
+        }
+        self.assertEqual(len(scheduled), 18)
+        self.assertEqual({str(row["date"]) for row in scheduled.values()}, quant_dates)
+        self.assertNotIn("2027-02-06", quant_dates)
         files = build_site.render_files(site, studies, sessions)
         path = Path("studies") / course["slug"] / "index.html"
         page = files[path]
-        self.assertIn("다음 스터디", files[Path("index.html")])
         self.assertIn(f'href="studies/{course["slug"]}/"', files[Path("index.html")])
-        self.assertIn("일정</dt><dd>미정", page)
+        self.assertIn("일정</dt><dd>매주 토요일 09:00–10:00 · Webex", page)
         self.assertNotIn("ISBN", page)
         self.assertNotIn("<details", page)
-        self.assertNotIn('id="aiml-schedule"', files[Path("index.html")])
+        self.assertIn('id="aiml-schedule"', files[Path("index.html")])
         self.assertEqual(page.count('class="schedule-row"'), 18)
         config = course["course"]
         count = 0
@@ -925,8 +934,10 @@ class RealBookRegistryTest(unittest.TestCase):
             self.assertIn(f'href="../../sessions/{session_id}/"', page)
             detail = files[Path("sessions") / session_id / "index.html"]
             self.assertIn("SESSION ARCHIVE", detail)
-            self.assertIn("일정 미정", detail)
-            self.assertIn("발표: 미정", detail)
+            row = scheduled[session_id]
+            self.assertIn(f'{row["date"]} · 09:00–10:00', detail)
+            self.assertIn("발표: 선착순 모집 중", detail)
+            self.assertNotIn("meeting_url", row)
             self.assertIn("접속 링크: 추후 공지", detail)
             self.assertIn("<h2>발표자료</h2>", detail)
             self.assertIn("<h2>스터디 영상</h2>", detail)

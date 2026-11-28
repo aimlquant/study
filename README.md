@@ -43,9 +43,9 @@ html/             # GitHub Pages 배포 산출물
 
 - [`Machine Learning for Trading` 3판](materials/quant/active/machine-learning-for-trading-3e)
 
-다음 AI/ML 교재:
+현재 AI/ML 교재:
 
-- [Stanford CS329Z · AI 에이전트 설계와 구현](https://aimlquant.github.io/study/studies/engineering-ai-agents-cs329z-fall-2026/) · 일정 미정
+- [Stanford CS329Z · AI 에이전트 설계와 구현](https://aimlquant.github.io/study/studies/engineering-ai-agents-cs329z-fall-2026/) · 토요일 09:00–10:00 (한국시간) · 2026-12-05~2027-04-10
 
 종료된 교재:
 
@@ -110,6 +110,31 @@ html/             # GitHub Pages 배포 산출물
 | 2027-03-27 | 08:00–09:00 | Chapter 26 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-20-ml4t-ch26/) |
 | 2027-04-03 | 08:00–09:00 | Chapter 27 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-03-27-ml4t-ch27/) |
 | 2027-04-10 | 08:00–09:00 | 전권 회고 | 참석자 전원 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-04-03-ml4t-retrospective/) |
+
+### AI/ML · Stanford CS329Z
+
+퀀트 스터디와 같은 날 09:00–10:00 (한국시간) Webex에서 진행합니다. 2027-02-06은 휴강입니다.
+
+| 날짜 | 시간 (KST) | 범위 | 발표자 | 접속 |
+| --- | --- | --- | --- | --- |
+| 2026-12-05 | 09:00–10:00 | [Chapter 1. 에이전트 시스템이란?](https://aimlquant.github.io/study/sessions/cs329z-ch01/) | 선착순 모집 중 | 추후 공지 |
+| 2026-12-12 | 09:00–10:00 | [Chapter 2. 개발자를 위한 대규모 언어 모델](https://aimlquant.github.io/study/sessions/cs329z-ch02/) | 선착순 모집 중 | 추후 공지 |
+| 2026-12-19 | 09:00–10:00 | [Chapter 3. 검색 증강 생성(RAG)](https://aimlquant.github.io/study/sessions/cs329z-ch03/) | 선착순 모집 중 | 추후 공지 |
+| 2026-12-26 | 09:00–10:00 | [Chapter 4. 도구 사용과 함수 호출](https://aimlquant.github.io/study/sessions/cs329z-ch04/) | 선착순 모집 중 | 추후 공지 |
+| 2027-01-02 | 09:00–10:00 | [Chapter 5. 프레임워크와 작업 흐름 조율](https://aimlquant.github.io/study/sessions/cs329z-ch05/) | 선착순 모집 중 | 추후 공지 |
+| 2027-01-09 | 09:00–10:00 | [Chapter 6. 에이전트 설계 패턴과 실행 구조](https://aimlquant.github.io/study/sessions/cs329z-ch06/) | 선착순 모집 중 | 추후 공지 |
+| 2027-01-16 | 09:00–10:00 | [Chapter 7. 에이전트 메모리 구조](https://aimlquant.github.io/study/sessions/cs329z-ch07/) | 선착순 모집 중 | 추후 공지 |
+| 2027-01-23 | 09:00–10:00 | [Chapter 8. 멀티에이전트 시스템](https://aimlquant.github.io/study/sessions/cs329z-ch08/) | 선착순 모집 중 | 추후 공지 |
+| 2027-01-30 | 09:00–10:00 | [Chapter 9. 에이전트 최적화](https://aimlquant.github.io/study/sessions/cs329z-ch09/) | 선착순 모집 중 | 추후 공지 |
+| 2027-02-13 | 09:00–10:00 | [Chapter 10. 초청 강의 · Terminal-Bench](https://aimlquant.github.io/study/sessions/cs329z-ch10/) | 선착순 모집 중 | 추후 공지 |
+| 2027-02-20 | 09:00–10:00 | [Chapter 11. 에이전트에 필요한 데이터](https://aimlquant.github.io/study/sessions/cs329z-ch11/) | 선착순 모집 중 | 추후 공지 |
+| 2027-02-27 | 09:00–10:00 | [Chapter 12. 데이터 선택과 품질](https://aimlquant.github.io/study/sessions/cs329z-ch12/) | 선착순 모집 중 | 추후 공지 |
+| 2027-03-06 | 09:00–10:00 | [Chapter 13. 평가의 기초와 벤치마크 설계](https://aimlquant.github.io/study/sessions/cs329z-ch13/) | 선착순 모집 중 | 추후 공지 |
+| 2027-03-13 | 09:00–10:00 | [Chapter 15. 언어 모델을 활용한 채점과 평가 인프라](https://aimlquant.github.io/study/sessions/cs329z-ch15/) | 선착순 모집 중 | 추후 공지 |
+| 2027-03-20 | 09:00–10:00 | [Chapter 16. 초청 강의 · SWE-bench](https://aimlquant.github.io/study/sessions/cs329z-ch16/) | 선착순 모집 중 | 추후 공지 |
+| 2027-03-27 | 09:00–10:00 | [Chapter 17. 에이전트 안전과 보호 장치](https://aimlquant.github.io/study/sessions/cs329z-ch17/) | 선착순 모집 중 | 추후 공지 |
+| 2027-04-03 | 09:00–10:00 | [Chapter 20. 코딩과 소프트웨어 에이전트](https://aimlquant.github.io/study/sessions/cs329z-ch20/) | 선착순 모집 중 | 추후 공지 |
+| 2027-04-10 | 09:00–10:00 | [Chapter 21. 개인용 에이전트](https://aimlquant.github.io/study/sessions/cs329z-ch21/) | 선착순 모집 중 | 추후 공지 |
 
 ### 운영 회차 (정본 목록은 [운영 페이지](https://aimlquant.github.io/operations/))
 
