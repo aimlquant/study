@@ -917,7 +917,7 @@ class RealBookRegistryTest(unittest.TestCase):
         self.assertNotIn("ISBN", page)
         self.assertNotIn("<details", page)
         self.assertNotIn('id="aiml-schedule"', files[Path("index.html")])
-        self.assertEqual(page.count('class="schedule-row"'), 20)
+        self.assertEqual(page.count('class="schedule-row"'), 18)
         config = course["course"]
         count = 0
         for lecture in config["lectures"]:
@@ -936,6 +936,18 @@ class RealBookRegistryTest(unittest.TestCase):
                 self.assertNotIn(link, page)
                 self.assertIn(link, detail)
                 count += 1
+        for number in (14, 22):
+            session_id = f"cs329z-ch{number:02d}"
+            self.assertNotIn(session_id, page)
+            self.assertNotIn(Path("sessions") / session_id / "index.html", files)
+        for number, video_id in (
+            (11, "HbgZFwWj4vY"), (12, "y2cwbmOy12U"), (13, "_iVIugwpiUI")
+        ):
+            detail = files[Path(f"sessions/cs329z-ch{number:02d}/index.html")]
+            self.assertIn(f"https://www.youtube.com/watch?v={video_id}", detail)
+        for number in (15, 16, 17, 20, 21):
+            detail = files[Path(f"sessions/cs329z-ch{number:02d}/index.html")]
+            self.assertIn("공개 YouTube 강의 영상이 아직 없습니다.", detail)
         self.assertEqual(count, 57)
 
 

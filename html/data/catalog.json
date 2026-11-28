@@ -1792,6 +1792,7 @@
         "lectures": [
           {
             "number": 1,
+            "official_video_url": "https://www.youtube.com/watch?v=DGI4vucR71w",
             "readings": [
               {
                 "title": "모델에서 복합 AI 시스템으로",
@@ -1813,6 +1814,7 @@
           },
           {
             "number": 2,
+            "official_video_url": "https://www.youtube.com/watch?v=Vr1NzH8bT44",
             "readings": [
               {
                 "title": "트랜스포머는 시퀀스를 어떻게 처리합니까?",
@@ -1834,6 +1836,7 @@
           },
           {
             "number": 3,
+            "official_video_url": "https://www.youtube.com/watch?v=psLc-46GqY0",
             "readings": [
               {
                 "title": "지식 집약적 자연어 처리 과제를 위한 검색 증강 생성 해설",
@@ -1855,6 +1858,7 @@
           },
           {
             "number": 4,
+            "official_video_url": "https://www.youtube.com/watch?v=s0S38lz6O7M",
             "readings": [
               {
                 "title": "Toolformer — 언어 모델은 어느 순간에 계산기를 꺼내야 할지 어떻게 배웁니까?",
@@ -1876,6 +1880,7 @@
           },
           {
             "number": 5,
+            "official_video_url": "https://www.youtube.com/watch?v=q0Q-Hy8TTps",
             "readings": [
               {
                 "title": "DSPy — 여러 언어 모델 호출에 쓸 프롬프트는 어떻게 함께 학습할까?",
@@ -1897,6 +1902,7 @@
           },
           {
             "number": 6,
+            "official_video_url": "https://www.youtube.com/watch?v=JC_pLC5EX_w",
             "readings": [
               {
                 "title": "ReAct: 언어 모델은 어떻게 행동하고 관찰하며 추론하는가",
@@ -1926,6 +1932,7 @@
           },
           {
             "number": 7,
+            "official_video_url": "https://www.youtube.com/watch?v=qh5tP6PBZ6U",
             "readings": [
               {
                 "title": "언어 에이전트를 위한 인지 아키텍처 — CoALA 해설",
@@ -1947,6 +1954,7 @@
           },
           {
             "number": 8,
+            "official_video_url": "https://www.youtube.com/watch?v=TlX_ft_PQIM",
             "readings": [
               {
                 "title": "AutoGen — 여러 에이전트가 대화로 일을 나누는 방법",
@@ -1968,6 +1976,7 @@
           },
           {
             "number": 9,
+            "official_video_url": "https://www.youtube.com/watch?v=e_m99aR7_3Q",
             "readings": [
               {
                 "title": "GEPA — 한 번의 실행에서 점수 외에 무엇을 배울 수 있을까?",
@@ -1989,6 +1998,7 @@
           },
           {
             "number": 10,
+            "official_video_url": "https://www.youtube.com/watch?v=7GW-9ug2nvw",
             "readings": [
               {
                 "title": "Terminal-Bench 4.1 성능표 읽기 — 쉬운 해설판",
@@ -2006,6 +2016,7 @@
           },
           {
             "number": 11,
+            "official_video_url": "https://www.youtube.com/watch?v=HbgZFwWj4vY",
             "readings": [
               {
                 "title": "LLM 애플리케이션을 위한 데이터 플라이휠 해설",
@@ -2023,6 +2034,7 @@
           },
           {
             "number": 12,
+            "official_video_url": "https://www.youtube.com/watch?v=y2cwbmOy12U",
             "readings": [
               {
                 "title": "SWE-smith 해설 — 수리 과제 5만 개를 어떻게 검증했을까요?",
@@ -2043,6 +2055,7 @@
           },
           {
             "number": 13,
+            "official_video_url": "https://www.youtube.com/watch?v=_iVIugwpiUI",
             "readings": [
               {
                 "title": "에이전트 벤치마크 점수를 믿으려면 무엇을 확인해야 할까요?",
@@ -2060,11 +2073,6 @@
             "slides": true,
             "title": "Evaluation Fundamentals & Benchmark Design",
             "title_ko": "평가의 기초와 벤치마크 설계"
-          },
-          {
-            "number": 14,
-            "title": "Fireside Chat with Andrew Ng",
-            "title_ko": "앤드루 응과의 대담"
           },
           {
             "number": 15,
@@ -2174,11 +2182,6 @@
             ],
             "title": "Personal Agents",
             "title_ko": "개인용 에이전트"
-          },
-          {
-            "number": 22,
-            "title": "Final Project Demo Day",
-            "title_ko": "최종 프로젝트 발표"
           }
         ],
         "official_url": "https://cs329z.stanford.edu/",

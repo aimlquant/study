@@ -187,6 +187,12 @@ def validate_course(course: object, study_id: str) -> None:
         for key in ("title", "title_ko"):
             if not isinstance(lecture.get(key), str) or not lecture[key].strip():
                 raise ValueError(f"study {study_id} lecture {key} is missing")
+        official_video = lecture.get("official_video_url")
+        if official_video is not None and (
+            not isinstance(official_video, str)
+            or not re.fullmatch(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}", official_video)
+        ):
+            raise ValueError(f"study {study_id} official lecture video must be a YouTube watch URL")
         for reading in lecture.get("readings", []):
             url = urlsplit(reading.get("url", ""))
             if (url.scheme, url.netloc) != ("https", "paper.restful3.store") or not re.fullmatch(
@@ -899,16 +905,21 @@ def course_session_materials(course: dict, lecture: dict) -> tuple[str, str, str
         f'      <ul>{links}</ul>'
         if links else ""
     )
-    reference = (
-        f"""    <section class="session-reference">
-      <h2>참고 해설 영상</h2>
-      <h3>Stanford 강의 영상</h3>
-      <p>로그인 후 강의 영상과 한·영 자막을 볼 수 있습니다.</p>
-      <a class="button button--secondary" href="{lecture_url}index.html">강의 영상·자막 보기 ↗</a>
-    </section>
-"""
+    official_video = lecture.get("official_video_url")
+    official_link = (
+        f'<a class="button button--secondary" href="{html.escape(official_video)}">YouTube에서 강의 영상 보기 ↗</a>'
+        if official_video else '<p>공개 YouTube 강의 영상이 아직 없습니다.</p>'
+    )
+    subtitled_link = (
+        f'<a class="button button--secondary" href="{lecture_url}index.html">한·영 자막으로 보기 (로그인) ↗</a>'
         if lecture.get("subtitled_video") else ""
     )
+    reference = f"""    <section class="session-reference">
+      <h2>참고 해설 영상</h2>
+      <h3>Stanford 강의 영상</h3>
+      <div class="actions">{official_link}{subtitled_link}</div>
+    </section>
+"""
     return slides, readings, reference
 
 
