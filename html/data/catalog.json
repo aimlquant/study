@@ -6,7 +6,7 @@
       "chapters": [
         "Chapter 21"
       ],
-      "date": "2027-04-10",
+      "date": "2027-04-17",
       "id": "cs329z-ch21",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch21/",
@@ -18,7 +18,7 @@
     {
       "artifacts": [],
       "chapters": [],
-      "date": "2027-04-10",
+      "date": "2027-04-17",
       "id": "2027-04-03-ml4t-retrospective",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-04-03-ml4t-retrospective/",
@@ -34,7 +34,7 @@
       "chapters": [
         "Chapter 20"
       ],
-      "date": "2027-04-03",
+      "date": "2027-04-10",
       "id": "cs329z-ch20",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch20/",
@@ -48,7 +48,7 @@
       "chapters": [
         "Chapter 27"
       ],
-      "date": "2027-04-03",
+      "date": "2027-04-10",
       "id": "2027-03-27-ml4t-ch27",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-03-27-ml4t-ch27/",
@@ -70,7 +70,7 @@
       "chapters": [
         "Chapter 17"
       ],
-      "date": "2027-03-27",
+      "date": "2027-04-03",
       "id": "cs329z-ch17",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch17/",
@@ -84,7 +84,7 @@
       "chapters": [
         "Chapter 26"
       ],
-      "date": "2027-03-27",
+      "date": "2027-04-03",
       "id": "2027-03-20-ml4t-ch26",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-03-20-ml4t-ch26/",
@@ -106,7 +106,7 @@
       "chapters": [
         "Chapter 16"
       ],
-      "date": "2027-03-20",
+      "date": "2027-03-27",
       "id": "cs329z-ch16",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch16/",
@@ -120,7 +120,7 @@
       "chapters": [
         "Chapter 25"
       ],
-      "date": "2027-03-20",
+      "date": "2027-03-27",
       "id": "2027-03-13-ml4t-ch25",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-03-13-ml4t-ch25/",
@@ -142,7 +142,7 @@
       "chapters": [
         "Chapter 15"
       ],
-      "date": "2027-03-13",
+      "date": "2027-03-20",
       "id": "cs329z-ch15",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch15/",
@@ -156,7 +156,7 @@
       "chapters": [
         "Chapter 24"
       ],
-      "date": "2027-03-13",
+      "date": "2027-03-20",
       "id": "2027-03-06-ml4t-ch24",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-03-06-ml4t-ch24/",
@@ -178,7 +178,7 @@
       "chapters": [
         "Chapter 13"
       ],
-      "date": "2027-03-06",
+      "date": "2027-03-13",
       "id": "cs329z-ch13",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch13/",
@@ -192,7 +192,7 @@
       "chapters": [
         "Chapter 23"
       ],
-      "date": "2027-03-06",
+      "date": "2027-03-13",
       "id": "2027-02-27-ml4t-ch23",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-02-27-ml4t-ch23/",
@@ -214,7 +214,7 @@
       "chapters": [
         "Chapter 12"
       ],
-      "date": "2027-02-27",
+      "date": "2027-03-06",
       "id": "cs329z-ch12",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch12/",
@@ -228,7 +228,7 @@
       "chapters": [
         "Chapter 22"
       ],
-      "date": "2027-02-27",
+      "date": "2027-03-06",
       "id": "2027-02-20-ml4t-ch22",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-02-20-ml4t-ch22/",
@@ -250,7 +250,7 @@
       "chapters": [
         "Chapter 11"
       ],
-      "date": "2027-02-20",
+      "date": "2027-02-27",
       "id": "cs329z-ch11",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch11/",
@@ -264,7 +264,7 @@
       "chapters": [
         "Chapter 21"
       ],
-      "date": "2027-02-20",
+      "date": "2027-02-27",
       "id": "2027-02-13-ml4t-ch21",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-02-13-ml4t-ch21/",
@@ -286,7 +286,7 @@
       "chapters": [
         "Chapter 10"
       ],
-      "date": "2027-02-13",
+      "date": "2027-02-20",
       "id": "cs329z-ch10",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch10/",
@@ -300,7 +300,7 @@
       "chapters": [
         "Chapter 20"
       ],
-      "date": "2027-02-13",
+      "date": "2027-02-20",
       "id": "2027-01-30-ml4t-ch20",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-01-30-ml4t-ch20/",
@@ -322,7 +322,7 @@
       "chapters": [
         "Chapter 9"
       ],
-      "date": "2027-01-30",
+      "date": "2027-02-13",
       "id": "cs329z-ch09",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch09/",
@@ -336,7 +336,7 @@
       "chapters": [
         "Chapter 19"
       ],
-      "date": "2027-01-30",
+      "date": "2027-02-13",
       "id": "2027-01-23-ml4t-ch19",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-01-23-ml4t-ch19/",
@@ -358,7 +358,7 @@
       "chapters": [
         "Chapter 8"
       ],
-      "date": "2027-01-23",
+      "date": "2027-01-30",
       "id": "cs329z-ch08",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch08/",
@@ -372,7 +372,7 @@
       "chapters": [
         "Chapter 18"
       ],
-      "date": "2027-01-23",
+      "date": "2027-01-30",
       "id": "2027-01-16-ml4t-ch18",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-01-16-ml4t-ch18/",
@@ -394,7 +394,7 @@
       "chapters": [
         "Chapter 7"
       ],
-      "date": "2027-01-16",
+      "date": "2027-01-23",
       "id": "cs329z-ch07",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch07/",
@@ -408,7 +408,7 @@
       "chapters": [
         "Chapter 17"
       ],
-      "date": "2027-01-16",
+      "date": "2027-01-23",
       "id": "2027-01-09-ml4t-ch17",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-01-09-ml4t-ch17/",
@@ -432,7 +432,7 @@
       "chapters": [
         "Chapter 6"
       ],
-      "date": "2027-01-09",
+      "date": "2027-01-16",
       "id": "cs329z-ch06",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch06/",
@@ -446,7 +446,7 @@
       "chapters": [
         "Chapter 16"
       ],
-      "date": "2027-01-09",
+      "date": "2027-01-16",
       "id": "2027-01-02-ml4t-ch16",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2027-01-02-ml4t-ch16/",
@@ -470,7 +470,7 @@
       "chapters": [
         "Chapter 5"
       ],
-      "date": "2027-01-02",
+      "date": "2027-01-09",
       "id": "cs329z-ch05",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch05/",
@@ -484,7 +484,7 @@
       "chapters": [
         "Chapter 15"
       ],
-      "date": "2027-01-02",
+      "date": "2027-01-09",
       "id": "2026-12-26-ml4t-ch15",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2026-12-26-ml4t-ch15/",
@@ -508,7 +508,7 @@
       "chapters": [
         "Chapter 4"
       ],
-      "date": "2026-12-26",
+      "date": "2027-01-02",
       "id": "cs329z-ch04",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch04/",
@@ -522,7 +522,7 @@
       "chapters": [
         "Chapter 14"
       ],
-      "date": "2026-12-26",
+      "date": "2027-01-02",
       "id": "2026-12-19-ml4t-ch14",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2026-12-19-ml4t-ch14/",
@@ -1985,7 +1985,7 @@
         "year": "2026"
       },
       "description_ko": "7단계 ML4T 워크플로를 따라 데이터·특성·모델·전략·배포·운영까지 체계적 트레이딩의 전 과정을 27개 장으로 학습합니다.",
-      "end_date": "2027-04-10",
+      "end_date": "2027-04-17",
       "end_time": "09:00",
       "id": "machine-learning-for-trading-3e-2026",
       "materials_path": "materials/quant/active/machine-learning-for-trading-3e",
@@ -2019,6 +2019,7 @@
         "Chapter 27"
       ],
       "presentation_path": "html/studies/machine-learning-for-trading-3e",
+      "schedule_note": "12월 26일(크리스마스 주)과 2월 6일(설 연휴)은 쉽니다.",
       "slug": "machine-learning-for-trading-3e",
       "source_commit": "ab2ceea62e603ef97293e12e6f8d82e7a63c64ea",
       "source_repository": "https://github.com/aimlquant/study-materials",
@@ -2449,7 +2450,7 @@
         "title": "CS 329Z: Engineering AI Agents"
       },
       "description_ko": "검색, 도구 사용, 메모리, 평가를 차례로 익히며 언어 모델을 실제 에이전트로 만드는 방법을 공부합니다.",
-      "end_date": "2027-04-10",
+      "end_date": "2027-04-17",
       "end_time": "10:00",
       "id": "cs329z-fall-2026",
       "materials_path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026",
@@ -2474,6 +2475,7 @@
         "Chapter 21"
       ],
       "presentation_path": "html/studies/engineering-ai-agents-cs329z-fall-2026",
+      "schedule_note": "12월 26일(크리스마스 주)과 2월 6일(설 연휴)은 쉽니다.",
       "slug": "engineering-ai-agents-cs329z-fall-2026",
       "source_commit": "fbfd7038256225903681d3bdeb1090921b4985d1",
       "source_repository": "https://github.com/aimlquant/study-materials",

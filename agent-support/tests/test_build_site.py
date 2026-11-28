@@ -917,7 +917,8 @@ class RealBookRegistryTest(unittest.TestCase):
         }
         self.assertEqual(len(scheduled), 18)
         self.assertEqual({str(row["date"]) for row in scheduled.values()}, quant_dates)
-        self.assertNotIn("2027-02-06", quant_dates)
+        self.assertTrue({"2026-12-26", "2027-02-06"}.isdisjoint(quant_dates))
+        self.assertEqual(max(quant_dates), "2027-04-17")
         files = build_site.render_files(site, studies, sessions)
         path = Path("studies") / course["slug"] / "index.html"
         page = files[path]

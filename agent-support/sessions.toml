@@ -683,7 +683,7 @@ reference_videos = [
 [[sessions]]
 id = "2026-12-19-ml4t-ch14"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2026-12-26"
+date = "2027-01-02"
 url_date = "2026-12-19"
 title = "Chapter 14. 잠재 요인 모델"
 presenters = ["한재연"]
@@ -697,7 +697,7 @@ reference_videos = [
 [[sessions]]
 id = "2026-12-26-ml4t-ch15"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-01-02"
+date = "2027-01-09"
 url_date = "2026-12-26"
 title = "Chapter 15. 인과 머신러닝"
 presenters = ["원미"]
@@ -711,7 +711,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-01-02-ml4t-ch16"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-01-09"
+date = "2027-01-16"
 url_date = "2027-01-02"
 title = "Chapter 16. 전략 시뮬레이션"
 presenters = ["이종훈"]
@@ -725,7 +725,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-01-09-ml4t-ch17"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-01-16"
+date = "2027-01-23"
 url_date = "2027-01-09"
 title = "Chapter 17. 포트폴리오 구성"
 presenters = ["김태호"]
@@ -739,7 +739,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-01-16-ml4t-ch18"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-01-23"
+date = "2027-01-30"
 url_date = "2027-01-16"
 title = "Chapter 18. 거래 비용"
 presenters = []
@@ -753,7 +753,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-01-23-ml4t-ch19"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-01-30"
+date = "2027-02-13"
 url_date = "2027-01-23"
 title = "Chapter 19. 리스크 관리"
 presenters = []
@@ -767,7 +767,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-01-30-ml4t-ch20"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-02-13"
+date = "2027-02-20"
 url_date = "2027-01-30"
 title = "Chapter 20. 전략 종합"
 presenters = []
@@ -781,7 +781,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-02-13-ml4t-ch21"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-02-20"
+date = "2027-02-27"
 url_date = "2027-02-13"
 title = "Chapter 21. 강화학습"
 presenters = []
@@ -795,7 +795,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-02-20-ml4t-ch22"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-02-27"
+date = "2027-03-06"
 url_date = "2027-02-20"
 title = "Chapter 22. 금융 연구를 위한 RAG"
 presenters = []
@@ -809,7 +809,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-02-27-ml4t-ch23"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-03-06"
+date = "2027-03-13"
 url_date = "2027-02-27"
 title = "Chapter 23. 지식 그래프"
 presenters = []
@@ -823,7 +823,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-03-06-ml4t-ch24"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-03-13"
+date = "2027-03-20"
 url_date = "2027-03-06"
 title = "Chapter 24. 자율 에이전트"
 presenters = []
@@ -837,7 +837,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-03-13-ml4t-ch25"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-03-20"
+date = "2027-03-27"
 url_date = "2027-03-13"
 title = "Chapter 25. 실거래 시스템"
 presenters = []
@@ -851,7 +851,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-03-20-ml4t-ch26"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-03-27"
+date = "2027-04-03"
 url_date = "2027-03-20"
 title = "Chapter 26. MLOps와 거버넌스"
 presenters = []
@@ -865,7 +865,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-03-27-ml4t-ch27"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-04-03"
+date = "2027-04-10"
 url_date = "2027-03-27"
 title = "Chapter 27. 체계적 우위"
 presenters = []
@@ -879,7 +879,7 @@ reference_videos = [
 [[sessions]]
 id = "2027-04-03-ml4t-retrospective"
 study_id = "machine-learning-for-trading-3e-2026"
-date = "2027-04-10"
+date = "2027-04-17"
 url_date = "2027-04-03"
 title = "전권 회고. 배운 것과 다음 교재"
 presenters = ["참석자 전원"]
@@ -920,7 +920,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch04"
 study_id = "cs329z-fall-2026"
-date = "2026-12-26"
+date = "2027-01-02"
 title = "Chapter 4. 도구 사용과 함수 호출"
 presenters = []
 chapters = ["Chapter 4"]
@@ -929,7 +929,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch05"
 study_id = "cs329z-fall-2026"
-date = "2027-01-02"
+date = "2027-01-09"
 title = "Chapter 5. 프레임워크와 작업 흐름 조율"
 presenters = []
 chapters = ["Chapter 5"]
@@ -938,7 +938,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch06"
 study_id = "cs329z-fall-2026"
-date = "2027-01-09"
+date = "2027-01-16"
 title = "Chapter 6. 에이전트 설계 패턴과 실행 구조"
 presenters = []
 chapters = ["Chapter 6"]
@@ -947,7 +947,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch07"
 study_id = "cs329z-fall-2026"
-date = "2027-01-16"
+date = "2027-01-23"
 title = "Chapter 7. 에이전트 메모리 구조"
 presenters = []
 chapters = ["Chapter 7"]
@@ -956,7 +956,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch08"
 study_id = "cs329z-fall-2026"
-date = "2027-01-23"
+date = "2027-01-30"
 title = "Chapter 8. 멀티에이전트 시스템"
 presenters = []
 chapters = ["Chapter 8"]
@@ -965,7 +965,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch09"
 study_id = "cs329z-fall-2026"
-date = "2027-01-30"
+date = "2027-02-13"
 title = "Chapter 9. 에이전트 최적화"
 presenters = []
 chapters = ["Chapter 9"]
@@ -974,7 +974,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch10"
 study_id = "cs329z-fall-2026"
-date = "2027-02-13"
+date = "2027-02-20"
 title = "Chapter 10. 초청 강의 · Terminal-Bench"
 presenters = []
 chapters = ["Chapter 10"]
@@ -983,7 +983,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch11"
 study_id = "cs329z-fall-2026"
-date = "2027-02-20"
+date = "2027-02-27"
 title = "Chapter 11. 에이전트에 필요한 데이터"
 presenters = []
 chapters = ["Chapter 11"]
@@ -992,7 +992,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch12"
 study_id = "cs329z-fall-2026"
-date = "2027-02-27"
+date = "2027-03-06"
 title = "Chapter 12. 데이터 선택과 품질"
 presenters = []
 chapters = ["Chapter 12"]
@@ -1001,7 +1001,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch13"
 study_id = "cs329z-fall-2026"
-date = "2027-03-06"
+date = "2027-03-13"
 title = "Chapter 13. 평가의 기초와 벤치마크 설계"
 presenters = []
 chapters = ["Chapter 13"]
@@ -1010,7 +1010,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch15"
 study_id = "cs329z-fall-2026"
-date = "2027-03-13"
+date = "2027-03-20"
 title = "Chapter 15. 언어 모델을 활용한 채점과 평가 인프라"
 presenters = []
 chapters = ["Chapter 15"]
@@ -1019,7 +1019,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch16"
 study_id = "cs329z-fall-2026"
-date = "2027-03-20"
+date = "2027-03-27"
 title = "Chapter 16. 초청 강의 · SWE-bench"
 presenters = []
 chapters = ["Chapter 16"]
@@ -1028,7 +1028,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch17"
 study_id = "cs329z-fall-2026"
-date = "2027-03-27"
+date = "2027-04-03"
 title = "Chapter 17. 에이전트 안전과 보호 장치"
 presenters = []
 chapters = ["Chapter 17"]
@@ -1037,7 +1037,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch20"
 study_id = "cs329z-fall-2026"
-date = "2027-04-03"
+date = "2027-04-10"
 title = "Chapter 20. 코딩과 소프트웨어 에이전트"
 presenters = []
 chapters = ["Chapter 20"]
@@ -1046,7 +1046,7 @@ status = "scheduled"
 [[sessions]]
 id = "cs329z-ch21"
 study_id = "cs329z-fall-2026"
-date = "2027-04-10"
+date = "2027-04-17"
 title = "Chapter 21. 개인용 에이전트"
 presenters = []
 chapters = ["Chapter 21"]

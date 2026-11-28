@@ -1236,6 +1236,8 @@ def render_files(
             if study["status"] == "upcoming" else
             "발표 담당과 Webex 접속 링크를 확인하세요. 미정 항목은 확정되는 대로 갱신합니다."
         )
+        if note := study.get("schedule_note"):
+            schedule_intro += " " + note
         course = study.get("course")
         legacy_anchor = '<span id="lectures"></span>' if course else ""
         guide_html = render_course(course) if course else render_book(study)
@@ -1275,7 +1277,7 @@ def render_files(
 {featured_video_section}{guide_html}
     <section id="schedule">{legacy_anchor}
       <h2>전체 일정</h2>
-      <p class="section-intro">{schedule_intro}</p>
+      <p class="section-intro">{html.escape(schedule_intro)}</p>
       <div class="schedule-board">
         <div class="schedule-head" aria-hidden="true">
           <span>일시</span><span>범위</span><span>발표자</span><span>접속</span>
