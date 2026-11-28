@@ -2046,7 +2046,7 @@ def validate_registry(
             errors.append(f"duplicate study id: {study_id}")
         if slug in seen_slugs:
             errors.append(f"duplicate study slug: {slug}")
-        if study.get("status") not in {"active", "archived"}:
+        if study.get("status") not in {"upcoming", "active", "archived"}:
             errors.append(f"invalid status for {study_id}: {study.get('status')!r}")
 
         track = study.get("track")
@@ -2068,9 +2068,9 @@ def validate_registry(
         if archive_path != expected_archive:
             errors.append(f"invalid archive_path for {study_id}: {archive_path!r}")
         expected_active = f"materials/{track}/active/{slug}"
-        if study.get("status") == "active" and materials != expected_active:
+        if study.get("status") in {"upcoming", "active"} and materials != expected_active:
             errors.append(
-                f"active study {study_id} materials_path must be "
+                f"{study['status']} study {study_id} materials_path must be "
                 f"{expected_active}"
             )
         if study.get("status") == "archived" and materials != archive_path:

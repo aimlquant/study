@@ -43,6 +43,10 @@ html/             # GitHub Pages 배포 산출물
 
 - [`Machine Learning for Trading` 3판](materials/quant/active/machine-learning-for-trading-3e)
 
+다음 AI/ML 교재:
+
+- [Stanford CS329Z · AI 에이전트 설계와 구현](https://aimlquant.github.io/study/studies/engineering-ai-agents-cs329z-fall-2026/) · 일정 미정
+
 종료된 교재:
 
 - [`Knowledge Graphs and LLMs in Action`](materials/aiml/archive/knowledge-graphs-and-llms-in-action) — 2026-10-31 종료. 회차 페이지와 교안은 그대로 공개된다.

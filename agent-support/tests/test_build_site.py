@@ -891,13 +891,34 @@ class RealBookRegistryTest(unittest.TestCase):
 
         active = [study for study in studies if study["status"] == "active"]
         self.assertEqual(len(active), 1)
-        self.assertEqual(len(studies), 3)
-        for study in studies:
+        books = [study for study in studies if "book" in study]
+        self.assertEqual(len(books), 3)
+        for study in books:
             with self.subTest(study=study["id"]):
                 book = study["book"]
                 self.assertRegex(book["isbn13"], r"^97[89]\d{10}$")
                 self.assertTrue(book["store_url"].startswith("https://"))
                 self.assertTrue(book["publisher_url"].startswith("https://"))
+
+    def test_upcoming_course_uses_study_layout_without_scheduling_sessions(self) -> None:
+        site, studies, sessions = build_site.load_model(
+            build_site.DEFAULT_SITE_CONFIG,
+            build_site.DEFAULT_STUDIES,
+            build_site.DEFAULT_SESSIONS,
+        )
+        course = next(study for study in studies if study["status"] == "upcoming")
+        self.assertFalse(any(session["study_id"] == course["id"] for session in sessions))
+        files = build_site.render_files(site, studies, sessions)
+        path = Path("studies") / course["slug"] / "index.html"
+        page = files[path]
+        self.assertIn("다음 스터디", files[Path("index.html")])
+        self.assertIn(f'href="studies/{course["slug"]}/"', files[Path("index.html")])
+        self.assertIn("스터디 일정</dt><dd>미정", page)
+        self.assertNotIn("ISBN", page)
+        self.assertNotIn('id="aiml-schedule"', files[Path("index.html")])
+        for lecture in course["course"]["lectures"]:
+            for reading in lecture.get("readings", []):
+                self.assertIn('href="' + build_site.html.escape(reading["url"]) + '"', page)
 
 
 class ArchivedStudyRenderingTest(unittest.TestCase):

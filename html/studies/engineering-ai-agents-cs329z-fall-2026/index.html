@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko" class="theme-light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 에이전트 설계와 구현</title>
+  <link rel="canonical" href="https://aimlquant.github.io/study/studies/engineering-ai-agents-cs329z-fall-2026/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="site-masthead">
+      <a class="brand-name" href="../../">AIML Quant</a>
+      <span class="brand-sub">STUDY MATERIALS</span>
+    </header>
+    <a class="back" href="../../">← 전체 스터디</a>
+    <header class="page-header">
+      <p class="eyebrow">AIML</p>
+      <h1>AI 에이전트 설계와 구현</h1>
+      <p class="lead">Stanford CS329Z · Engineering AI Agents</p>
+      <p class="study-description">검색, 도구 사용, 메모리, 평가를 차례로 익히며 언어 모델을 실제 에이전트로 만드는 방법을 공부합니다.</p>
+      <dl class="study-facts">
+        <div><dt>스터디 일정</dt><dd>미정</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="button" href="https://report.restful3.store/sites-static/cs329z-self-study/">강의 자료</a> <a class="button button--secondary" href="#lectures">강의와 읽을거리</a>
+      </div>
+    </header>
+    <section id="book">
+      <h2>교재</h2>
+      <article class="book">
+        <h3>CS 329Z: Engineering AI Agents</h3>
+        <p class="book-imprint">Diyi Yang, Michael Ryan, John Yang · Stanford University · 2026년 가을 학기</p>
+        <dl class="book-facts">
+          <div><dt>언어</dt><dd>영어</dd></div>
+          <div><dt>목차</dt><dd>강의 20개</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="button button--secondary" href="https://cs329z.stanford.edu/">Stanford 공식 강의 페이지 ↗</a>
+        </div>
+      </article>
+    </section>
+    <section id="lectures">
+      <h2>강의와 읽을거리</h2>
+      <p class="section-intro">강의를 펼쳐 영상·자막과 슬라이드를 확인하세요. 읽을거리 제목을 누르면 PaperFlow 한국어 해설이 열립니다. 자료를 보려면 각 사이트에 로그인해야 합니다.</p>
+<details><summary>1강 · Introduction — What Are Agentic Systems?</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/01/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:01?v=easy&amp;lang=ko">모델에서 복합 AI 시스템으로</a></li><li><a href="https://paper.restful3.store/viewer/by-id/pfmcp-9d8b9eadd3c8-lilianweng.github.io.pdf?v=easy&amp;lang=ko">LLM 기반 자율 에이전트의 계획·기억·도구 사용</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:03?v=easy&amp;lang=ko">현실에서 쓸모 있는 AI 에이전트</a></li></ul></details>
+<details><summary>2강 · LLMs for Builders</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/02/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A1706.03762?v=easy&amp;lang=ko">트랜스포머는 시퀀스를 어떻게 처리합니까?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:05?v=easy&amp;lang=ko">선형 어텐션은 어떻게 트랜스포머의 자기회귀 예측을 가속합니까?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:06?v=easy&amp;lang=ko">AI 에이전트를 위한 효과적인 컨텍스트 엔지니어링 — 다음 호출에는 무엇을 보여 줄까요?</a></li></ul></details>
+<details><summary>3강 · Retrieval-Augmented Generation (RAG)</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/03/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2005.11401?v=easy&amp;lang=ko">지식 집약적 자연어 처리 과제를 위한 검색 증강 생성 해설</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:08?v=easy&amp;lang=ko">공개 영역 질의응답을 위한 밀집 구절 검색 해설</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:09?v=easy&amp;lang=ko">ColBERT: BERT의 문맥화된 지연 상호작용을 이용한 구절 검색 해설</a></li></ul></details>
+<details><summary>4강 · Tool Use &amp; Function Calling</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/04/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2302.04761?v=easy&amp;lang=ko">Toolformer — 언어 모델은 어느 순간에 계산기를 꺼내야 할지 어떻게 배웁니까?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:11?v=easy&amp;lang=ko">Gorilla — 요청에 맞는 API 호출을 고르는 법</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:12?v=easy&amp;lang=ko">모델 컨텍스트 프로토콜 규격 — 누가 무엇을 제공하고 누가 승인합니까?</a></li></ul></details>
+<details><summary>5강 · Frameworks &amp; Orchestration</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/05/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2310.03714?v=easy&amp;lang=ko">DSPy — 여러 언어 모델 호출에 쓸 프롬프트는 어떻게 함께 학습할까?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:14?v=easy&amp;lang=ko">LangGraph 개요 — 상태를 가진 작업은 어디서 다시 시작할까?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:15?v=easy&amp;lang=ko">하네스세 — 같은 모델을 쓰는데 왜 비용이 달라질까?</a></li></ul></details>
+<details><summary>6강 · Agent Design Patterns &amp; Scaffolds</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/06/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2210.03629?v=easy&amp;lang=ko">ReAct: 언어 모델은 어떻게 행동하고 관찰하며 추론하는가</a></li><li><a href="https://paper.restful3.store/viewer/by-id/pfmcp-5b9570a371f5-www.anthropic.com.pdf?v=easy&amp;lang=ko">효과적인 에이전트 만들기 해설</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:18?v=easy&amp;lang=ko">컨텍스트 엔지니어링 해설</a></li><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2303.11366?v=easy&amp;lang=ko">Reflexion 해설</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:20?v=easy&amp;lang=ko">CodeAct 해설</a></li></ul></details>
+<details><summary>7강 · Agent Memory Architectures</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/07/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2309.02427?v=easy&amp;lang=ko">언어 에이전트를 위한 인지 아키텍처 — CoALA 해설</a></li><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2310.08560?v=easy&amp;lang=ko">MemGPT 해설 — 오래된 대화를 찾아 읽는 언어 모델</a></li><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2304.03442?v=easy&amp;lang=ko">생성형 에이전트 해설 — 스몰빌의 파티에는 어떻게 사람들이 모였을까요?</a></li></ul></details>
+<details><summary>8강 · Multi-Agent Systems</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/08/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:24?v=easy&amp;lang=ko">AutoGen — 여러 에이전트가 대화로 일을 나누는 방법</a></li><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2503.13657?v=easy&amp;lang=ko">다중 에이전트 LLM 시스템은 왜 실패하는가? — 틀린 답에서 실패가 생긴 단계로</a></li><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2512.08296?v=easy&amp;lang=ko">에이전트 시스템의 확장 원리를 찾아서 — 팀을 꾸리면 언제 성능이 오를까요?</a></li></ul></details>
+<details><summary>9강 · Optimization</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/09/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:27?v=easy&amp;lang=ko">GEPA — 한 번의 실행에서 점수 외에 무엇을 배울 수 있을까?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:28?v=easy&amp;lang=ko">다단계 언어 모델 프로그램에서 지시문과 예시를 어떻게 함께 고를까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:29?v=easy&amp;lang=ko">DeepSeekMath — 70억 매개변수 모델은 수학 문제를 어떻게 더 잘 풀게 됐을까요?</a></li></ul></details>
+<details><summary>10강 · Guest Lecture: Terminal-Bench</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/10/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:30?v=easy&amp;lang=ko">Terminal-Bench 4.1 성능표 읽기 — 쉬운 해설판</a></li><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2601.11868?v=easy&amp;lang=ko">Terminal-Bench 2.0 해설 — 에이전트가 일을 끝냈는지는 무엇으로 판단할까요?</a></li></ul></details>
+<details><summary>11강 · What Data Do Agents Need?</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/11/index.html">강의 영상·한영 자막 · 슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:32?v=easy&amp;lang=ko">LLM 애플리케이션을 위한 데이터 플라이휠 해설</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:33?v=easy&amp;lang=ko">데이터 주석과 합성을 위한 대규모 언어 모델 해설</a></li></ul></details>
+<details><summary>12강 · Data Selection &amp; Quality</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/12/index.html">슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:34?v=easy&amp;lang=ko">SWE-smith 해설 — 수리 과제 5만 개를 어떻게 검증했을까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:35?v=easy&amp;lang=ko">검증기는 누가 검증하는가? — LLM 채점기를 사람의 기준에 맞추는 EvalGen</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:36?v=easy&amp;lang=ko">LIMA: 정렬에는 적은 것이 더 낫다 — 예제 1,000개로 대형 모델을 비서로 만들기</a></li></ul></details>
+<details><summary>13강 · Evaluation Fundamentals &amp; Benchmark Design</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/13/index.html">슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:37?v=easy&amp;lang=ko">에이전트 벤치마크 점수를 믿으려면 무엇을 확인해야 할까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:38?v=easy&amp;lang=ko">어떤 벤치마크가 언어 모델을 더 발전시킬까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:39?v=easy&amp;lang=ko">적은 문항으로 전체 벤치마크 점수를 어떻게 추정할까요?</a></li></ul></details>
+<details><summary>14강 · Fireside Chat with Andrew Ng</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/14/index.html">강의 자료</a></p></details>
+<details><summary>15강 · LLM-as-Judge &amp; Evaluation Infrastructure</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/15/index.html">슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:40?v=easy&amp;lang=ko">AI 에이전트 평가 해설 — “예약했습니다”라는 답변을 어떻게 채점할까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2306.05685?v=easy&amp;lang=ko">MT-Bench와 Chatbot Arena 해설 — 챗봇을 채점한 모델의 판단은 어떻게 검증할까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:42?v=easy&amp;lang=ko">AutoMetrics 해설 — 좋아요에 이유가 적혀 있지 않다면 무엇을 채점할까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:43?v=easy&amp;lang=ko">AutoLibra 해설 — 사용자의 한마디를 다음 실행에서도 쓸 수 있는 기준으로 바꾸기</a></li></ul></details>
+<details><summary>16강 · Guest Lecture: SWE-bench</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/16/index.html">강의 자료</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/arxiv%3A2310.06770?v=easy&amp;lang=ko">SWE-bench — 모델이 실제 저장소의 문제를 고쳤는지 어떻게 확인할까요?</a></li></ul></details>
+<details><summary>17강 · Agent Safety &amp; Guardrails</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/17/index.html">슬라이드</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:45?v=easy&amp;lang=ko">PrivacyLens: 행동하는 언어 모델의 프라이버시 규범 인식 평가 — 질문에는 맞게 답하고 행동에서는 새는 에이전트</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:46?v=easy&amp;lang=ko">시뮬레이션으로 LLM 에이전트의 프라이버시 위험 탐색하기 — 공격과 방어를 번갈아 키워 숨은 약점을 찾는 법</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:47?v=easy&amp;lang=ko">[해설] 강력한 비익명화 도구로서의 에이전트형 LLM: Anthropic Interviewer 데이터셋 참가자의 재식별</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:48?v=easy&amp;lang=ko">LLM 에이전트를 위한 맥락화된 프라이버시 방어 — 행동 직전에 귀띔하는 작은 지시자 모델</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:49?v=easy&amp;lang=ko">프롬프트 인젝션 이해하기: 최전선의 보안 과제 — 해설</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:50?v=easy&amp;lang=ko">Anthropic의 Responsible Scaling Policy 소개 — 해설</a></li></ul></details>
+<details><summary>20강 · Coding &amp; Software Agents</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/20/index.html">강의 자료</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:51?v=easy&amp;lang=ko">언어 모델이 쓰는 개발 인터페이스를 설계하면 무엇이 달라질까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:52?v=easy&amp;lang=ko">OpenHands는 소프트웨어 개발자 에이전트를 만드는 공용 작업대를 어떻게 설계했을까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:53?v=easy&amp;lang=ko">Claude Code를 내 프로젝트에 맞추는 법</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:54?v=easy&amp;lang=ko">여러 세션에 걸쳐 에이전트가 개발을 이어 가려면</a></li></ul></details>
+<details><summary>21강 · Personal Agents</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/21/index.html">강의 자료</a></p><ul><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:55?v=easy&amp;lang=ko">범용 사용자 모델은 화면에서 무엇을 배우고, 사용자는 무엇을 통제할 수 있을까요?</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:56?v=easy&amp;lang=ko">다음에 무엇을 할까요? 사람의 컴퓨터 사용 기록에서 배우는 LongNAP</a></li><li><a href="https://paper.restful3.store/viewer/by-id/cs329z:57?v=easy&amp;lang=ko">OpenClaw 해설 — 내 컴퓨터의 비서를 채팅에서 만나는 방식</a></li></ul></details>
+<details><summary>22강 · Final Project Demo Day</summary><p><a href="https://report.restful3.store/sites-static/cs329z-self-study/lectures/22/index.html">강의 자료</a></p></details>
+    </section>
+
+    <section id="schedule">
+      <h2>전체 일정</h2>
+      <p class="section-intro">스터디 시작일과 회차를 정하면 이곳에 안내합니다.</p>
+      <div class="schedule-board">
+        <div class="schedule-head" aria-hidden="true">
+          <span>일시</span><span>범위</span><span>발표자</span><span>접속</span>
+        </div>
+<p class="empty">등록된 회차가 없습니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

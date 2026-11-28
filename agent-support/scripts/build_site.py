@@ -12,7 +12,7 @@ import tomllib
 from collections import Counter
 from datetime import date, time
 from pathlib import Path, PurePosixPath
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
@@ -165,6 +165,36 @@ def validate_book(book: object, study_id: str) -> None:
             )
 
 
+def validate_course(course: object, study_id: str) -> None:
+    if not isinstance(course, dict):
+        raise ValueError(f"study {study_id} must declare [studies.course]")
+    for key in ("title", "term", "language_ko", "official_url", "study_url"):
+        if not isinstance(course.get(key), str) or not course[key].strip():
+            raise ValueError(f"study {study_id} course field is missing: {key}")
+    for key in ("official_url", "study_url"):
+        parsed = urlsplit(course[key])
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+            raise ValueError(f"study {study_id} course {key} must be an HTTPS URL")
+    instructors = course.get("instructors")
+    if not isinstance(instructors, list) or not instructors or any(not isinstance(name, str) or not name.strip() for name in instructors):
+        raise ValueError(f"study {study_id} course must list instructors")
+    lectures = course.get("lectures", [])
+    numbers = [lecture.get("number") for lecture in lectures]
+    if not numbers or any(type(n) is not int or n < 1 for n in numbers) or numbers != sorted(set(numbers)):
+        raise ValueError(f"study {study_id} course lectures must have unique, ascending numbers")
+    for lecture in lectures:
+        if not isinstance(lecture.get("title"), str) or not lecture["title"].strip():
+            raise ValueError(f"study {study_id} lecture title is missing")
+        for reading in lecture.get("readings", []):
+            url = urlsplit(reading.get("url", ""))
+            if (url.scheme, url.netloc) != ("https", "paper.restful3.store") or not re.fullmatch(
+                r"/viewer/by-id/[A-Za-z0-9:._-]+", unquote(url.path)
+            ) or url.query != "v=easy&lang=ko" or url.fragment:
+                raise ValueError(f"study {study_id} reading must link to its Korean PaperFlow explainer")
+            if not isinstance(reading.get("title"), str) or not reading["title"].strip():
+                raise ValueError(f"study {study_id} reading title is missing")
+
+
 def validate_site(site: object) -> None:
     if not isinstance(site, dict):
         raise ValueError("site.toml must contain [site]")
@@ -222,83 +252,67 @@ def load_model(
             raise ValueError(
                 f"duplicate study id or slug: {study_id}/{slug}"
             )
-        for field in (
-            "track",
-            "title",
-            "title_ko",
-            "description_ko",
-            "start_date",
-            "end_date",
-            "weekday",
-            "start_time",
-            "end_time",
-            "timezone",
-            "venue",
-            "materials_path",
-            "archive_path",
-            "presentation_path",
-            "source_repository",
-            "source_commit",
-        ):
-            if (
-                not isinstance(study.get(field), str)
-                or not study[field].strip()
-            ):
+        status = study.get("status")
+        if status not in {"upcoming", "active", "archived"}:
+            raise ValueError(f"invalid study status for {study_id}: {status}")
+        fields = [
+            "track", "title", "title_ko", "description_ko",
+            "materials_path", "archive_path", "presentation_path",
+            "source_repository", "source_commit",
+        ]
+        if status != "upcoming":
+            fields.extend(("start_date", "end_date", "weekday", "start_time",
+                           "end_time", "timezone", "venue"))
+        for field in fields:
+            if not isinstance(study.get(field), str) or not study[field].strip():
+                raise ValueError(f"study {study_id} field is missing or empty: {field}")
+        if status != "upcoming":
+            try:
+                start_date = date.fromisoformat(study["start_date"])
+                end_date = date.fromisoformat(study["end_date"])
+            except ValueError as exc:
                 raise ValueError(
-                    f"study {study_id} field is missing or empty: {field}"
+                    f"invalid study date range for {study_id}"
+                ) from exc
+            if start_date > end_date:
+                raise ValueError(
+                    f"study start_date must not exceed end_date: {study_id}"
                 )
-        try:
-            start_date = date.fromisoformat(study["start_date"])
-            end_date = date.fromisoformat(study["end_date"])
-        except ValueError as exc:
-            raise ValueError(
-                f"invalid study date range for {study_id}"
-            ) from exc
-        if start_date > end_date:
-            raise ValueError(
-                f"study start_date must not exceed end_date: {study_id}"
-            )
-        weekday = study["weekday"]
-        if weekday not in WEEKDAYS:
-            raise ValueError(
-                f"invalid weekday for {study_id}: {weekday}"
-            )
-        try:
-            start_time = time.fromisoformat(study["start_time"])
-            end_time = time.fromisoformat(study["end_time"])
-        except ValueError as exc:
-            raise ValueError(
-                f"invalid study time range for {study_id}"
-            ) from exc
-        if start_time >= end_time:
-            raise ValueError(
-                f"study start_time must precede end_time: {study_id}"
-            )
-        try:
-            ZoneInfo(study["timezone"])
-        except ZoneInfoNotFoundError as exc:
-            raise ValueError(
-                f"invalid timezone for {study_id}: {study['timezone']}"
-            ) from exc
+            weekday = study["weekday"]
+            if weekday not in WEEKDAYS:
+                raise ValueError(
+                    f"invalid weekday for {study_id}: {weekday}"
+                )
+            try:
+                start_time = time.fromisoformat(study["start_time"])
+                end_time = time.fromisoformat(study["end_time"])
+            except ValueError as exc:
+                raise ValueError(
+                    f"invalid study time range for {study_id}"
+                ) from exc
+            if start_time >= end_time:
+                raise ValueError(
+                    f"study start_time must precede end_time: {study_id}"
+                )
+            try:
+                ZoneInfo(study["timezone"])
+            except ZoneInfoNotFoundError as exc:
+                raise ValueError(
+                    f"invalid timezone for {study_id}: {study['timezone']}"
+                ) from exc
+            study_dates[study_id] = (start_date, end_date)
         chapters = study.get("planned_chapters")
         if (
             not isinstance(chapters, list)
-            or not chapters
-            or any(
-                not isinstance(chapter, str) or not chapter.strip()
-                for chapter in chapters
-            )
+            or (not chapters and status != "upcoming")
+            or any(not isinstance(chapter, str) or not chapter.strip() for chapter in chapters)
             or len(set(chapters)) != len(chapters)
         ):
-            raise ValueError(
-                f"planned_chapters must be a unique string array: {study_id}"
-            )
-        validate_book(study.get("book"), study_id)
-        if study.get("status") not in {"active", "archived"}:
-            raise ValueError(
-                f"invalid study status for {study_id}: "
-                f"{study.get('status')}"
-            )
+            raise ValueError(f"planned_chapters must be a unique string array: {study_id}")
+        if "course" in study:
+            validate_course(study["course"], study_id)
+        else:
+            validate_book(study.get("book"), study_id)
         if study["track"] not in {"aiml", "quant"}:
             raise ValueError(
                 f"invalid study track for {study_id}: {study['track']}"
@@ -315,7 +329,7 @@ def load_model(
             )
         expected_materials = (
             expected_active
-            if study["status"] == "active"
+            if study["status"] != "archived"
             else expected_archive
         )
         if study["materials_path"] != expected_materials:
@@ -334,7 +348,6 @@ def load_model(
                 f"invalid source_commit for {study_id}"
             )
         by_id[study_id] = study
-        study_dates[study_id] = (start_date, end_date)
         planned_chapters[study_id] = chapters
         seen_slugs.add(slug)
 
@@ -385,6 +398,8 @@ def load_model(
             times = [session.get(k, "") for k in ("start_time", "end_time")]
             if any(not isinstance(t, str) or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", t) for t in times) or times[0] >= times[1]:
                 raise ValueError(f"invalid session time override: {session_id}")
+        if study_id not in study_dates:
+            raise ValueError(f"upcoming study cannot have scheduled sessions: {session_id}")
         study_start, study_end = study_dates[study_id]
         if not study_start <= session_date <= study_end:
             raise ValueError(
@@ -542,6 +557,8 @@ def load_model(
             covered_chapters[study_id].update(session["chapters"])
 
     for study_id, chapters in planned_chapters.items():
+        if study_id not in study_dates:
+            continue
         counts = covered_chapters[study_id]
         cancelled_chapters = {chapter for row in sessions if row["study_id"] == study_id and row["status"] == "cancelled" for chapter in row["chapters"]}
         missing = [chapter for chapter in chapters if counts[chapter] == 0 and chapter not in cancelled_chapters]
@@ -823,6 +840,48 @@ def render_book(study: dict) -> str:
     </section>"""
 
 
+def render_course(course: dict) -> str:
+    lectures = []
+    for lecture in course["lectures"]:
+        number = lecture["number"]
+        title = html.escape(lecture["title"])
+        page_url = html.escape(f'{course["study_url"]}lectures/{number:02d}/index.html')
+        media = ["강의 영상·한영 자막"] if lecture.get("subtitled_video") else []
+        if lecture.get("slides"):
+            media.append("슬라이드")
+        resource = " · ".join(media) or "강의 자료"
+        links = "".join(
+            f'<li><a href="{html.escape(reading["url"])}">{html.escape(reading["title"])}</a></li>'
+            for reading in lecture.get("readings", [])
+        )
+        reading_list = f"<ul>{links}</ul>" if links else ""
+        lectures.append(
+            f"<details><summary>{number}강 · {title}</summary>"
+            f'<p><a href="{page_url}">{resource}</a></p>{reading_list}</details>'
+        )
+    lecture_html = "\n".join(lectures)
+    return f"""    <section id="book">
+      <h2>교재</h2>
+      <article class="book">
+        <h3>{html.escape(course["title"])}</h3>
+        <p class="book-imprint">{html.escape(", ".join(course["instructors"]))} · {html.escape(course["term"])}</p>
+        <dl class="book-facts">
+          <div><dt>언어</dt><dd>{html.escape(course["language_ko"])}</dd></div>
+          <div><dt>목차</dt><dd>강의 {len(lectures)}개</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="button button--secondary" href="{html.escape(course["official_url"])}">Stanford 공식 강의 페이지 ↗</a>
+        </div>
+      </article>
+    </section>
+    <section id="lectures">
+      <h2>강의와 읽을거리</h2>
+      <p class="section-intro">강의를 펼쳐 영상·자막과 슬라이드를 확인하세요. 읽을거리 제목을 누르면 PaperFlow 한국어 해설이 열립니다. 자료를 보려면 각 사이트에 로그인해야 합니다.</p>
+{lecture_html}
+    </section>
+"""
+
+
 def render_files(
     site: dict,
     studies: list[dict],
@@ -838,20 +897,32 @@ def render_files(
     archived_studies = [
         study for study in studies if study["status"] == "archived"
     ]
-    cards = "\n".join(
-        '<a class="card" href="studies/{slug}/">'
-        '<span class="badge">{track}</span>'
-        "<h2>{title_ko}</h2><p>{title}</p>"
-        '<p class="study-card-description">{description}</p>'
-        '<p class="study-card-schedule">{schedule}</p></a>'.format(
-            slug=study["slug"],
-            track=html.escape(study["track"].upper()),
-            title_ko=html.escape(study["title_ko"]),
-            title=html.escape(study["title"]),
-            description=html.escape(study["description_ko"]),
-            schedule=html.escape(study_schedule_label(study)),
+    def study_card(study: dict, badge: str, schedule: str) -> str:
+        return (
+            '<a class="card" href="studies/{slug}/">'
+            '<span class="badge">{track}</span>'
+            "<h2>{title_ko}</h2><p>{title}</p>"
+            '<p class="study-card-description">{description}</p>'
+            '<p class="study-card-schedule">{schedule}</p></a>'.format(
+                slug=study["slug"],
+                track=html.escape(badge),
+                title_ko=html.escape(study["title_ko"]),
+                title=html.escape(study["title"]),
+                description=html.escape(study["description_ko"]),
+                schedule=html.escape(schedule),
+            )
         )
+    cards = "\n".join(
+        study_card(study, study["track"].upper(), study_schedule_label(study))
         for study in active_studies
+    )
+    upcoming_cards = "\n".join(
+        study_card(study, study["track"].upper(), "일정 미정")
+        for study in studies if study["status"] == "upcoming"
+    )
+    upcoming_section = (
+        f'<section><h2>다음 스터디</h2><div class="grid">{upcoming_cards}</div></section>\n'
+        if upcoming_cards else ""
     )
     # 종료된 교재는 진행 중 목록과 전체 일정에서 빼고 지난 스터디로 안내한다.
     # 회차 URL과 교안·영상은 교재 페이지에서 그대로 볼 수 있다.
@@ -988,7 +1059,7 @@ def render_files(
       <h2>진행 중인 스터디</h2>
       <div class="grid">{cards}</div>
     </section>
-{archive_section}    <section id="videos">
+{upcoming_section}{archive_section}    <section id="videos">
       <h2>최근 공개 영상</h2>
       <p class="section-intro">최신 공개 영상을 이 페이지에서 바로 재생하거나 회차별 교안·발표자료와 함께 볼 수 있습니다.</p>
       <div class="home-video-grid">
@@ -1064,6 +1135,28 @@ def render_files(
             if study["status"] == "archived"
             else ""
         )
+        schedule_intro = (
+            "스터디 시작일과 회차를 정하면 이곳에 안내합니다."
+            if study["status"] == "upcoming" else
+            "발표 담당과 Webex 접속 링크를 확인하세요. 미정 항목은 확정되는 대로 갱신합니다."
+        )
+        course = study.get("course")
+        guide_html = render_course(course) if course else render_book(study)
+        upcoming = study["status"] == "upcoming"
+        facts_html = (
+            "<div><dt>스터디 일정</dt><dd>미정</dd></div>"
+            if upcoming else
+            f"""<div><dt>기간</dt><dd>{html.escape(study["start_date"])}–{html.escape(study["end_date"])}</dd></div>
+        <div><dt>일정</dt><dd>{html.escape(study_schedule_label(study))}</dd></div>
+        <div><dt>시간대</dt><dd>{html.escape(study["timezone"])}</dd></div>"""
+        )
+        actions_html = (
+            f'<a class="button" href="{html.escape(course["study_url"])}">강의 자료</a> '
+            '<a class="button button--secondary" href="#lectures">강의와 읽을거리</a>'
+            if course else
+            f'<a class="button" href="{html.escape(materials_url)}">교재 자료</a>\n'
+            f'        <a class="button button--secondary" href="{html.escape(study["source_repository"])}">이전 저장소</a>'
+        )
         body = f"""    <header class="site-masthead">
       <a class="brand-name" href="../../">{html.escape(site["name"])}</a>
       <span class="brand-sub">STUDY MATERIALS</span>
@@ -1075,19 +1168,16 @@ def render_files(
       <p class="lead">{html.escape(study["title"])}</p>
       <p class="study-description">{html.escape(study["description_ko"])}</p>
       <dl class="study-facts">
-        <div><dt>기간</dt><dd>{html.escape(study["start_date"])}–{html.escape(study["end_date"])}</dd></div>
-        <div><dt>일정</dt><dd>{html.escape(study_schedule_label(study))}</dd></div>
-        <div><dt>시간대</dt><dd>{html.escape(study["timezone"])}</dd></div>
+        {facts_html}
       </dl>
       <div class="actions">
-        <a class="button" href="{html.escape(materials_url)}">교재 자료</a>
-        <a class="button button--secondary" href="{html.escape(study["source_repository"])}">이전 저장소</a>
+        {actions_html}
       </div>
     </header>
-{featured_video_section}{render_book(study)}
+{featured_video_section}{guide_html}
     <section id="schedule">
       <h2>전체 일정</h2>
-      <p class="section-intro">발표 담당과 Webex 접속 링크를 확인하세요. 미정 항목은 확정되는 대로 갱신합니다.</p>
+      <p class="section-intro">{schedule_intro}</p>
       <div class="schedule-board">
         <div class="schedule-head" aria-hidden="true">
           <span>일시</span><span>범위</span><span>발표자</span><span>접속</span>
