@@ -937,7 +937,8 @@ class RealBookRegistryTest(unittest.TestCase):
             self.assertIn("SESSION ARCHIVE", detail)
             row = scheduled[session_id]
             self.assertIn(f'{row["date"]} · 09:00–10:00', detail)
-            self.assertIn("발표: 선착순 모집 중", detail)
+            presenters = row.get("presenters") or ["선착순 모집 중"]
+            self.assertIn(f"발표: {', '.join(presenters)}", detail)
             self.assertNotIn("meeting_url", row)
             self.assertIn("접속 링크: 추후 공지", detail)
             self.assertIn("<h2>발표자료</h2>", detail)

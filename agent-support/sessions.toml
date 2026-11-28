@@ -1003,7 +1003,7 @@ id = "cs329z-ch13"
 study_id = "cs329z-fall-2026"
 date = "2027-03-13"
 title = "Chapter 13. 평가의 기초와 벤치마크 설계"
-presenters = []
+presenters = ["김희원"]
 chapters = ["Chapter 13"]
 status = "scheduled"
 

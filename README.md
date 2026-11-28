@@ -129,7 +129,7 @@ html/             # GitHub Pages 배포 산출물
 | 2027-02-20 | 09:00–10:00 | [Chapter 10. 초청 강의 · Terminal-Bench](https://aimlquant.github.io/study/sessions/cs329z-ch10/) | 선착순 모집 중 | 추후 공지 |
 | 2027-02-27 | 09:00–10:00 | [Chapter 11. 에이전트에 필요한 데이터](https://aimlquant.github.io/study/sessions/cs329z-ch11/) | 선착순 모집 중 | 추후 공지 |
 | 2027-03-06 | 09:00–10:00 | [Chapter 12. 데이터 선택과 품질](https://aimlquant.github.io/study/sessions/cs329z-ch12/) | 선착순 모집 중 | 추후 공지 |
-| 2027-03-13 | 09:00–10:00 | [Chapter 13. 평가의 기초와 벤치마크 설계](https://aimlquant.github.io/study/sessions/cs329z-ch13/) | 선착순 모집 중 | 추후 공지 |
+| 2027-03-13 | 09:00–10:00 | [Chapter 13. 평가의 기초와 벤치마크 설계](https://aimlquant.github.io/study/sessions/cs329z-ch13/) | 김희원 | 추후 공지 |
 | 2027-03-20 | 09:00–10:00 | [Chapter 15. 언어 모델을 활용한 채점과 평가 인프라](https://aimlquant.github.io/study/sessions/cs329z-ch15/) | 선착순 모집 중 | 추후 공지 |
 | 2027-03-27 | 09:00–10:00 | [Chapter 16. 초청 강의 · SWE-bench](https://aimlquant.github.io/study/sessions/cs329z-ch16/) | 선착순 모집 중 | 추후 공지 |
 | 2027-04-03 | 09:00–10:00 | [Chapter 17. 에이전트 안전과 보호 장치](https://aimlquant.github.io/study/sessions/cs329z-ch17/) | 선착순 모집 중 | 추후 공지 |
