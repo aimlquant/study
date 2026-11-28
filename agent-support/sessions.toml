@@ -913,7 +913,7 @@ id = "cs329z-ch03"
 study_id = "cs329z-fall-2026"
 date = "2026-12-19"
 title = "Chapter 3. 검색 증강 생성(RAG)"
-presenters = []
+presenters = ["송종훈"]
 chapters = ["Chapter 3"]
 status = "scheduled"
 

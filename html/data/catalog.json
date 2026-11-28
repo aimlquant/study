@@ -552,7 +552,9 @@
       "id": "cs329z-ch03",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch03/",
-      "presenters": [],
+      "presenters": [
+        "송종훈"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 3. 검색 증강 생성(RAG)"
