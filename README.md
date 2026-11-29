@@ -124,7 +124,7 @@ html/             # GitHub Pages 배포 산출물
 | 2027-01-09 | 09:00–10:00 | [Chapter 5. 프레임워크와 작업 흐름 조율](https://aimlquant.github.io/study/sessions/cs329z-ch05/) | 선착순 모집 중 | 추후 공지 |
 | 2027-01-16 | 09:00–10:00 | [Chapter 6. 에이전트 설계 패턴과 실행 구조](https://aimlquant.github.io/study/sessions/cs329z-ch06/) | 선착순 모집 중 | 추후 공지 |
 | 2027-01-23 | 09:00–10:00 | [Chapter 7. 에이전트 메모리 구조](https://aimlquant.github.io/study/sessions/cs329z-ch07/) | 남재신 | 추후 공지 |
-| 2027-01-30 | 09:00–10:00 | [Chapter 8. 멀티에이전트 시스템](https://aimlquant.github.io/study/sessions/cs329z-ch08/) | 선착순 모집 중 | 추후 공지 |
+| 2027-01-30 | 09:00–10:00 | [Chapter 8. 멀티에이전트 시스템](https://aimlquant.github.io/study/sessions/cs329z-ch08/) | 정세훈 | 추후 공지 |
 | 2027-02-13 | 09:00–10:00 | [Chapter 9. 에이전트 최적화](https://aimlquant.github.io/study/sessions/cs329z-ch09/) | 선착순 모집 중 | 추후 공지 |
 | 2027-02-20 | 09:00–10:00 | [Chapter 10. 초청 강의 · Terminal-Bench](https://aimlquant.github.io/study/sessions/cs329z-ch10/) | 선착순 모집 중 | 추후 공지 |
 | 2027-02-27 | 09:00–10:00 | [Chapter 11. 에이전트에 필요한 데이터](https://aimlquant.github.io/study/sessions/cs329z-ch11/) | 선착순 모집 중 | 추후 공지 |

@@ -959,7 +959,7 @@ id = "cs329z-ch08"
 study_id = "cs329z-fall-2026"
 date = "2027-01-30"
 title = "Chapter 8. 멀티에이전트 시스템"
-presenters = []
+presenters = ["정세훈"]
 chapters = ["Chapter 8"]
 status = "scheduled"
 

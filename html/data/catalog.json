@@ -364,7 +364,9 @@
       "id": "cs329z-ch08",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch08/",
-      "presenters": [],
+      "presenters": [
+        "정세훈"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 8. 멀티에이전트 시스템"
