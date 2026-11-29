@@ -2341,7 +2341,14 @@
             "title_ko": "평가의 기초와 벤치마크 설계"
           },
           {
+            "number": 14,
+            "official_video_url": "https://www.youtube.com/watch?v=aDHf1r6ZZRA",
+            "title": "Fireside Chat with Andrew Ng",
+            "title_ko": "앤드루 응과의 대담"
+          },
+          {
             "number": 15,
+            "official_video_url": "https://www.youtube.com/watch?v=J61-q-mk9y0",
             "readings": [
               {
                 "title": "Grace et al. \"Demystifying Evals for AI Agents.\" Anthropic (2026).",

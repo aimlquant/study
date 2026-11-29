@@ -927,7 +927,8 @@ class RealBookRegistryTest(unittest.TestCase):
         self.assertNotIn("ISBN", page)
         self.assertNotIn("<details", page)
         self.assertIn('id="aiml-schedule"', files[Path("index.html")])
-        self.assertEqual(page.count('class="schedule-row"'), 18)
+        self.assertEqual(page.count('class="schedule-row"'), 19)
+        self.assertNotIn("cs329z-ch14", scheduled)
         config = course["course"]
         count = 0
         for lecture in config["lectures"]:
@@ -935,11 +936,16 @@ class RealBookRegistryTest(unittest.TestCase):
             self.assertIn(f'href="../../sessions/{session_id}/"', page)
             detail = files[Path("sessions") / session_id / "index.html"]
             self.assertIn("SESSION ARCHIVE", detail)
-            row = scheduled[session_id]
-            self.assertIn(f'{row["date"]} · 09:00–10:00', detail)
-            presenters = row.get("presenters") or ["선착순 모집 중"]
-            self.assertIn(f"발표: {', '.join(presenters)}", detail)
-            self.assertNotIn("meeting_url", row)
+            if lecture["number"] == 14:
+                self.assertIn("일정 미정 · AIML", detail)
+                self.assertIn("발표: 미정", detail)
+                self.assertNotIn(f'href="sessions/{session_id}/"', files[Path("index.html")])
+            else:
+                row = scheduled[session_id]
+                self.assertIn(f'{row["date"]} · 09:00–10:00', detail)
+                presenters = row.get("presenters") or ["선착순 모집 중"]
+                self.assertIn(f"발표: {', '.join(presenters)}", detail)
+                self.assertNotIn("meeting_url", row)
             self.assertIn("접속 링크: 추후 공지", detail)
             self.assertIn("<h2>발표자료</h2>", detail)
             self.assertIn("<h2>스터디 영상</h2>", detail)
@@ -954,16 +960,17 @@ class RealBookRegistryTest(unittest.TestCase):
                 self.assertNotIn(link, page)
                 self.assertIn(link, detail)
                 count += 1
-        for number in (14, 22):
-            session_id = f"cs329z-ch{number:02d}"
-            self.assertNotIn(session_id, page)
-            self.assertNotIn(Path("sessions") / session_id / "index.html", files)
+        chapter_links = [page.index(f'href="../../sessions/cs329z-ch{n}/"') for n in (13, 14, 15)]
+        self.assertEqual(chapter_links, sorted(chapter_links))
+        self.assertNotIn("cs329z-ch22", page)
+        self.assertNotIn(Path("sessions/cs329z-ch22/index.html"), files)
         for number, video_id in (
-            (11, "HbgZFwWj4vY"), (12, "y2cwbmOy12U"), (13, "_iVIugwpiUI")
+            (11, "HbgZFwWj4vY"), (12, "y2cwbmOy12U"), (13, "_iVIugwpiUI"),
+            (14, "aDHf1r6ZZRA"), (15, "J61-q-mk9y0"),
         ):
             detail = files[Path(f"sessions/cs329z-ch{number:02d}/index.html")]
             self.assertIn(f"https://www.youtube.com/watch?v={video_id}", detail)
-        for number in (15, 16, 17, 20, 21):
+        for number in (16, 17, 20, 21):
             detail = files[Path(f"sessions/cs329z-ch{number:02d}/index.html")]
             self.assertIn("공개 YouTube 강의 영상이 아직 없습니다.", detail)
         self.assertEqual(

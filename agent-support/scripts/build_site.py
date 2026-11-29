@@ -982,6 +982,7 @@ def render_files(
     files[Path("404.html")] = render_not_found(site)
     study_by_id = {study["id"]: study for study in studies}
     course_previews = {study["id"]: course_sessions(study) for study in studies if "course" in study}
+    sessions_by_id = {session["id"]: session for session in sessions}
     course_lectures = {
         row["id"]: row["lecture"] for rows in course_previews.values() for row in rows
     }
@@ -1215,8 +1216,12 @@ def render_files(
             "../../materials/?p="
             + study["materials_path"].removeprefix("materials/")
         )
-        if study["status"] == "upcoming":
-            matching = course_previews.get(study["id"], [])
+        if study["status"] in {"active", "upcoming"} and study["id"] in course_previews:
+            # Keep material-only chapters in the course outline before a date is set.
+            matching = [
+                sessions_by_id.get(row["id"], row)
+                for row in course_previews[study["id"]]
+            ]
         schedule_rows = (
             "\n".join(
                 render_schedule_row(item, study, "../../")
@@ -1297,8 +1302,13 @@ def render_files(
             canonical,
         )
 
-    for session in [*sessions, *(row for study in studies if study["status"] == "upcoming"
-                         for row in course_previews.get(study["id"], []))]:
+    unscheduled_course_sessions = [
+        row
+        for study in studies if study["status"] in {"active", "upcoming"}
+        for row in course_previews.get(study["id"], [])
+        if row["id"] not in sessions_by_id
+    ]
+    for session in [*sessions, *unscheduled_course_sessions]:
         study = study_by_id[session["study_id"]]
         meeting_url = session.get("meeting_url")
         state = meeting_state(session)
