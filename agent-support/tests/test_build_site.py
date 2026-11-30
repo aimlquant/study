@@ -929,8 +929,8 @@ class RealBookRegistryTest(unittest.TestCase):
         self.assertNotIn("ISBN", page)
         self.assertNotIn("<details", page)
         self.assertIn('id="aiml-schedule"', files[Path("index.html")])
-        self.assertEqual(page.count('class="schedule-row"'), 19)
-        # 정규 강의만 발표한다: 대담(14)과 초청 강의(10·16)는 회차 없이 자습 페이지만 둔다.
+        self.assertEqual(page.count('class="schedule-row"'), 16)
+        # 정규 강의만 발표한다: 대담(14)과 초청 강의(10·16)는 과정 표에서 빼고, 이미 나간 회차 URL 만 링크 없이 남긴다.
         for unpresented in ("cs329z-ch10", "cs329z-ch14", "cs329z-ch16"):
             self.assertNotIn(unpresented, scheduled)
         # 발표 회차의 장 번호는 1부터 빠짐없이 잇고 Stanford 원 번호는 옆에 둔다(URL 은 원 번호 유지).
@@ -938,11 +938,15 @@ class RealBookRegistryTest(unittest.TestCase):
         self.assertTrue(scheduled["cs329z-ch11"]["title"].startswith("Chapter 10. "))
         self.assertEqual(scheduled["cs329z-ch21"]["chapters"], ["Chapter 16"])
         self.assertEqual(scheduled["cs329z-ch21"]["source_label"], "Stanford 21강")
+        for unpresented in ("cs329z-ch10", "cs329z-ch14", "cs329z-ch16"):
+            self.assertNotIn(f"sessions/{unpresented}/", page)
+            self.assertIn(Path("sessions") / unpresented / "index.html", files)
         config = course["course"]
         count = 0
         for lecture in config["lectures"]:
             session_id = f'{config["session_prefix"]}-ch{lecture["number"]:02d}'
-            self.assertIn(f'href="../../sessions/{session_id}/"', page)
+            if "study_chapter" in lecture:
+                self.assertIn(f'href="../../sessions/{session_id}/"', page)
             detail = files[Path("sessions") / session_id / "index.html"]
             self.assertIn("SESSION ARCHIVE", detail)
             if lecture["number"] in {10, 14, 16}:
@@ -975,7 +979,7 @@ class RealBookRegistryTest(unittest.TestCase):
                 self.assertNotIn(link, page)
                 self.assertIn(link, detail)
                 count += 1
-        chapter_links = [page.index(f'href="../../sessions/cs329z-ch{n}/"') for n in (13, 14, 15)]
+        chapter_links = [page.index(f'href="../../sessions/cs329z-ch{n}/"') for n in (13, 15, 17)]
         self.assertEqual(chapter_links, sorted(chapter_links))
         self.assertNotIn("cs329z-ch22", page)
         self.assertNotIn(Path("sessions/cs329z-ch22/index.html"), files)

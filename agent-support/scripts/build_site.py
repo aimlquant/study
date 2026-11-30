@@ -1242,9 +1242,12 @@ def render_files(
         )
         if study["status"] in {"active", "upcoming"} and study["id"] in course_previews:
             # Keep material-only chapters in the course outline before a date is set.
+            # 발표하지 않는 강의(장 번호 없음)는 과정 표에 싣지 않는다(도라 2026-11-30).
+            # 그 회차 페이지는 공개 URL 불변 원칙에 따라 링크 없이 남긴다.
             matching = [
                 sessions_by_id.get(row["id"], row)
                 for row in course_previews[study["id"]]
+                if row["chapters"]
             ]
         schedule_rows = (
             "\n".join(
