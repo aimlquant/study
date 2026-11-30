@@ -596,7 +596,9 @@
       "id": "cs329z-ch02",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch02/",
-      "presenters": [],
+      "presenters": [
+        "한재연"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 2. 개발자를 위한 대규모 언어 모델"
