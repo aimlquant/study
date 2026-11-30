@@ -734,8 +734,8 @@ class RealRegistryTest(unittest.TestCase):
         # 11/7 AI/ML 운영회의를 지식 그래프 과정의 마지막 회차로 붙였다.
         self.assertEqual(counts["kg-llm-in-action-2026"], 15)
         self.assertEqual(counts["machine-learning-for-trading-3e-2026"], 30)
-        self.assertEqual(counts["cs329z-fall-2026"], 18)
-        self.assertEqual(len(sessions), 70)
+        self.assertEqual(counts["cs329z-fall-2026"], 16)
+        self.assertEqual(len(sessions), 68)
         status_by_id = {study["id"]: study["status"] for study in studies}
         self.assertEqual(status_by_id["machine-trading-2026"], "archived")
         self.assertEqual(
@@ -917,10 +917,10 @@ class RealBookRegistryTest(unittest.TestCase):
             and row["kind"] == "study" and row["status"] != "cancelled"
             and course["start_date"] <= str(row["date"]) <= course["end_date"]
         }
-        self.assertEqual(len(scheduled), 18)
+        self.assertEqual(len(scheduled), 16)
         self.assertEqual({str(row["date"]) for row in scheduled.values()}, quant_dates)
         self.assertTrue({"2026-12-26", "2027-02-06"}.isdisjoint(quant_dates))
-        self.assertEqual(max(quant_dates), "2027-04-17")
+        self.assertEqual(max(quant_dates), "2027-04-03")
         files = build_site.render_files(site, studies, sessions)
         path = Path("studies") / course["slug"] / "index.html"
         page = files[path]
@@ -930,7 +930,9 @@ class RealBookRegistryTest(unittest.TestCase):
         self.assertNotIn("<details", page)
         self.assertIn('id="aiml-schedule"', files[Path("index.html")])
         self.assertEqual(page.count('class="schedule-row"'), 19)
-        self.assertNotIn("cs329z-ch14", scheduled)
+        # 정규 강의만 발표한다: 대담(14)과 초청 강의(10·16)는 회차 없이 자습 페이지만 둔다.
+        for unpresented in ("cs329z-ch10", "cs329z-ch14", "cs329z-ch16"):
+            self.assertNotIn(unpresented, scheduled)
         config = course["course"]
         count = 0
         for lecture in config["lectures"]:
@@ -938,11 +940,11 @@ class RealBookRegistryTest(unittest.TestCase):
             self.assertIn(f'href="../../sessions/{session_id}/"', page)
             detail = files[Path("sessions") / session_id / "index.html"]
             self.assertIn("SESSION ARCHIVE", detail)
-            if lecture["number"] == 14:
-                self.assertIn("일정 미정 · AIML", detail)
-                self.assertIn("발표: 미정", detail)
+            if lecture["number"] in {10, 14, 16}:
+                self.assertIn("스터디 발표 없음 · AIML", detail)
+                self.assertIn("발표: 발표 없음", detail)
                 self.assertNotIn(f'href="sessions/{session_id}/"', files[Path("index.html")])
-                self.assertIn("접속 링크: 추후 공지", detail)
+                self.assertNotIn("접속 링크", detail)
             else:
                 row = scheduled[session_id]
                 self.assertIn(f'{row["date"]} · 09:00–10:00', detail)

@@ -655,7 +655,7 @@ def presenter_label(session: dict, study: dict) -> str:
     fallback = "미정"
     if session["date"] and session["status"] == "scheduled" and "course" in study:
         fallback = "선착순 모집 중"
-    elif session["status"] == "cancelled" and "course" in study:
+    elif "course" in study and (session["status"] == "cancelled" or not session["date"]):
         fallback = "발표 없음"
     return ", ".join(session.get("presenters", [])) or fallback
 
@@ -732,8 +732,12 @@ def render_schedule_row(
 ) -> str:
     meeting_url = session.get("meeting_url")
     state = meeting_state(session)
+    # 날짜 없는 과정 강의(초청 강의·대담)는 스터디에서 발표하지 않고 자습으로 둔다.
+    self_study = "lecture" in session and not session["date"]
     meeting = (
-        f'<a class="schedule-webex" href="{html.escape(meeting_url)}" '
+        '<span class="schedule-tbd">—</span>'
+        if self_study
+        else f'<a class="schedule-webex" href="{html.escape(meeting_url)}" '
         'target="_blank" rel="noopener noreferrer">Webex 접속 ↗</a>'
         if state == "available"
         else (
@@ -753,12 +757,12 @@ def render_schedule_row(
         if chapters
         else ""
     )
-    date_label = str(session["date"]) if session["date"] else "미정"
+    date_label = str(session["date"]) if session["date"] else ("발표 없음" if self_study else "미정")
     time_label = (
         f'{session.get("start_time", study["start_time"])}–{session.get("end_time", study["end_time"])}'
-        if session["date"] else "미정"
+        if session["date"] else ("자습" if self_study else "미정")
     )
-    badge = status_label(session["status"]) if session["date"] else "미정"
+    badge = status_label(session["status"]) if session["date"] else ("자습" if self_study else "미정")
     return f"""        <div class="schedule-row">
           <div class="schedule-when">
             <strong>{html.escape(date_label)}</strong>
@@ -1433,6 +1437,14 @@ def render_files(
                 f'–{session.get("end_time", study["end_time"])}'
             )
             venue = f'{study["venue"]} · {study["timezone"]}'
+        elif lecture:
+            # 정규 강의만 스터디 시간에 발표한다. 초청 강의·대담은 자습용 페이지로만 둔다.
+            when = "스터디 발표 없음"
+            venue = "자습"
+            video = """<div class="pending">
+        <strong>스터디 발표 없음</strong>
+        <p>이 강의는 스터디 시간에 발표하지 않습니다. 위의 Stanford 원본 자료로 각자 공부해 주세요.</p>
+      </div>"""
         else:
             when = "일정 미정"
             venue = "미정"
@@ -1442,6 +1454,8 @@ def render_files(
       </div>"""
         if session["status"] == "cancelled":
             meeting_access = '<p class="session-venue">휴강(취소)</p>'
+        elif lecture and not session["date"]:
+            meeting_access = '<p class="session-meeting-note">스터디 시간에 발표하지 않습니다.</p>'
         body = f"""    <header class="site-masthead">
       <a class="brand-name" href="../../">{html.escape(site["name"])}</a>
       <span class="brand-sub">SESSION ARCHIVE</span>

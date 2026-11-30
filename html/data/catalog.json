@@ -3,20 +3,6 @@
   "sessions": [
     {
       "artifacts": [],
-      "chapters": [
-        "Chapter 21"
-      ],
-      "date": "2027-04-17",
-      "id": "cs329z-ch21",
-      "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch21/",
-      "presenters": [],
-      "status": "scheduled",
-      "study_id": "cs329z-fall-2026",
-      "title": "Chapter 21. 개인용 에이전트"
-    },
-    {
-      "artifacts": [],
       "chapters": [],
       "date": "2027-04-17",
       "id": "2027-04-03-ml4t-retrospective",
@@ -28,20 +14,6 @@
       "status": "scheduled",
       "study_id": "machine-learning-for-trading-3e-2026",
       "title": "전권 회고. 배운 것과 다음 교재"
-    },
-    {
-      "artifacts": [],
-      "chapters": [
-        "Chapter 20"
-      ],
-      "date": "2027-04-10",
-      "id": "cs329z-ch20",
-      "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch20/",
-      "presenters": [],
-      "status": "scheduled",
-      "study_id": "cs329z-fall-2026",
-      "title": "Chapter 20. 코딩과 소프트웨어 에이전트"
     },
     {
       "artifacts": [],
@@ -68,16 +40,16 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 17"
+        "Chapter 21"
       ],
       "date": "2027-04-03",
-      "id": "cs329z-ch17",
+      "id": "cs329z-ch21",
       "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch17/",
+      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch21/",
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 17. 에이전트 안전과 보호 장치"
+      "title": "Chapter 21. 개인용 에이전트"
     },
     {
       "artifacts": [],
@@ -104,16 +76,16 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 16"
+        "Chapter 20"
       ],
       "date": "2027-03-27",
-      "id": "cs329z-ch16",
+      "id": "cs329z-ch20",
       "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch16/",
+      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch20/",
       "presenters": [],
-      "status": "cancelled",
+      "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 16. 초청 강의 · SWE-bench"
+      "title": "Chapter 20. 코딩과 소프트웨어 에이전트"
     },
     {
       "artifacts": [],
@@ -140,16 +112,16 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 15"
+        "Chapter 17"
       ],
       "date": "2027-03-20",
-      "id": "cs329z-ch15",
+      "id": "cs329z-ch17",
       "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch15/",
+      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch17/",
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 15. 언어 모델을 활용한 채점과 평가 인프라"
+      "title": "Chapter 17. 에이전트 안전과 보호 장치"
     },
     {
       "artifacts": [],
@@ -176,18 +148,16 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 13"
+        "Chapter 15"
       ],
       "date": "2027-03-13",
-      "id": "cs329z-ch13",
+      "id": "cs329z-ch15",
       "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch13/",
-      "presenters": [
-        "김희원"
-      ],
+      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch15/",
+      "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 13. 평가의 기초와 벤치마크 설계"
+      "title": "Chapter 15. 언어 모델을 활용한 채점과 평가 인프라"
     },
     {
       "artifacts": [],
@@ -214,16 +184,18 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 12"
+        "Chapter 13"
       ],
       "date": "2027-03-06",
-      "id": "cs329z-ch12",
+      "id": "cs329z-ch13",
       "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch12/",
-      "presenters": [],
+      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch13/",
+      "presenters": [
+        "김희원"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 12. 데이터 선택과 품질"
+      "title": "Chapter 13. 평가의 기초와 벤치마크 설계"
     },
     {
       "artifacts": [],
@@ -250,16 +222,16 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 11"
+        "Chapter 12"
       ],
       "date": "2027-02-27",
-      "id": "cs329z-ch11",
+      "id": "cs329z-ch12",
       "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch11/",
+      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch12/",
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 11. 에이전트에 필요한 데이터"
+      "title": "Chapter 12. 데이터 선택과 품질"
     },
     {
       "artifacts": [],
@@ -286,16 +258,16 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 10"
+        "Chapter 11"
       ],
       "date": "2027-02-20",
-      "id": "cs329z-ch10",
+      "id": "cs329z-ch11",
       "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch10/",
+      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch11/",
       "presenters": [],
-      "status": "cancelled",
+      "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 10. 초청 강의 · Terminal-Bench"
+      "title": "Chapter 11. 에이전트에 필요한 데이터"
     },
     {
       "artifacts": [],
@@ -2470,7 +2442,7 @@
         "title": "CS 329Z: Engineering AI Agents"
       },
       "description_ko": "검색, 도구 사용, 메모리, 평가를 차례로 익히며 언어 모델을 실제 에이전트로 만드는 방법을 공부합니다.",
-      "end_date": "2027-04-17",
+      "end_date": "2027-04-03",
       "end_time": "10:00",
       "id": "cs329z-fall-2026",
       "materials_path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026",
@@ -2484,12 +2456,10 @@
         "Chapter 7",
         "Chapter 8",
         "Chapter 9",
-        "Chapter 10",
         "Chapter 11",
         "Chapter 12",
         "Chapter 13",
         "Chapter 15",
-        "Chapter 16",
         "Chapter 17",
         "Chapter 20",
         "Chapter 21"
