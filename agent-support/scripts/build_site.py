@@ -655,6 +655,8 @@ def presenter_label(session: dict, study: dict) -> str:
     fallback = "미정"
     if session["date"] and session["status"] == "scheduled" and "course" in study:
         fallback = "선착순 모집 중"
+    elif session["status"] == "cancelled" and "course" in study:
+        fallback = "발표 없음"
     return ", ".join(session.get("presenters", [])) or fallback
 
 
@@ -737,7 +739,11 @@ def render_schedule_row(
         else (
             '<span class="schedule-ended">종료</span>'
             if state == "ended"
-            else '<span class="schedule-tbd">추후 공지</span>'
+            else (
+                '<span class="schedule-ended">휴강</span>'
+                if session["status"] == "cancelled"
+                else '<span class="schedule-tbd">추후 공지</span>'
+            )
         )
     )
     chapters = " · ".join(session.get("chapters", []))

@@ -824,6 +824,8 @@ class RealRegistryTest(unittest.TestCase):
                 self.assertIn(meeting_url, row)
             elif build_site.meeting_state(session) == "ended":
                 self.assertIn("종료", row)
+            elif session["status"] == "cancelled":
+                self.assertIn("휴강", row)
             else:
                 self.assertIn("추후 공지", row)
 
@@ -940,13 +942,19 @@ class RealBookRegistryTest(unittest.TestCase):
                 self.assertIn("일정 미정 · AIML", detail)
                 self.assertIn("발표: 미정", detail)
                 self.assertNotIn(f'href="sessions/{session_id}/"', files[Path("index.html")])
+                self.assertIn("접속 링크: 추후 공지", detail)
             else:
                 row = scheduled[session_id]
                 self.assertIn(f'{row["date"]} · 09:00–10:00', detail)
-                presenters = row.get("presenters") or ["선착순 모집 중"]
-                self.assertIn(f"발표: {', '.join(presenters)}", detail)
+                if row["status"] == "cancelled":
+                    # 초청 강의는 스터디 발표에서 빼고 휴강으로 둔다(페이지 주소는 유지).
+                    self.assertIn("발표: 발표 없음", detail)
+                    self.assertIn("휴강(취소)", detail)
+                else:
+                    presenters = row.get("presenters") or ["선착순 모집 중"]
+                    self.assertIn(f"발표: {', '.join(presenters)}", detail)
+                    self.assertIn("접속 링크: 추후 공지", detail)
                 self.assertNotIn("meeting_url", row)
-            self.assertIn("접속 링크: 추후 공지", detail)
             self.assertIn("<h2>발표자료</h2>", detail)
             self.assertIn("<h2>스터디 영상</h2>", detail)
             url = lecture.get("official_video_url")

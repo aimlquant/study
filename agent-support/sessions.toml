@@ -979,7 +979,7 @@ date = "2027-02-20"
 title = "Chapter 10. 초청 강의 · Terminal-Bench"
 presenters = []
 chapters = ["Chapter 10"]
-status = "scheduled"
+status = "cancelled"
 
 [[sessions]]
 id = "cs329z-ch11"
@@ -1024,7 +1024,7 @@ date = "2027-03-27"
 title = "Chapter 16. 초청 강의 · SWE-bench"
 presenters = []
 chapters = ["Chapter 16"]
-status = "scheduled"
+status = "cancelled"
 
 [[sessions]]
 id = "cs329z-ch17"

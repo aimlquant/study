@@ -114,6 +114,7 @@ html/             # GitHub Pages 배포 산출물
 ### AI/ML · Stanford CS329Z
 
 퀀트 스터디와 같은 토요일 09:00–10:00 (한국시간) Webex에서 진행합니다.
+스터디 시간에는 정규 강의만 발표합니다. 초청 강의(10·16강)는 발표 없이 휴강합니다.
 
 | 날짜 | 시간 (KST) | 범위 | 발표자 | 접속 |
 | --- | --- | --- | --- | --- |
@@ -126,12 +127,12 @@ html/             # GitHub Pages 배포 산출물
 | 2027-01-23 | 09:00–10:00 | [Chapter 7. 에이전트 메모리 구조](https://aimlquant.github.io/study/sessions/cs329z-ch07/) | 남재신 | 추후 공지 |
 | 2027-01-30 | 09:00–10:00 | [Chapter 8. 멀티에이전트 시스템](https://aimlquant.github.io/study/sessions/cs329z-ch08/) | 정세훈 | 추후 공지 |
 | 2027-02-13 | 09:00–10:00 | [Chapter 9. 에이전트 최적화](https://aimlquant.github.io/study/sessions/cs329z-ch09/) | 선착순 모집 중 | 추후 공지 |
-| 2027-02-20 | 09:00–10:00 | [Chapter 10. 초청 강의 · Terminal-Bench](https://aimlquant.github.io/study/sessions/cs329z-ch10/) | 선착순 모집 중 | 추후 공지 |
+| 2027-02-20 | 09:00–10:00 | [Chapter 10. 초청 강의 · Terminal-Bench](https://aimlquant.github.io/study/sessions/cs329z-ch10/) | 발표 없음 | 휴강 |
 | 2027-02-27 | 09:00–10:00 | [Chapter 11. 에이전트에 필요한 데이터](https://aimlquant.github.io/study/sessions/cs329z-ch11/) | 선착순 모집 중 | 추후 공지 |
 | 2027-03-06 | 09:00–10:00 | [Chapter 12. 데이터 선택과 품질](https://aimlquant.github.io/study/sessions/cs329z-ch12/) | 선착순 모집 중 | 추후 공지 |
 | 2027-03-13 | 09:00–10:00 | [Chapter 13. 평가의 기초와 벤치마크 설계](https://aimlquant.github.io/study/sessions/cs329z-ch13/) | 김희원 | 추후 공지 |
 | 2027-03-20 | 09:00–10:00 | [Chapter 15. 언어 모델을 활용한 채점과 평가 인프라](https://aimlquant.github.io/study/sessions/cs329z-ch15/) | 선착순 모집 중 | 추후 공지 |
-| 2027-03-27 | 09:00–10:00 | [Chapter 16. 초청 강의 · SWE-bench](https://aimlquant.github.io/study/sessions/cs329z-ch16/) | 선착순 모집 중 | 추후 공지 |
+| 2027-03-27 | 09:00–10:00 | [Chapter 16. 초청 강의 · SWE-bench](https://aimlquant.github.io/study/sessions/cs329z-ch16/) | 발표 없음 | 휴강 |
 | 2027-04-03 | 09:00–10:00 | [Chapter 17. 에이전트 안전과 보호 장치](https://aimlquant.github.io/study/sessions/cs329z-ch17/) | 선착순 모집 중 | 추후 공지 |
 | 2027-04-10 | 09:00–10:00 | [Chapter 20. 코딩과 소프트웨어 에이전트](https://aimlquant.github.io/study/sessions/cs329z-ch20/) | 선착순 모집 중 | 추후 공지 |
 | 2027-04-17 | 09:00–10:00 | [Chapter 21. 개인용 에이전트](https://aimlquant.github.io/study/sessions/cs329z-ch21/) | 선착순 모집 중 | 추후 공지 |
