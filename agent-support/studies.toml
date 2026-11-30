@@ -144,7 +144,7 @@ start_time = "09:00"
 end_time = "10:00"
 timezone = "Asia/Seoul"
 venue = "Webex"
-planned_chapters = ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6", "Chapter 7", "Chapter 8", "Chapter 9", "Chapter 11", "Chapter 12", "Chapter 13", "Chapter 15", "Chapter 17", "Chapter 20", "Chapter 21"]
+planned_chapters = ["Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6", "Chapter 7", "Chapter 8", "Chapter 9", "Chapter 10", "Chapter 11", "Chapter 12", "Chapter 13", "Chapter 14", "Chapter 15", "Chapter 16"]
 materials_path = "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026"
 archive_path = "materials/aiml/archive/engineering-ai-agents-cs329z-fall-2026"
 presentation_path = "html/studies/engineering-ai-agents-cs329z-fall-2026"
@@ -162,6 +162,7 @@ paper_video_url = "https://web.stanford.edu/class/cs329z/assignments/paper_video
 
 [[studies.course.lectures]]
 number = 1
+study_chapter = 1
 title = "Introduction — What Are Agentic Systems?"
 title_ko = "에이전트 시스템이란?"
 official_video_url = "https://www.youtube.com/watch?v=DGI4vucR71w"
@@ -175,6 +176,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 2
+study_chapter = 2
 title = "LLMs for Builders"
 title_ko = "개발자를 위한 대규모 언어 모델"
 official_video_url = "https://www.youtube.com/watch?v=Vr1NzH8bT44"
@@ -188,6 +190,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 3
+study_chapter = 3
 title = "Retrieval-Augmented Generation (RAG)"
 title_ko = "검색 증강 생성(RAG)"
 official_video_url = "https://www.youtube.com/watch?v=psLc-46GqY0"
@@ -200,6 +203,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 4
+study_chapter = 4
 code = { slug = "assignment1-harness", title = "과제 1 · 에이전트 하네스", original_url = "https://github.com/cs329z/assignment1-harness" }
 title = "Tool Use & Function Calling"
 title_ko = "도구 사용과 함수 호출"
@@ -213,6 +217,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 5
+study_chapter = 5
 code = { slug = "lecture5-frameworks", title = "5장 프레임워크 실습 코드", original_url = "https://github.com/cs329z/lecture5-frameworks" }
 title = "Frameworks & Orchestration"
 title_ko = "프레임워크와 작업 흐름 조율"
@@ -226,6 +231,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 6
+study_chapter = 6
 title = "Agent Design Patterns & Scaffolds"
 title_ko = "에이전트 설계 패턴과 실행 구조"
 official_video_url = "https://www.youtube.com/watch?v=JC_pLC5EX_w"
@@ -240,6 +246,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 7
+study_chapter = 7
 title = "Agent Memory Architectures"
 title_ko = "에이전트 메모리 구조"
 official_video_url = "https://www.youtube.com/watch?v=qh5tP6PBZ6U"
@@ -252,6 +259,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 8
+study_chapter = 8
 title = "Multi-Agent Systems"
 title_ko = "멀티에이전트 시스템"
 official_video_url = "https://www.youtube.com/watch?v=TlX_ft_PQIM"
@@ -264,6 +272,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 9
+study_chapter = 9
 title = "Optimization"
 title_ko = "에이전트 최적화"
 official_video_url = "https://www.youtube.com/watch?v=e_m99aR7_3Q"
@@ -287,6 +296,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 11
+study_chapter = 10
 title = "What Data Do Agents Need?"
 title_ko = "에이전트에 필요한 데이터"
 official_video_url = "https://www.youtube.com/watch?v=HbgZFwWj4vY"
@@ -298,6 +308,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 12
+study_chapter = 11
 code = { slug = "assignment2-evals", title = "과제 2 · 평가 과제 만들기", original_url = "https://github.com/cs329z/assignment2-evals" }
 title = "Data Selection & Quality"
 title_ko = "데이터 선택과 품질"
@@ -311,6 +322,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 13
+study_chapter = 12
 title = "Evaluation Fundamentals & Benchmark Design"
 title_ko = "평가의 기초와 벤치마크 설계"
 official_video_url = "https://www.youtube.com/watch?v=_iVIugwpiUI"
@@ -329,6 +341,7 @@ official_video_url = "https://www.youtube.com/watch?v=aDHf1r6ZZRA"
 
 [[studies.course.lectures]]
 number = 15
+study_chapter = 13
 title = "LLM-as-Judge & Evaluation Infrastructure"
 title_ko = "언어 모델을 활용한 채점과 평가 인프라"
 official_video_url = "https://www.youtube.com/watch?v=J61-q-mk9y0"
@@ -350,6 +363,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 17
+study_chapter = 14
 title = "Agent Safety & Guardrails"
 title_ko = "에이전트 안전과 보호 장치"
 slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf"
@@ -364,6 +378,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 20
+study_chapter = 15
 title = "Coding & Software Agents"
 title_ko = "코딩과 소프트웨어 에이전트"
 readings = [
@@ -375,6 +390,7 @@ readings = [
 
 [[studies.course.lectures]]
 number = 21
+study_chapter = 16
 title = "Personal Agents"
 title_ko = "개인용 에이전트"
 readings = [

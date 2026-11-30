@@ -933,6 +933,11 @@ class RealBookRegistryTest(unittest.TestCase):
         # 정규 강의만 발표한다: 대담(14)과 초청 강의(10·16)는 회차 없이 자습 페이지만 둔다.
         for unpresented in ("cs329z-ch10", "cs329z-ch14", "cs329z-ch16"):
             self.assertNotIn(unpresented, scheduled)
+        # 발표 회차의 장 번호는 1부터 빠짐없이 잇고 Stanford 원 번호는 옆에 둔다(URL 은 원 번호 유지).
+        self.assertEqual(course["planned_chapters"], [f"Chapter {n}" for n in range(1, 17)])
+        self.assertTrue(scheduled["cs329z-ch11"]["title"].startswith("Chapter 10. "))
+        self.assertEqual(scheduled["cs329z-ch21"]["chapters"], ["Chapter 16"])
+        self.assertEqual(scheduled["cs329z-ch21"]["source_label"], "Stanford 21강")
         config = course["course"]
         count = 0
         for lecture in config["lectures"]:

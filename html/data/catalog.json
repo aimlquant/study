@@ -40,7 +40,7 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 21"
+        "Chapter 16"
       ],
       "date": "2027-04-03",
       "id": "cs329z-ch21",
@@ -49,7 +49,7 @@
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 21. 개인용 에이전트"
+      "title": "Chapter 16. 개인용 에이전트"
     },
     {
       "artifacts": [],
@@ -76,7 +76,7 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 20"
+        "Chapter 15"
       ],
       "date": "2027-03-27",
       "id": "cs329z-ch20",
@@ -85,7 +85,7 @@
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 20. 코딩과 소프트웨어 에이전트"
+      "title": "Chapter 15. 코딩과 소프트웨어 에이전트"
     },
     {
       "artifacts": [],
@@ -112,7 +112,7 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 17"
+        "Chapter 14"
       ],
       "date": "2027-03-20",
       "id": "cs329z-ch17",
@@ -121,7 +121,7 @@
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 17. 에이전트 안전과 보호 장치"
+      "title": "Chapter 14. 에이전트 안전과 보호 장치"
     },
     {
       "artifacts": [],
@@ -148,7 +148,7 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 15"
+        "Chapter 13"
       ],
       "date": "2027-03-13",
       "id": "cs329z-ch15",
@@ -157,7 +157,7 @@
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 15. 언어 모델을 활용한 채점과 평가 인프라"
+      "title": "Chapter 13. 언어 모델을 활용한 채점과 평가 인프라"
     },
     {
       "artifacts": [],
@@ -184,7 +184,7 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 13"
+        "Chapter 12"
       ],
       "date": "2027-03-06",
       "id": "cs329z-ch13",
@@ -195,7 +195,7 @@
       ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 13. 평가의 기초와 벤치마크 설계"
+      "title": "Chapter 12. 평가의 기초와 벤치마크 설계"
     },
     {
       "artifacts": [],
@@ -222,7 +222,7 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 12"
+        "Chapter 11"
       ],
       "date": "2027-02-27",
       "id": "cs329z-ch12",
@@ -231,7 +231,7 @@
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 12. 데이터 선택과 품질"
+      "title": "Chapter 11. 데이터 선택과 품질"
     },
     {
       "artifacts": [],
@@ -258,7 +258,7 @@
     {
       "artifacts": [],
       "chapters": [
-        "Chapter 11"
+        "Chapter 10"
       ],
       "date": "2027-02-20",
       "id": "cs329z-ch11",
@@ -267,7 +267,7 @@
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 11. 에이전트에 필요한 데이터"
+      "title": "Chapter 10. 에이전트에 필요한 데이터"
     },
     {
       "artifacts": [],
@@ -2046,6 +2046,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf",
+            "study_chapter": 1,
             "title": "Introduction — What Are Agentic Systems?",
             "title_ko": "에이전트 시스템이란?",
             "video_embed_allowed": false
@@ -2068,6 +2069,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf",
+            "study_chapter": 2,
             "title": "LLMs for Builders",
             "title_ko": "개발자를 위한 대규모 언어 모델",
             "video_embed_allowed": false
@@ -2090,6 +2092,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf",
+            "study_chapter": 3,
             "title": "Retrieval-Augmented Generation (RAG)",
             "title_ko": "검색 증강 생성(RAG)"
           },
@@ -2116,6 +2119,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf",
+            "study_chapter": 4,
             "title": "Tool Use & Function Calling",
             "title_ko": "도구 사용과 함수 호출"
           },
@@ -2142,6 +2146,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf",
+            "study_chapter": 5,
             "title": "Frameworks & Orchestration",
             "title_ko": "프레임워크와 작업 흐름 조율"
           },
@@ -2171,6 +2176,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf",
+            "study_chapter": 6,
             "title": "Agent Design Patterns & Scaffolds",
             "title_ko": "에이전트 설계 패턴과 실행 구조"
           },
@@ -2192,6 +2198,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf",
+            "study_chapter": 7,
             "title": "Agent Memory Architectures",
             "title_ko": "에이전트 메모리 구조"
           },
@@ -2213,6 +2220,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf",
+            "study_chapter": 8,
             "title": "Multi-Agent Systems",
             "title_ko": "멀티에이전트 시스템"
           },
@@ -2234,6 +2242,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf",
+            "study_chapter": 9,
             "title": "Optimization",
             "title_ko": "에이전트 최적화"
           },
@@ -2268,6 +2277,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf",
+            "study_chapter": 10,
             "title": "What Data Do Agents Need?",
             "title_ko": "에이전트에 필요한 데이터"
           },
@@ -2294,6 +2304,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf",
+            "study_chapter": 11,
             "title": "Data Selection & Quality",
             "title_ko": "데이터 선택과 품질"
           },
@@ -2315,6 +2326,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf",
+            "study_chapter": 12,
             "title": "Evaluation Fundamentals & Benchmark Design",
             "title_ko": "평가의 기초와 벤치마크 설계"
           },
@@ -2346,6 +2358,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf",
+            "study_chapter": 13,
             "title": "LLM-as-Judge & Evaluation Infrastructure",
             "title_ko": "언어 모델을 활용한 채점과 평가 인프라"
           },
@@ -2389,6 +2402,7 @@
               }
             ],
             "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf",
+            "study_chapter": 14,
             "title": "Agent Safety & Guardrails",
             "title_ko": "에이전트 안전과 보호 장치"
           },
@@ -2412,6 +2426,7 @@
                 "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
               }
             ],
+            "study_chapter": 15,
             "title": "Coding & Software Agents",
             "title_ko": "코딩과 소프트웨어 에이전트"
           },
@@ -2431,6 +2446,7 @@
                 "url": "https://github.com/openclaw/openclaw"
               }
             ],
+            "study_chapter": 16,
             "title": "Personal Agents",
             "title_ko": "개인용 에이전트"
           }
@@ -2456,13 +2472,13 @@
         "Chapter 7",
         "Chapter 8",
         "Chapter 9",
+        "Chapter 10",
         "Chapter 11",
         "Chapter 12",
         "Chapter 13",
+        "Chapter 14",
         "Chapter 15",
-        "Chapter 17",
-        "Chapter 20",
-        "Chapter 21"
+        "Chapter 16"
       ],
       "presentation_path": "html/studies/engineering-ai-agents-cs329z-fall-2026",
       "schedule_note": "12월 26일(크리스마스 주)과 2월 6일(설 연휴)은 쉽니다.",

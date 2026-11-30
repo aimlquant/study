@@ -185,6 +185,10 @@ def validate_course(course: object, study_id: str) -> None:
     numbers = [lecture.get("number") for lecture in lectures]
     if not numbers or any(type(n) is not int or n < 1 for n in numbers) or numbers != sorted(set(numbers)):
         raise ValueError(f"study {study_id} course lectures must have unique, ascending numbers")
+    # 스터디 장 번호(study_chapter)는 발표하는 강의에만 1부터 빠짐없이 붙인다(도라 2026-11-30).
+    study_chapters = [lecture["study_chapter"] for lecture in lectures if "study_chapter" in lecture]
+    if any(type(n) is not int for n in study_chapters) or study_chapters != list(range(1, len(study_chapters) + 1)):
+        raise ValueError(f"study {study_id} study_chapter must run 1, 2, 3 ... in lecture order")
     for lecture in lectures:
         for key in ("title", "title_ko"):
             if not isinstance(lecture.get(key), str) or not lecture[key].strip():
@@ -379,10 +383,14 @@ def load_model(
     sessions = sessions_data.get("sessions", [])
     if not isinstance(sessions, list):
         raise ValueError("sessions must be an array of tables")
-    course_chapters = {
-        row["id"]: (study["id"], row["chapters"])
+    course_rows = {
+        row["id"]: row
         for study in studies if "course" in study
         for row in course_sessions(study)
+    }
+    course_chapters = {
+        session_id: (row["study_id"], row["chapters"])
+        for session_id, row in course_rows.items()
     }
     seen_sessions: set[str] = set()
     covered_chapters: dict[str, Counter[str]] = {
@@ -423,6 +431,7 @@ def load_model(
         if session_id in course_chapters or ("course" in by_id[study_id] and kind == "study"):
             if course_chapters.get(session_id) != (study_id, session.get("chapters")) or kind != "study":
                 raise ValueError(f"course session id does not match its chapter: {session_id}")
+            session["source_label"] = course_rows[session_id]["source_label"]
         elif not session_id.startswith(f"{route_date.isoformat()}-"):
             raise ValueError(
                 f"session id must start with its date or url_date: {session_id}"
@@ -678,7 +687,7 @@ def render_session_card(
     study: dict,
     prefix: str = "",
 ) -> str:
-    chapters = " · ".join(session.get("chapters", []))
+    chapters = session.get("source_label") or " · ".join(session.get("chapters", []))
     chapter_meta = (
         f'<span>{html.escape(chapters)}</span>' if chapters else ""
     )
@@ -750,7 +759,7 @@ def render_schedule_row(
             )
         )
     )
-    chapters = " · ".join(session.get("chapters", []))
+    chapters = session.get("source_label") or " · ".join(session.get("chapters", []))
     chapter_label = (
         '\n            <span class="schedule-chapters">'
         f'{html.escape(chapters)}</span>'
@@ -924,8 +933,13 @@ def course_sessions(study: dict) -> list[dict]:
             "study_id": study["id"],
             "date": None,
             "status": "scheduled",
-            "title": f'Chapter {lecture["number"]}. {lecture["title_ko"]}',
-            "chapters": [f'Chapter {lecture["number"]}'],
+            "title": (
+                f'Chapter {lecture["study_chapter"]}. {lecture["title_ko"]}'
+                if "study_chapter" in lecture else lecture["title_ko"]
+            ),
+            "chapters": [f'Chapter {lecture["study_chapter"]}'] if "study_chapter" in lecture else [],
+            # Stanford 원 강의 번호는 참고로 옆에 남긴다.
+            "source_label": f'Stanford {lecture["number"]}강',
             "lecture": lecture,
         }
         for lecture in course["lectures"]
@@ -1462,7 +1476,7 @@ def render_files(
     </header>
     <a class="back" href="../../studies/{study["slug"]}/">← {html.escape(study["title_ko"])}</a>
     <header class="page-header">
-      <p class="eyebrow">{html.escape(when)} · {html.escape(study["track"].upper())}</p>
+      <p class="eyebrow">{html.escape(when)} · {html.escape(study["track"].upper())}{html.escape(" · " + session["source_label"]) if session.get("source_label") else ""}</p>
       <h1>{html.escape(session["title"])}</h1>
       <p class="lead">발표: {html.escape(presenters)}</p>
       <p class="session-venue">장소: {html.escape(venue)}</p>
