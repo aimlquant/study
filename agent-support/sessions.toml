@@ -896,7 +896,7 @@ id = "cs329z-ch01"
 study_id = "cs329z-fall-2026"
 date = "2026-12-05"
 title = "Chapter 1. 에이전트 시스템이란?"
-presenters = []
+presenters = ["김형균"]
 chapters = ["Chapter 1"]
 status = "scheduled"
 

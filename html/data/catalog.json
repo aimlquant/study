@@ -634,7 +634,9 @@
       "id": "cs329z-ch01",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch01/",
-      "presenters": [],
+      "presenters": [
+        "김형균"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 1. 에이전트 시스템이란?"
