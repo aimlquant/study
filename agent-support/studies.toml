@@ -357,6 +357,7 @@ readings = [
 number = 16
 title = "Guest Lecture: SWE-bench"
 title_ko = "초청 강의 · SWE-bench"
+official_video_url = "https://www.youtube.com/watch?v=heiGKFgvJvk"
 readings = [
   { title = "Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024).", url = "https://arxiv.org/abs/2310.06770" },
 ]

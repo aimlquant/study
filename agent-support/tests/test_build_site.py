@@ -985,11 +985,11 @@ class RealBookRegistryTest(unittest.TestCase):
         self.assertNotIn(Path("sessions/cs329z-ch22/index.html"), files)
         for number, video_id in (
             (11, "HbgZFwWj4vY"), (12, "y2cwbmOy12U"), (13, "_iVIugwpiUI"),
-            (14, "aDHf1r6ZZRA"), (15, "J61-q-mk9y0"),
+            (14, "aDHf1r6ZZRA"), (15, "J61-q-mk9y0"), (16, "heiGKFgvJvk"),
         ):
             detail = files[Path(f"sessions/cs329z-ch{number:02d}/index.html")]
             self.assertIn(f"https://www.youtube.com/watch?v={video_id}", detail)
-        for number in (16, 17, 20, 21):
+        for number in (17, 20, 21):
             detail = files[Path(f"sessions/cs329z-ch{number:02d}/index.html")]
             self.assertIn("공개 YouTube 강의 영상이 아직 없습니다.", detail)
         self.assertEqual(

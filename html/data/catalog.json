@@ -2364,6 +2364,7 @@
           },
           {
             "number": 16,
+            "official_video_url": "https://www.youtube.com/watch?v=heiGKFgvJvk",
             "readings": [
               {
                 "title": "Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024).",
