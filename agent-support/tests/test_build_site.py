@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import html
 import json
 import tempfile
 import unittest
@@ -964,8 +965,11 @@ class RealBookRegistryTest(unittest.TestCase):
                 else:
                     presenters = row.get("presenters") or ["선착순 모집 중"]
                     self.assertIn(f"발표: {', '.join(presenters)}", detail)
-                    self.assertIn("접속 링크: 추후 공지", detail)
-                self.assertNotIn("meeting_url", row)
+                    if row.get("meeting_url"):
+                        self.assertIn(html.escape(row["meeting_url"]), detail)
+                        self.assertIn("Webex 접속", detail)
+                    else:
+                        self.assertIn("접속 링크: 추후 공지", detail)
             self.assertIn("<h2>발표자료</h2>", detail)
             self.assertIn("<h2>스터디 영상</h2>", detail)
             url = lecture.get("official_video_url")
