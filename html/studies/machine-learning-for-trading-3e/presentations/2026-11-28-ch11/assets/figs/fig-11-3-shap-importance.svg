@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="410" viewBox="0 0 920 410" role="img" aria-labelledby="desc-11-3">
+  <desc id="desc-11-3">ETF 사례 상위 10개 특성의 SHAP 비스웜 분포: vol_126d(양의 방향), vol_63d(음의 방향), sharpe_63d, vol_ratio_medium, yield_curve_slope, sharpe_21d, sharpe_189d, sma_ratio_200, bb_pctb_20, rsi_7</desc>
+  <style>
+    text { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'NanumGothic', 'Inter', system-ui, sans-serif; }
+    .feat { font-size: 12px; fill: #1e293b; }
+    .tick { font-size: 11px; fill: #475569; }
+    .axis-label { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .grid { stroke: #f1f5f9; stroke-width: 1; }
+    .an-s { text-anchor: start; }
+    .an-m { text-anchor: middle; }
+    .an-e { text-anchor: end; }
+  </style>
+  <defs>
+    <linearGradient id="grad-low-high" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#0f2c59"/>
+    </linearGradient>
+    <linearGradient id="grad-high-low" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f2c59"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="colorbar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#0f2c59"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Plot Box: x=170..830 (w=660, SHAP -0.16 to +0.16 -> 0 at x=500, 2062.5px/unit -> 0.05 = 103.1px) -->
+  <rect x="170" y="25" width="660" height="325" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Vertical Grid Lines: -0.15(190.6), -0.10(293.8), -0.05(396.9), 0.00(500), +0.05(603.1), +0.10(706.2), +0.15(809.4) -->
+  <line x1="190.6" y1="25" x2="190.6" y2="350" class="grid"/>
+  <line x1="293.8" y1="25" x2="293.8" y2="350" class="grid"/>
+  <line x1="396.9" y1="25" x2="396.9" y2="350" class="grid"/>
+  <line x1="500.0" y1="25" x2="500.0" y2="350" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="603.1" y1="25" x2="603.1" y2="350" class="grid"/>
+  <line x1="706.2" y1="25" x2="706.2" y2="350" class="grid"/>
+  <line x1="809.4" y1="25" x2="809.4" y2="350" class="grid"/>
+
+  <!-- 10 Feature Beeswarm Bands (y = 48, 80, 112, 144, 176, 208, 240, 272, 304, 336) -->
+  <!-- 1. vol_126d: -0.10 to +0.15, low left -> high right -->
+  <text x="158" y="52" class="feat an-e">vol_126d</text>
+  <path d="M 294 48 C 360 44, 445 36, 488 37 C 540 39, 640 45, 804 48 C 640 51, 540 57, 488 59 C 445 60, 360 52, 294 48 Z" fill="url(#grad-low-high)" opacity="0.88"/>
+
+  <!-- 2. vol_63d: -0.15 to +0.08, high left -> low right (opposite sign!) -->
+  <text x="158" y="84" class="feat an-e">vol_63d</text>
+  <path d="M 190 80 C 330 77, 455 70, 515 69 C 565 71, 615 76, 668 80 C 615 84, 565 89, 515 91 C 455 90, 330 83, 190 80 Z" fill="url(#grad-high-low)" opacity="0.88"/>
+
+  <!-- 3. sharpe_63d: -0.025 to +0.038, low left -> high right -->
+  <text x="158" y="116" class="feat an-e">sharpe_63d</text>
+  <path d="M 448 112 C 472 106, 490 100, 504 100 C 522 101, 545 108, 578 112 C 545 116, 522 123, 504 124 C 490 124, 472 118, 448 112 Z" fill="url(#grad-low-high)" opacity="0.9"/>
+
+  <!-- 4. vol_ratio_medium: -0.032 to +0.026, low left -> high right -->
+  <text x="158" y="148" class="feat an-e">vol_ratio_medium</text>
+  <path d="M 434 144 C 464 139, 484 132, 498 132 C 514 133, 532 140, 554 144 C 532 148, 514 155, 498 156 C 484 156, 464 149, 434 144 Z" fill="url(#grad-low-high)" opacity="0.9"/>
+
+  <!-- 5. yield_curve_slope: narrow around -0.010 to -0.003 -->
+  <text x="158" y="180" class="feat an-e">yield_curve_slope</text>
+  <path d="M 480 176 C 483 166, 487 166, 493 176 C 487 186, 483 186, 480 176 Z" fill="url(#grad-low-high)" opacity="0.92"/>
+
+  <!-- 6. sharpe_21d: -0.032 to +0.018, high left -> low right -->
+  <text x="158" y="212" class="feat an-e">sharpe_21d</text>
+  <path d="M 434 208 C 466 204, 486 196, 500 196 C 514 197, 524 204, 538 208 C 524 212, 514 219, 500 220 C 486 220, 466 212, 434 208 Z" fill="url(#grad-high-low)" opacity="0.9"/>
+
+  <!-- 7. sharpe_189d: -0.020 to +0.016, high left -> low right -->
+  <text x="158" y="244" class="feat an-e">sharpe_189d</text>
+  <path d="M 458 240 C 480 236, 492 229, 502 229 C 512 230, 522 236, 534 240 C 522 244, 512 250, 502 251 C 492 251, 480 244, 458 240 Z" fill="url(#grad-high-low)" opacity="0.9"/>
+
+  <!-- 8. sma_ratio_200: -0.022 to +0.036, low left -> high right tail -->
+  <text x="158" y="276" class="feat an-e">sma_ratio_200</text>
+  <path d="M 456 272 C 478 269, 492 260, 502 260 C 516 262, 536 270, 574 272 C 536 274, 516 282, 502 284 C 492 284, 478 275, 456 272 Z" fill="url(#grad-low-high)" opacity="0.9"/>
+
+  <!-- 9. bb_pctb_20: -0.015 to +0.010, high left -> low right -->
+  <text x="158" y="308" class="feat an-e">bb_pctb_20</text>
+  <path d="M 469 304 C 482 296, 490 292, 496 292 C 504 294, 512 300, 520 304 C 512 308, 504 314, 496 316 C 490 316, 482 312, 469 304 Z" fill="url(#grad-high-low)" opacity="0.9"/>
+
+  <!-- 10. rsi_7: -0.012 to +0.012, low left -> high right -->
+  <text x="158" y="338" class="feat an-e">rsi_7</text>
+  <path d="M 476 334 C 488 326, 498 323, 506 323 C 514 325, 520 330, 526 334 C 520 338, 514 343, 506 345 C 498 345, 488 342, 476 334 Z" fill="url(#grad-low-high)" opacity="0.9"/>
+
+  <!-- X Ticks -->
+  <text x="190.6" y="370" class="tick an-m">-0.15</text>
+  <text x="293.8" y="370" class="tick an-m">-0.10</text>
+  <text x="396.9" y="370" class="tick an-m">-0.05</text>
+  <text x="500.0" y="370" class="tick an-m" font-weight="700">0.00</text>
+  <text x="603.1" y="370" class="tick an-m">0.05</text>
+  <text x="706.2" y="370" class="tick an-m">0.10</text>
+  <text x="809.4" y="370" class="tick an-m">0.15</text>
+  <text x="500" y="396" class="axis-label an-m">SHAP 값 (예측 수익률에 대한 기여)</text>
+
+  <!-- Right Colorbar -->
+  <rect x="850" y="35" width="14" height="305" rx="2" fill="url(#colorbar)" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="872" y="42" class="tick an-s">높음</text>
+  <text x="872" y="340" class="tick an-s">낮음</text>
+  <text x="898" y="188" class="axis-label an-m" transform="rotate(90 898 188)">특성값</text>
+</svg>

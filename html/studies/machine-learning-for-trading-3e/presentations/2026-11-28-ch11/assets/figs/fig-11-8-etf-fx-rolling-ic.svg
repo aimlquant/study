@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="370" viewBox="0 0 920 370" role="img" aria-labelledby="desc-11-8">
+  <desc id="desc-11-8">2016년부터 2023년까지 ETF와 FX의 3개월(63일) 이동평균 일별 IC 비교: ETF는 2020년 COVID 충격과 2023년 매도세 급락 외에 주로 양수를 유지하고 FX는 0 부근을 오감</desc>
+  <style>
+    text { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'NanumGothic', 'Inter', system-ui, sans-serif; }
+    .grid { stroke: #f1f5f9; stroke-width: 1; }
+    .tick { font-size: 11px; fill: #475569; }
+    .axis-label { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .event { font-size: 10px; font-weight: 700; fill: #b91c1c; }
+    .legend { font-size: 11px; fill: #1e293b; }
+    .an-s { text-anchor: start; }
+    .an-m { text-anchor: middle; }
+    .an-e { text-anchor: end; }
+  </style>
+
+  <!-- Plot Box: x=85..880 (w=795, 2016.0 to 2024.0 -> 99.375px/year), y=25..305 (h=280) -->
+  <!-- Y: -0.32 to +0.34 (range 0.66 -> 424.24px/unit): y(v) = 305 - (v + 0.32)*424.24 -->
+  <!-- +0.30: 42.0, +0.20: 84.4, +0.10: 126.8, 0.00: 169.2, -0.10: 211.7, -0.20: 254.1, -0.30: 296.5 -->
+  <rect x="85" y="25" width="795" height="280" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="85" y1="42.0" x2="880" y2="42.0" class="grid"/>
+  <line x1="85" y1="84.4" x2="880" y2="84.4" class="grid"/>
+  <line x1="85" y1="126.8" x2="880" y2="126.8" class="grid"/>
+  <line x1="85" y1="169.2" x2="880" y2="169.2" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="85" y1="211.7" x2="880" y2="211.7" class="grid"/>
+  <line x1="85" y1="254.1" x2="880" y2="254.1" class="grid"/>
+  <line x1="85" y1="296.5" x2="880" y2="296.5" class="grid"/>
+
+  <!-- Event vertical lines: COVID crash ~2020.2 (x=502), 2023 selloff ~2023.75 (x=855) -->
+  <line x1="502" y1="25" x2="502" y2="305" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="496" y="294" class="event an-e">COVID 충격</text>
+  <line x1="855" y1="25" x2="855" y2="305" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="849" y="294" class="event an-e">2023 매도세</text>
+
+  <!-- FX Series (dashed slate/amber, oscillates -0.14 to +0.12) -->
+  <path d="M 110 158 L 135 142 L 160 188 L 185 152 L 210 170 L 235 130 L 260 174 L 285 206 L 310 142 L 335 186 L 360 158 L 385 154 L 410 132 L 435 144 L 460 176 L 485 162 L 505 122 L 535 152 L 560 198 L 585 182 L 610 186 L 635 152 L 660 202 L 685 186 L 710 218 L 735 198 L 760 226 L 785 162 L 810 156 L 835 142 L 855 156 L 875 148" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+  <!-- ETF Series (solid deep navy, matching textbook Fig 11.8 amplitude -0.30 to +0.32) -->
+  <path d="M 110 188 L 132 82 L 155 128 L 175 146 L 205 112 L 235 88 L 262 182 L 278 216 L 298 100 L 325 224 L 348 236 L 368 50 L 388 172 L 408 68 L 435 224 L 462 104 L 478 52 L 495 168 L 504 294 L 528 34 L 552 130 L 570 98 L 586 230 L 610 60 L 640 164 L 656 234 L 675 124 L 705 138 L 736 242 L 752 98 L 788 104 L 816 220 L 834 114 L 855 280 L 875 84" fill="none" stroke="#0f2c59" stroke-width="2"/>
+
+  <!-- Y Ticks -->
+  <text x="75" y="46" class="tick an-e">0.3</text>
+  <text x="75" y="88" class="tick an-e">0.2</text>
+  <text x="75" y="131" class="tick an-e">0.1</text>
+  <text x="75" y="173" class="tick an-e" font-weight="700">0.0</text>
+  <text x="75" y="216" class="tick an-e">-0.1</text>
+  <text x="75" y="258" class="tick an-e">-0.2</text>
+  <text x="75" y="300" class="tick an-e">-0.3</text>
+  <text x="28" y="165" class="axis-label an-m" transform="rotate(-90 28 165)">이동 일별 IC (63일 평균)</text>
+
+  <!-- X Ticks: 2016..2024 -->
+  <text x="85" y="325" class="tick an-m">2016</text>
+  <text x="184" y="325" class="tick an-m">2017</text>
+  <text x="284" y="325" class="tick an-m">2018</text>
+  <text x="383" y="325" class="tick an-m">2019</text>
+  <text x="482" y="325" class="tick an-m">2020</text>
+  <text x="582" y="325" class="tick an-m">2021</text>
+  <text x="681" y="325" class="tick an-m">2022</text>
+  <text x="781" y="325" class="tick an-m">2023</text>
+  <text x="880" y="325" class="tick an-m">2024</text>
+  <text x="482" y="354" class="axis-label an-m">검증 일자</text>
+
+  <!-- Legend -->
+  <g transform="translate(100, 36)">
+    <rect x="0" y="0" width="96" height="46" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="10" y1="15" x2="32" y2="15" stroke="#0f2c59" stroke-width="2.2"/>
+    <text x="40" y="19" class="legend an-s">ETFs</text>
+    <line x1="10" y1="33" x2="32" y2="33" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="40" y="37" class="legend an-s">FX</text>
+  </g>
+</svg>

@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "verdict": "reviewed",
+  "report_sha256": "83d6859cdb2a0d2d49003c5596502feaed592a99e6cd296d740f386eba6b0d93",
+  "deck_sha256": "8a8739b2ebce71f0f42d26d91c3ffff5a5644c3a12a85531016e3bee0fcef665",
+  "units": [
+    {
+      "question": "8–10장의 특성을 거래 신호로 바꿀 때 왜 정규화 선형 기준선 파이프라인부터 세우는가?",
+      "explanation": "회귀·분류 기준선, SHAP 해석, 컨포멀 불확실성, 9개 사례 교차 검증을 11장 전체 흐름으로 연결하고 6가지 학습 목표와 12–19장 연결 구조를 제시합니다.",
+      "evidence": "11장 파이프라인 연결 구조(fig-pipeline-overview)와 학습 목표·전체 논리표(table-overview).",
+      "conditions": "선형 기준선 수립 단계이며 비선형 모델 비교는 12–14장, 포트폴리오 실행과 거래비용은 16–19장으로 이어짐.",
+      "report_refs": [
+        "cover",
+        "summary",
+        "sec-core-questions",
+        "sec-pipeline-flow",
+        "fig-pipeline-overview",
+        "table-overview"
+      ],
+      "slide_ids": [
+        "slide-01",
+        "slide-02",
+        "slide-03"
+      ]
+    },
+    {
+      "question": "통계적 추론(OLS)과 머신러닝 예측의 성공 기준은 어떻게 다르며 왜 정규화가 필요한가?",
+      "explanation": "Breiman(2001)의 두 문화, Gauss-Markov 4대 가정과 BLUE, p-값·HAC 표준오차의 한계, MSE 편향-분산 분해, 금융의 고차원성(240개월×100특성)·다중공선성·낮은 SNR(R² 1–3%)을 설명합니다.",
+      "evidence": "Breiman(2001), Gauss-Markov 4조건, MSE=Bias²+Variance+σ², 01_ols_inference 안내.",
+      "conditions": "OLS가 추론 도구로 무용하다는 뜻이 아니며, Newey-West(HAC)는 표준오차 보정이지 예측 분산을 줄이지 못함.",
+      "report_refs": [
+        "s11-1",
+        "sec-two-cultures",
+        "sec-inference-requirements",
+        "sec-prediction-variance"
+      ],
+      "slide_ids": [
+        "slide-04",
+        "slide-05",
+        "slide-06"
+      ]
+    },
+    {
+      "question": "Ridge·LASSO·Elastic Net은 신호 구조에 따라 계수를 어떻게 축소·선택하며 실무 검증 규율은 무엇인가?",
+      "explanation": "Ridge SVD 고윳값 축소, LASSO 다이아몬드 희소 선택과 상관 특성 불안정성, Elastic Net 군집화와 sklearn 1/2n 스케일 차이, 학습 폴드 전용 윈저화·표준화, Optuna 중첩 CV, Box 11.1 partial_fit, 손실 함수, 회귀 평가·표본 가중치(고유성·최신성·N_eff), 11_chapter_guide.ipynb 개념 재현을 다룹니다.",
+      "evidence": "그림 11.1(λ≈10⁶ ICIR 1.30), 그림 11.2(57개 특성 경로, OLS 0.029 vs Ridge 0.047 및 ±1σ 중첩), 표 2 비교, 04_nested_cv_hpo 단일(+0.028) 대 중첩(-0.032) 부호 역전, Box 11.1, 가이드 3회 확장 창 MSE 0.000258.",
+      "conditions": "전체 표본 표준화·윈저화 누락은 조용한 실패. partial_fit은 학습률 민감성과 표류 위험 동반. 가이드 5종목 프록시는 공식 ETF 횡단면 IC 재현이 아님.",
+      "report_refs": [
+        "s11-2",
+        "sec-ridge",
+        "fig-11-1",
+        "sec-lasso",
+        "fig-11-2",
+        "sec-elasticnet",
+        "table-regularizers",
+        "sec-standardization",
+        "callout-scale-leak",
+        "sec-optuna-hpo",
+        "box-11-1",
+        "sec-loss-functions",
+        "table-loss-functions",
+        "sec-eval-regression",
+        "sec-sample-weighting",
+        "sec-loss-vs-trading",
+        "exp-11-wf"
+      ],
+      "slide_ids": [
+        "slide-07",
+        "slide-08",
+        "slide-09",
+        "slide-10",
+        "slide-11",
+        "slide-12",
+        "slide-13",
+        "slide-14"
+      ]
+    },
+    {
+      "question": "로지스틱 회귀의 방향 확률은 어떻게 보정하고 거래 신호·회전율 평가로 연결하는가?",
+      "explanation": "이진·다중 로지스틱과 로그 오즈 비선형 확률 효과(50%→62%, 90%→94%), 분리 가능 데이터에서의 정규화(C=1/λ), 정규화의 체계적 과소확신과 Platt/Isotonic 홀드아웃 보정, 임계값·확률 가중·순위 변환, 클래스 불균형(class_weight='balanced', N_eff), AUC·정밀도/재현율·로그손실·회전율을 설명합니다.",
+      "evidence": "03_logistic_classification 워크플로, 로그 오즈 수치 예, 금융 AUC 기준(0.55–0.60 의미, >0.65 누출 의심).",
+      "conditions": "분류는 크기 정보를 버림. 확률 가중 배분에는 보정이 필수이나 순위·임계값 규칙은 순서만 사용.",
+      "report_refs": [
+        "s11-3",
+        "sec-logistic-math",
+        "sec-multiclass",
+        "sec-logistic-reg",
+        "sec-calibration",
+        "sec-prob-to-signals",
+        "sec-class-imbalance",
+        "sec-turnover-eval"
+      ],
+      "slide_ids": [
+        "slide-15",
+        "slide-16",
+        "slide-17",
+        "slide-18"
+      ]
+    },
+    {
+      "question": "SHAP 가산 귀속으로 전역 중요도, 국소 고확신 거래, 폴드 안정성과 실패 양상을 어떻게 진단하는가?",
+      "explanation": "해석가능성 3축(진단·경제적 타당성·거버넌스 SR 11-7/SS1/23), Shapley 공식과 4대 공리, LinearSHAP O(F) 닫힌형과 가이드 귀속 합 검증, 전역 비스웜(vol_126d 양·vol_63d 음), 국소 워터폴 감사·집중위험 플래그, 경제적 내러티브 4층위와 8개 폴드 안정성(부트스트랩 CI), 인과 오해석·불가능한 연합·정답-오답 프로파일 비교를 상세히 다룹니다.",
+      "evidence": "그림 11.3 상위 10개 비스웜, 그림 11.4 올바른(+0.0175, 실현 +0.0057) 대 잘못된(+0.0190, 실현 -0.1165, 복수 상쇄 기여 포함) 워터폴, 그림 11.5 8개 폴드 안정성(vol_126d 폴드 7 0.054, vol_63d 0.043, sharpe_63d 0.000–0.0095), 가이드 귀속 합 일치.",
+      "conditions": "SHAP는 모델의 서술적 귀속이지 인과효과가 아니며(Kumar et al., 2020), 상관 특성에서는 독립 주변화의 불가능 연합 한계(Aas et al., 2021)를 유념해야 함.",
+      "report_refs": [
+        "s11-4",
+        "sec-shap-axioms",
+        "sec-global-shap",
+        "fig-11-3",
+        "sec-waterfall-audit",
+        "fig-11-4",
+        "sec-shap-stability",
+        "fig-11-5",
+        "callout-shap-caution"
+      ],
+      "slide_ids": [
+        "slide-19",
+        "slide-20",
+        "slide-21",
+        "slide-22",
+        "slide-23",
+        "slide-24",
+        "slide-25"
+      ]
+    },
+    {
+      "question": "컨포멀 예측은 분포 가정 없이 어떻게 예측 구간·집합을 만들고, 금융의 비교환성에 어떻게 대응하는가?",
+      "explanation": "두 ETF +2% 시나리오, 교환가능성과 주변 대 조건부 커버리지, 분할 컨포멀 4단계와 보수적 순서통계량, 4가지 비정상 실무 적응(롤링·가중·국면 조건부·온라인 피드백), ACI 갱신식과 학습률 γ·클리핑, CQR 4단계와 불확실성 기반 배분(w_i∝1/width), 분류 예측 집합(단원소 거래·보류), 조건부 층화 4축과 3대 경고 신호, 보정 곡선·3종 평가·정오 확인을 상세히 다룹니다.",
+      "evidence": "그림 11.6 보정 곡선(0.10–0.90 소폭 과소, 90% 목표 대 88.4%), 표 11.1(Split 88.4%/16.9%, CQR 89.9%/15.7%, ACI 89.5%/16.3%), errata.toml 공식 내부 행 분할 한계 및 11_chapter_guide.ipynb 5종목 프록시 label_end 분리 실측(74.7%, 폭 0.0326).",
+      "conditions": "과소 커버리지를 교환가능성 위반 하나로 단정하지 말고 보정 누출·창 크기·보간 분위수·편향을 함께 점검. 분류 단원소 부분집합에 전체 보장이 자동 이전되지 않음.",
+      "report_refs": [
+        "s11-5",
+        "sec-split-conformal",
+        "sec-exchangeability",
+        "sec-cqr-aci",
+        "sec-conformal-classification",
+        "sec-conformal-eval",
+        "fig-11-6",
+        "table-11-1",
+        "exp-11-guide"
+      ],
+      "slide_ids": [
+        "slide-26",
+        "slide-27",
+        "slide-28",
+        "slide-29",
+        "slide-30",
+        "slide-31",
+        "slide-32",
+        "slide-33",
+        "slide-34"
+      ]
+    },
+    {
+      "question": "9개 사례 연구에 동일 선형 파이프라인을 적용했을 때 신호·정규화·지속성·지평·방향 대 규모·순수익 결과는 어떠한가?",
+      "explanation": "3개 유의(ETF·미국 주식·NQ100) 대 6개 0 중첩, 경제적 정렬 대 NQ100 표본 크기(n=64,580), 신호 있는 모든 사례의 Ridge 우위(수치 안정성 vs 신호 생성), 2016–2023 ETF 대 FX 63일 이동 IC와 계수 부호 안정성, 로그 지평별 잡음 평균화와 CI 확대, 분류 AUC 대 회귀 IC 교차 평가, 08_ml_backtest_intro 단순 126일 모멘텀 대 Ridge 순샤프를 상세히 설명합니다.",
+      "evidence": "표 11.4, 표 11.5 및 그림 11.7(ETF +0.054, US Eq +0.016, NQ100 +0.005), 그림 11.8(63일 이동 IC -0.3~+0.3, COVID·2023 급락), 그림 11.9(지평별 IC와 HAC 95% CI), 표 11.6(Crypto Cross-IC +0.033, US Firms AUC 0.539 & Cross-IC +0.074), 08_ml_backtest_intro 순샤프 비교.",
+      "conditions": "통계적 유의성과 경제적 크기 구분, 긴 지평 CI 폭 확대 주의, 높은 IC가 회전율·비용 차감 후 높은 순수익을 보장하지 않음.",
+      "report_refs": [
+        "s11-6",
+        "table-11-4",
+        "table-11-5",
+        "sec-where-signal",
+        "fig-11-7",
+        "sec-reg-choice",
+        "sec-signal-persistence",
+        "fig-11-8",
+        "sec-horizon-effects",
+        "fig-11-9",
+        "sec-direction-vs-magnitude",
+        "table-11-6",
+        "sec-ic-to-profitability"
+      ],
+      "slide_ids": [
+        "slide-35",
+        "slide-36",
+        "slide-37",
+        "slide-38",
+        "slide-39",
+        "slide-40",
+        "slide-41",
+        "slide-42"
+      ]
+    },
+    {
+      "question": "11장의 선형 기준선 파이프라인은 이후 12–14장 비선형 모델 검증에서 어떤 역할을 하는가?",
+      "explanation": "정규화 선형 회귀·방향 분류·SHAP·컨포멀·9개 사례 기준선을 요약하고, 본문 근거 기반 학습 점검 질문 3개와 12–14장 비교 출발점을 정리합니다.",
+      "evidence": "§11.7 요약, 학습 점검 질문 3개, 용어집과 원자료·참고문헌.",
+      "conditions": "12–14장 비선형 모델은 11장의 선형 기준선과 동일 검증 규율 위에서 추가 신호를 입증해야 함.",
+      "report_refs": [
+        "s11-7",
+        "sec-next-chapters",
+        "sec-checkpoints",
+        "appendix",
+        "app-glossary",
+        "app-references"
+      ],
+      "slide_ids": [
+        "slide-43",
+        "slide-44",
+        "slide-45"
+      ]
+    }
+  ],
+  "experiments": []
+}

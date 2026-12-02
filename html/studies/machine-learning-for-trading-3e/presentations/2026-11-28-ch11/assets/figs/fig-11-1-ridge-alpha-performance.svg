@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400" role="img" aria-labelledby="desc-11-1">
+  <desc id="desc-11-1">ETF 릿지 회귀의 정규화 강도 람다에 따른 8개 폴드 평균 IC, ±1σ 범위 및 ICIR 변화</desc>
+  <style>
+    text { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'NanumGothic', 'Inter', system-ui, sans-serif; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    .axis-label { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .tick { font-size: 11px; fill: #475569; }
+    .legend { font-size: 11px; fill: #1e293b; }
+    .an-s { text-anchor: start; }
+    .an-m { text-anchor: middle; }
+    .an-e { text-anchor: end; }
+  </style>
+
+  <!-- Plot Area: x=90..810 (width 720, log10(lambda) from -2 to 9 -> 11 decades, 65.45px/decade), y=35..335 (height 300) -->
+  <!-- Left Y: IC from -0.03 to 0.11 (range 0.14): y = 335 - ((ic + 0.03)/0.14)*300 -->
+  <!-- Right Y: ICIR from 0.50 to 1.35 (range 0.85): y = 335 - ((icir - 0.50)/0.85)*300 -->
+  <rect x="90" y="35" width="720" height="300" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Horizontal Grid Lines at IC = 0.00, 0.02, 0.04, 0.06, 0.08, 0.10 -->
+  <line x1="90" y1="56.4" x2="810" y2="56.4" class="grid"/>
+  <line x1="90" y1="99.3" x2="810" y2="99.3" class="grid"/>
+  <line x1="90" y1="142.1" x2="810" y2="142.1" class="grid"/>
+  <line x1="90" y1="185.0" x2="810" y2="185.0" class="grid"/>
+  <line x1="90" y1="227.9" x2="810" y2="227.9" class="grid"/>
+  <line x1="90" y1="270.7" x2="810" y2="270.7" class="grid"/>
+  <line x1="90" y1="313.6" x2="810" y2="313.6" class="grid"/>
+
+  <!-- ±1σ shaded band (approx from textbook Fig 11.1) -->
+  <!-- x coords: 10^-2=90, 10^-1=155, 10^0=221, 10^1=286, 10^2=352, 10^3=417, 10^4=483, 3e4=514, 10^5=548, 3e5=580, 10^6=614, 3e6=645, 10^7=679, 10^8=745, 10^9=810 -->
+  <path d="M 90 97 L 286 97 L 352 94 L 417 78 L 483 48 L 514 45 L 548 69 L 580 91 L 614 97 L 679 101 L 810 104 L 810 303 L 745 301 L 679 292 L 614 248 L 580 253 L 548 276 L 514 294 L 483 301 L 417 312 L 352 318 L 286 322 L 90 322 Z" fill="#cbd5e1" opacity="0.45"/>
+
+  <!-- OLS IC reference (0.028 -> y=210.7) -->
+  <line x1="90" y1="210.7" x2="810" y2="210.7" stroke="#0f2c59" stroke-width="1" stroke-dasharray="2,3" opacity="0.7"/>
+  <!-- OLS ICIR reference (0.54 -> y=320.9) -->
+  <line x1="90" y1="320.9" x2="810" y2="320.9" stroke="#b45309" stroke-width="1" stroke-dasharray="2,3" opacity="0.7"/>
+
+  <!-- Mean IC Curve (Solid Deep Navy) -->
+  <!-- IC: 10^-2..10^1: 0.028(210.7), 10^2: 0.029(208.6), 10^3: 0.036(193.6), 10^4: 0.045(174.3), 3e4: 0.047(170.0), 10^5: 0.046(172.1), 10^6: 0.046(172.1), 3e6: 0.040(185.0), 10^7: 0.035(195.7), 10^8: 0.032(202.1), 10^9: 0.031(204.3) -->
+  <path d="M 90 210.7 L 155 210.7 L 221 210.7 L 286 210.7 L 352 208.6 L 417 193.6 L 483 174.3 L 514 170.0 L 548 172.1 L 580 172.1 L 614 172.5 L 645 185.0 L 679 195.7 L 745 202.1 L 810 204.3" fill="none" stroke="#0f2c59" stroke-width="2.4"/>
+  <circle cx="514" cy="170.0" r="4.5" fill="#0f2c59"/>
+
+  <!-- ICIR Curve (Dashed Amber) -->
+  <!-- ICIR: 10^-2..10^1: 0.54(320.9), 10^2: 0.56(313.8), 10^3: 0.65(282.1), 10^4: 0.76(243.2), 3e4: 0.82(222.1), 10^5: 0.96(172.6), 3e5: 1.23(77.4), 10^6: 1.30(52.6), 3e6: 0.99(162.1), 10^7: 0.79(232.6), 10^8: 0.69(267.9), 10^9: 0.68(271.5) -->
+  <path d="M 90 320.9 L 286 320.9 L 352 313.8 L 417 282.1 L 483 243.2 L 514 222.1 L 548 172.6 L 580 77.4 L 614 52.6 L 645 162.1 L 679 232.6 L 745 267.9 L 810 271.5" fill="none" stroke="#b45309" stroke-width="2.2" stroke-dasharray="6,4"/>
+  <circle cx="614" cy="52.6" r="4.5" fill="#b45309"/>
+
+  <!-- Peak labels (short decode text inside plot) -->
+  <text x="514" y="156" font-size="11" font-weight="700" fill="#0f2c59" class="an-m">0.047</text>
+  <text x="614" y="45" font-size="11" font-weight="700" fill="#b45309" class="an-m">1.30 (10<tspan dy="-3" font-size="8">6</tspan><tspan dy="3">)</tspan></text>
+
+  <!-- Left Y Ticks -->
+  <text x="80" y="60" class="tick an-e">0.10</text>
+  <text x="80" y="103" class="tick an-e">0.08</text>
+  <text x="80" y="146" class="tick an-e">0.06</text>
+  <text x="80" y="189" class="tick an-e">0.04</text>
+  <text x="80" y="232" class="tick an-e">0.02</text>
+  <text x="80" y="275" class="tick an-e">0.00</text>
+  <text x="80" y="317" class="tick an-e">-0.02</text>
+  <text x="26" y="185" class="axis-label an-m" transform="rotate(-90 26 185)">평균 IC (8개 폴드)</text>
+
+  <!-- Right Y Ticks (0.6, 0.8, 1.0, 1.2, 1.3) -->
+  <text x="820" y="56" class="tick an-s">1.3</text>
+  <text x="820" y="92" class="tick an-s">1.2</text>
+  <text x="820" y="162" class="tick an-s">1.0</text>
+  <text x="820" y="233" class="tick an-s">0.8</text>
+  <text x="820" y="303" class="tick an-s">0.6</text>
+  <text x="888" y="185" class="axis-label an-m" fill="#b45309" transform="rotate(90 888 185)">ICIR (IC / σ)</text>
+
+  <!-- X Axis Ticks -->
+  <text x="155" y="355" class="tick an-m">10<tspan dy="-4" font-size="8">-1</tspan></text>
+  <text x="286" y="355" class="tick an-m">10<tspan dy="-4" font-size="8">1</tspan></text>
+  <text x="417" y="355" class="tick an-m">10<tspan dy="-4" font-size="8">3</tspan></text>
+  <text x="548" y="355" class="tick an-m">10<tspan dy="-4" font-size="8">5</tspan></text>
+  <text x="679" y="355" class="tick an-m">10<tspan dy="-4" font-size="8">7</tspan></text>
+  <text x="810" y="355" class="tick an-m">10<tspan dy="-4" font-size="8">9</tspan></text>
+  <text x="450" y="384" class="axis-label an-m">λ (Ridge 정규화 강도, 로그 축)</text>
+
+  <!-- Left Legend -->
+  <g transform="translate(104, 46)">
+    <rect x="0" y="0" width="150" height="66" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="10" y1="16" x2="32" y2="16" stroke="#0f2c59" stroke-width="2.4"/>
+    <text x="40" y="20" class="legend an-s">평균 IC</text>
+    <rect x="10" y="29" width="22" height="10" fill="#cbd5e1" opacity="0.7"/>
+    <text x="40" y="38" class="legend an-s">±1σ</text>
+    <line x1="10" y1="53" x2="32" y2="53" stroke="#0f2c59" stroke-width="1.2" stroke-dasharray="2,3"/>
+    <text x="40" y="57" class="legend an-s">OLS IC (0.028)</text>
+  </g>
+
+  <!-- Right Legend -->
+  <g transform="translate(656, 46)">
+    <rect x="0" y="0" width="142" height="48" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="10" y1="16" x2="32" y2="16" stroke="#b45309" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <text x="40" y="20" class="legend an-s">ICIR</text>
+    <line x1="10" y1="34" x2="32" y2="34" stroke="#b45309" stroke-width="1.2" stroke-dasharray="2,3"/>
+    <text x="40" y="38" class="legend an-s">OLS ICIR (0.54)</text>
+  </g>
+</svg>

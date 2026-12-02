@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-labelledby="desc-11-9">
+  <desc id="desc-11-9">로그 거래일 지평별 최상 일별 IC와 HAC 95% 신뢰구간 밴드: ETFs, US Equities, SP500 Eq+Opt, CME Futures는 긴 지평에서 중앙 추정치가 상승하나 CI도 넓어지고, NQ100과 Crypto는 평탄함</desc>
+  <style>
+    text { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'NanumGothic', 'Inter', system-ui, sans-serif; }
+    .grid { stroke: #f1f5f9; stroke-width: 1; }
+    .tick { font-size: 11px; fill: #475569; }
+    .axis-label { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .legend { font-size: 10.5px; fill: #1e293b; }
+    .an-s { text-anchor: start; }
+    .an-m { text-anchor: middle; }
+    .an-e { text-anchor: end; }
+  </style>
+
+  <!-- Plot Box: x=85..755 (w=670, log10(days) from -2.0 to +1.5 -> range 3.5 -> 191.43px/decade) -->
+  <!-- x(d) = 85 + (log10(d) + 2.0) * 191.43 -->
+  <!-- 10^-2(0.01d): 85, 5m(0.0128d): 106, 15m(0.0385d): 197, 10^-1: 276, 60m(0.154d): 312, 8h(0.333d): 376, 10^0(1d): 468, 5d: 602, 10^1(10d): 659, 21d: 721 -->
+  <!-- Y: -0.055 to +0.105 (range 0.16 -> 1812.5px/unit): y(v) = 315 - (v + 0.055)*1812.5 -->
+  <!-- +0.10: 34.1, +0.08: 70.3, +0.06: 106.6, +0.04: 142.8, +0.02: 179.1, 0.00: 215.3, -0.02: 251.6, -0.04: 287.8 -->
+  <rect x="85" y="25" width="670" height="290" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="85" y1="34.1" x2="755" y2="34.1" class="grid"/>
+  <line x1="85" y1="70.3" x2="755" y2="70.3" class="grid"/>
+  <line x1="85" y1="106.6" x2="755" y2="106.6" class="grid"/>
+  <line x1="85" y1="142.8" x2="755" y2="142.8" class="grid"/>
+  <line x1="85" y1="179.1" x2="755" y2="179.1" class="grid"/>
+  <line x1="85" y1="215.3" x2="755" y2="215.3" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <line x1="85" y1="251.6" x2="755" y2="251.6" class="grid"/>
+  <line x1="85" y1="287.8" x2="755" y2="287.8" class="grid"/>
+
+  <!-- HAC 95% CI Bands (light translucent fills) -->
+  <!-- ETFs CI band (5d..21d: 5d [0.004, 0.057], 21d [0.009, 0.098]) -->
+  <polygon points="602,112 721,38 721,199 602,208" fill="#bfdbfe" opacity="0.45"/>
+  <!-- US Equities CI band (1d [0.012,0.019], 5d [0.015,0.029], 21d [0.019,0.039]) -->
+  <polygon points="468,181 602,163 721,145 721,181 602,188 468,194" fill="#93c5fd" opacity="0.4"/>
+  <!-- CME Futures CI band (5d [-0.034, 0.034], 21d [-0.051, 0.083]) -->
+  <polygon points="602,154 721,65 721,308 602,277" fill="#cbd5e1" opacity="0.35"/>
+  <!-- Crypto CI band (8h [-0.003, 0.020], 24h [-0.008, 0.024]) -->
+  <polygon points="376,179 468,172 468,230 376,221" fill="#fde68a" opacity="0.4"/>
+  <!-- NQ100 CI band (5m [0.007, 0.010], 15m [0.003, 0.007], 60m [-0.001, 0.015]) -->
+  <polygon points="106,197 197,203 312,188 312,217 197,210 106,203" fill="#a7f3d0" opacity="0.45"/>
+
+  <!-- Series Lines -->
+  <!-- ETFs: 5d 0.030 (161), 21d 0.054 (117) -->
+  <path d="M 602 161 L 721 117" fill="none" stroke="#0f2c59" stroke-width="2.4"/>
+  <circle cx="602" cy="161" r="3.8" fill="#0f2c59"/>
+  <circle cx="721" cy="117" r="4.2" fill="#0f2c59"/>
+
+  <!-- US Equities: 1d 0.016 (186), 5d 0.022 (175), 21d 0.029 (163) -->
+  <path d="M 468 186 L 602 175 L 721 163" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <circle cx="468" cy="186" r="3.5" fill="#2563eb"/>
+  <circle cx="602" cy="175" r="3.5" fill="#2563eb"/>
+  <circle cx="721" cy="163" r="3.5" fill="#2563eb"/>
+
+  <!-- SP500 Eq+Opt: 5d -0.006 (226), 10d +0.009 (199) -->
+  <path d="M 602 226 L 659 199" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="3,2"/>
+  <circle cx="602" cy="226" r="3.2" fill="#7c3aed"/>
+  <circle cx="659" cy="199" r="3.2" fill="#7c3aed"/>
+
+  <!-- CME Futures: 5d 0.000 (215), 21d 0.016 (186) -->
+  <path d="M 602 215 L 721 186" fill="none" stroke="#475569" stroke-width="1.8"/>
+  <circle cx="602" cy="215" r="3.2" fill="#475569"/>
+  <circle cx="721" cy="186" r="3.2" fill="#475569"/>
+
+  <!-- FX: 1d 0.005 (206), 5d 0.011 (195), 21d 0.040 (143) -->
+  <path d="M 468 206 L 602 195 L 721 143" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="2,3"/>
+  <circle cx="468" cy="206" r="3" fill="#94a3b8"/>
+  <circle cx="721" cy="143" r="3" fill="#94a3b8"/>
+
+  <!-- Crypto: 8h 0.009 (199), 24h 0.008 (201) -->
+  <path d="M 376 199 L 468 201" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+  <circle cx="376" cy="199" r="3.5" fill="#d97706"/>
+  <circle cx="468" cy="201" r="3.5" fill="#d97706"/>
+
+  <!-- NQ100: 5m 0.009 (199), 15m 0.005 (206), 60m 0.007 (203) -->
+  <path d="M 106 199 L 197 206 L 312 203" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+  <circle cx="106" cy="199" r="3.5" fill="#0d9488"/>
+  <circle cx="197" cy="206" r="3.5" fill="#0d9488"/>
+  <circle cx="312" cy="203" r="3.5" fill="#0d9488"/>
+
+  <!-- Y Ticks -->
+  <text x="75" y="38" class="tick an-e">0.10</text>
+  <text x="75" y="74" class="tick an-e">0.08</text>
+  <text x="75" y="110" class="tick an-e">0.06</text>
+  <text x="75" y="147" class="tick an-e">0.04</text>
+  <text x="75" y="183" class="tick an-e">0.02</text>
+  <text x="75" y="219" class="tick an-e" font-weight="700">0.00</text>
+  <text x="75" y="255" class="tick an-e">-0.02</text>
+  <text x="75" y="292" class="tick an-e">-0.04</text>
+  <text x="26" y="170" class="axis-label an-m" transform="rotate(-90 26 170)">일별 통합 IC (HAC 95% CI)</text>
+
+  <!-- X Ticks -->
+  <text x="85" y="335" class="tick an-m">10<tspan dy="-3" font-size="8">-2</tspan></text>
+  <text x="276" y="335" class="tick an-m">10<tspan dy="-3" font-size="8">-1</tspan></text>
+  <text x="468" y="335" class="tick an-m">10<tspan dy="-3" font-size="8">0</tspan> (1일)</text>
+  <text x="659" y="335" class="tick an-m">10<tspan dy="-3" font-size="8">1</tspan> (10일)</text>
+  <text x="420" y="366" class="axis-label an-m">예측 지평 (거래일, 로그 축)</text>
+
+  <!-- Right Legend -->
+  <g transform="translate(770, 90)">
+    <rect x="0" y="0" width="138" height="164" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="10" y1="18" x2="30" y2="18" stroke="#0f2c59" stroke-width="2.4"/>
+    <text x="36" y="22" class="legend an-s">ETFs</text>
+    <line x1="10" y1="38" x2="30" y2="38" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="36" y="42" class="legend an-s">US Equities</text>
+    <line x1="10" y1="58" x2="30" y2="58" stroke="#0d9488" stroke-width="2.2"/>
+    <text x="36" y="62" class="legend an-s">NQ100</text>
+    <line x1="10" y1="78" x2="30" y2="78" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="36" y="82" class="legend an-s">Crypto</text>
+    <line x1="10" y1="98" x2="30" y2="98" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="3,2"/>
+    <text x="36" y="102" class="legend an-s">SP500 Eq+Opt</text>
+    <line x1="10" y1="118" x2="30" y2="118" stroke="#475569" stroke-width="1.8"/>
+    <text x="36" y="122" class="legend an-s">CME Futures</text>
+    <line x1="10" y1="138" x2="30" y2="138" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="2,3"/>
+    <text x="36" y="142" class="legend an-s">FX</text>
+  </g>
+</svg>

@@ -616,7 +616,18 @@
       "title": "Chapter 1. 에이전트 시스템이란?"
     },
     {
-      "artifacts": [],
+      "artifacts": [
+        {
+          "kind": "report",
+          "label": "11장 상세 리포트",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-11-28-ch11/report.html"
+        },
+        {
+          "kind": "slides",
+          "label": "11장 발표 슬라이드",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-11-28-ch11/"
+        }
+      ],
       "chapters": [
         "Chapter 11"
       ],
@@ -635,7 +646,7 @@
           "youtube_video_id": "3DkW62N_AFw"
         }
       ],
-      "status": "scheduled",
+      "status": "materials-published",
       "study_id": "machine-learning-for-trading-3e-2026",
       "title": "Chapter 11. ML 파이프라인"
     },
