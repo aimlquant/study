@@ -2382,6 +2382,7 @@
           },
           {
             "number": 17,
+            "official_video_url": "https://www.youtube.com/watch?v=svGRZtwuUs4",
             "readings": [
               {
                 "title": "Shao et al. \"PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action.\" NeurIPS D&B (2024).",

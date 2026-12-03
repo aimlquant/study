@@ -367,6 +367,7 @@ number = 17
 study_chapter = 14
 title = "Agent Safety & Guardrails"
 title_ko = "에이전트 안전과 보호 장치"
+official_video_url = "https://www.youtube.com/watch?v=svGRZtwuUs4"
 slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf"
 readings = [
   { title = "Shao et al. \"PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action.\" NeurIPS D&B (2024).", url = "https://arxiv.org/abs/2409.00138" },
