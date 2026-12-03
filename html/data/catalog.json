@@ -49,7 +49,7 @@
       "presenters": [],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 16. 개인용 에이전트"
+      "title": "Chapter 16. 선제적 에이전트"
     },
     {
       "artifacts": [],
@@ -2455,8 +2455,8 @@
               }
             ],
             "study_chapter": 16,
-            "title": "Personal Agents",
-            "title_ko": "개인용 에이전트"
+            "title": "Proactive Agents",
+            "title_ko": "선제적 에이전트"
           }
         ],
         "official_url": "https://cs329z.stanford.edu/",
