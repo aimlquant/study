@@ -111,7 +111,8 @@
 <h1>불편성을 조금 양보해 분산을 줄이면 총 오차가 낮아집니다</h1>
 <p class="lead">Gauss-Markov 정리는 불편 추정량 중 분산 최소화를 말할 뿐, 총 <abbr class="abbr-tooltip" data-tip="평균제곱오차(Mean Squared Error): 예측 오차의 제곱 평균">MSE</abbr> 최소화를 보장하지 않습니다.</p>
 <div class="slide-body">
-<div class="formula-main">\[\mathrm{<abbr class="abbr-tooltip" data-tip="평균제곱오차(Mean Squared Error): 예측 오차의 제곱 평균">MSE</abbr>} = \mathrm{Bias}^2 + \mathrm{Variance} + \sigma_\varepsilon^2\]</div>
+<div class="formula-main">\[\mathrm{MSE} = \mathrm{Bias}^2 + \mathrm{Variance} + \sigma_\varepsilon^2\]</div>
+<p class="explain-line">MSE는 평균제곱오차(Mean Squared Error)로, 예측 오차의 제곱 평균입니다.</p>
 <div class="teaching-rows">
 <article><h2>관측치 대비 높은 차원성</h2><p>240개월 관측치로 100개 특성을 <abbr class="abbr-tooltip" data-tip="보통최소제곱(Ordinary Least Squares): 선형 회귀 계수를 추정하는 고전적 방법">OLS</abbr> 적합하면 표본 변동에 따라 \(\hat{\beta}\)가 크게 요동치고, \(p &gt; n\)이면 해가 유일하지 않습니다.</p></article>
 <article><h2>다중공선성과 낮은 <abbr class="abbr-tooltip" data-tip="신호 대 잡음 비율(Signal-to-Noise Ratio): 유의미한 신호 대비 배경 잡음의 크기">SNR</abbr></h2><p>모멘텀·추세·밸류에이션이 겹치고 횡단면 표본내 \(R^2\)가 1–3%에 불과해 분산이 오차를 지배합니다.</p></article>
