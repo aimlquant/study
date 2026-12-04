@@ -154,7 +154,9 @@
       "id": "cs329z-ch15",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch15/",
-      "presenters": [],
+      "presenters": [
+        "송태영"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 13. 언어 모델을 활용한 채점과 평가 인프라"

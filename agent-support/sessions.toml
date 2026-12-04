@@ -1010,7 +1010,7 @@ id = "cs329z-ch15"
 study_id = "cs329z-fall-2026"
 date = "2027-03-13"
 title = "Chapter 13. 언어 모델을 활용한 채점과 평가 인프라"
-presenters = []
+presenters = ["송태영"]
 chapters = ["Chapter 13"]
 status = "scheduled"
 
