@@ -105,7 +105,6 @@
 <p class="takeaway">Newey-West(<abbr class="abbr-tooltip" data-tip="허락 앤드 커니 고정판(Newey-West HAC): 이분산·자기상관 보정 표준오차">HAC</abbr>)는 표준오차 추론을 보정할 뿐, 오명세 편향이나 높은 예측 분산 자체를 줄이지 못합니다.</p>
 <footer class="slide-footer"><a class="report-ref" href="report.html#sec-two-cultures">리포트 §11.1 상세 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
 </section>
- Slide 6: <abbr class="abbr-tooltip" data-tip="평균제곱오차(Mean Squared Error): 예측 오차의 제곱 평균">MSE</abbr> Decomposition &amp; Finance Variance Problem
 <section aria-label="MSE 분해와 금융 분산 문제" class="slide slide--teaching" data-report-refs="s11-1 sec-inference-requirements sec-prediction-variance" data-source-refs="section:11.1" id="slide-06">
 <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.1</span></header>
 <h1>불편성을 조금 양보해 분산을 줄이면 총 오차가 낮아집니다</h1>
@@ -131,7 +130,6 @@
 <p class="takeaway">벌점 선택만큼 스케일러 누출 방지, 탐색 범위 보정, 중첩 검증이 표본외 결과를 좌우합니다.</p>
 <footer class="slide-footer"><a class="report-ref" href="report.html#s11-2">리포트 §11.2 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
 </section>
- Slide 8: <abbr class="abbr-tooltip" data-tip="릿지 회귀(Ridge regression): L2 벌점으로 계수를 부드럽게 축소">Ridge</abbr> &amp; Figure 11.1
 <section aria-label="릿지 회귀와 정규화 곡선 (그림 11.1)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-2 sec-ridge fig-11-1" data-source-refs="section:11.2 figure:11.1" id="slide-08">
 <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 그림 11.1</span></header>
 <h1>Ridge는 저분산 잡음 방향을 축소해 ICIR을 2.4배 높입니다</h1>
@@ -147,7 +145,6 @@
 <p class="takeaway"><abbr class="abbr-tooltip" data-tip="특잇값 분해(Singular Value Decomposition)">SVD</abbr> 고윳값 \(d_j^2\)에 \(\lambda\)를 더해 잘 식별된 방향은 남기고 저분산 잡음 방향만 강하게 줄입니다.</p>
 <footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-1">리포트 그림 2 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
 </section>
- Slide 9: <abbr class="abbr-tooltip" data-tip="라쏘 회귀(Least Absolute Shrinkage and Selection Operator): L1 벌점으로 일부 계수를 정확히 0">LASSO</abbr> &amp; Figure 11.2
 <section aria-label="Ridge 대 LASSO 계수 경로 (그림 11.2)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-2 sec-lasso fig-11-2" data-source-refs="section:11.2 figure:11.2" id="slide-09">
 <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 그림 11.2</span></header>
 <h1>분산된 57개 <abbr class="abbr-tooltip" data-tip="상장지수펀드(Exchange Traded Fund): 거래소에 상장된 지수 추적 펀드">ETF</abbr> 신호에서는 <abbr class="abbr-tooltip" data-tip="라쏘 회귀(Least Absolute Shrinkage and Selection Operator): L1 벌점으로 일부 계수를 정확히 0">LASSO</abbr> 선택보다 <abbr class="abbr-tooltip" data-tip="릿지 회귀(Ridge regression): L2 벌점으로 계수를 부드럽게 축소">Ridge</abbr> 축소가 안정적입니다</h1>
@@ -163,7 +160,6 @@
 <p class="takeaway">상관된 지표가 많을 때 LASSO는 워크포워드 창마다 활성 집합이 흔들려 해석과 회전율 부담이 커질 수 있습니다.</p>
 <footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-2">리포트 그림 3 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
 </section>
- Slide 10: <abbr class="abbr-tooltip" data-tip="엘라스틱넷(Elastic Net): L1과 L2 벌점을 결합">Elastic</abbr> <abbr class="abbr-tooltip" data-tip="엘라스틱넷(Elastic Net): L1과 L2 벌점을 결합">Net</abbr> &amp; Comparison Table (표 1)
 <section aria-label="세 정규화 모델 비교와 스케일 차이" class="slide slide--teaching" data-report-refs="s11-2 sec-elasticnet table-regularizers" data-source-refs="section:11.2" id="slide-10">
 <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 비교</span></header>
 <h1><abbr class="abbr-tooltip" data-tip="엘라스틱넷(Elastic Net): L1과 L2 벌점을 결합">Elastic</abbr> Net은 군집을 보존하되 sklearn 손실 스케일 차이를 맞춰야 합니다</h1>
@@ -184,7 +180,6 @@
 <p class="takeaway">최적 <code>l1_ratio</code>가 1에 가까우면 희소 신호, 0에 가까우면 분산 신호를 시사하며 창마다 흔들리면 혼합 비율 간 예측을 평균합니다.</p>
 <footer class="slide-footer"><a class="report-ref" href="report.html#table-regularizers">리포트 표 2 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
 </section>
- Slide 11: Standardization &amp; Nested <abbr class="abbr-tooltip" data-tip="교차검증(Cross-Validation): 데이터를 여러 폴드로 나누어 평가하는 방법">CV</abbr> <abbr class="abbr-tooltip" data-tip="하이퍼파라미터 최적화(Hyperparameter Optimization): 모델 설정 매개변수 탐색">HPO</abbr>
 <section aria-label="윈저화·표준화와 중첩 교차검증" class="slide slide--teaching" data-report-refs="s11-2 sec-standardization callout-scale-leak sec-optuna-hpo" data-source-refs="section:11.2" id="slide-11">
 <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 전처리 &amp; <abbr class="abbr-tooltip" data-tip="하이퍼파라미터 최적화(Hyperparameter Optimization): 모델 설정 매개변수 탐색">HPO</abbr></span></header>
 <h1>조용한 전처리 누출과 단일 루프 탐색 편향이 신호 부호를 뒤집습니다</h1>
@@ -386,7 +381,6 @@
 <p class="takeaway">고확신 신호가 신뢰할 요인 여러 개에 고르게 근거하는지, 소수 변수의 아슬아슬한 상쇄에 기대는지 거래 단위로 감사합니다.</p>
 <footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-4">리포트 그림 5 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
 </section>
- Slide 24: Economic Narrative &amp; <abbr class="abbr-tooltip" data-tip="SHapley Additive exPlanations: 게임 이론 기반 특성 기여도 분해">SHAP</abbr> Stability Across Folds (Figure 11.5)
 <section aria-label="폴드별 SHAP 안정성과 경제적 내러티브 (그림 11.5)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-4 sec-shap-stability fig-11-5" data-source-refs="section:11.4 figure:11.5" id="slide-24">
 <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.4 · 그림 11.5</span></header>
 <h1>8개 폴드 <abbr class="abbr-tooltip" data-tip="SHapley Additive exPlanations: 게임 이론 기반 특성 기여도 분해">SHAP</abbr> 안정성 차트는 전체 평균에 가려진 시간 변화를 포착합니다</h1>
@@ -402,7 +396,6 @@
 <p class="takeaway">IC와 커버리지 기준을 통과했더라도 중요 특성이 불안정하거나 경제적으로 납득하기 어려우면 모델을 의심해야 합니다.</p>
 <footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-5">리포트 그림 6 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
 </section>
- Slide 25: <abbr class="abbr-tooltip" data-tip="SHapley Additive exPlanations: 게임 이론 기반 특성 기여도 분해">SHAP</abbr> Limitations, Right-vs-Wrong &amp; Comparison
 <section aria-label="SHAP의 한계와 고확신 정답-오답 진단" class="slide slide--teaching" data-report-refs="s11-4 sec-shap-stability callout-shap-caution" data-source-refs="section:11.4" id="slide-25">
 <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.4 · 한계 &amp; 진단</span></header>
 <h1>SHAP는 서술적 귀속이지 인과효과가 아니며 상관 특성 가정을 점검해야 합니다</h1>
@@ -482,7 +475,6 @@
 <p class="takeaway">이 네 적응은 원래 교환가능성 정리를 완전히 복원하지 않지만, 비정상 금융 드리프트에 대한 반응성을 크게 높입니다.</p>
 <footer class="slide-footer"><a class="report-ref" href="report.html#sec-exchangeability">리포트 교환가능성 적응 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
 </section>
- Slide 30: Adaptive Conformal Inference (<abbr class="abbr-tooltip" data-tip="적응형 컨포멀 추론(Adaptive Conformal Inference)">ACI</abbr>)
 <section aria-label="적응형 컨포멀 추론 (ACI)" class="slide slide--teaching" data-report-refs="s11-5 sec-cqr-aci" data-source-refs="section:11.5" id="slide-30">
 <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · <abbr class="abbr-tooltip" data-tip="적응형 컨포멀 추론(Adaptive Conformal Inference)">ACI</abbr></span></header>
 <h1>ACI는 미포괄 결과를 온라인 피드백해 다음 구간의 폭을 조절합니다</h1>
@@ -498,7 +490,6 @@
 <p class="takeaway">ACI는 드리프트 이후 구간을 회복시키는 실용적 피드백이지만, 폴드·국면별 커버리지 감사 자체를 대체하지 않습니다.</p>
 <footer class="slide-footer"><a class="report-ref" href="report.html#sec-cqr-aci">리포트 <abbr class="abbr-tooltip" data-tip="적응형 컨포멀 추론(Adaptive Conformal Inference)">ACI</abbr> 원리 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
 </section>
- Slide 31: Conformalized Quantile Regression (<abbr class="abbr-tooltip" data-tip="순응화 분위수 회귀(Conformalized Quantile Regression)">CQR</abbr>) &amp; Allocation
 <section aria-label="순응화 분위수 회귀(CQR)와 자본 배분" class="slide slide--teaching" data-report-refs="s11-5 sec-cqr-aci" data-source-refs="section:11.5" id="slide-31">
 <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · <abbr class="abbr-tooltip" data-tip="순응화 분위수 회귀(Conformalized Quantile Regression)">CQR</abbr> &amp; 배분</span></header>
 <h1>CQR은 조건부 분위수로 관측치마다 다른 폭을 만들고 배분에 연결합니다</h1>
