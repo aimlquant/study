@@ -383,6 +383,7 @@ number = 20
 study_chapter = 15
 title = "Coding & Software Agents"
 title_ko = "코딩과 소프트웨어 에이전트"
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf"
 readings = [
   { title = "Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024).", url = "https://arxiv.org/abs/2405.15793" },
   { title = "Wang et al. \"OpenHands: An Open Platform for AI Software Developers.\" ICLR (2025).", url = "https://arxiv.org/abs/2407.16741" },

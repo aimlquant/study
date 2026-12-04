@@ -2434,6 +2434,7 @@
                 "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
               }
             ],
+            "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf",
             "study_chapter": 15,
             "title": "Coding & Software Agents",
             "title_ko": "코딩과 소프트웨어 에이전트"
