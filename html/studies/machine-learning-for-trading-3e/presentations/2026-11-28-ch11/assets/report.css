@@ -70,6 +70,41 @@ h1, h2, h3, h4, h5, h6 {
  * `s0`·`s1`·...·`s7`·`s-refs` 클래스를 부여하고, 아래에서 page-name 별로 푸터 좌측 텍스트를 따로
  * 정의한다. 헤더는 모든 페이지 공통(좌: 리포트 식별자, 우: 브랜드).
  * 푸터: 좌측 = "§N · 섹션 제목" (page-name 별), 우측 = "n / 전체" (디폴트 @page 에서 cascade). */
+/* ===== Tooltips for acronyms and ambiguous terms ===== */
+.abbr-tooltip {
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dotted #64748b;
+  text-decoration: none;
+  color: inherit;
+}
+.abbr-tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+  z-index: 50;
+}
+.abbr-tooltip:hover::after,
+.abbr-tooltip:focus::after {
+  opacity: 1;
+  visibility: visible;
+}
+
 @page {
   size: A4;
   margin: 18mm 16mm 22mm 16mm;

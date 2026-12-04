@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "verdict": "reviewed",
-  "report_sha256": "83d6859cdb2a0d2d49003c5596502feaed592a99e6cd296d740f386eba6b0d93",
-  "deck_sha256": "8a8739b2ebce71f0f42d26d91c3ffff5a5644c3a12a85531016e3bee0fcef665",
+  "report_sha256": "5c0aacab4bc3674c15a95c119a66272cd9965749e4ab8c5de6b09c5236fe24e1",
+  "deck_sha256": "92b32cd9b432bda1715d2b880ef890255e87ffaa53f934d92c5e9b6636547f16",
   "units": [
     {
       "question": "8–10장의 특성을 거래 신호로 바꿀 때 왜 정규화 선형 기준선 파이프라인부터 세우는가?",
