@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+
+<html class="theme-light" data-deck-template="study-deck-v1" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>11장. ML 파이프라인</title>
+<link href="../../../../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/deck.css" rel="stylesheet"/>
+<link href="assets/katex/katex.min.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip-link" href="#deck">발표자료로 건너뛰기</a>
+<div aria-label="설정" class="deck-settings">
+<button aria-controls="settingsPanel" aria-expanded="false" aria-label="설정 열기" class="deck-settings-toggle" id="settingsToggle" title="설정" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="3"></circle><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.04 2.34 2.34 0 0 0 0 3.82 2.34 2.34 0 0 1-2.33 4.04 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.04 2.34 2.34 0 0 0 0-3.82 2.34 2.34 0 0 1 2.33-4.04 2.34 2.34 0 0 0 3.32-1.91"></path></svg>
+</button>
+<div aria-hidden="true" class="deck-settings-panel" id="settingsPanel">
+<div class="deck-settings-panel__group"><span class="deck-settings-panel__label">화면</span><button aria-label="화면 테마 전환" id="themeButton" type="button">☀</button></div>
+<div class="deck-settings-panel__group"><span class="deck-settings-panel__label">발표</span><button class="deck-settings-action" id="fullscreenButton" type="button">Fullscreen</button></div>
+<div class="deck-settings-panel__group"><span class="deck-settings-panel__label">이동</span><nav aria-label="회차 링크" class="deck-quick-links"><a href="../../">Index</a><a aria-current="page" href="./">Slides</a><a href="report.html">Report</a><a href="../../../../sessions/2026-11-28-ml4t-ch11/">회차</a></nav></div>
+</div>
+</div>
+<main aria-live="polite" class="stage" data-caption-scope="deck" data-figure-captions="none" data-report-source="report.html" id="deck">
+<!-- Slide 1: Cover -->
+<section aria-label="표지" class="slide slide--cover" data-report-refs="cover summary" id="slide-01">
+<header class="cover-brand"><span class="brand-name">AIML Quant</span><span class="brand-sub">STUDY PRESENTATION</span></header>
+<div class="cover-hero">
+<p class="eyebrow">트레이딩을 위한 머신러닝 3판 · Chapter 11</p>
+<h1>11장. ML 파이프라인</h1>
+<p class="cover-subtitle">특성에서 트레이딩 신호로 — 정규화 선형 기준선, 방향 분류·보정, SHAP 해석, 컨포멀 불확실성과 9개 사례 연구 검증</p>
+</div>
+<dl class="cover-meta">
+<div><dt>발표자</dt><dd>핀조이</dd></div>
+<div><dt>범위</dt><dd>Chapter 11 (§11.1–§11.7)</dd></div>
+<div><dt>발표일</dt><dd>2026-12-05</dd></div>
+</dl>
+</section>
+<!-- Slide 2: Core Questions & Learning Objectives -->
+<section aria-label="11장의 핵심 질문과 목표" class="slide slide--teaching" data-report-refs="summary sec-core-questions" id="slide-02">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Chapter 11 · 개요</span></header>
+<h1>복잡한 모델 전에 선형 기준선 파이프라인부터 세웁니다</h1>
+<p class="lead">8–10장에서 만든 특성을 6장의 워크포워드 검증 규율 안에서 거래 신호로 바꾸는 첫 단계입니다.</p>
+<div class="slide-body">
+<div class="teaching-columns">
+<article>
+<h2>정규화 기준선 (§11.1–§11.3)</h2>
+<p>예측 목적에 맞춰 회귀(Ridge·LASSO·Elastic Net) 또는 방향 분류(로지스틱)를 선택하고, 폴드 내 전처리·중첩 CV·확률 보정으로 누출과 선택 편향을 막습니다.</p>
+</article>
+<article>
+<h2>해석과 불확실성 (§11.4–§11.5)</h2>
+<p>SHAP으로 특성 기여도의 경제적 타당성과 폴드 안정성을 진단하고, 컨포멀 예측으로 점예측에 분포 무관 신뢰 범위를 붙입니다.</p>
+</article>
+<article>
+<h2>교차 사례 기준선 (§11.6–§11.7)</h2>
+<p>동일한 선형 파이프라인을 아홉 개 자산군에 시험해 어디서 신호가 존재하고 어디서 한계에 부딪히는지 확인합니다.</p>
+</article>
+</div>
+</div>
+<p class="takeaway">12–14장의 모든 비선형 후보 모델은 여기서 세운 Ridge 선형 기준선을 넘어야 복잡성을 정당화할 수 있습니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-core-questions">리포트 학습 목표 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 3: Chapter 11 Pipeline Structure -->
+<section aria-label="11장 파이프라인 전체 연결" class="slide slide--teaching slide--teaching-visual" data-report-refs="summary sec-pipeline-flow fig-pipeline-overview table-overview" id="slide-03">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Chapter 11 · 전체 흐름</span></header>
+<h1>11장 ML 파이프라인은 전후 장을 잇는 검증 토대입니다</h1>
+<p class="lead">6–10장의 입력 특성에서 11장의 선형·해석·불확실성 계층을 거쳐 12–14장 모델 비교와 16–19장 실행으로 이어집니다.</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="11장 ML 파이프라인과 전후 장의 연결 구조">
+<img alt="6-10장 특성 입력에서 11.2 정규화 선형 회귀 및 11.3 로지스틱 분류, 11.4 SHAP 해석과 11.5 컨포멀 보정, 11.6 9개 사례 검증과 12-19장 후속 단계로 이어지는 흐름" src="assets/figs/fig-11-pipeline-overview.svg"/>
+</figure>
+<p class="figure-reading">왼쪽 입력부터 회귀(§11.2)·분류(§11.3) 기준선, SHAP(§11.4)·컨포멀(§11.5) 진단, 9개 사례 교차 검증(§11.6) 순으로 읽으며, 하단 점선은 폴드별 시점 기준 재적합을 뜻합니다.</p>
+</div>
+</div>
+<p class="takeaway">각 절은 독립된 기법이 아니라 12–15장 모든 모델이 재사용하는 공통 검증·해석·불확실성 파이프라인입니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-pipeline-overview">리포트 그림 1 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- SECTION 11.1 -->
+<section aria-label="11.1 추론에서 예측으로" class="slide slide--teaching chapter-divider" data-report-refs="s11-1" data-section-divider="11.1" data-source-refs="section:11.1" data-source-title="section:11.1" id="slide-04">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.1</span></header>
+<h1>11.1 추론에서 예측으로 — 같은 데이터, 다른 성공 기준</h1>
+<p class="lead">왜 모수 추론에 최적인 OLS가 금융 수익률의 표본외 예측에서는 불안정해지는지 살펴봅니다.</p>
+<div class="slide-body"><div aria-hidden="true" class="section-number">11.1</div></div>
+<p class="takeaway">추론과 예측의 성공 기준 차이가 정규화 선형 모델을 요구하는 출발점입니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s11-1">리포트 §11.1 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 5: Two Cultures & Gauss-Markov -->
+<section aria-label="두 모델링 문화와 OLS 가정" class="slide slide--teaching" data-report-refs="s11-1 sec-two-cultures sec-inference-requirements" data-source-refs="section:11.1" id="slide-05">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.1</span></header>
+<h1>같은 선형 회귀도 추론과 예측의 성공 기준이 다릅니다</h1>
+<p class="lead">Breiman(2001)의 두 문화 구분과 OLS의 최량 선형 불편 추정량(BLUE) 전제 조건을 비교합니다.</p>
+<div class="slide-body">
+<div class="teaching-columns">
+<article>
+<h2>데이터 모델링 (추론)</h2>
+<p>데이터 생성 과정(DGP)에 모형을 가정하고 참 모수 \(\beta\)의 불편 복원과 p-값 유의성을 평가합니다. 선형성·엄격한 외생성(\(E[\varepsilon|X]=0\))·비다중공선성·구형 오차(\(\sigma^2 I\)) 네 가지 Gauss-Markov 가정이 모두 필요합니다.</p>
+</article>
+<article>
+<h2>알고리즘 모델링 (예측)</h2>
+<p>DGP를 미지로 두고 보지 않은 표본외 오차 최소화로 성패를 판단합니다. 큰 표본에서는 경제적으로 무의미한 효과도 낮은 p-값을 낼 수 있어, 통계적 유의성만으로는 예측력이나 수익성을 보장하지 못합니다.</p>
+</article>
+</div>
+</div>
+<p class="takeaway">Newey-West(HAC)는 표준오차 추론을 보정할 뿐, 오명세 편향이나 높은 예측 분산 자체를 줄이지 못합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-two-cultures">리포트 §11.1 상세 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<section aria-label="MSE 분해와 금융 분산 문제" class="slide slide--teaching" data-report-refs="s11-1 sec-inference-requirements sec-prediction-variance" data-source-refs="section:11.1" id="slide-06">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.1</span></header>
+<h1>불편성을 조금 양보해 분산을 줄이면 총 오차가 낮아집니다</h1>
+<p class="lead">Gauss-Markov 정리는 불편 추정량 중 분산 최소화를 말할 뿐, 총 MSE 최소화를 보장하지 않습니다.</p>
+<div class="slide-body">
+<div class="formula-main">\[\mathrm{MSE} = \mathrm{Bias}^2 + \mathrm{Variance} + \sigma_\varepsilon^2\]</div>
+<p class="explain-line">MSE는 평균제곱오차(Mean Squared Error)로, 예측 오차의 제곱 평균입니다.</p>
+<div class="teaching-rows">
+<article><h2>관측치 대비 높은 차원성</h2><p>240개월 관측치로 100개 특성을 OLS 적합하면 표본 변동에 따라 \(\hat{\beta}\)가 크게 요동치고, \(p &gt; n\)이면 해가 유일하지 않습니다.</p></article>
+<article><h2>다중공선성과 낮은 SNR</h2><p>모멘텀·추세·밸류에이션이 겹치고 횡단면 표본내 \(R^2\)가 1–3%에 불과해 분산이 오차를 지배합니다.</p></article>
+<article><h2>정규화의 역할</h2><p>계수 크기에 벌점을 더해 편향을 약간 수용하는 대신 분산을 크게 억제합니다(<code>01_ols_inference</code>).</p></article>
+</div>
+</div>
+<p class="takeaway">Ridge(분산 신호)·LASSO(희소 신호)·Elastic Net(군집 신호)은 신호 구조에 관한 서로 다른 사전 믿음을 반영합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-prediction-variance">리포트 편향-분산 분해 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- SECTION 11.2 -->
+<section aria-label="11.2 정규화 회귀" class="slide slide--teaching chapter-divider" data-report-refs="s11-2" data-section-divider="11.2" data-source-refs="section:11.2" data-source-title="section:11.2" id="slide-07">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2</span></header>
+<h1>11.2 정규화 회귀(Regularized regression) — 신호가 어떻게 퍼져 있는지에 맞춰 벌점을 고르기</h1>
+<p class="lead">Ridge·LASSO·Elastic Net의 작동 원리와 누출 없는 전처리·중첩 CV·손실·가중치 설계를 연결합니다.</p>
+<div class="slide-body"><div aria-hidden="true" class="section-number">11.2</div></div>
+<p class="takeaway">벌점 선택만큼 스케일러 누출 방지, 탐색 범위 보정, 중첩 검증이 표본외 결과를 좌우합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s11-2">리포트 §11.2 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<section aria-label="릿지 회귀와 정규화 곡선 (그림 11.1)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-2 sec-ridge fig-11-1" data-source-refs="section:11.2 figure:11.1" id="slide-08">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 그림 11.1</span></header>
+<h1>Ridge는 저분산 잡음 방향을 축소해 ICIR을 2.4배 높입니다</h1>
+<p class="lead">ETF 21일 선행수익률(\(n \approx 394{,}000\), 8개 폴드)에서 \(\hat{\beta}_{\text{Ridge}}=(X^\top X+\lambda I)^{-1}X^\top y\)의 강도 \(\lambda\)를 10개 자릿수로 변화시킨 결과입니다.</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="정규화가 커질 때 ETF 릿지 모델의 평균 IC, 폴드 간 ±1σ, ICIR 변화">
+<img alt="로그 정규화 강도 람다 10^-2에서 10^9까지 평균 IC 실선, ±1시그마 밴드, 오른쪽 축 ICIR 점선 추이" src="assets/figs/fig-11-1-ridge-alpha-performance.svg"/>
+</figure>
+<p class="figure-reading">λ≲100에서는 OLS(IC 0.028, ICIR 0.54)와 같고, λ≈3×10⁴에서 IC 정점(0.047), λ≈10⁶에서 분산이 33% 줄며 ICIR 정점(1.30)을 찍은 뒤 과도한 λ에서는 다시 하락합니다.</p>
+</div>
+</div>
+<p class="takeaway">SVD 고윳값 \(d_j^2\)에 \(\lambda\)를 더해 잘 식별된 방향은 남기고 저분산 잡음 방향만 강하게 줄입니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-1">리포트 그림 2 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<section aria-label="Ridge 대 LASSO 계수 경로 (그림 11.2)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-2 sec-lasso fig-11-2" data-source-refs="section:11.2 figure:11.2" id="slide-09">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 그림 11.2</span></header>
+<h1>분산된 57개 ETF 신호에서는 LASSO 선택보다 Ridge 축소가 안정적입니다</h1>
+<p class="lead">표준화된 57개 특성과 21일 수익률에서 (a) Ridge, (b) LASSO 계수 경로와 (c) 네 모델의 표본외 IC(±1σ)를 비교합니다.</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="ETF 57개 특성의 Ridge·LASSO 계수 경로 및 4개 모델 표본외 IC 비교">
+<img alt="(a) Ridge 부드러운 축소 경로, (b) LASSO 0 스냅 경로, (c) OLS 0.029, Ridge 0.047, LASSO 0.045, Elastic Net 0.044와 ±1시그마 오차막대" src="assets/figs/fig-11-2-regularization-paths.svg"/>
+</figure>
+<p class="figure-reading">LASSO는 다이아몬드 모서리 기하학으로 α≈0.0001에서 1/4을, α≥0.01에서 거의 전부를 0으로 제거해 유익한 상관 특성까지 버리며, (c)의 ±1σ 범위는 네 모델 간에 크게 겹칩니다.</p>
+</div>
+</div>
+<p class="takeaway">상관된 지표가 많을 때 LASSO는 워크포워드 창마다 활성 집합이 흔들려 해석과 회전율 부담이 커질 수 있습니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-2">리포트 그림 3 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<section aria-label="세 정규화 모델 비교와 스케일 차이" class="slide slide--teaching" data-report-refs="s11-2 sec-elasticnet table-regularizers" data-source-refs="section:11.2" id="slide-10">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 비교</span></header>
+<h1>Elastic Net은 군집을 보존하되 sklearn 손실 스케일 차이를 맞춰야 합니다</h1>
+<p class="lead"><code>sklearn.Ridge</code>는 비정규화 SSE를, <code>ElasticNet</code>은 \(1/2n\) 평균 손실을 써서 <code>alpha</code>가 약 \(n\)배 차이 납니다.</p>
+<div class="slide-body">
+<table class="teaching-table">
+<caption><span data-deck-caption="table">표 1</span> 세 가지 정규화 선형 회귀의 벌점·신호 가정·구현 유의점</caption>
+<thead>
+<tr><th>모델</th><th>벌점 항</th><th>신호 가정</th><th>상관 특성 처리</th><th>구현 유의점</th></tr>
+</thead>
+<tbody>
+<tr><td>Ridge</td><td>\(\lambda\|\beta\|_2^2\)</td><td>다수 특성에 분산</td><td>모두 남기고 축소</td><td>비정규화 SSE → <code>alpha</code>가 \(n\)에 비례</td></tr>
+<tr><td>LASSO</td><td>\(\lambda\|\beta\|_1\)</td><td>소수 특성에 희소</td><td>집단 중 1개 임의 선택</td><td>창마다 활성 집합 변동·회전율 위험</td></tr>
+<tr><td>Elastic Net</td><td>\(\lambda(\alpha\|\beta\|_1+\frac{1-\alpha}{2}\|\beta\|_2^2)\)</td><td>상관 집단 단위</td><td>클러스터 함께 유지·제거</td><td>\(1/2n\) 정규화; <code>l1_ratio</code> 불안정 시 예측 평균</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">최적 <code>l1_ratio</code>가 1에 가까우면 희소 신호, 0에 가까우면 분산 신호를 시사하며 창마다 흔들리면 혼합 비율 간 예측을 평균합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#table-regularizers">리포트 표 2 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<section aria-label="윈저화·표준화와 중첩 교차검증" class="slide slide--teaching" data-report-refs="s11-2 sec-standardization callout-scale-leak sec-optuna-hpo" data-source-refs="section:11.2" id="slide-11">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 전처리 &amp; HPO</span></header>
+<h1>조용한 전처리 누출과 단일 루프 탐색 편향이 신호 부호를 뒤집습니다</h1>
+<p class="lead">표준화 모멘트 누출, 윈저화 누락, 좁은 탐색 범위, 검증 과적합은 코드 오류 없이 결과를 왜곡합니다.</p>
+<div class="slide-body">
+<div class="teaching-columns">
+<article>
+<h2>시점 기준 윈저화 · 표준화</h2>
+<p>극단값이 \(\sigma_j\)를 부풀리지 않도록 <strong>학습 폴드의 1%·99% 분위수로 먼저 윈저화</strong>한 뒤 학습 폴드에서만 <code>StandardScaler</code>를 <code>fit</code>합니다. 매 워크포워드 재적합마다 다시 계산합니다.</p>
+</article>
+<article>
+<h2>Optuna 중첩 CV 실증 (`04_nested_cv_hpo`)</h2>
+<p>ETF(\(n\approx 400{,}000\))에서 \(\lambda\le 10^2\)까지만 탐색하면 거의 OLS만 보는 착시가 생깁니다. \(\lambda\in[10^{-2},10^9]\) 탐색에서 <strong>단일 루프 CV는 평균 IC +0.028</strong>을 보고했지만 <strong>동일 분할 중첩 CV는 −0.032</strong>로 부호가 뒤집혔습니다.</p>
+</article>
+</div>
+</div>
+<p class="takeaway">기저 신호가 약할수록 선택 편향이 커지므로, 최고 시행 하나가 아니라 전체 IC 분포·시행 수·폴드 산포를 함께 보고합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-optuna-hpo">리포트 HPO·중첩 CV ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 12: Box 11.1 Incremental Updates & Loss Functions -->
+<section aria-label="점진적 업데이트(Box 11.1)와 손실 함수" class="slide slide--teaching" data-report-refs="s11-2 box-11-1 sec-loss-functions table-loss-functions" data-source-refs="section:11.2 box:11.1" id="slide-12">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · Box 11.1 &amp; 손실 함수</span></header>
+<h1>고빈도 갱신과 거래 목적에 맞춰 최적화 방식과 손실을 고릅니다</h1>
+<p class="lead">정규화 벌점은 MSE에만 묶여 있지 않으며, <code>SGDRegressor</code>로 점진 갱신과 강건 손실을 함께 다룹니다.</p>
+<div class="slide-body">
+<div class="teaching-columns">
+<article>
+<h2>Box 11.1 · 점진적 업데이트 (`partial_fit`)</h2>
+<p>Crypto(8시간)·NASDAQ-100(분봉)에서 매번 전체 재학습하는 비용을 줄이기 위해 새 미니배치로 1단계 경사 갱신을 수행합니다. 온라인 배포에 가장 빠르지만 <strong>학습률 스케줄에 민감하고 주기적 전체 재학습이 없으면 표류(drift)</strong>합니다(25장).</p>
+</article>
+<article>
+<h2>손실 함수가 바꾸는 추정 대상</h2>
+<p><strong>MSE</strong>는 조건부 평균(이상치 제곱 민감), <strong>MAE</strong>는 조건부 중앙값(강건), <strong>Huber</strong>는 임계값 \(\delta\) 안은 제곱·밖은 선형으로 절충합니다. <strong>분위수 회귀(Pinball)</strong>는 꼬리 백분위수를 직접 추정해 §11.5 CQR의 기초가 됩니다.</p>
+</article>
+</div>
+</div>
+<p class="takeaway">상·하위 십분위만 거래하는 전략이라면 중간 종목에 용량을 쓰는 MSE보다 꼬리 추정과 순위 지표를 검토합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#box-11-1">리포트 Box 11.1 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 13: Evaluation, Sample Weighting, Training Loss vs Trading Objective -->
+<section aria-label="회귀 평가·표본 가중치·목적 분리" class="slide slide--teaching" data-report-refs="s11-2 sec-eval-regression sec-sample-weighting sec-loss-vs-trading" data-source-refs="section:11.2" id="slide-13">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 평가 &amp; 가중치</span></header>
+<h1>가중치 뒤의 유효 표본 수와 모델 선택·전략 평가의 분리를 지킵니다</h1>
+<p class="lead">통계 오차 감소가 자동으로 수익 개선을 뜻하지 않으므로, 지표·가중치·평가 단계를 구분합니다.</p>
+<div class="slide-body">
+<div class="teaching-rows">
+<article><h2>회귀 평가 지표</h2><p>횡단면 순위는 <strong>IC(스피어만)·ICIR</strong>과 꼬리 스프레드·연속 폴드 순위 상관으로 보고, RMSE/MAE는 단순 기준선과 비교하며 항상 <strong>회전율</strong>을 병기합니다.</p></article>
+<article><h2>두 표본 가중치 (§7.2)</h2><p>중첩 \(\bar{H}\)-바 레이블의 <strong>고유성 가중치</strong>(\(w_{t,a}\))와 <strong>최신성 가중치</strong>(\(e^{-\lambda(T-t)}\))를 곱해 결합하고, <strong>유효 표본 크기 \(N_{\text{eff}}=\sum w_{\text{combined}}\)</strong>를 함께 보고합니다.</p></article>
+<article><h2>선택과 평가 분리</h2><p>워크포워드 검증 손실·IC로 수행하는 <strong>모델 선택</strong>과, 회전율·비용을 반영한 <strong>전략 평가</strong>(18장)를 분리해야 표본내 통계 개선의 착시를 막습니다.</p></article>
+</div>
+</div>
+<p class="takeaway">IC가 20% 올라도 회전율이 세 배면 비용 차감 후 순성과는 악화될 수 있습니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-sample-weighting">리포트 평가·가중치 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 14: Guide Notebook Walk-Forward Conceptual Check -->
+<section aria-label="가이드 노트북 확장 창 재적합 확인" class="slide slide--teaching" data-report-refs="s11-2 exp-11-wf" data-source-refs="section:11.2" id="slide-14">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.2 · 가이드 노트북 확인</span></header>
+<h1>미확정 레이블을 제거한 3회 확장 창 재적합 개념 검증</h1>
+<p class="lead"><code>11_chapter_guide.ipynb</code>(2021년 AlgoSeek S&amp;P 500 5종목 시장 프록시, 252거래일)의 저장 실행 결과입니다.</p>
+<div class="slide-body">
+<div class="teaching-rows">
+<article><h2>누출 방지 계약</h2><p>세 테스트 블록(각 23거래일) 앞에서 <code>StandardScaler</code>와 <code>Ridge(alpha=10.0)</code>를 재적합하고, 테스트 시작 전 확정되지 않은 학습 행(<code>label_end</code>)을 제외했습니다(첫 분할 1건 제거).</p></article>
+<article><h2>기록된 출력</h2><p>전체 합산 Ridge MSE <code>0.000258</code>(시계열 상관 <code>-0.032651</code>)은 0예측(<code>0.000253</code>)과 학습 평균(<code>0.000251</code>)보다 소폭 높았고, 0예측을 앞선 폴드는 3개 중 1개(Fold 1)뿐이었습니다.</p></article>
+<article><h2>해석 경계</h2><p>사전 고정 <code>alpha=10.0</code>의 일변량 시계열 개념 검증이며, 공식 ETF 횡단면 IC나 중첩 HPO 재현이 아닙니다.</p></article>
+</div>
+</div>
+<p class="takeaway">단일 폴드의 우위를 지속적 예측력으로 확대 해석하지 않고, 시간순 분할 계약 자체의 동작을 먼저 검증합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#exp-11-wf">리포트 재현 확인 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- SECTION 11.3 -->
+<section aria-label="11.3 로지스틱 회귀로 방향 예측하기" class="slide slide--teaching chapter-divider" data-report-refs="s11-3" data-section-divider="11.3" data-source-refs="section:11.3" data-source-title="section:11.3" id="slide-15">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.3</span></header>
+<h1>11.3 로지스틱 회귀로 방향 예측하기 — 크기 대신 범주를 맞추는 기준선</h1>
+<p class="lead">연속 수익률 크기 대신 방향 확률을 예측할 때 필요한 정규화, 확률 보정, 신호 변환과 평가를 정리합니다.</p>
+<div class="slide-body"><div aria-hidden="true" class="section-number">11.3</div></div>
+<p class="takeaway">분류는 극단 수익률 왜곡을 줄이지만 크기 정보를 버리므로, 신호-거래 매핑에 맞춰 회귀와 선택합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s11-3">리포트 §11.3 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 16: Binary, Multi-class & Regularization -->
+<section aria-label="이진·다중 로지스틱과 정규화" class="slide slide--teaching" data-report-refs="s11-3 sec-logistic-math sec-multiclass sec-logistic-reg" data-source-refs="section:11.3" id="slide-16">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.3 · 정식화 &amp; 정규화</span></header>
+<h1>계수는 로그 오즈에서 선형이며, 분류에서는 정규화가 발산을 막습니다</h1>
+<p class="lead">시그모이드(\(\sigma\))와 소프트맥스로 방향 확률을 추정하고, 로그 손실에 \(L_1/L_2\) 벌점을 결합합니다.</p>
+<div class="slide-body">
+<div class="formula-main">\[P(y=1\mid X)=\sigma(X\beta)=\frac{1}{1+e^{-X\beta}}, \qquad C = \frac{1}{\lambda}\]</div>
+<div class="teaching-rows">
+<article><h2>로그 오즈의 비선형 확률 효과</h2><p>표준화 모멘텀 \(\beta=0.5\)는 기준 50%에서 \(\sigma(0.5)\approx 62\%\)(+12%p)로, 기준 90%에서는 약 94%(+4%p)로 확률을 움직입니다.</p></article>
+<article><h2>다중 클래스와 이진 선택</h2><p>3클래스(롱·중립·숏)는 중립 구간으로 레이블 잡음을 줄이지만 모수가 \(K-1\)배 늘며, 극단 십분위 전략은 이진 구성이 효율적입니다.</p></article>
+<article><h2>분리 가능 데이터의 발산 방지</h2><p>\(p\approx n\)인 고차원에서는 분리 초평면이 생겨 최대가능도 계수가 \(\pm\infty\)로 발산하므로 정규화(작은 \(C\))가 필수입니다.</p></article>
+</div>
+</div>
+<p class="takeaway">+50%와 +2%를 모두 “상승”으로 묶어 두꺼운 꼬리에 강건해지지만, 비대칭 손익의 크기 정보는 사라집니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-logistic-math">리포트 §11.3 수식 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 17: Calibration & Signal Conversion -->
+<section aria-label="확률 보정과 세 가지 신호 변환" class="slide slide--teaching" data-report-refs="s11-3 sec-calibration sec-prob-to-signals" data-source-refs="section:11.3" id="slide-17">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.3 · 보정 &amp; 신호 변환</span></header>
+<h1>정규화는 체계적 과소확신을 만들므로 확률 가중 배분에는 보정이 필수입니다</h1>
+<p class="lead">벌점이 계수를 0 쪽으로 당기면 시그모이드가 완만해져 극단 확률이 기저율(0.5) 쪽으로 압축됩니다.</p>
+<div class="slide-body">
+<div class="teaching-columns">
+<article>
+<h2>홀드아웃 사후 보정 (`CalibratedClassifierCV`)</h2>
+<p><strong>플랫 스케일링</strong>은 검증 폴드 원시 출력에 로지스틱 함수를 적합해 정규화 압축을 교정하고, <strong>등장 회귀</strong>는 더 많은 데이터로 비선형 오명세까지 교정합니다. 구간별 평균 예측 확률과 실제 발생 빈도의 일치를 진단합니다.</p>
+</article>
+<article>
+<h2>세 가지 확률-포지션 변환 규칙</h2>
+<p>① <strong>임계값 기반</strong>(\(\tau_{\text{upper}}=0.6, \tau_{\text{lower}}=0.4\) 출발, 비대칭 비용 조정) ② <strong>확률 가중</strong>(0.5 거리 비례, 보정 필수) ③ <strong>순위 기반</strong>(상·하위 십분위, 포지션 수 고정·오보정 강건). 컷오프도 학습 창 내에서만 산출합니다.</p>
+</article>
+</div>
+</div>
+<p class="takeaway">동일한 확률 예측도 변환 규칙에 따라 전혀 다른 포트폴리오가 되며, 순위·임계값 규칙은 확률 수준 보정 의존도가 낮습니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-calibration">리포트 보정·신호 변환 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 18: Class Imbalance, Classification Metrics & Turnover -->
+<section aria-label="클래스 불균형·분류 지표·회전율" class="slide slide--teaching" data-report-refs="s11-3 sec-class-imbalance sec-turnover-eval" data-source-refs="section:11.3" id="slide-18">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.3 · 불균형 &amp; 평가</span></header>
+<h1>분류 지표는 거래 규칙에 맞춰 고르고 회전율을 반드시 함께 봅니다</h1>
+<p class="lead">희귀 사건의 높은 정확도 함정과, AUC·정밀도/재현율·로그 손실의 서로 다른 측정 대상을 구분합니다.</p>
+<div class="slide-body">
+<div class="teaching-rows">
+<article><h2>클래스 불균형</h2><p>상위 5% 희귀 사건에서 다수 클래스만 예측해 높은 정확도·무신호 함정에 빠질 수 있습니다. <code>class_weight='balanced'</code>를 고유성·최신성 가중치와 결합할 때는 \(N_{\text{eff}}\) 급감과 위기 구간 편중을 감시합니다.</p></article>
+<article><h2>AUC · 정밀도/재현율</h2><p>금융에서 <strong>AUC 0.55–0.60</strong>은 의미 있을 수 있고 <strong>표본외 0.65 초과</strong>는 누출을 의심합니다. 높은 거래비용은 <em>정밀도</em>, 용량 제약은 <em>재현율</em>이 중요해 동일 가중 F1은 경제적 비대칭을 놓칩니다.</p></article>
+<article><h2>확률 지표와 회전율</h2><p>확률 크기로 배분할 때는 <strong>로그 손실·브라이어 점수</strong>로 평가하고, 결정 경계 이동이 초래하는 <strong>회전율</strong>을 모든 지표 옆에 병기합니다.</p></article>
+</div>
+</div>
+<p class="takeaway">분류기 평가도 확률 품질(로그 손실·Brier), 순위 품질(AUC), 거래 가능성(회전율)을 분리해 확인해야 합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-turnover-eval">리포트 분류 평가 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- SECTION 11.4 (DETAILED) -->
+<section aria-label="11.4 SHAP으로 모델 해석하기" class="slide slide--teaching chapter-divider" data-report-refs="s11-4" data-section-divider="11.4" data-source-refs="section:11.4" data-source-title="section:11.4" id="slide-19">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.4</span></header>
+<h1>11.4 SHAP으로 모델 해석하기 — "왜"를 설명하지 못하는 예측은 반쪽입니다</h1>
+<p class="lead">게임 이론적 특성 귀속을 워크포워드 파이프라인의 지속적 진단 도구로 통합하는 원리와 한계를 자세히 살펴봅니다.</p>
+<div class="slide-body"><div aria-hidden="true" class="section-number">11.4</div></div>
+<p class="takeaway">SHAP은 전역 중요도·국소 거래 감사·폴드 안정성 추적을 선형부터 트리·딥러닝까지 같은 언어로 연결합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s11-4">리포트 §11.4 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 20: Three Pillars of Interpretability -->
+<section aria-label="해석가능성의 세 축과 선형 계수의 한계" class="slide slide--teaching" data-report-refs="s11-4" data-source-refs="section:11.4" id="slide-20">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.4 · 도입</span></header>
+<h1>왜 표준화 선형 계수만으로는 부족하고 SHAP이 필요한가</h1>
+<p class="lead">해석가능성은 사후 설명이 아니라 운영 진단·경제적 타당성·규제 거버넌스를 떠받치는 세 기둥입니다.</p>
+<div class="slide-body">
+<div class="teaching-rows">
+<article><h2>1. 운영 진단 (Diagnosis)</h2><p>Ridge 성과가 갑자기 나빠졌을 때 벤더 데이터 마이그레이션으로 모멘텀 계산식이 바뀐 것인지, 모멘텀 프리미엄 자체가 약해진 것인지 최근 대 과거 SHAP 비교로 구별합니다.</p></article>
+<article><h2>2. 경제적 타당성 점검</h2><p>고모멘텀 종목에 모멘텀이 양의 기여를 하는지 확인합니다. 확립된 금융 직관과 정반대인 기여도는 진짜 신호보다 잡음 적합 가능성을 높입니다.</p></article>
+<article><h2>3. 거버넌스와 계수의 한계</h2><p>연준 SR 11-7·영란은행 SS1/23은 출력 정당화를 요구합니다. 표준화 계수는 정규화 축소·상관 공로 배분이 벌점에 따라 달라지고 비선형(12–13장)으로 확장되지 않아 SHAP가 필요합니다.</p></article>
+</div>
+</div>
+<p class="takeaway">규제가 없더라도 “모델이 그렇게 말했다”만으로는 실전 낙폭을 설명하거나 수정 방향을 정할 수 없습니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s11-4">리포트 §11.4 도입 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 21: Shapley Formula, 4 Axioms & LinearSHAP -->
+<section aria-label="Shapley 공식·4대 공리와 LinearSHAP" class="slide slide--teaching" data-report-refs="s11-4 sec-shap-axioms" data-source-refs="section:11.4" id="slide-21">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.4 · 수식 &amp; 계산</span></header>
+<h1>Shapley 값은 4대 공리를 만족하며 선형 모델에서는 O(F) 닫힌형입니다</h1>
+<p class="lead">모든 특성 진입 순서에 걸친 한계 기여 평균을 선형 모델의 정확한 닫힌형으로 계산합니다(Shapley 1953; Lundberg &amp; Lee 2017).</p>
+<div class="slide-body">
+<div class="formula-main">\[\phi_j = \sum_{S\subseteq F\setminus\{j\}}\frac{|S|!(|F|-|S|-1)!}{|F|!}[f(S\cup\{j\})-f(S)] \;\xrightarrow{\text{LinearSHAP}}\; \phi_j = \beta_j(x_j - E[x_j])\]</div>
+<div class="teaching-rows">
+<article><h2>네 가지 공리</h2><p>① <strong>효율성</strong>(기여도 합 = \(f(x)-E[f(X)]\)) ② <strong>대칭성</strong>(동일 기여 → 동일 공로) ③ <strong>영 플레이어</strong>(무관 특성 → 0) ④ <strong>선형성</strong>(모델 합의 기여 = 각 기여 합).</p></article>
+<article><h2>계산 복잡도와 확장</h2><p>일반 \(2^{|F|}\) 부분집합 대신 LinearSHAP는 학습 평균 \(E[x_j]\)로 관측치당 \(O(F)\)에 정확 계산합니다(12장 TreeSHAP, 13장 KernelSHAP).</p></article>
+<article><h2>가이드 노트북 효율성 검증</h2><p>5종목 프록시 첫 테스트 관측치에서 기준선 <code>+0.001896</code> + 6개 특성 기여 합 <code>-0.000323</code> = 예측 <code>+0.001573</code>으로 정확 일치합니다.</p></article>
+</div>
+</div>
+<p class="takeaway">LinearSHAP는 근사가 아니라 선형 모델의 정확한 가산 분해이며, 잔여 오차 없이 기준선과 예측값을 연결합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-shap-axioms">리포트 SHAP 공리·수식 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 22: Global Feature Importance (Figure 11.3) -->
+<section aria-label="전역 SHAP 중요도 비스웜 (그림 11.3)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-4 sec-global-shap fig-11-3" data-source-refs="section:11.4 figure:11.3" id="slide-22">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.4 · 그림 11.3</span></header>
+<h1>ETF 전역 SHAP 최상위는 반대 부호로 작동하는 두 변동성 지평입니다</h1>
+<p class="lead">평균 \(|\phi_j|\) 기준 ETF 상위 10개 특성의 기여 분포와 특성값 방향(진한 색=높은 값)을 함께 읽습니다.</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="ETF 상위 20개 특성의 SHAP 중요도 가운데 실물 이미지에 표시된 상위 10개의 분포">
+<img alt="ETF 상위 10개 특성 SHAP 비스웜 분포: vol_126d(높을수록 양), vol_63d(높을수록 음), sharpe_63d, vol_ratio_medium, yield_curve_slope 순" src="assets/figs/fig-11-3-shap-importance.svg"/>
+</figure>
+<p class="figure-reading">1위 vol_126d(6개월 변동성)는 높은 값일수록 양의 기여, 2위 vol_63d(3개월 변동성)는 높은 값일수록 음의 기여로 반대 방향이며, sharpe_63d·vol_ratio_medium·yield_curve_slope가 뒤따릅니다.</p>
+</div>
+</div>
+<p class="takeaway">계수가 중간이어도 정보 많은 관측치에서 분산이 크면 평균 |SHAP|이 높아지므로 SHAP 순위는 계수 순위와 다를 수 있습니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-3">리포트 그림 4 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 23: Local Waterfall Audit (Figure 11.4) -->
+<section aria-label="국소 워터폴 감사 (그림 11.4)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-4 sec-waterfall-audit fig-11-4" data-source-refs="section:11.4 figure:11.4" id="slide-23">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.4 · 그림 11.4</span></header>
+<h1>국소 워터폴은 개별 고확신 거래의 근거 분산과 취약한 상쇄를 드러냅니다</h1>
+<p class="lead">예측 크기 상위 5%의 두 ETF 21일 예측: (a) 올바른 예측(f=+0.0175, 실현 +0.0057) 대 (b) 잘못된 예측(f=+0.0190, 실현 −0.1165).</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="ETF Ridge 21일 선행수익률의 올바른 고확신 예측과 잘못된 고확신 예측 SHAP 워터폴">
+<img alt="(a) 기준 +0.0052에서 10개 특성이 분산 기여해 f=+0.0175, (b) vol_63d +0.0179, vol_126d +0.0175, vol_ratio_medium -0.0258 등 큰 상쇄로 f=+0.0190" src="assets/figs/fig-11-4-shap-waterfall.svg"/>
+</figure>
+<p class="figure-reading">귀속 감사와 집중위험 플래그(단일 특성 비중 초과 시 수동 검토·감축)를 적용합니다. 원서 캡션은 (b)를 vol_63d(+0.0179) 쏠림 사례로 꼽으나, 실물 워터폴에서는 vol_ratio_medium(−0.0258)·vol_126d(+0.0175)와의 큰 상쇄 민감성도 함께 확인됩니다.</p>
+</div>
+</div>
+<p class="takeaway">고확신 신호가 신뢰할 요인 여러 개에 고르게 근거하는지, 소수 변수의 아슬아슬한 상쇄에 기대는지 거래 단위로 감사합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-4">리포트 그림 5 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<section aria-label="폴드별 SHAP 안정성과 경제적 내러티브 (그림 11.5)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-4 sec-shap-stability fig-11-5" data-source-refs="section:11.4 figure:11.5" id="slide-24">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.4 · 그림 11.5</span></header>
+<h1>8개 폴드 SHAP 안정성 차트는 전체 평균에 가려진 시간 변화를 포착합니다</h1>
+<p class="lead">부호 일관성·크기 타당성(월 중앙값 0.8%에서 단일 특성 5% 기여는 외삽 의심)·워크포워드 안정성·국면 조건부 분석의 4층위 프로토콜입니다.</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="8개 워크포워드 폴드에 걸친 테스트 폴드별 평균 |SHAP| 안정성">
+<img alt="폴드 1-8 평균 절대 SHAP: vol_126d는 폴드 4 저점 0.002 후 폴드 7 정점 0.054, vol_63d는 폴드 4부터 상승해 폴드 7 0.043, sharpe_63d는 0.000-0.0095 유지" src="assets/figs/fig-11-5-shap-stability.svg"/>
+</figure>
+<p class="figure-reading">vol_126d는 폴드 4 저점(~0.002) 뒤 폴드 7에서 0.054까지 급등하고 vol_63d도 0.043까지 동반 상승하는 반면, sharpe_63d는 0.000–0.0095에 머뭅니다. 폴드 내 부트스트랩 CI로 국면 변화와 추정 잡음을 구별합니다.</p>
+</div>
+</div>
+<p class="takeaway">IC와 커버리지 기준을 통과했더라도 중요 특성이 불안정하거나 경제적으로 납득하기 어려우면 모델을 의심해야 합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-5">리포트 그림 6 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<section aria-label="SHAP의 한계와 고확신 정답-오답 진단" class="slide slide--teaching" data-report-refs="s11-4 sec-shap-stability callout-shap-caution" data-source-refs="section:11.4" id="slide-25">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.4 · 한계 &amp; 진단</span></header>
+<h1>SHAP는 서술적 귀속이지 인과효과가 아니며 상관 특성 가정을 점검해야 합니다</h1>
+<p class="lead">Kumar et al.(2020)과 Aas et al.(2021)이 지적한 실패 양상과, PnL에 직결되는 정답-오답 비교 진단입니다.</p>
+<div class="slide-body">
+<div class="teaching-columns">
+<article>
+<h2>인과 오해석과 불가능한 연합</h2>
+<p><code>obv_zscore_63d</code>의 높은 SHAP는 <em>모델의 반응</em>이지 수익률의 원인이 아니며 누락 변수 상관·교란일 수 있습니다. 또한 표준 SHAP의 독립 주변화는 상관 특성에서 불가능한 조합을 만들 수 있어 비선형 모델에는 조건부 SHAP가 필요할 수 있습니다(순열 중요도는 상관 과대평가, LIME은 효율성 미보장).</p>
+</article>
+<article>
+<h2>고확신 정답 대 오답 프로파일 비교</h2>
+<p>고확신 예측 중 방향이 맞은 사례와 틀린 사례의 평균 \(|\phi_j|\) 비율이나 부호 SHAP 차이를 비교합니다. 오답에서 유독 크게 의존한 특성은 재공학화 또는 비선형 모델링(12–13장)의 우선 대상이 됩니다.</p>
+</article>
+</div>
+</div>
+<p class="takeaway">SHAP는 “모델이 무엇에 반응하는가”를 감사하는 도구로 쓰고, 인과적 주장은 별도의 식별 근거 없이 내리지 않습니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#callout-shap-caution">리포트 SHAP 한계 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- SECTION 11.5 (DETAILED) -->
+<section aria-label="11.5 예측 불확실성 정량화" class="slide slide--teaching chapter-divider" data-report-refs="s11-5" data-section-divider="11.5" data-source-refs="section:11.5" data-source-title="section:11.5" id="slide-26">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5</span></header>
+<h1>11.5 예측 불확실성 정량화 — 점 예측에 예측 구간 붙이기</h1>
+<p class="lead">분포 가정 없는 컨포멀 예측의 원리, 금융의 교환가능성 한계, ACI·CQR·분류 집합과 보정 진단을 자세히 다룹니다.</p>
+<div class="slide-body"><div aria-hidden="true" class="section-number">11.5</div></div>
+<p class="takeaway">같은 +2% 예측이라도 불확실성 폭이 다르면 포지션 규모도 달라져야 합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s11-5">리포트 §11.5 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 27: Motivation, Exchangeability & Marginal vs Conditional -->
+<section aria-label="점예측 한계·교환가능성·주변 보장" class="slide slide--teaching" data-report-refs="s11-5" data-source-refs="section:11.5" id="slide-27">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · 도입</span></header>
+<h1>컨포멀 예측은 분포 가정 없이 보정 오차 순위로 신뢰 범위를 만듭니다</h1>
+<p class="lead">학습 중심에 놓인 ETF와 변동성 급등·유동성 악화 ETF가 같은 +2%를 예측받아도 정밀도는 전혀 다릅니다.</p>
+<div class="slide-body">
+<div class="teaching-columns">
+<article>
+<h2>고전 구간 한계와 컨포멀 계층</h2>
+<p>가우시안 구간 \(\hat{y}\pm z_{\alpha/2}\hat{\sigma}\)는 정규·등분산 오차 가정 때문에 두꺼운 꼬리와 변동성 군집에서 무너집니다. 컨포멀 예측은 임의의 기본 모델 위에 얹는 <strong>모델 불문 사후 보정 계층</strong>으로, 실제 표본외 오차 분포를 직접 사용합니다.</p>
+</article>
+<article>
+<h2>교환가능성과 주변 보장 범위</h2>
+<p><strong>교환가능성</strong>(순서를 바꿔도 결합분포 불변, i.i.d.보다 약함)이 성립하면 유한 표본 <strong>주변 커버리지</strong>를 보장합니다. 단, 전체 평균 보장이지 특정 날짜·종목·변동성 국면의 조건부 보장이 아니므로 금융 시계열에서는 경험적으로 감시해야 합니다.</p>
+</article>
+</div>
+</div>
+<p class="takeaway">금융 시계열은 순서가 정보이므로 컨포멀 구간을 기계적 정리가 아니라 감시·적응해야 할 경험적 보정치로 다룹니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s11-5">리포트 §11.5 도입 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 28: Split-Conformal 4 Steps -->
+<section aria-label="분할 컨포멀 예측 4단계 절차" class="slide slide--teaching" data-report-refs="s11-5 sec-split-conformal" data-source-refs="section:11.5" id="slide-28">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · 분할 컨포멀</span></header>
+<h1>분할 컨포멀은 학습과 보정을 분리해 보수적 순서통계량으로 구간을 만듭니다</h1>
+<p class="lead">Papadopoulos et al.(2002)과 Lei et al.(2018)의 4단계 절차와 고정 폭 \(2\hat{q}\)의 구조적 한계입니다.</p>
+<div class="slide-body">
+<div class="formula-main">\[k = \lceil (n_{\mathrm{cal}}+1)(1-\alpha) \rceil,\quad \hat{q}=s_{(k)},\quad C(x)=\bigl[\hat{f}(x)-\hat{q},\;\hat{f}(x)+\hat{q}\bigr]\]</div>
+<div class="teaching-rows">
+<article><h2>1–2. 분할과 비적합도 점수</h2><p>적절 학습 세트에서 모델·HPO를 끝내고, 손대지 않은 보정 세트(\(n_{\mathrm{cal}}\)개)에서 절대 잔차 \(s_i=|y_i-\hat{f}(x_i)|\)를 계산합니다.</p></article>
+<article><h2>3–4. 보수적 분위수와 구간 구성</h2><p>정렬된 점수에서 올림 순위 \(k\)의 순서통계량 \(\hat{q}=s_{(k)}\)를 택합니다(보간 분위수 사용 시 유한 표본 보장 약화; \(k &gt; n_{\mathrm{cal}}\)이면 표본 부족).</p></article>
+<article><h2>장점과 고정 폭의 한계</h2><p>구현·감사가 단순하고 모델 오명세에 강건하지만, 변동성 급등기와 평온기 모두에 똑같은 폭 \(2\hat{q}\)을 부여합니다.</p></article>
+</div>
+</div>
+<p class="takeaway">교환가능성 아래 \(P(Y_{n+1}\in C(X_{n+1}))\ge 1-\alpha\)가 성립하지만, 보정 세트를 튜닝에 섞으면 보장이 즉시 깨집니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-split-conformal">리포트 분할 컨포멀 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 29: Exchangeability Problem & 4 Practical Adaptations -->
+<section aria-label="교환가능성 문제와 4가지 실무 적응" class="slide slide--teaching" data-report-refs="s11-5 sec-exchangeability" data-source-refs="section:11.5" id="slide-29">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · 교환가능성 적응</span></header>
+<h1>시간 순서가 중요한 금융에서는 네 가지 실무 적응으로 드리프트에 대응합니다</h1>
+<p class="lead">변동성 군집·상관 변화·유동성 변동 때문에 어제의 보정 잔차가 내일의 오차를 대표하지 못할 수 있습니다.</p>
+<div class="slide-body">
+<div class="teaching-rows">
+<article><h2>1. 롤링 보정 윈도 · 2. 가중 컨포멀 보정</h2><p>최근 250거래일 등 짧은 창에서 \(\hat{q}\)를 계산해 반응성을 높이거나(단, 표본 축소 잡음 증가), 최근 관측치에 지수 시간 감쇠·공변량 이동 가중치를 부여합니다.</p></article>
+<article><h2>3. 국면 조건부 보정</h2><p>실현 변동성 분위수·VIX 삼분위·유동성 버킷을 사전 정의하고 각 국면마다 충분한 표본을 확보해 별도 보정 분위수를 추정합니다.</p></article>
+<article><h2>4. 온라인 커버리지 피드백</h2><p>실현 결과가 도착할 때마다 최근 미포괄이면 구간을 넓히고 지속적 과포괄이면 좁히는 동적 피드백(ACI)을 적용합니다.</p></article>
+</div>
+</div>
+<p class="takeaway">이 네 적응은 원래 교환가능성 정리를 완전히 복원하지 않지만, 비정상 금융 드리프트에 대한 반응성을 크게 높입니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-exchangeability">리포트 교환가능성 적응 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<section aria-label="적응형 컨포멀 추론 (ACI)" class="slide slide--teaching" data-report-refs="s11-5 sec-cqr-aci" data-source-refs="section:11.5" id="slide-30">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · ACI</span></header>
+<h1>ACI는 미포괄 결과를 온라인 피드백해 다음 구간의 폭을 조절합니다</h1>
+<p class="lead">Gibbs and Candès(2021, 2023)의 적응형 컨포멀 추론은 유효 미포괄 수준 \(\alpha_t\)를 매 시점 갱신합니다.</p>
+<div class="slide-body">
+<div class="formula-main">\[\alpha_{t+1} = \alpha_t + \gamma\bigl(\alpha - \mathbf{1}\{Y_t \notin C_t(X_t)\}\bigr)\]</div>
+<div class="teaching-rows">
+<article><h2>갱신 방향의 직관</h2><p>구간이 실제값을 놓치면 지시자가 1이 되어 \(\alpha_{t+1}\)이 줄고 다음 구간이 <strong>확장</strong>됩니다. 포괄하면 지시자가 0이 되어 \(\alpha_{t+1}\)이 커지고 다음 구간이 <strong>수축</strong>합니다.</p></article>
+<article><h2>학습률 \(\gamma\)와 클리핑</h2><p>\(\gamma\)가 크면 급변에 빠르지만 폭이 진동하고, 작으면 매끄럽지만 대응이 느립니다(노트북 \(\gamma\in[0.005, 0.05]\), 퇴화 방지를 위해 \(\alpha_t\in[0.001, 0.999]\) 클리핑).</p></article>
+<article><h2>보장의 범위와 한계</h2><p>비교환적 시퀀스에서도 <em>장기 평균 커버리지</em>를 겨냥하지만 특정 시점·국면의 조건부 보장은 아니므로 국면별 점검이 여전히 필요합니다.</p></article>
+</div>
+</div>
+<p class="takeaway">ACI는 드리프트 이후 구간을 회복시키는 실용적 피드백이지만, 폴드·국면별 커버리지 감사 자체를 대체하지 않습니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-cqr-aci">리포트 ACI 원리 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<section aria-label="순응화 분위수 회귀(CQR)와 자본 배분" class="slide slide--teaching" data-report-refs="s11-5 sec-cqr-aci" data-source-refs="section:11.5" id="slide-31">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · CQR &amp; 배분</span></header>
+<h1>CQR은 조건부 분위수로 관측치마다 다른 폭을 만들고 배분에 연결합니다</h1>
+<p class="lead">Romano et al.(2019)의 4단계 절차로 이질적 잔차 분산을 반영한 적응형 구간을 보정합니다.</p>
+<div class="slide-body">
+<div class="formula-main">\[s_i = \max\bigl\{\hat{q}_{\alpha/2}(x_i)-y_i,\; y_i-\hat{q}_{1-\alpha/2}(x_i)\bigr\},\qquad w_i \propto \frac{1}{\mathrm{width}\bigl(C(x_i)\bigr)}\]</div>
+<div class="teaching-rows">
+<article><h2>CQR 4단계 절차</h2><p>① 학습 세트에서 하·상위 분위수 \(\hat{q}_{\alpha/2}(x), \hat{q}_{1-\alpha/2}(x)\) 추정(90%면 5%·95%) ② 보정 세트 밴드 이탈 점수 \(s_i\) 계산 ③ 보수적 순서통계량 \(\hat{q}_{\mathrm{CQR}}\) 도출 ④ \([\hat{q}_{\alpha/2}-\hat{q}_{\mathrm{CQR}}, \hat{q}_{1-\alpha/2}+\hat{q}_{\mathrm{CQR}}]\) 구성.</p></article>
+<article><h2>적용 조건과 대안</h2><p>이질적 분산이 뚜렷하고 보정 데이터가 충분할 때 유리하지만, 분위수 모델이 불안정하거나 표본이 작으면 롤링 분할 컨포멀·ACI가 더 강건합니다.</p></article>
+<article><h2>불확실성 기반 배분 예고 (17장)</h2><p>폭이 50bp인 종목은 100bp인 종목보다 두 배의 불확실성 조정 가중치를 받으며, 이후 변동성·상관·회전율 제약을 적용합니다.</p></article>
+</div>
+</div>
+<p class="takeaway">CQR은 조건부 불확실성이 큰 국면에서는 구간을 자동으로 넓히고 평온할 때는 좁혀 구간 효율을 높입니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-cqr-aci">리포트 CQR·배분 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 32: Conformal Classification Sets & Conditional Diagnostics -->
+<section aria-label="분류 컨포멀 예측 집합과 경고 신호" class="slide slide--teaching" data-report-refs="s11-5 sec-conformal-classification sec-conformal-eval" data-source-refs="section:11.5" id="slide-32">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · 분류 집합 &amp; 진단</span></header>
+<h1>분류 예측 집합은 불확실한 거래를 보류하게 하고, 조건부 층화로 실패를 잡습니다</h1>
+<p class="lead">분류의 비적합도 \(s_i=1-\hat{p}(y_i|x_i)\) 기반 집합 \(C(x)=\{y:\hat{p}(y|x)\ge 1-\hat{q}\}\)와 보정 품질 진단 체계입니다.</p>
+<div class="slide-body">
+<div class="teaching-columns">
+<article>
+<h2>분류 컨포멀 예측 집합</h2>
+<p>3클래스(롱·중립·숏)에서 단원소 <code>{long}</code>일 때만 진입하고 다중 집합(<code>{long, neutral}</code> 등)에서는 보류하는 규칙을 쓸 수 있습니다. 단, <strong>전체 커버리지 보장이 단원소 선택 부분집합에 자동 이전되지 않으므로</strong> 단원소·비단원소 성과를 따로 보고하며, 이는 확률값 자체의 보정과 별개입니다.</p>
+</article>
+<article>
+<h2>조건부 층화 4축과 3대 경고 신호</h2>
+<p>주변 커버리지 뒤에 숨은 실패를 <strong>① 폴드 ② 예측 크기(꼬리) ③ 시장 국면 ④ 자산 특성</strong>으로 층화합니다. 90% 목표에서 <strong>변동성 급등기 80% 미만</strong>, <strong>단조 악화</strong>, <strong>한쪽 경계 비대칭 위반(점예측 편향·왜도)</strong>은 즉시 점검할 경고 신호입니다.</p>
+</article>
+</div>
+</div>
+<p class="takeaway">대칭 분할 컨포멀은 폭을 넓힐 수 있어도 편향된 점예측의 중심을 옮기지 못하며, CQR 보정도 커버리지만 조정합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-conformal-classification">리포트 분류 집합·진단 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 33: Split-Conformal Calibration Curve (Figure 11.6) -->
+<section aria-label="분할 컨포멀 보정 곡선 (그림 11.6)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-5 sec-conformal-eval fig-11-6" data-source-refs="section:11.5 figure:11.6" id="slide-33">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · 그림 11.6</span></header>
+<h1>분할 컨포멀은 전 목표 구간에서 대각선 아래로 소폭 과소 커버리지를 보입니다</h1>
+<p class="lead">목표 커버리지 \(1-\alpha \in \{0.10,\dots,0.90\}\) 대비 경험적 커버리지 곡선입니다(대각선 아래=과신, 위=보수성).</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="분할 컨포멀의 목표 커버리지 대비 경험적 커버리지 보정 곡선">
+<img alt="목표 커버리지 0.10부터 0.90까지 분할 컨포멀 곡선이 완전 보정 대각선보다 전 구간에서 소폭 아래에 놓이고 0.90 목표에서 실측 0.884 기록" src="assets/figs/fig-11-6-conformal-calibration.svg"/>
+</figure>
+<p class="figure-reading">0.10–0.90 전 구간에서 일관된 소폭 과소 커버리지(90% 목표 대 88.4%)가 관찰되나, 이를 교환가능성 위반 하나로만 돌리지 말고 보정 누출·창 크기·보간 분위수·직렬 의존성 불확실성을 함께 진단합니다.</p>
+</div>
+</div>
+<p class="takeaway">단일 통합 커버리지 수치뿐 아니라 폴드 산포, 블록 부트스트랩 신뢰구간 또는 클러스터 강건 표준오차를 함께 보고합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-6">리포트 그림 7 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 34: Conformal Evaluation Results (Table 11.1) & Guide Errata -->
+<section aria-label="컨포멀 3종 평가 (표 11.1) 및 정오 확인" class="slide slide--teaching" data-report-refs="s11-5 table-11-1 exp-11-guide" data-source-refs="section:11.5 table:11.1" id="slide-34">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.5 · 표 11.1 &amp; 재현 확인</span></header>
+<h1>CQR이 목표(90%)에 가장 가깝고 평균 폭도 가장 좁았습니다</h1>
+<p class="lead">ETF 99종목(2006–2025년, 2015–2023년 8개 폴드, 80/20 분할, Ridge 기준) 결과와 가이드 노트북의 시간순 분리 점검입니다.</p>
+<div class="slide-body">
+<table class="teaching-table">
+<caption><span data-deck-caption="table">표 2</span> ETF 사례 컨포멀 평가 결과 (원서 표 11.1)</caption>
+<thead>
+<tr><th>방법</th><th>목표</th><th>주변 커버리지</th><th>평균 폭 (%)</th><th>폭 \(\sigma\) (%)</th><th>특징</th></tr>
+</thead>
+<tbody>
+<tr><td>분할 컨포멀</td><td>90%</td><td>88.4%</td><td>16.9%</td><td>3.3</td><td>고정 폭, 감사 단순, 소폭 과소</td></tr>
+<tr><td><strong>CQR</strong></td><td>90%</td><td><strong>89.9%</strong></td><td><strong>15.7%</strong></td><td>7.5</td><td>목표 최근접, 가장 좁은 폭, 관측치별 적응</td></tr>
+<tr><td>SC 기준 ACI (\(\gamma=0.01\))</td><td>90%</td><td>89.5%</td><td>16.3%</td><td>6.8</td><td>온라인 오차 피드백으로 분할 컨포멀 개선</td></tr>
+</tbody>
+</table>
+<p class="explain-line"><strong>정오·재현 주의</strong>: 공식 <code>06_conformal_prediction</code>은 내부 행 기준 80/20 분할로 날짜·레이블 중첩이 남을 수 있습니다(<code>errata.toml</code>). <code>11_chapter_guide.ipynb</code>는 2021년 5종목 프록시에서 <code>label_end</code>로 train(110)·cal(39)·test(79)를 엄격 분리해 실측 <strong>74.7%(59/79)</strong>, 평균 폭 <code>0.0326</code>을 확인했습니다.</p>
+</div>
+<p class="takeaway">미래 테스트 오차로 \(\hat{q}\)를 사후 재선택하지 않고, 시간순 보정 경계와 실측 커버리지 결손을 그대로 기록합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#table-11-1">리포트 표 4·정오 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- SECTION 11.6 (DETAILED) -->
+<section aria-label="11.6 사례 연구 인사이트" class="slide slide--teaching chapter-divider" data-report-refs="s11-6" data-section-divider="11.6" data-source-refs="section:11.6" data-source-title="section:11.6" id="slide-35">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.6</span></header>
+<h1>11.6 사례 연구 인사이트 — 같은 파이프라인을 아홉 번 돌려 얻은 답</h1>
+<p class="lead">아홉 개 자산군에서 선형 기준선이 어디서 작동하고 어디서 멈추는지, 여섯 가지 관점으로 교차 검증합니다.</p>
+<div class="slide-body"><div aria-hidden="true" class="section-number">11.6</div></div>
+<p class="takeaway">선형 모델의 성공 사례뿐 아니라 실패한 여섯 사례가 12–14장 비선형 모델이 넘어야 할 기준선이 됩니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s11-6">리포트 §11.6 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 36: 9 Case Studies Summary Table (표 3 = Table 11.4 + 11.5) -->
+<section aria-label="9개 사례 회귀 IC 결과표 (표 11.4·11.5)" class="slide slide--teaching" data-report-refs="s11-6 table-11-4 table-11-5" data-source-refs="section:11.6 table:11.4 table:11.5" id="slide-36">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.6 · 표 11.4 &amp; 표 11.5</span></header>
+<h1>거래 마찰 전에도 아홉 사례 중 세 곳만 0을 제외하는 유의한 IC를 얻었습니다</h1>
+<p class="lead">검증 세트 평균 일별 IC와 Newey-West(HAC) 95% 신뢰구간 기준: 3개 유의, 3개 양수 중첩, 3개 음수 중첩입니다.</p>
+<div class="slide-body">
+<table class="teaching-table">
+<caption><span data-deck-caption="table">표 3</span> 주 회귀 레이블의 최적 선형 구성 (원서 표 11.4·11.5; S&amp;P 500 옵션은 만기 보유 ATM 숏 스트래들 손익)</caption>
+<thead>
+<tr><th>사례 연구</th><th>기간</th><th>평균 IC</th><th>t (HAC)</th><th>HAC 95% CI</th><th>n</th><th>분류</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>ETFs</strong></td><td>21일</td><td><strong>+0.054</strong></td><td>2.4</td><td>[+0.009, +0.098]</td><td>2,016</td><td><strong>0 제외 (유의)</strong></td></tr>
+<tr><td><strong>US Equities</strong></td><td>1일</td><td><strong>+0.016</strong></td><td>9.1</td><td>[+0.012, +0.019]</td><td>4,018</td><td><strong>0 제외 (유의)</strong></td></tr>
+<tr><td><strong>NASDAQ-100</strong></td><td>15분</td><td><strong>+0.005</strong></td><td>4.3</td><td>[+0.003, +0.007]</td><td>64,580</td><td><strong>0 제외 (유의)</strong></td></tr>
+<tr><td>Crypto / Options / FX</td><td>8h / 30d / 1d</td><td>+0.009 / +0.007 / +0.005</td><td>1.4 / 0.6 / 0.6</td><td>모두 0 포함</td><td>1,956 / 502 / 2,064</td><td>0 중첩 (양수)</td></tr>
+<tr><td>CME / Eq+Opt / US Firms</td><td>5d / 5d / 1m</td><td>-0.000 / -0.006 / -0.005</td><td>-0.0 / -0.4 / -0.6</td><td>모두 0 포함</td><td>1,290 / 502 / 120</td><td>0 중첩 (음수)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="takeaway">설계된 기성 특성에 선형 모델을 씌워 믿을 만한 횡단면 순위를 얻는 일은 보편 법칙이 아니라 예외에 가깝습니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#table-11-5">리포트 표 6 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 37: Where the Signal Is (Figure 11.7) -->
+<section aria-label="사례별 일별 IC와 유의성 요인 (그림 11.7)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-6 sec-where-signal fig-11-7" data-source-refs="section:11.6 figure:11.7" id="slide-37">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.6 · 그림 11.7</span></header>
+<h1>세 성공 사례는 경제적 정렬과 대규모 표본이라는 두 요인으로 갈립니다</h1>
+<p class="lead">채운 점(|t_HAC|&gt;2) 세 개(ETFs, US Equities, NQ100)와 0을 포함하는 빈 점 여섯 개를 한눈에 비교합니다.</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="사례별 최상 평균 일별 IC와 HAC 95% 신뢰구간">
+<img alt="9개 사례 연구의 일별 IC와 HAC 95% CI 에러바: ETFs +0.054, US Equities +0.016, NQ100 +0.005만 0을 제외" src="assets/figs/fig-11-7-case-studies-ic.svg"/>
+</figure>
+<p class="figure-reading">① 주식·ETF에서는 모멘텀·가치 특성이 횡단면 수익률과 정렬되지만 외환·선물에서는 그렇지 않습니다. ② NQ100은 IC가 +0.005로 가장 작아도 방대한 장중 표본(n=64,580) 덕분에 유의합니다.</p>
+</div>
+</div>
+<p class="takeaway">작은 유의 IC는 효과 크기가 아니라 표본 크기가 만든 결과일 수 있으므로, 통계적 유의성과 경제적 크기를 함께 봅니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-7">리포트 그림 8 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 38: Choice of Regularization Across Case Studies -->
+<section aria-label="사례 연구의 정규화 선택 교훈" class="slide slide--teaching" data-report-refs="s11-6 sec-reg-choice" data-source-refs="section:11.6" id="slide-38">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.6 · 정규화 선택</span></header>
+<h1>신호가 있는 모든 사례에서 Ridge가 가장 견고했지만, 없는 신호를 만들지는 못합니다</h1>
+<p class="lead">아홉 중 일곱 사례에 Ridge·LASSO·Elastic Net을 모두 적합해 교차 비교한 결과입니다(US Equities·NQ100은 최상 Ridge만 보고).</p>
+<div class="slide-body">
+<div class="teaching-rows">
+<article><h2>Ridge의 일관된 우위</h2><p>측정 가능한 선형 신호가 있는 모든 사례에서 Ridge가 최고 IC를 기록했습니다. CME Futures에서 LASSO·Elastic Net이 소폭 앞섰지만 그곳의 IC 자체가 0과 구별되지 않아 잡음에 불과합니다.</p></article>
+<article><h2>왜 Ridge가 버티는가</h2><p>다기간 모멘텀, 다중 스케일 변동성, 횡단면 순위는 구성상 서로 강하게 상관되어 있으므로, 모두 남기고 함께 축소하는 방식이 일부를 0으로 버리는 방식보다 정보를 덜 잃습니다.</p></article>
+<article><h2>정규화의 현실적 역할</h2><p>무벌점 적합 대비 개선폭은 무벌점 해가 최적 강도에서 크게 벗어난 사례에서만 두드러집니다. 정규화는 <strong>수치 안정성</strong>을 살 뿐, 특성에 없는 신호를 새로 제조하지 못합니다.</p></article>
+</div>
+</div>
+<p class="takeaway">선형 기준선에서 벌점 튜닝으로 신호가 나오지 않는다면, 규제 기교보다 특성·레이블·비선형 모델 검토로 넘어가야 합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-reg-choice">리포트 정규화 선택 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 39: Signal Persistence (Figure 11.8) -->
+<section aria-label="신호 지속성 — ETF vs FX (그림 11.8)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-6 sec-signal-persistence fig-11-8" data-source-refs="section:11.6 figure:11.8" id="slide-39">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.6 · 그림 11.8</span></header>
+<h1>3개월 이동 IC는 ETF의 지속적 우위와 FX의 무부호 진동을 갈라 보여 줍니다</h1>
+<p class="lead">2016–2023년 공통 검증 창에서 63일 이동평균 일별 IC(-0.3 ~ +0.3)를 시계열로 펼친 비교입니다.</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="2016-2023년 ETF와 FX 일별 IC의 3개월 이동평균">
+<img alt="2016년부터 2023년까지 세로축 -0.3에서 +0.3의 63일 이동 일별 IC: ETFs는 2020년 COVID 충격과 2023년 매도세 급락 후 회복하며 주로 양수, FX는 0을 반복 교차" src="assets/figs/fig-11-8-etf-fx-rolling-ic.svg"/>
+</figure>
+<p class="figure-reading">ETF는 2020년 COVID 충격과 2023년 매도세의 큰 급락 뒤에도 양수 구간을 회복하지만, FX는 양·음이 대등하게 교차합니다. 반대로 IC≈0인 사례에서도 폴드 간 계수 부호는 대체로 안정적이어서, 문제는 적합 불안정이 아니라 특성 내 순위 정보 부재입니다.</p>
+</div>
+</div>
+<p class="takeaway">전체 기간 평균 IC 하나로 판단하지 말고 롤링 시계열로 지속성을, 폴드별 계수 부호로 적합 안정성을 따로 확인합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-8">리포트 그림 9 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 40: Horizon Effects (Figure 11.9) -->
+<section aria-label="예측 지평 효과와 신뢰구간 (그림 11.9)" class="slide slide--teaching slide--teaching-visual" data-report-refs="s11-6 sec-horizon-effects fig-11-9" data-source-refs="section:11.6 figure:11.9" id="slide-40">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.6 · 그림 11.9</span></header>
+<h1>긴 지평은 일별 잡음을 평균화하지만, 신뢰구간 폭도 함께 넓어집니다</h1>
+<p class="lead">둘 이상의 회귀 레이블을 가진 사례의 로그 거래일 지평별 최상 일별 IC와 HAC 95% CI 밴드입니다.</p>
+<div class="slide-body">
+<div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="로그 거래일 지평별 최상 일별 IC와 HAC 95% CI 밴드">
+<img alt="로그 거래일 지평별 일별 통합 IC와 HAC 95% CI 음영: ETFs, US Equities, SP500 Eq+Opt는 긴 지평에서 상승하되 CI도 넓어지고, NQ100과 Crypto는 평탄" src="assets/figs/fig-11-9-horizon-effects.svg"/>
+</figure>
+<p class="figure-reading">ETF·미국 주식·SP500 Eq+Opt는 지평이 길어질수록 느린 횡단면 신호가 드러나 평균 IC가 오르지만 긴 지평 CI도 매우 넓어집니다. NQ100(5·15·60분)과 Crypto(8·24시간 펀딩비율)는 지평 전반에서 평탄합니다.</p>
+</div>
+</div>
+<p class="takeaway">보유 기간을 신호가 쌓이는 속도에 맞추며, 여러 지평을 함께 학습하는 풀링 구조는 14장 잠재 요인으로 이어집니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#fig-11-9">리포트 그림 10 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 41: Direction vs Magnitude Cross-Evaluation (표 4 = Table 11.6) -->
+<section aria-label="방향 대 규모 교차 평가 (표 11.6)" class="slide slide--teaching" data-report-refs="s11-6 sec-direction-vs-magnitude table-11-6" data-source-refs="section:11.6 table:11.6" id="slide-41">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.6 · 표 11.6</span></header>
+<h1>방향 분류 점수가 연속 수익률을 잘 줄 세워도 회귀 점수는 방향 AUC 0.50에 머뭅니다</h1>
+<p class="lead">같은 기간의 연속 수익률 회귀와 이진 방향 분류를 모두 학습한 세 사례의 고유 지표 대 교차 평가입니다.</p>
+<div class="slide-body">
+<table class="teaching-table">
+<caption><span data-deck-caption="table">표 4</span> 일치 기간의 분류기와 회귀 점수 교차 평가 (원서 표 11.6)</caption>
+<thead>
+<tr><th>사례 연구</th><th>기간</th><th>고유 AUC (분류→방향)</th><th>교차 IC (분류→수익률, t)</th><th>교차 AUC (회귀→방향)</th></tr>
+</thead>
+<tbody>
+<tr><td>Crypto</td><td>8시간</td><td>0.509 [0.498, 0.521]</td><td><strong>+0.033 (t = 5.3)</strong></td><td>0.498</td></tr>
+<tr><td>US Firms</td><td>1개월</td><td><strong>0.539 [0.528, 0.550]</strong></td><td><strong>+0.074 (t = 6.8)</strong></td><td>0.494</td></tr>
+<tr><td>SP 500 Eq+Opt</td><td>5일</td><td>0.510</td><td>0과 겹침</td><td>0.496</td></tr>
+<tr><td>SP 500 Eq+Opt</td><td>10일</td><td>0.507</td><td>0과 겹침</td><td>0.523</td></tr>
+</tbody>
+</table>
+<p class="explain-line">US Firms는 주 회귀 IC가 −0.005였으나 분류기는 고유 AUC 0.539와 교차 IC +0.074(t=6.8)를, Crypto 분류기도 고유 AUC 0.509에서 교차 IC +0.033(t=5.3)을 기록했습니다.</p>
+</div>
+<p class="takeaway">수익률의 부호와 크기 순위는 서로 다른 정보를 담으므로, 예측 대상 선택은 형식이 아니라 핵심 모델링 결정입니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#table-11-6">리포트 표 7 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 42: From IC to Profitability -->
+<section aria-label="IC에서 수익성으로 — 회전율과 비용" class="slide slide--teaching" data-report-refs="s11-6 sec-ic-to-profitability" data-source-refs="section:11.6" id="slide-42">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.6 · IC 대 수익성</span></header>
+<h1>높은 IC가 자동으로 높은 순 샤프 비율을 보장하지는 않습니다</h1>
+<p class="lead">공식 노트북 <code>08_ml_backtest_intro</code>의 ETF 사례가 보여 주는 통계적 순위 품질과 비용 차감 후 수익의 간극입니다.</p>
+<div class="slide-body">
+<div class="teaching-columns">
+<article>
+<h2>ETF 사례의 역설 (`08_ml_backtest_intro`)</h2>
+<p>단순 126일 모멘텀 신호는 Ridge 모델보다 <strong>IC가 낮음에도 비용 차감 후 순 샤프 비율은 Ridge와 비슷하거나 더 높습니다.</strong> Ridge 포트폴리오가 점수 변화에 반응하느라 훨씬 자주 매매(높은 회전율)하기 때문입니다.</p>
+</article>
+<article>
+<h2>16–19장으로 이어지는 과제</h2>
+<p>예측 순위(IC)를 실제 실현 수익으로 전환하려면 전략 시뮬레이션, 회전율 제약 포트폴리오 최적화, 현실적 거래비용 모델링, 불확실성·리스크 관리가 결합되어야 합니다.</p>
+</article>
+</div>
+</div>
+<p class="takeaway">11장의 선형 모델이 만든 예측 점수는 거래 엔진의 원재료이며, 순수익은 회전율과 비용 통제 위에서 결정됩니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-ic-to-profitability">리포트 IC 대 수익성 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- SECTION 11.7 -->
+<section aria-label="11.7 요약 — 다음 모델들이 넘어야 할 선형 기준선" class="slide slide--teaching chapter-divider" data-report-refs="s11-7" data-section-divider="11.7" data-source-refs="section:11.7" data-source-title="section:11.7" id="slide-43">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.7</span></header>
+<h1>11.7 요약 — 기준선 사다리의 첫 단</h1>
+<p class="lead">11장에서 세운 선형 파이프라인과 아홉 사례 기준선이 12–14장 비선형 모델의 출발점이 됩니다.</p>
+<div class="slide-body"><div aria-hidden="true" class="section-number">11.7</div></div>
+<p class="takeaway">선형 기준선이 한계에 부딪힌 데이터셋에서 비선형 모델이 추가 신호를 꺼낼 수 있는지 검증하는 것이 다음 과제입니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s11-7">리포트 §11.7 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 44: Summary & Checkpoint Questions -->
+<section aria-label="선형 기준선 요약과 학습 점검 질문" class="slide slide--teaching" data-report-refs="s11-7 sec-next-chapters sec-checkpoints" data-source-refs="section:11.7" id="slide-44">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §11.7 · 요약 &amp; 점검</span></header>
+<h1>세 질문에 본문 근거로 답할 수 있으면 11장의 흐름을 잡은 것입니다</h1>
+<p class="lead">선형 기준선(§11.1–§11.3), SHAP·컨포멀 진단(§11.4–§11.5), 교차 사례 검증(§11.6)의 핵심을 확인합니다.</p>
+<div class="slide-body">
+<div class="teaching-rows">
+<article><h2>질문 1 · 추론과 예측</h2><p>OLS 계수의 p-값이 0.001 미만으로 유의한데도, 왜 표본외 수익률 예측에서는 Ridge가 더 높은 IC와 ICIR을 낼 수 있습니까?</p></article>
+<article><h2>질문 2 · 탐색 편향과 스케일</h2><p>동일 분할에서 단일 루프 CV(+0.028)와 중첩 CV(−0.032)의 부호가 뒤집힌 이유와, <code>Ridge</code>·<code>ElasticNet</code>의 <code>alpha</code> 스케일이 다른 이유는 무엇입니까?</p></article>
+<article><h2>질문 3 · 보정 진단</h2><p>분할 컨포멀이 90% 목표에서 88.4%를 기록했을 때, “교환가능성 위반”만으로 단정하지 않고 먼저 점검해야 할 요인은 무엇입니까?</p></article>
+</div>
+</div>
+<p class="takeaway">12장(그래디언트 부스팅)·13장(딥러닝)·14장(잠재 요인)은 이 선형 기준선을 자동으로 불러와 개선 여부를 보고합니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#sec-checkpoints">리포트 점검 질문 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+<!-- Slide 45: Closing & References -->
+<section aria-label="정리와 질의응답" class="slide slide--teaching" data-report-refs="appendix app-glossary app-references" id="slide-45">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Chapter 11 · Q&amp;A</span></header>
+<h1>해석 가능하고 보정된 선형 기준선 위에서 다음 모델로 나아갑니다</h1>
+<p class="lead">Stefan Jansen, <em>Machine Learning for Trading</em> (3rd ed., 2026), Chapter 11 · <code>01_ols_inference</code>–<code>08_ml_backtest_intro</code>.</p>
+<div class="slide-body">
+<div class="teaching-rows">
+<article><h2>핵심 원리</h2><p>편향-분산 절충(Ridge·LASSO·Elastic Net), 로그 오즈 분류와 홀드아웃 보정, LinearSHAP 가산 귀속, 분포 무관 컨포멀 구간·집합.</p></article>
+<article><h2>실증과 경계</h2><p>9개 사례 중 3개 유의(ETF·US Eq·NQ100), Ridge 우위, 방향 대 규모 분리, 그리고 높은 IC 뒤의 회전율·비용 현실.</p></article>
+<article><h2>다음 회차 (12장)</h2><p>표 형식 데이터 고급 모델(그래디언트 부스팅)이 11장의 선형 기준선을 실제로 넘어서는지 같은 검증 규율로 확인합니다.</p></article>
+</div>
+</div>
+<p class="takeaway">자료: <a href="report.html">상세 리포트</a> · <a href="../../../../sessions/2026-11-28-ml4t-ch11/">12월 5일 회차</a> · <a href="../../">회차 목록</a></p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#app-references">리포트 원자료·참고문헌 ↗</a><span><b data-slide-number=""></b> / <b data-slide-total=""></b></span></footer>
+</section>
+</main>
+<button aria-expanded="false" aria-label="목차 열기" class="toc-button control" id="tocButton" type="button">☰</button>
+<aside aria-hidden="true" aria-label="슬라이드 목차" class="toc" id="toc"><h2>목차</h2><div id="tocItems"></div></aside>
+<nav aria-label="슬라이드 제어" class="deck-controls">
+<button aria-label="이전 슬라이드" id="prevButton" type="button">←</button><span aria-live="polite" id="deckCounter">1 / 45</span><button aria-label="다음 슬라이드" id="nextButton" type="button">→</button>
+</nav>
+<div aria-hidden="true" class="deck-progress"><span id="progress"></span></div>
+<script src="assets/deck.js"></script>
+<script src="assets/deck-lightbox.js"></script>
+<script defer="" src="assets/katex/katex.min.js"></script>
+<script defer="" src="assets/katex/auto-render.min.js"></script>
+<script defer="" src="assets/katex/katex-init.js"></script>
+</body>
+</html>

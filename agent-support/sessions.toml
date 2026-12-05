@@ -647,7 +647,13 @@ url_date = "2026-11-28"
 title = "Chapter 11. ML 파이프라인"
 presenters = ["핀조이"]
 chapters = ["Chapter 11"]
-status = "scheduled"
+<<<<<<< HEAD
+status = "materials-published"
+summary = "추론과 예측의 기준 차이에서 출발해 Ridge·LASSO·Elastic Net과 로지스틱 회귀·확률 보정으로 선형 기준선을 세웁니다. SHAP 특성 귀속 진단, 컨포멀 예측(분할·ACI·CQR·분류 집합)의 불확실성 정량화, 9개 사례 연구 교차 검증을 다룹니다."
+artifacts = [
+  { kind = "report", label = "11장 상세 리포트", url = "studies/machine-learning-for-trading-3e/presentations/2026-11-28-ch11/report.html" },
+  { kind = "slides", label = "11장 발표 슬라이드", url = "studies/machine-learning-for-trading-3e/presentations/2026-11-28-ch11/" },
+]
 meeting_url = "https://lgehq.webex.com/lgehq-en/j.php?MTID=m3cde2837200314d7458e9b98dc2b9396"
 
 reference_videos = [

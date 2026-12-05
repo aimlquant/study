@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="desc-11-4">
+  <desc id="desc-11-4">ETF 21일 선행수익률 Ridge 모델의 (a) 올바른 고확신 예측(f(x)=+0.0175, 실현 +0.0057)과 (b) 잘못된 고확신 예측(f(x)=+0.0190, 실현 -0.1165)의 SHAP 워터폴 분해</desc>
+  <style>
+    text { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'NanumGothic', 'Inter', system-ui, sans-serif; }
+    .panel { font-size: 12.5px; font-weight: 700; fill: #0f2c59; }
+    .feat { font-size: 10.5px; fill: #1e293b; }
+    .val-p { font-size: 10px; font-weight: 600; fill: #0f2c59; }
+    .val-n { font-size: 10px; font-weight: 600; fill: #b91c1c; }
+    .tick { font-size: 10px; fill: #475569; }
+    .axis-label { font-size: 11px; font-weight: 700; fill: #334155; }
+    .an-s { text-anchor: start; }
+    .an-m { text-anchor: middle; }
+    .an-e { text-anchor: end; }
+  </style>
+
+  <!-- Panel (a): x=165..455 (w=290, return 0.005 to 0.044 -> 7435.9px/unit) -->
+  <!-- x(v) = (v - 0.005) * 7435.9 -->
+  <g transform="translate(165, 34)">
+    <text x="0" y="-12" class="panel an-s">(a) 올바른 예측 (+0.0057)</text>
+    <rect x="0" y="0" width="290" height="365" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <!-- E[f(X)] = 0.0052 -> x=1.5; f(x) = 0.0175 -> x=92.9 -->
+    <line x1="92.9" y1="0" x2="92.9" y2="365" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+    <!-- Waterfall from bottom (vol_63d) to top (47 others) matching textbook Fig 11.4(a) -->
+    <!-- 11. vol_63d=-0.02: 0.0052 -> 0.0124 (+0.0072): x 1.5..55.0 -->
+    <text x="-8" y="330" class="feat an-e">vol_63d = -0.02</text>
+    <rect x="1.5" y="319" width="53.5" height="14" fill="#0f2c59"/>
+    <text x="60" y="330" class="val-p an-s">+0.0072</text>
+
+    <!-- 10. ret_42d=-1.23: 0.0124 -> 0.0196 (+0.0072): x 55.0..108.6 -->
+    <text x="-8" y="302" class="feat an-e">ret_42d = -1.23</text>
+    <rect x="55.0" y="291" width="53.6" height="14" fill="#0f2c59"/>
+    <text x="114" y="302" class="val-p an-s">+0.0072</text>
+
+    <!-- 9. rsi_7=-1.82: 0.0196 -> 0.0114 (-0.0082): x 47.6..108.6 -->
+    <text x="-8" y="274" class="feat an-e">rsi_7 = -1.82</text>
+    <rect x="47.6" y="263" width="61.0" height="14" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1"/>
+    <text x="42" y="274" class="val-n an-e">-0.0082</text>
+
+    <!-- 8. bb_pctb_20=-1.78: 0.0114 -> 0.0201 (+0.0087): x 47.6..112.3 -->
+    <text x="-8" y="246" class="feat an-e">bb_pctb_20 = -1.78</text>
+    <rect x="47.6" y="235" width="64.7" height="14" fill="#0f2c59"/>
+    <text x="118" y="246" class="val-p an-s">+0.0087</text>
+
+    <!-- 7. sharpe_21d=-1.31: 0.0201 -> 0.0310 (+0.0109): x 112.3..193.3 -->
+    <text x="-8" y="218" class="feat an-e">sharpe_21d = -1.31</text>
+    <rect x="112.3" y="207" width="81.0" height="14" fill="#0f2c59"/>
+    <text x="199" y="218" class="val-p an-s">+0.0109</text>
+
+    <!-- 6. sharpe_189d=-1.66: 0.0310 -> 0.0419 (+0.0109): x 193.3..274.4 -->
+    <text x="-8" y="190" class="feat an-e">sharpe_189d = -1.66</text>
+    <rect x="193.3" y="179" width="81.1" height="14" fill="#0f2c59"/>
+    <text x="278" y="190" class="val-p an-s">+0.0109</text>
+
+    <!-- 5. sma_ratio_200=-1.28: 0.0419 -> 0.0302 (-0.0117): x 187.4..274.4 -->
+    <text x="-8" y="162" class="feat an-e">sma_ratio_200 = -1.28</text>
+    <rect x="187.4" y="151" width="87.0" height="14" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1"/>
+    <text x="182" y="162" class="val-n an-e">-0.0117</text>
+
+    <!-- 4. sharpe_63d=-0.98: 0.0302 -> 0.0181 (-0.0121): x 97.4..187.4 -->
+    <text x="-8" y="134" class="feat an-e">sharpe_63d = -0.98</text>
+    <rect x="97.4" y="123" width="90.0" height="14" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1"/>
+    <text x="92" y="134" class="val-n an-e">-0.0121</text>
+
+    <!-- 3. vol_126d=0.30: 0.0181 -> 0.0332 (+0.0151): x 97.4..209.7 -->
+    <text x="-8" y="106" class="feat an-e">vol_126d = 0.30</text>
+    <rect x="97.4" y="95" width="112.3" height="14" fill="#0f2c59"/>
+    <text x="215" y="106" class="val-p an-s">+0.0151</text>
+
+    <!-- 2. vol_ratio_medium=-1.18: 0.0332 -> 0.0172 (-0.0160): x 90.7..209.7 -->
+    <text x="-8" y="78" class="feat an-e">vol_ratio_med = -1.18</text>
+    <rect x="90.7" y="67" width="119.0" height="14" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1"/>
+    <text x="85" y="78" class="val-n an-e">-0.0160</text>
+
+    <!-- 1. 47 other features: 0.0172 -> 0.0175 (+0.0003): x 90.7..92.9 -->
+    <text x="-8" y="50" class="feat an-e">나머지 47개 특성</text>
+    <rect x="90.7" y="39" width="4" height="14" fill="#0f2c59"/>
+    <text x="100" y="50" class="val-p an-s">+0.0003</text>
+
+    <!-- Bottom labels -->
+    <text x="4" y="356" class="tick an-s">E[f(X)]=+0.0052</text>
+    <text x="102" y="356" class="tick an-s" font-weight="700" fill="#0f2c59">f(x)=+0.0175</text>
+
+    <!-- X Ticks -->
+    <text x="37.2" y="382" class="tick an-m">0.010</text>
+    <text x="111.5" y="382" class="tick an-m">0.020</text>
+    <text x="185.9" y="382" class="tick an-m">0.030</text>
+    <text x="260.3" y="382" class="tick an-m">0.040</text>
+    <text x="145" y="406" class="axis-label an-m">예측 21일 수익률</text>
+  </g>
+
+  <!-- Panel (b): x=650..940 (w=290, return 0.005 to 0.055 -> 5800px/unit) -->
+  <!-- x(v) = (v - 0.005) * 5800 -->
+  <g transform="translate(650, 34)">
+    <text x="0" y="-12" class="panel an-s">(b) 잘못된 예측 (-0.1165)</text>
+    <rect x="0" y="0" width="290" height="365" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <!-- E[f(X)] = 0.0052 -> x=1.2; f(x) = 0.0190 -> x=81.2 -->
+    <line x1="81.2" y1="0" x2="81.2" y2="365" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+    <!-- Waterfall matching textbook Fig 11.4(b) -->
+    <!-- 11. skip_recent_6_1=-0.76: 0.0052 -> 0.0092 (+0.0040): x 1.2..24.4 -->
+    <text x="-8" y="330" class="feat an-e">skip_recent_6_1 = -0.76</text>
+    <rect x="1.2" y="319" width="23.2" height="14" fill="#0f2c59"/>
+    <text x="29" y="330" class="val-p an-s">+0.0040</text>
+
+    <!-- 10. sharpe_63d=0.41: 0.0092 -> 0.0134 (+0.0042): x 24.4..48.7 -->
+    <text x="-8" y="302" class="feat an-e">sharpe_63d = 0.41</text>
+    <rect x="24.4" y="291" width="24.3" height="14" fill="#0f2c59"/>
+    <text x="53" y="302" class="val-p an-s">+0.0042</text>
+
+    <!-- 9. vol_ratio_63d=1.18: 0.0134 -> 0.0178 (+0.0044): x 48.7..74.2 -->
+    <text x="-8" y="274" class="feat an-e">vol_ratio_63d = 1.18</text>
+    <rect x="48.7" y="263" width="25.5" height="14" fill="#0f2c59"/>
+    <text x="79" y="274" class="val-p an-s">+0.0044</text>
+
+    <!-- 8. sharpe_21d=-0.63: 0.0178 -> 0.0231 (+0.0053): x 74.2..105.0 -->
+    <text x="-8" y="246" class="feat an-e">sharpe_21d = -0.63</text>
+    <rect x="74.2" y="235" width="30.8" height="14" fill="#0f2c59"/>
+    <text x="110" y="246" class="val-p an-s">+0.0053</text>
+
+    <!-- 7. sharpe_189d=-0.86: 0.0231 -> 0.0290 (+0.0059): x 105.0..139.2 -->
+    <text x="-8" y="218" class="feat an-e">sharpe_189d = -0.86</text>
+    <rect x="105.0" y="207" width="34.2" height="14" fill="#0f2c59"/>
+    <text x="144" y="218" class="val-p an-s">+0.0059</text>
+
+    <!-- 6. yield_curve_slope=-1.07: 0.0290 -> 0.0227 (-0.0063): x 102.7..139.2 -->
+    <text x="-8" y="190" class="feat an-e">yield_curve_slope = -1.07</text>
+    <rect x="102.7" y="179" width="36.5" height="14" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1"/>
+    <text x="97" y="190" class="val-n an-e">-0.0063</text>
+
+    <!-- 5. sma_ratio_200=-0.73: 0.0227 -> 0.0158 (-0.0069): x 62.6..102.7 -->
+    <text x="-8" y="162" class="feat an-e">sma_ratio_200 = -0.73</text>
+    <rect x="62.6" y="151" width="40.1" height="14" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1"/>
+    <text x="58" y="162" class="val-n an-e">-0.0069</text>
+
+    <!-- 4. vol_126d=0.33: 0.0158 -> 0.0333 (+0.0175): x 62.6..164.1 -->
+    <text x="-8" y="134" class="feat an-e">vol_126d = 0.33</text>
+    <rect x="62.6" y="123" width="101.5" height="14" fill="#0f2c59"/>
+    <text x="169" y="134" class="val-p an-s">+0.0175</text>
+
+    <!-- 3. vol_63d=-0.20: 0.0333 -> 0.0512 (+0.0179): x 164.1..268.0 -->
+    <text x="-8" y="106" class="feat an-e" font-weight="700" fill="#0f2c59">vol_63d = -0.20</text>
+    <rect x="164.1" y="95" width="103.9" height="14" fill="#1d4ed8"/>
+    <text x="220" y="90" class="val-p an-m">+0.0179</text>
+
+    <!-- 2. vol_ratio_medium=-1.93: 0.0512 -> 0.0254 (-0.0258): x 118.3..268.0 -->
+    <text x="-8" y="78" class="feat an-e">vol_ratio_med = -1.93</text>
+    <rect x="118.3" y="67" width="149.7" height="14" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1"/>
+    <text x="113" y="78" class="val-n an-e">-0.0258</text>
+
+    <!-- 1. 47 other features: 0.0254 -> 0.0190 (-0.0065): x 81.2..118.3 -->
+    <text x="-8" y="50" class="feat an-e">나머지 47개 특성</text>
+    <rect x="81.2" y="39" width="37.1" height="14" fill="#e2e8f0" stroke="#b91c1c" stroke-width="1"/>
+    <text x="76" y="50" class="val-n an-e">-0.0065</text>
+
+    <!-- Bottom labels -->
+    <text x="4" y="356" class="tick an-s">E[f(X)]=+0.0052</text>
+    <text x="90" y="356" class="tick an-s" font-weight="700" fill="#b91c1c">f(x)=+0.0190</text>
+
+    <!-- X Ticks -->
+    <text x="29.0" y="382" class="tick an-m">0.01</text>
+    <text x="87.0" y="382" class="tick an-m">0.02</text>
+    <text x="145.0" y="382" class="tick an-m">0.03</text>
+    <text x="203.0" y="382" class="tick an-m">0.04</text>
+    <text x="261.0" y="382" class="tick an-m">0.05</text>
+    <text x="145" y="406" class="axis-label an-m">예측 21일 수익률</text>
+  </g>
+</svg>

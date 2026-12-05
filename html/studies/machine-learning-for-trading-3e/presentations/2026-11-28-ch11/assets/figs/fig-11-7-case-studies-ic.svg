@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="395" viewBox="0 0 940 395" role="img" aria-labelledby="desc-11-7">
+  <desc id="desc-11-7">9개 사례 연구의 주 회귀 레이블별 최상 평균 일별 IC와 HAC 95% 신뢰구간: ETFs, US Equities, NQ100 세 사례만 0을 제외하고 나머지 여섯 사례는 0과 겹침</desc>
+  <style>
+    text { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'NanumGothic', 'Inter', system-ui, sans-serif; }
+    .label-sig { font-size: 12px; font-weight: 700; fill: #0f2c59; }
+    .label-ns { font-size: 12px; fill: #334155; }
+    .val { font-size: 10px; fill: #475569; }
+    .val-sig { font-size: 10px; font-weight: 700; fill: #0f2c59; }
+    .tick { font-size: 11px; fill: #475569; }
+    .axis-label { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .legend { font-size: 10.5px; fill: #1e293b; }
+    .grid { stroke: #f1f5f9; stroke-width: 1; }
+    .an-s { text-anchor: start; }
+    .an-m { text-anchor: middle; }
+    .an-e { text-anchor: end; }
+  </style>
+
+  <!-- Plot Box: x=180..895 (w=715, IC from -0.042 to +0.112 -> range 0.154 -> 4642.86px/unit) -->
+  <!-- x(ic) = 180 + (ic + 0.042) * 4642.86 -->
+  <!-- -0.04: 189.3, -0.02: 282.1, 0.00: 375.0, +0.02: 467.9, +0.04: 560.7, +0.06: 653.6, +0.08: 746.4, +0.10: 839.3 -->
+  <rect x="180" y="20" width="715" height="315" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="189.3" y1="20" x2="189.3" y2="335" class="grid"/>
+  <line x1="282.1" y1="20" x2="282.1" y2="335" class="grid"/>
+  <line x1="467.9" y1="20" x2="467.9" y2="335" class="grid"/>
+  <line x1="560.7" y1="20" x2="560.7" y2="335" class="grid"/>
+  <line x1="653.6" y1="20" x2="653.6" y2="335" class="grid"/>
+  <line x1="746.4" y1="20" x2="746.4" y2="335" class="grid"/>
+  <line x1="839.3" y1="20" x2="839.3" y2="335" class="grid"/>
+  <!-- Zero line -->
+  <line x1="375.0" y1="20" x2="375.0" y2="335" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- 9 rows ordered as in textbook Fig 11.7 (y = 44, 78, 112, 146, 180, 214, 248, 282, 316) -->
+  <!-- 1. ETFs: +0.054 [+0.009, +0.098] -> x: 625.7 [416.8, 830.0] -->
+  <text x="168" y="48" class="label-sig an-e">ETFs (21일)</text>
+  <line x1="416.8" y1="44" x2="830.0" y2="44" stroke="#0f2c59" stroke-width="1.8"/>
+  <line x1="416.8" y1="39" x2="416.8" y2="49" stroke="#0f2c59" stroke-width="1.6"/>
+  <line x1="830.0" y1="39" x2="830.0" y2="49" stroke="#0f2c59" stroke-width="1.6"/>
+  <circle cx="625.7" cy="44" r="5.5" fill="#0f2c59"/>
+  <text x="838" y="48" class="val-sig an-s">+0.054</text>
+
+  <!-- 2. US Equities: +0.016 [+0.012, +0.019] -> x: 449.3 [430.7, 463.2] -->
+  <text x="168" y="82" class="label-sig an-e">US Equities (1일)</text>
+  <line x1="430.7" y1="78" x2="463.2" y2="78" stroke="#0f2c59" stroke-width="1.8"/>
+  <line x1="430.7" y1="73" x2="430.7" y2="83" stroke="#0f2c59" stroke-width="1.6"/>
+  <line x1="463.2" y1="73" x2="463.2" y2="83" stroke="#0f2c59" stroke-width="1.6"/>
+  <circle cx="449.3" cy="78" r="5.5" fill="#0f2c59"/>
+  <text x="472" y="82" class="val-sig an-s">+0.016 (t=9.1)</text>
+
+  <!-- 3. Crypto: +0.009 [-0.003, +0.020] -> x: 416.8 [361.1, 467.9] -->
+  <text x="168" y="116" class="label-ns an-e">Crypto (8시간)</text>
+  <line x1="361.1" y1="112" x2="467.9" y2="112" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="361.1" y1="107" x2="361.1" y2="117" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="467.9" y1="107" x2="467.9" y2="117" stroke="#64748b" stroke-width="1.4"/>
+  <circle cx="416.8" cy="112" r="5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="476" y="116" class="val an-s">+0.009</text>
+
+  <!-- 4. SP500 Options: +0.007 [-0.015, +0.029] -> x: 407.5 [305.4, 509.6] -->
+  <text x="168" y="150" class="label-ns an-e">SP500 Options (약 30일)</text>
+  <line x1="305.4" y1="146" x2="509.6" y2="146" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="305.4" y1="141" x2="305.4" y2="151" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="509.6" y1="141" x2="509.6" y2="151" stroke="#64748b" stroke-width="1.4"/>
+  <circle cx="407.5" cy="146" r="5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="518" y="150" class="val an-s">+0.007</text>
+
+  <!-- 5. FX: +0.005 [-0.012, +0.022] -> x: 398.2 [319.3, 477.1] -->
+  <text x="168" y="184" class="label-ns an-e">FX (1일)</text>
+  <line x1="319.3" y1="180" x2="477.1" y2="180" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="319.3" y1="175" x2="319.3" y2="185" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="477.1" y1="175" x2="477.1" y2="185" stroke="#64748b" stroke-width="1.4"/>
+  <circle cx="398.2" cy="180" r="5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="486" y="184" class="val an-s">+0.005</text>
+
+  <!-- 6. NQ100: +0.005 [+0.003, +0.007] -> x: 398.2 [388.9, 407.5] -->
+  <text x="168" y="218" class="label-sig an-e">NQ100 (15분)</text>
+  <line x1="388.9" y1="214" x2="407.5" y2="214" stroke="#0f2c59" stroke-width="1.8"/>
+  <line x1="388.9" y1="209" x2="388.9" y2="219" stroke="#0f2c59" stroke-width="1.6"/>
+  <line x1="407.5" y1="209" x2="407.5" y2="219" stroke="#0f2c59" stroke-width="1.6"/>
+  <circle cx="398.2" cy="214" r="5.5" fill="#0f2c59"/>
+  <text x="416" y="218" class="val-sig an-s">+0.005 (t=4.3)</text>
+
+  <!-- 7. CME Futures: -0.000 [-0.034, +0.034] -> x: 375.0 [217.1, 532.9] -->
+  <text x="168" y="252" class="label-ns an-e">CME Futures (5일)</text>
+  <line x1="217.1" y1="248" x2="532.9" y2="248" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="217.1" y1="243" x2="217.1" y2="253" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="532.9" y1="243" x2="532.9" y2="253" stroke="#64748b" stroke-width="1.4"/>
+  <circle cx="375.0" cy="248" r="5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="541" y="252" class="val an-s">-0.000</text>
+
+  <!-- 8. US Firms: -0.005 [-0.022, +0.011] -> x: 351.8 [272.9, 426.1] -->
+  <text x="168" y="286" class="label-ns an-e">US Firms (1개월)</text>
+  <line x1="272.9" y1="282" x2="426.1" y2="282" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="272.9" y1="277" x2="272.9" y2="287" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="426.1" y1="277" x2="426.1" y2="287" stroke="#64748b" stroke-width="1.4"/>
+  <circle cx="351.8" cy="282" r="5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="434" y="286" class="val an-s">-0.005</text>
+
+  <!-- 9. SP500 Eq+Opt: -0.006 [-0.033, +0.022] -> x: 347.1 [221.8, 477.1] -->
+  <text x="168" y="320" class="label-ns an-e">SP500 Eq+Opt (5일)</text>
+  <line x1="221.8" y1="316" x2="477.1" y2="316" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="221.8" y1="311" x2="221.8" y2="321" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="477.1" y1="311" x2="477.1" y2="321" stroke="#64748b" stroke-width="1.4"/>
+  <circle cx="347.1" cy="316" r="5" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="485" y="320" class="val an-s">-0.006</text>
+
+  <!-- X Ticks -->
+  <text x="189.3" y="354" class="tick an-m">-0.04</text>
+  <text x="282.1" y="354" class="tick an-m">-0.02</text>
+  <text x="375.0" y="354" class="tick an-m" font-weight="700">0.00</text>
+  <text x="467.9" y="354" class="tick an-m">0.02</text>
+  <text x="560.7" y="354" class="tick an-m">0.04</text>
+  <text x="653.6" y="354" class="tick an-m">0.06</text>
+  <text x="746.4" y="354" class="tick an-m">0.08</text>
+  <text x="839.3" y="354" class="tick an-m">0.10</text>
+  <text x="538" y="382" class="axis-label an-m">평균 일별 IC (HAC 95% 신뢰구간)</text>
+
+  <!-- Legend -->
+  <g transform="translate(740, 260)">
+    <rect x="0" y="0" width="142" height="56" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <circle cx="16" cy="18" r="4.5" fill="#0f2c59"/>
+    <text x="28" y="22" class="legend an-s">|t_HAC| &gt; 2 (3개)</text>
+    <circle cx="16" cy="39" r="4.5" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+    <text x="28" y="43" class="legend an-s">|t_HAC| ≤ 2 (6개)</text>
+  </g>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="desc-11-2">
+  <desc id="desc-11-2">ETF 57개 표준화 특성의 (a) Ridge 계수 축소 경로, (b) LASSO 희소 계수 경로, (c) OLS·Ridge·LASSO·Elastic Net 표본외 IC와 ±1σ 비교</desc>
+  <style>
+    text { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'NanumGothic', 'Inter', system-ui, sans-serif; }
+    .panel { font-size: 13px; font-weight: 700; fill: #0f2c59; }
+    .axis-label { font-size: 11px; font-weight: 700; fill: #334155; }
+    .tick { font-size: 10px; fill: #475569; }
+    .bg { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+    .an-s { text-anchor: start; }
+    .an-m { text-anchor: middle; }
+    .an-e { text-anchor: end; }
+  </style>
+
+  <!-- Panel (a) Ridge: x=55..315 (w=260), y=40..320 (h=280) -->
+  <!-- Y: -0.020 to +0.020 -> 0 at y=180 (7000px/unit -> 0.01 = 70px) -->
+  <g transform="translate(55, 40)">
+    <text x="0" y="-12" class="panel an-s">(a) Ridge</text>
+    <rect x="0" y="0" width="260" height="280" class="bg"/>
+    <line x1="0" y1="140" x2="260" y2="140" stroke="#94a3b8" stroke-width="1"/>
+    <!-- Gray 47 features -->
+    <path d="M 12 48 C 70 48, 100 58, 130 105 C 155 132, 185 139, 248 140" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 58 C 70 58, 105 70, 135 112 C 165 135, 195 139, 248 140" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 96 C 75 96, 115 108, 148 128 C 175 138, 205 140, 248 140" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 115 C 85 115, 130 125, 170 137 C 200 139, 225 140, 248 140" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 162 C 85 162, 130 154, 175 143 C 205 141, 225 140, 248 140" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 192 C 75 192, 110 180, 142 156 C 172 143, 200 140, 248 140" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 246 C 72 246, 100 228, 128 178 C 155 148, 188 141, 248 140" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 266 C 72 266, 98 242, 124 184 C 152 150, 188 141, 248 140" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <!-- Highlighted top features -->
+    <path d="M 12 10 C 75 10, 102 22, 130 82 C 156 124, 185 137, 248 140" stroke="#0f2c59" stroke-width="1.8" fill="none"/>
+    <path d="M 12 78 C 85 78, 118 84, 148 112 C 175 132, 202 139, 248 140" stroke="#0f2c59" stroke-width="1.8" fill="none"/>
+    <path d="M 12 91 C 82 91, 112 98, 142 119 C 170 135, 200 139, 248 140" stroke="#1d4ed8" stroke-width="1.6" fill="none"/>
+    <path d="M 12 118 C 85 118, 115 115, 136 108 C 162 122, 192 137, 248 140" stroke="#1d4ed8" stroke-width="1.6" fill="none"/>
+    <path d="M 12 170 C 90 170, 125 168, 154 152 C 178 143, 205 140, 248 140" stroke="#1d4ed8" stroke-width="1.6" fill="none"/>
+    <path d="M 12 232 C 78 232, 104 218, 128 168 C 150 146, 180 140, 248 140" stroke="#0f2c59" stroke-width="1.8" fill="none"/>
+    <!-- Y Ticks -->
+    <text x="-8" y="14" class="tick an-e">0.020</text>
+    <text x="-8" y="77" class="tick an-e">0.010</text>
+    <text x="-8" y="144" class="tick an-e">0.000</text>
+    <text x="-8" y="210" class="tick an-e">-0.010</text>
+    <text x="-8" y="274" class="tick an-e">-0.020</text>
+    <text x="-44" y="140" class="axis-label an-m" transform="rotate(-90 -44 140)">계수</text>
+    <!-- X Ticks -->
+    <text x="35" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">-1</tspan></text>
+    <text x="80" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">1</tspan></text>
+    <text x="125" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">3</tspan></text>
+    <text x="170" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">5</tspan></text>
+    <text x="215" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">7</tspan></text>
+    <text x="252" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">9</tspan></text>
+    <text x="130" y="324" class="axis-label an-m">λ</text>
+  </g>
+
+  <!-- Panel (b) LASSO: x=375..635 (w=260), y=40..320 (h=280) -->
+  <!-- Y: -0.015 to +0.017 -> 0 at y=150 -->
+  <g transform="translate(375, 40)">
+    <text x="0" y="-12" class="panel an-s">(b) LASSO</text>
+    <rect x="0" y="0" width="260" height="280" class="bg"/>
+    <line x1="0" y1="150" x2="260" y2="150" stroke="#94a3b8" stroke-width="1"/>
+    <!-- Gray lines snapping early -->
+    <path d="M 12 96 L 68 112 L 106 150 L 248 150" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 118 L 82 128 L 128 150 L 248 150" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 174 L 74 166 L 112 150 L 248 150" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 198 L 88 186 L 146 150 L 248 150" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <path d="M 12 214 L 110 202 L 170 150 L 248 150" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+    <!-- Highlighted top features snapping sequentially to zero -->
+    <path d="M 12 14 C 75 18, 122 46, 165 108 L 210 120 L 238 150 L 248 150" stroke="#b91c1c" stroke-width="1.8" fill="none"/>
+    <path d="M 12 66 C 72 72, 118 96, 160 124 L 204 150 L 248 150" stroke="#b91c1c" stroke-width="1.6" fill="none"/>
+    <path d="M 12 78 C 68 88, 112 112, 152 150 L 248 150" stroke="#dc2626" stroke-width="1.6" fill="none"/>
+    <path d="M 12 222 L 146 222 L 178 190 L 210 150 L 248 150" stroke="#b91c1c" stroke-width="1.8" fill="none"/>
+    <path d="M 12 252 C 62 246, 102 224, 134 150 L 248 150" stroke="#dc2626" stroke-width="1.6" fill="none"/>
+    <path d="M 12 268 C 72 258, 122 238, 166 196 L 222 150 L 248 150" stroke="#b91c1c" stroke-width="1.8" fill="none"/>
+    <!-- Y Ticks -->
+    <text x="-8" y="34" class="tick an-e">0.015</text>
+    <text x="-8" y="92" class="tick an-e">0.008</text>
+    <text x="-8" y="154" class="tick an-e">0.000</text>
+    <text x="-8" y="212" class="tick an-e">-0.008</text>
+    <text x="-8" y="272" class="tick an-e">-0.015</text>
+    <!-- X Ticks (10^-5 to 10^-2) -->
+    <text x="16" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">-5</tspan></text>
+    <text x="94" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">-4</tspan></text>
+    <text x="172" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">-3</tspan></text>
+    <text x="248" y="298" class="tick an-m">10<tspan dy="-3" font-size="7.5">-2</tspan></text>
+    <text x="130" y="324" class="axis-label an-m">λ</text>
+  </g>
+
+  <!-- Panel (c) Model comparison: x=695..940 (w=245), y=40..320 (h=280) -->
+  <!-- Y: -0.04 to +0.13 (range 0.17): y = 280 - ((ic + 0.04)/0.17)*280 -->
+  <!-- 0.00 -> y=214.1, 0.04 -> y=148.2, 0.08 -> y=82.4, 0.12 -> y=16.5, -0.04 -> y=280 -->
+  <g transform="translate(695, 40)">
+    <text x="0" y="-12" class="panel an-s">(c) 모델별 평균 IC (±1σ)</text>
+    <rect x="0" y="0" width="245" height="280" class="bg"/>
+    <line x1="0" y1="214.1" x2="245" y2="214.1" stroke="#64748b" stroke-width="1"/>
+    <!-- Y Ticks -->
+    <text x="-8" y="20" class="tick an-e">0.12</text>
+    <text x="-8" y="86" class="tick an-e">0.08</text>
+    <text x="-8" y="152" class="tick an-e">0.04</text>
+    <text x="-8" y="218" class="tick an-e">0.00</text>
+    <text x="-8" y="280" class="tick an-e">-0.04</text>
+
+    <!-- OLS: 0.029 (y=166.4), range [-0.024 (y=253.6), +0.081 (y=80.7)] -->
+    <g transform="translate(36, 0)">
+      <line x1="0" y1="80.7" x2="0" y2="253.6" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="0" cy="166.4" r="5" fill="#475569"/>
+      <text x="8" y="170" class="tick an-s">0.029</text>
+      <text x="0" y="298" class="tick an-m">OLS</text>
+    </g>
+
+    <!-- Ridge: 0.047 (y=136.7), range [-0.010 (y=230.6), +0.105 (y=41.2)] -->
+    <g transform="translate(96, 0)">
+      <line x1="0" y1="41.2" x2="0" y2="230.6" stroke="#2563eb" stroke-width="2"/>
+      <circle cx="0" cy="136.7" r="5.5" fill="#0f2c59"/>
+      <text x="8" y="140" class="tick an-s" font-weight="700" fill="#0f2c59">0.047</text>
+      <text x="0" y="298" class="tick an-m" font-weight="700" fill="#0f2c59">Ridge</text>
+    </g>
+
+    <!-- LASSO: 0.045 (y=140.0), range [-0.032 (y=266.8), +0.122 (y=13.2)] -->
+    <g transform="translate(156, 0)">
+      <line x1="0" y1="13.2" x2="0" y2="266.8" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="0" cy="140.0" r="5" fill="#475569"/>
+      <text x="8" y="144" class="tick an-s">0.045</text>
+      <text x="0" y="298" class="tick an-m">LASSO</text>
+    </g>
+
+    <!-- Elastic Net: 0.044 (y=141.6), range [-0.033 (y=268.5), +0.121 (y=14.8)] -->
+    <g transform="translate(212, 0)">
+      <line x1="0" y1="14.8" x2="0" y2="268.5" stroke="#94a3b8" stroke-width="2"/>
+      <circle cx="0" cy="141.6" r="5" fill="#475569"/>
+      <text x="0" y="128" class="tick an-m">0.044</text>
+      <text x="0" y="298" class="tick an-m">EN</text>
+    </g>
+    <text x="122" y="324" class="axis-label an-m">모델</text>
+  </g>
+</svg>

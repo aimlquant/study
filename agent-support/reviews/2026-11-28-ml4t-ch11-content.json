@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "verdict": "reviewed",
+  "report_sha256": "f345b38198868445737e3dee70130c58ebc585d5e6a04414933c3b27cfc663d2",
+  "sources": [
+    {
+      "role": "original",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_11_the_ml_pipeline/11_chapter_11_the_ml_pipeline.md",
+      "sha256": "d6325241e5d2c29eb5961578a7fd0e3884126ecc95428c83f2841dfafd5252e1",
+      "revision": "76a58b5163bad3de326a5d0c8b0da762807f1f26"
+    },
+    {
+      "role": "outline",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_11_the_ml_pipeline/11_chapter_11_the_ml_pipeline_ko_explained.md",
+      "sha256": "7e730147be0c5b29f437149380339b8ec7dc1da96cdbd335991e0781ff40c1ec",
+      "revision": "76a58b5163bad3de326a5d0c8b0da762807f1f26"
+    },
+    {
+      "role": "notebook",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_11_the_ml_pipeline/src/ch11/11_chapter_guide.ipynb",
+      "sha256": "ec218d6df17a5caad40336bf665e4d3b15846df609cc28157b82dcb8425f0ae7",
+      "revision": "76a58b5163bad3de326a5d0c8b0da762807f1f26"
+    },
+    {
+      "role": "errata",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/errata.toml",
+      "sha256": "1e80873864f74330c95d803de9016839824b9be261295d1eb475b90fde01174a",
+      "revision": "76a58b5163bad3de326a5d0c8b0da762807f1f26"
+    },
+    {
+      "role": "supporting-code",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/official-resources/code/machine-learning-for-trading/11_ml_pipeline/02_regularization_paths.py",
+      "sha256": "f7fda94e5538d1a6f13a22b6e4b487281f6a9e663c5c771b150d9d25c03efa7f",
+      "revision": "76a58b5163bad3de326a5d0c8b0da762807f1f26"
+    }
+  ],
+  "sections": [
+    {
+      "ref": "11.1",
+      "report_id": "s11-1",
+      "explanation": "Breiman(2001)의 데이터 모델링 대 알고리즘 모델링 문화, Gauss-Markov 4대 가정과 BLUE의 범위, MSE=Bias²+Variance+Noise 분해, 금융 데이터의 고차원성(240개월×100특성 예)·다중공선성·낮은 SNR(R² 1–3%)로 인한 정규화 필요성 설명.",
+      "evidence": "Breiman(2001), Simonian(2024), Gauss-Markov 4조건과 p-값 한계, 01_ols_inference 안내.",
+      "limits": "OLS가 추론 도구로 무용하다는 뜻이 아니며, Newey-West(HAC)는 표준오차 보정이지 누락 변수 편향이나 예측 분산을 해결하지 못함.",
+      "visuals": "원서에 11.1 전용 도표 없음. 개요의 fig-pipeline-overview(그림 1)와 연결."
+    },
+    {
+      "ref": "11.2",
+      "report_id": "s11-2",
+      "explanation": "Ridge(L2, SVD 고윳값 축소), LASSO(L1, 다이아몬드 모서리 희소 선택), Elastic Net(군집화 및 sklearn 1/2n 정규화 스케일 차이), 학습 폴드 전용 윈저화·표준화, Optuna TPE 및 중첩 워크포워드 CV, Box 11.1 점진적 업데이트(partial_fit의 학습률 민감성과 표류 위험), 손실 함수(MSE/MAE/Huber/분위수), 회귀 평가(IC·ICIR·RMSE/MAE·꼬리 스프레드·회전율), 표본 가중치(고유성·최신성·N_eff), 모델 선택과 전략 평가의 분리.",
+      "evidence": "ETF 21일(n≈394,000) 그림 11.1(λ≈3×10⁴ IC 0.047, λ≈10⁶ ICIR 1.30), 그림 11.2(57개 특성 경로, OLS 0.029 vs Ridge 0.047/LASSO 0.045/EN 0.044 및 ±1σ 중첩), 04_nested_cv_hpo 단일 루프(+0.028) 대 중첩 CV(-0.032) 부호 역전, 11_chapter_guide.ipynb Cell 13·16 5종목 프록시 3회 확장 창 재적합 출력.",
+      "limits": "전체 표본 표준화와 윈저화 누락은 조용한 실패. sklearn.Ridge(SSE)와 ElasticNet(1/2n 평균)의 alpha 직접 비교 불가. 가이드 노트북의 5종목 시계열 재현은 공식 ETF 횡단면 IC·HPO 재현이 아님.",
+      "visuals": "fig-11-1(그림 2), fig-11-2(그림 3), table-regularizers(표 2), table-loss-functions(표 3), box-11-1."
+    },
+    {
+      "ref": "11.3",
+      "report_id": "s11-3",
+      "explanation": "이진 로지스틱 회귀(시그모이드·로그 손실·로그 오즈 계수 수치 예 50%→62%, 90%→94%), 다중 클래스 소프트맥스(K-1배 모수), 분리 가능 데이터에서의 정규화(C=1/λ) 필요성, 정규화에 의한 체계적 과소확신과 Platt·Isotonic 홀드아웃 보정, 세 가지 신호 변환 규칙(임계값·확률 가중·순위), 클래스 불균형(class_weight='balanced' 및 N_eff 감시), 분류 지표(AUC·정밀도/재현율·로그손실/브라이어)와 회전율 병기.",
+      "evidence": "03_logistic_classification 워크플로, Niculescu-Mizil & Caruana(2005), 금융 AUC 기준(0.55–0.60 의미, >0.65 누출 의심).",
+      "limits": "분류는 크기 정보를 버리므로 비대칭 손익에서 회귀보다 불리할 수 있음. 정규화 분류기는 과신이 아니라 체계적 과소확신을 유발하며, 순위·임계값 규칙에서는 확률 수준 보정의 중요도가 상대적으로 낮음.",
+      "visuals": "원서에 11.3 전용 도표 없음. 수식과 규칙 대조 목록으로 구성."
+    },
+    {
+      "ref": "11.4",
+      "report_id": "s11-4",
+      "explanation": "해석가능성의 세 축(진단·경제적 타당성·거버넌스 SR 11-7/SS1/23), Shapley 공식과 4대 공리, LinearSHAP 닫힌형 O(F), 전역 비스웜(vol_126d 양·vol_63d 음 대조), 국소 워터폴 감사와 집중위험 플래그, 특성 의존성 플롯, 경제적 내러티브 4층위(부호·크기·워크포워드 안정성·국면 조건부)와 정답-오답 프로파일 비교.",
+      "evidence": "그림 11.3 실물 상위 10개 특성 비스웜, 그림 11.4 올바른 고확신(f=+0.0175, actual=+0.0057) 대 잘못된 고확신(f=+0.0190, actual=-0.1165, 실물 워터폴의 상쇄 기여 대조 포함), 그림 11.5 8개 폴드 안정성(vol_126d 폴드 7 0.054, vol_63d 0.043, sharpe_63d 0.000–0.0095), 11_chapter_guide.ipynb Cell 16 선형 귀속 합 검증.",
+      "limits": "SHAP 기여도는 모델의 서술적 귀속일 뿐 인과효과가 아님(Kumar et al., 2020). 표준 SHAP 독립 주변화의 불가능 연합 한계(Aas et al., 2021).",
+      "visuals": "fig-11-3(그림 4), fig-11-4(그림 5), fig-11-5(그림 6), callout-shap-caution."
+    },
+    {
+      "ref": "11.5",
+      "report_id": "s11-5",
+      "explanation": "두 ETF 동일 +2% 예측 동기, 교환가능성 정의와 주변 대 조건부 커버리지 구분, 분할 컨포멀 4단계와 보수적 순서통계량 k=ceil((n_cal+1)(1-α)), 비정상 시계열 4대 적응(롤링 창·가중·국면 조건부·온라인 피드백), ACI 갱신식 α_{t+1}=α_t+γ(α-1{Y_t∉C_t}), CQR 4단계와 배분 예고 w_i∝1/width, 분류 컨포멀 예측 집합과 단원소 규칙, 조건부 층화 4축과 경고 신호.",
+      "evidence": "그림 11.6 분할 컨포멀 보정 곡선(0.10–0.90 소폭 과소), 표 11.1 ETF 99종목 8폴드 평가(Split 88.4%/16.9%, CQR 89.9%/15.7%, ACI 89.5%/16.3%), errata.toml 공식 행 기준 분할 한계 및 11_chapter_guide.ipynb Cell 16 5종목 프록시 label_end 분리 실측(74.7%, 폭 0.0326).",
+      "limits": "과소 커버리지를 교환가능성 위반 하나로 단정하지 말고 보정 누출·창 크기·보간 분위수·편향을 함께 점검. 분류 단원소 부분집합에 전체 커버리지 보장이 자동 이전되지 않음.",
+      "visuals": "fig-11-6(그림 7), table-11-1(표 4), exp-11-guide."
+    },
+    {
+      "ref": "11.6",
+      "report_id": "s11-6",
+      "explanation": "9개 사례 연구 동일 선형 파이프라인 검증(3개 유의, 6개 0 중첩), 성공 사례의 경제적 정렬과 표본 크기(NQ100 n=64,580), 신호 있는 모든 사례에서 Ridge 우위(정규화는 수치 안정성이지 신호 생성 아님), 2016–2023 3개월 이동 IC 지속성(ETF vs FX) 및 계수 부호 안정성, 예측 지평 효과(잡음 평균화 vs 장중·크립토 평탄), 방향 대 규모 교차 평가, IC 대 순샤프 비율(회전율 비용).",
+      "evidence": "표 11.4, 표 11.5 및 그림 11.7(ETF +0.054, US Eq +0.016, NQ100 +0.005), 그림 11.8(63일 이동 IC -0.3~+0.3, COVID/2023 급락), 그림 11.9(로그 지평별 IC 및 HAC 95% CI 밴드), 표 11.6(Crypto Cross-IC +0.033, US Firms AUC 0.539 & Cross-IC +0.074), 08_ml_backtest_intro 단순 126일 모멘텀 대 Ridge 순샤프 비교.",
+      "limits": "통계적 유의성(표본 크기)과 경제적 크기 구분 필수. 긴 지평의 넓은 CI 주의. 높은 IC가 거래비용 후 높은 수익성을 보장하지 않음.",
+      "visuals": "table-11-4(표 5), table-11-5(표 6), fig-11-7(그림 8), fig-11-8(그림 9), fig-11-9(그림 10), table-11-6(표 7)."
+    },
+    {
+      "ref": "11.7",
+      "report_id": "s11-7",
+      "explanation": "원서 §11.7 요약에 충실하게 정규화 회귀 기준선 사다리, 방향 분류 대안, SHAP 타당성·안정성 검증, 컨포멀 불확실성 구간과 배분 연결, 그리고 12장(GBDT)·13장(딥러닝)·14장(잠재 요인)이 넘어야 할 11.6절 기준선의 역할을 정리하고 본문 근거 기반 학습 점검 질문 3개를 제시.",
+      "evidence": "§11.1–§11.6 전체 종합 및 후속 장(12–14장, 16–19장) 연결.",
+      "limits": "원서에 없는 임의 기준을 만들지 않고 선형 기준선 대비 비선형 추가 신호 검증이라는 원서 결론 범위를 유지.",
+      "visuals": "추가 그림 불필요."
+    }
+  ],
+  "experiments": [
+    {
+      "status": "stored-output",
+      "scope": "11_chapter_guide.ipynb의 2021년 AlgoSeek S&P 500 5종목 시장 프록시 3회 확장 창 재적합(Ridge alpha=10.0) 및 label_end 분리 분할 컨포멀·선형 귀속 검증",
+      "source": "11_chapter_guide.ipynb cells 13, 16",
+      "report_ids": [
+        "exp-11-wf",
+        "exp-11-guide",
+        "s11-2",
+        "s11-4",
+        "s11-5"
+      ],
+      "interpretation": "3회 확장 창 Ridge MSE 0.000258(시계열 상관 -0.032651, 0예측 대비 개선 1/3 폴드), 선형 귀속 합 정확 일치(+0.00189621 - 0.00032294 = +0.00157327), label_end 분리 분할 컨포멀 목표 90% 대비 실측 74.7%(59/79, 폭 0.0326). 공식 ETF 횡단면 IC·HPO 재현이 아닌 경량 개념 검증으로 명시."
+    },
+    {
+      "status": "book-only",
+      "scope": "원서 §11.2 (02_regularization_paths, 04_nested_cv_hpo), §11.4 (05_shap_analysis), §11.5 (06_conformal_prediction), §11.6 (07_case_study_insights, 08_ml_backtest_intro)의 보고 수치와 도표",
+      "source": "11_chapter_11_the_ml_pipeline.md 및 11_chapter_11_the_ml_pipeline_ko_explained.md",
+      "report_ids": [
+        "fig-11-1",
+        "fig-11-2",
+        "fig-11-3",
+        "fig-11-4",
+        "fig-11-5",
+        "fig-11-6",
+        "table-11-1",
+        "table-11-4",
+        "table-11-5",
+        "fig-11-7",
+        "fig-11-8",
+        "fig-11-9",
+        "table-11-6"
+      ],
+      "interpretation": "원서 본문과 실물 도표의 수치를 대조해 반영했으며, 그림 11.1(λ>10⁶ 구간 ICIR 하락)과 그림 11.4(b)(실물 워터폴의 복수 상쇄 기여), errata.toml(공식 컨포멀 내부 행 분할) 차이를 함께 기록함."
+    }
+  ]
+}

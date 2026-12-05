@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="390" viewBox="0 0 880 390" role="img" aria-labelledby="desc-11-6">
+  <desc id="desc-11-6">분할 컨포멀 예측의 목표 커버리지(0.10-0.90) 대비 경험적 표본외 커버리지 보정 곡선과 완전 보정 대각선 비교</desc>
+  <style>
+    text { font-family: 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'NanumGothic', 'Inter', system-ui, sans-serif; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; }
+    .tick { font-size: 11px; fill: #475569; }
+    .axis-label { font-size: 12px; font-weight: 700; fill: #1e293b; }
+    .legend { font-size: 11px; fill: #1e293b; }
+    .an-s { text-anchor: start; }
+    .an-m { text-anchor: middle; }
+    .an-e { text-anchor: end; }
+  </style>
+
+  <!-- Plot Box: x=95..795 (w=700, 0.0 to 1.0 -> 700px/unit), y=30..320 (h=290, 0.0 to 1.0 -> 290px/unit) -->
+  <rect x="95" y="30" width="700" height="290" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <!-- Grid at 0.2, 0.4, 0.6, 0.8 -->
+  <line x1="95" y1="88" x2="795" y2="88" class="grid"/>
+  <line x1="95" y1="146" x2="795" y2="146" class="grid"/>
+  <line x1="95" y1="204" x2="795" y2="204" class="grid"/>
+  <line x1="95" y1="262" x2="795" y2="262" class="grid"/>
+  <line x1="235" y1="30" x2="235" y2="320" class="grid"/>
+  <line x1="375" y1="30" x2="375" y2="320" class="grid"/>
+  <line x1="515" y1="30" x2="515" y2="320" class="grid"/>
+  <line x1="655" y1="30" x2="655" y2="320" class="grid"/>
+
+  <!-- Perfect calibration diagonal: (95,320) -> (795,30) -->
+  <line x1="95" y1="320" x2="795" y2="30" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+
+  <!-- Split-Conformal empirical points (0.10 to 0.90 matching textbook Fig 11.6) -->
+  <!-- (0.10, 0.086)->(165, 295.1), (0.20, 0.176)->(235, 269.0), (0.30, 0.265)->(305, 243.2), (0.40, 0.362)->(375, 215.0), (0.50, 0.464)->(445, 185.4), (0.60, 0.571)->(515, 154.4), (0.70, 0.678)->(585, 123.4), (0.80, 0.785)->(655, 92.4), (0.90, 0.884)->(725, 63.6) -->
+  <path d="M 165 295.1 L 235 269.0 L 305 243.2 L 375 215.0 L 445 185.4 L 515 154.4 L 585 123.4 L 655 92.4 L 725 63.6" fill="none" stroke="#0f2c59" stroke-width="2.4"/>
+  <circle cx="165" cy="295.1" r="3.8" fill="#0f2c59"/>
+  <circle cx="235" cy="269.0" r="3.8" fill="#0f2c59"/>
+  <circle cx="305" cy="243.2" r="3.8" fill="#0f2c59"/>
+  <circle cx="375" cy="215.0" r="3.8" fill="#0f2c59"/>
+  <circle cx="445" cy="185.4" r="3.8" fill="#0f2c59"/>
+  <circle cx="515" cy="154.4" r="3.8" fill="#0f2c59"/>
+  <circle cx="585" cy="123.4" r="3.8" fill="#0f2c59"/>
+  <circle cx="655" cy="92.4" r="3.8" fill="#0f2c59"/>
+  <circle cx="725" cy="63.6" r="4.5" fill="#dc2626"/>
+  <text x="725" y="48" font-size="11" font-weight="700" fill="#dc2626" class="an-m">0.884</text>
+
+  <!-- Y Ticks -->
+  <text x="85" y="34" class="tick an-e">1.0</text>
+  <text x="85" y="92" class="tick an-e">0.8</text>
+  <text x="85" y="150" class="tick an-e">0.6</text>
+  <text x="85" y="208" class="tick an-e">0.4</text>
+  <text x="85" y="266" class="tick an-e">0.2</text>
+  <text x="85" y="324" class="tick an-e">0.0</text>
+  <text x="34" y="175" class="axis-label an-m" transform="rotate(-90 34 175)">경험적 커버리지</text>
+
+  <!-- X Ticks -->
+  <text x="95" y="340" class="tick an-m">0.0</text>
+  <text x="235" y="340" class="tick an-m">0.2</text>
+  <text x="375" y="340" class="tick an-m">0.4</text>
+  <text x="515" y="340" class="tick an-m">0.6</text>
+  <text x="655" y="340" class="tick an-m">0.8</text>
+  <text x="795" y="340" class="tick an-m">1.0</text>
+  <text x="445" y="368" class="axis-label an-m">목표 커버리지 (1 - α)</text>
+
+  <!-- Legend -->
+  <g transform="translate(112, 44)">
+    <rect x="0" y="0" width="166" height="50" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <line x1="12" y1="16" x2="36" y2="16" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,3"/>
+    <text x="44" y="20" class="legend an-s">완전 보정 (y = x)</text>
+    <line x1="12" y1="35" x2="36" y2="35" stroke="#0f2c59" stroke-width="2.4"/>
+    <text x="44" y="39" class="legend an-s">분할 컨포멀</text>
+  </g>
+</svg>
