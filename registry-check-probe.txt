@@ -1,1 +1,1 @@
-<<<<<<< HEAD
+Registry check probe.
