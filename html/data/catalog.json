@@ -2428,6 +2428,7 @@
           },
           {
             "number": 20,
+            "official_video_url": "https://www.youtube.com/watch?v=kx6314HoVPI",
             "readings": [
               {
                 "title": "Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024).",
