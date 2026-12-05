@@ -622,15 +622,16 @@
       ],
       "date": "2026-12-05",
       "id": "cs329z-ch01",
-      "meeting_status": "available",
-      "meeting_url": "https://lgehq.webex.com/lgehq-en/j.php?MTID=m3cde2837200314d7458e9b98dc2b9396",
+      "meeting_status": "ended",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch01/",
       "presenters": [
         "김형균"
       ],
-      "status": "scheduled",
+      "status": "video-public",
       "study_id": "cs329z-fall-2026",
-      "title": "Chapter 1. 에이전트 시스템이란?"
+      "title": "Chapter 1. 에이전트 시스템이란?",
+      "youtube_url": "https://www.youtube.com/watch?v=3OP2Wnj6EcY",
+      "youtube_video_id": "3OP2Wnj6EcY"
     },
     {
       "artifacts": [
@@ -650,8 +651,7 @@
       ],
       "date": "2026-12-05",
       "id": "2026-11-28-ml4t-ch11",
-      "meeting_status": "available",
-      "meeting_url": "https://lgehq.webex.com/lgehq-en/j.php?MTID=m3cde2837200314d7458e9b98dc2b9396",
+      "meeting_status": "ended",
       "page_url": "https://aimlquant.github.io/study/sessions/2026-11-28-ml4t-ch11/",
       "presenters": [
         "핀조이"
@@ -664,9 +664,11 @@
           "youtube_video_id": "3DkW62N_AFw"
         }
       ],
-      "status": "materials-published",
+      "status": "video-public",
       "study_id": "machine-learning-for-trading-3e-2026",
-      "title": "Chapter 11. ML 파이프라인"
+      "title": "Chapter 11. ML 파이프라인",
+      "youtube_url": "https://www.youtube.com/watch?v=LS9QVtym9TA",
+      "youtube_video_id": "LS9QVtym9TA"
     },
     {
       "artifacts": [],

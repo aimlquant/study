@@ -4,6 +4,7 @@ import importlib.util
 import html
 import json
 import tempfile
+import re
 import unittest
 from pathlib import Path
 
@@ -968,15 +969,24 @@ class RealBookRegistryTest(unittest.TestCase):
                     if row.get("meeting_url"):
                         self.assertIn(html.escape(row["meeting_url"]), detail)
                         self.assertIn("Webex 접속", detail)
+                    elif build_site.meeting_state(row) == "ended":
+                        self.assertIn("접속 링크: 종료된 회차", detail)
+                        self.assertNotIn("Webex 접속", detail)
                     else:
                         self.assertIn("접속 링크: 추후 공지", detail)
             self.assertIn("<h2>발표자료</h2>", detail)
             self.assertIn("<h2>스터디 영상</h2>", detail)
+            embeds = []
             url = lecture.get("official_video_url")
             if url and lecture.get("video_embed_allowed", True):
-                self.assertIn(f'https://www.youtube.com/embed/{url.rsplit("=", 1)[1]}', detail)
-            else:
-                self.assertNotIn("<iframe", detail)
+                embeds.append(url.rsplit("=", 1)[1])
+            recording_id = scheduled.get(session_id, {}).get("youtube_video_id")
+            if recording_id:
+                embeds.append(recording_id)
+            self.assertCountEqual(
+                re.findall(r'<iframe src="https://www.youtube.com/embed/([^"]+)"', detail),
+                embeds,
+            )
             self.assertNotIn(f"/blob/main/html/sessions/{session_id}/index.html", detail)
             for reading in lecture.get("readings", []):
                 link = 'href="' + build_site.html.escape(reading["url"]) + '"'
