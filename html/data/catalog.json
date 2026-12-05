@@ -266,7 +266,9 @@
       "id": "cs329z-ch11",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch11/",
-      "presenters": [],
+      "presenters": [
+        "박정훈"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 10. 에이전트에 필요한 데이터"
@@ -302,7 +304,9 @@
       "id": "cs329z-ch09",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch09/",
-      "presenters": [],
+      "presenters": [
+        "김두균"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 9. 에이전트 최적화"
@@ -416,7 +420,9 @@
       "id": "cs329z-ch06",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch06/",
-      "presenters": [],
+      "presenters": [
+        "이종훈"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 6. 에이전트 설계 패턴과 실행 구조"
@@ -454,7 +460,9 @@
       "id": "cs329z-ch05",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch05/",
-      "presenters": [],
+      "presenters": [
+        "이문창"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 5. 프레임워크와 작업 흐름 조율"
@@ -492,7 +500,9 @@
       "id": "cs329z-ch04",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch04/",
-      "presenters": [],
+      "presenters": [
+        "신재익"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 4. 도구 사용과 함수 호출"

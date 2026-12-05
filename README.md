@@ -121,13 +121,13 @@ html/             # GitHub Pages 배포 산출물
 | 2026-12-05 | 09:00–10:00 | [Chapter 1. 에이전트 시스템이란?](https://aimlquant.github.io/study/sessions/cs329z-ch01/) | 김형균 | [Webex 접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=m3cde2837200314d7458e9b98dc2b9396) |
 | 2026-12-12 | 09:00–10:00 | [Chapter 2. 개발자를 위한 대규모 언어 모델](https://aimlquant.github.io/study/sessions/cs329z-ch02/) | 한재연 | [Webex 접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=md08bc6a83083e88fbb83e12cf55cbd26) |
 | 2026-12-19 | 09:00–10:00 | [Chapter 3. 검색 증강 생성(RAG)](https://aimlquant.github.io/study/sessions/cs329z-ch03/) | 송종훈 | [Webex 접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=m41024f51002600d5c13fb830d52a1f2a) |
-| 2027-01-02 | 09:00–10:00 | [Chapter 4. 도구 사용과 함수 호출](https://aimlquant.github.io/study/sessions/cs329z-ch04/) | 선착순 모집 중 | 추후 공지 |
-| 2027-01-09 | 09:00–10:00 | [Chapter 5. 프레임워크와 작업 흐름 조율](https://aimlquant.github.io/study/sessions/cs329z-ch05/) | 선착순 모집 중 | 추후 공지 |
-| 2027-01-16 | 09:00–10:00 | [Chapter 6. 에이전트 설계 패턴과 실행 구조](https://aimlquant.github.io/study/sessions/cs329z-ch06/) | 선착순 모집 중 | 추후 공지 |
+| 2027-01-02 | 09:00–10:00 | [Chapter 4. 도구 사용과 함수 호출](https://aimlquant.github.io/study/sessions/cs329z-ch04/) | 신재익 | 추후 공지 |
+| 2027-01-09 | 09:00–10:00 | [Chapter 5. 프레임워크와 작업 흐름 조율](https://aimlquant.github.io/study/sessions/cs329z-ch05/) | 이문창 | 추후 공지 |
+| 2027-01-16 | 09:00–10:00 | [Chapter 6. 에이전트 설계 패턴과 실행 구조](https://aimlquant.github.io/study/sessions/cs329z-ch06/) | 이종훈 | 추후 공지 |
 | 2027-01-23 | 09:00–10:00 | [Chapter 7. 에이전트 메모리 구조](https://aimlquant.github.io/study/sessions/cs329z-ch07/) | 남재신 | 추후 공지 |
 | 2027-01-30 | 09:00–10:00 | [Chapter 8. 멀티에이전트 시스템](https://aimlquant.github.io/study/sessions/cs329z-ch08/) | 정세훈 | 추후 공지 |
-| 2027-02-13 | 09:00–10:00 | [Chapter 9. 에이전트 최적화](https://aimlquant.github.io/study/sessions/cs329z-ch09/) | 선착순 모집 중 | 추후 공지 |
-| 2027-02-20 | 09:00–10:00 | [Chapter 10. 에이전트에 필요한 데이터 (Stanford 11강)](https://aimlquant.github.io/study/sessions/cs329z-ch11/) | 선착순 모집 중 | 추후 공지 |
+| 2027-02-13 | 09:00–10:00 | [Chapter 9. 에이전트 최적화](https://aimlquant.github.io/study/sessions/cs329z-ch09/) | 김두균 | 추후 공지 |
+| 2027-02-20 | 09:00–10:00 | [Chapter 10. 에이전트에 필요한 데이터 (Stanford 11강)](https://aimlquant.github.io/study/sessions/cs329z-ch11/) | 박정훈 | 추후 공지 |
 | 2027-02-27 | 09:00–10:00 | [Chapter 11. 데이터 선택과 품질 (Stanford 12강)](https://aimlquant.github.io/study/sessions/cs329z-ch12/) | 선착순 모집 중 | 추후 공지 |
 | 2027-03-06 | 09:00–10:00 | [Chapter 12. 평가의 기초와 벤치마크 설계 (Stanford 13강)](https://aimlquant.github.io/study/sessions/cs329z-ch13/) | 김희원 | 추후 공지 |
 | 2027-03-13 | 09:00–10:00 | [Chapter 13. 언어 모델을 활용한 채점과 평가 인프라 (Stanford 15강)](https://aimlquant.github.io/study/sessions/cs329z-ch15/) | 송태영 | 추후 공지 |
