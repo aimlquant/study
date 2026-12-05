@@ -357,6 +357,7 @@ readings = [
 number = 16
 title = "Guest Lecture: SWE-bench"
 title_ko = "초청 강의 · SWE-bench"
+official_video_url = "https://www.youtube.com/watch?v=heiGKFgvJvk"
 readings = [
   { title = "Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024).", url = "https://arxiv.org/abs/2310.06770" },
 ]
@@ -366,6 +367,7 @@ number = 17
 study_chapter = 14
 title = "Agent Safety & Guardrails"
 title_ko = "에이전트 안전과 보호 장치"
+official_video_url = "https://www.youtube.com/watch?v=svGRZtwuUs4"
 slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf"
 readings = [
   { title = "Shao et al. \"PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action.\" NeurIPS D&B (2024).", url = "https://arxiv.org/abs/2409.00138" },
@@ -381,6 +383,7 @@ number = 20
 study_chapter = 15
 title = "Coding & Software Agents"
 title_ko = "코딩과 소프트웨어 에이전트"
+slides_url = "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf"
 readings = [
   { title = "Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024).", url = "https://arxiv.org/abs/2405.15793" },
   { title = "Wang et al. \"OpenHands: An Open Platform for AI Software Developers.\" ICLR (2025).", url = "https://arxiv.org/abs/2407.16741" },
@@ -391,8 +394,8 @@ readings = [
 [[studies.course.lectures]]
 number = 21
 study_chapter = 16
-title = "Personal Agents"
-title_ko = "개인용 에이전트"
+title = "Proactive Agents"
+title_ko = "선제적 에이전트"
 readings = [
   { title = "Shaikh et al. \"Creating General User Models from Computer Use.\" UIST (2025).", url = "https://arxiv.org/abs/2505.10831" },
   { title = "Shaikh et al. \"Learning Next Action Predictors from Human-Computer Interaction.\" arXiv (2026).", url = "https://arxiv.org/abs/2603.05923" },

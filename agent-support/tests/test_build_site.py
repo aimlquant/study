@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import html
 import json
 import tempfile
 import unittest
@@ -964,8 +965,11 @@ class RealBookRegistryTest(unittest.TestCase):
                 else:
                     presenters = row.get("presenters") or ["선착순 모집 중"]
                     self.assertIn(f"발표: {', '.join(presenters)}", detail)
-                    self.assertIn("접속 링크: 추후 공지", detail)
-                self.assertNotIn("meeting_url", row)
+                    if row.get("meeting_url"):
+                        self.assertIn(html.escape(row["meeting_url"]), detail)
+                        self.assertIn("Webex 접속", detail)
+                    else:
+                        self.assertIn("접속 링크: 추후 공지", detail)
             self.assertIn("<h2>발표자료</h2>", detail)
             self.assertIn("<h2>스터디 영상</h2>", detail)
             url = lecture.get("official_video_url")
@@ -985,11 +989,11 @@ class RealBookRegistryTest(unittest.TestCase):
         self.assertNotIn(Path("sessions/cs329z-ch22/index.html"), files)
         for number, video_id in (
             (11, "HbgZFwWj4vY"), (12, "y2cwbmOy12U"), (13, "_iVIugwpiUI"),
-            (14, "aDHf1r6ZZRA"), (15, "J61-q-mk9y0"),
+            (14, "aDHf1r6ZZRA"), (15, "J61-q-mk9y0"), (16, "heiGKFgvJvk"), (17, "svGRZtwuUs4"),
         ):
             detail = files[Path(f"sessions/cs329z-ch{number:02d}/index.html")]
             self.assertIn(f"https://www.youtube.com/watch?v={video_id}", detail)
-        for number in (16, 17, 20, 21):
+        for number in (20, 21):
             detail = files[Path(f"sessions/cs329z-ch{number:02d}/index.html")]
             self.assertIn("공개 YouTube 강의 영상이 아직 없습니다.", detail)
         self.assertEqual(
