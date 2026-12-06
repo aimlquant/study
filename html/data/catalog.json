@@ -2481,6 +2481,7 @@
                 "url": "https://github.com/openclaw/openclaw"
               }
             ],
+            "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf",
             "study_chapter": 16,
             "title": "Proactive Agents",
             "title_ko": "선제적 에이전트"
