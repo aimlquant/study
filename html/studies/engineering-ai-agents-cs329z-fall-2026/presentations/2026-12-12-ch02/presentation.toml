@@ -1,0 +1,13 @@
+study_id = "cs329z-fall-2026"
+session_id = "2026-12-12-ch02"
+title = "개발자를 위한 대규모 언어 모델"
+date = "2026-12-12"
+presenters = ["한재연"]
+chapters = ["Chapter 2"]
+template = "study-deck-v1"
+report_template = "study-report-v1"
+workflow = "raw-report-deck-v1"
+report_source = "report.html"
+artifacts = ["report", "slides"]
+
+# 회차 요청에 따라 원본 대응, 검수 기록, 발표 범위와의 일치 항목을 생략한다.
