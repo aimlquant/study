@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko" class="theme-light" data-deck-template="study-deck-v1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개발자를 위한 대규모 언어 모델</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/deck.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+</head>
+<body>
+  <a class="skip-link" href="#deck">발표자료로 건너뛰기</a>
+  <div class="deck-settings" aria-label="설정">
+    <button id="settingsToggle" class="deck-settings-toggle" type="button" aria-label="설정 열기" aria-controls="settingsPanel" aria-expanded="false" title="설정">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.04 2.34 2.34 0 0 0 0 3.82 2.34 2.34 0 0 1-2.33 4.04 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.04 2.34 2.34 0 0 0 0-3.82 2.34 2.34 0 0 1 2.33-4.04 2.34 2.34 0 0 0 3.32-1.91"/></svg>
+    </button>
+    <div id="settingsPanel" class="deck-settings-panel" aria-hidden="true">
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">화면</span><button id="themeButton" type="button" aria-label="화면 테마 전환">☀</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">발표</span><button class="deck-settings-action" type="button" id="fullscreenButton">Fullscreen</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">이동</span><nav class="deck-quick-links" aria-label="회차 링크"><a href="../../../../sessions/cs329z-ch02/">스터디 회차</a><a href="index.html#/1">본편</a><a href="report.html#summary">영상 목차</a><a href="report.html">Report</a></nav></div>
+    </div>
+  </div>
+
+  <main class="stage" id="deck" aria-live="polite" data-report-source="report.html" data-caption-scope="deck" data-figure-captions="none">
+    <section class="slide slide--cover" id="slide-cover" aria-label="표지" data-report-refs="summary">
+      <header class="cover-brand"><span class="brand-name">AIML Quant</span><span class="brand-sub">STUDY PRESENTATION</span></header>
+      <div class="cover-hero">
+        <p class="eyebrow">AI 에이전트 설계와 구현</p>
+        <h1>개발자를 위한 대규모 언어 모델</h1>
+        <p class="cover-subtitle">토큰 예측부터 에이전트의 컨텍스트 설계까지</p>
+      </div>
+      <dl class="cover-meta">
+        <div><dt>발표자</dt><dd>한재연</dd></div>
+        <div><dt>범위</dt><dd>Chapter 2</dd></div>
+        <div><dt>발표일</dt><dd>2026-12-12</dd></div>
+      </dl>
+    </section>
+    <section class="slide slide--teaching" id="slide-main-toc" aria-label="Lecture Overview" data-report-refs="summary">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · PDF 5쪽</span></header>
+      <h1>Lecture Overview</h1>
+      <div class="slide-body">
+        <ul class="lecture-overview-list">
+          <li>What is a Language Model?</li>
+          <li>Language Model Architecture</li>
+          <li>Training</li>
+          <li>Inference</li>
+          <li>LLMs for Agents</li>
+        </ul>
+      </div>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#summary">영상 목차 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-llm-stack" aria-label="The LLM Stack" data-report-refs="summary fig-stanford-p2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · PDF 2쪽</span></header>
+      <h1>The LLM Stack</h1>
+      <div class="slide-body"><div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="The LLM Stack"><img class="llm-stack-image" src="assets/figs/stanford-p2.png" alt="LLM 스택 피라미드. 에이전트와 응용 설계, 모델 적응, 모델 엔지니어링을 보여 준다." data-zoomable></figure></div></div>
+      <ol class="stack-learning-objectives" aria-label="학습 목표">
+        <li>현대 거대언어모델(LLM)의 학습 및 추론 과정에 들어가는 핵심 설계 결정을 이해하고 설명합니다.</li>
+        <li>이러한 설계 결정이 어떻게 한계점으로 이어지며, 애플리케이션이 LLM을 활용하는 방식에 어떤 영향을 미치는지 종합합니다.</li>
+      </ol>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-stanford-p2">상세 설명 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+<section class="slide slide--teaching" id="slide-model-2" aria-label="Language Model Sampling" data-report-refs="model decode fig-model-2 fig-sampling-p17 fig-sampling-p18 fig-sampling-p20 fig-sampling-p21" data-figure-comparison="intentional">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강</span></header>
+      <h1>Language Model Sampling</h1>
+      <p class="lead">두 토큰이 이어질 확률은 조건부 확률을 곱한다. 예시에서는 0.6×0.5=0.30이다.</p>
+      <div class="slide-body"><div class="sampling-pages"><div><h2>다음 토큰 후보와 확률</h2><figure class="deck-report-figure" data-deck-figure-title="다음 토큰 후보와 확률"><img src="assets/figs/stanford-sampling-p17.png" alt="다음 토큰 후보와 확률" data-zoomable></figure></div><div><h2>토큰 선택 뒤의 새 분포</h2><figure class="deck-report-figure" data-deck-figure-title="토큰 선택 뒤의 새 분포"><img src="assets/figs/stanford-sampling-p18.png" alt="토큰 선택 뒤의 새 분포" data-zoomable></figure></div><div><h2>온도에 따른 분포 변화</h2><figure class="deck-report-figure" data-deck-figure-title="온도에 따른 분포 변화"><img src="assets/figs/stanford-sampling-p20.png" alt="온도에 따른 분포 변화" data-zoomable></figure></div><div><h2>빔 탐색의 후보 경로</h2><figure class="deck-report-figure" data-deck-figure-title="빔 탐색의 후보 경로"><img src="assets/figs/stanford-sampling-p21.png" alt="빔 탐색의 후보 경로" data-zoomable></figure></div></div></div>
+      <dl class="takeaway sampling-definitions">
+        <div><dt>Temperature</dt><dd>다음 토큰 확률을 조절한다. 낮으면 유력한 후보에 집중되고, 높으면 후보 간 확률 차이가 줄어든다.</dd></div>
+        <div><dt>Beam Search</dt><dd>누적 점수가 높은 여러 토큰 경로를 남겨 다음 단계에서 함께 확장한다.</dd></div>
+        <div><dt>Greedy</dt><dd>매 단계에서 확률이 가장 높은 다음 토큰 하나를 고른다.</dd></div>
+      </dl>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-model-2">확률 계산 ↗</a><a href="report.html#decode">샘플링 해설 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching" id="slide-architecture-overview" aria-label="Language Model Architecture" data-report-refs="transformer fig-transformer-original">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Transformer</span></header>
+      <h1>Language Model Architecture</h1>
+      <div class="slide-body">
+        <div class="figure-with-reading">
+          <div class="teaching-figure architecture-figure">
+            <div class="architecture-citation">
+              <strong>Transformers: Attention Is All You Need (2017)</strong>
+              <p>Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin</p>
+            </div>
+            <figure class="deck-report-figure" data-deck-figure-title="Transformer encoder–decoder"><img src="assets/figs/transformer-original.png" alt="2017년 Transformer. 왼쪽 인코더의 출력이 오른쪽 디코더의 교차 어텐션으로 들어간다. 디코더가 다음 토큰 확률을 출력한다." data-zoomable></figure></div>
+          <aside class="slide-reading" aria-label="도해 읽기">
+            <div><h2>왼쪽 · 인코더</h2><p>입력을 임베딩하고 위치 정보를 더한 뒤, 셀프 어텐션과 피드포워드 층을 반복해 입력 표현을 만듭니다.</p></div>
+            <div><h2>오른쪽 · 디코더</h2><p>인코더가 만든 입력 표현이 디코더로 전달되어, 앞서 생성된 출력 토큰들의 표현과 결합됩니다. 이후 Linear와 Softmax를 거쳐 다음 토큰의 확률을 출력하며, 각 토큰의 로그 확률을 더하면 전체 시퀀스의 로그 확률이 됩니다.</p></div>
+          </aside>
+        </div>
+      </div>
+      <p class="takeaway architecture-takeaway">2017년 구글 브레인(Google Brain) 연구진이 발표한 <a href="https://arxiv.org/pdf/1706.03762"><strong>《Attention Is All You Need》</strong></a>는 기존 순환신경망(RNN)이나 합성곱신경망(CNN) 없이 <strong>어텐션(Attention) 메커니즘만으로 시퀀스를 처리하는 트랜스포머(Transformer) 구조</strong>를 제안한 현대 AI의 핵심 논문입니다.<br>문장이 길어지면 앞쪽 정보를 잊기 쉬웠었으나, 문장 안의 모든 토큰이 서로의 관계를 한 번에 계산할 수 있게 하여 <strong>병렬 처리 효율을 높이고</strong>, 멀리 떨어진 단어 간의 문맥도 직접 연결할 수 있도록 만들었습니다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-transformer-original">상세 설명 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-attention-intro" aria-label="왜 ‘어텐션’이라고 부를까?" data-report-refs="transformer attention fig-attention-original-p33">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Attention Layer</span></header>
+      <h1>왜 ‘어텐션’이라고 부를까?</h1>
+      <p class="lead">긴 글을 읽을 때 우리는 모든 단어를 같은 비중으로 기억하지 않는다. 다음 말을 이해하는 데 도움이 되는 부분에 더 주목한다.</p>
+      <div class="slide-body"><div class="figure-with-reading attention-reading">
+        <div class="teaching-figure"><figure class="deck-report-figure"><img src="assets/figs/attention-original-p33.png" alt="Stanford PDF 33쪽 어텐션 도해. 어텐션 레이어와 Q·K·V" data-zoomable></figure></div>
+        <aside class="slide-reading" aria-label="그림 읽기"><div><h2>어떤 단어에 주목할까?</h2><p>“The class was about” 뒤를 잇는다면, class는 무엇에 관해 이야기하는지 알려 주는 단서이고, about은 뒤에 주제가 이어질 수 있다는 단서다.</p></div><div><h2>그 단서를 얼마나 반영할까?</h2><p>어텐션은 현재 위치에서 어떤 단어의 정보를 얼마나 가져올지 가중치로 정하고, 그 비율대로 정보를 섞는다.</p></div></aside>
+      </div></div>
+      <p class="takeaway">class와 about은 직관을 돕는 예시다. 실제 가중치는 입력과 어텐션 헤드에 따라 달라진다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-attention-original-p33">상세 설명 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=33">원본 도해 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching" id="slide-main-embed" aria-label="1. 단어의 숫자표를 먼저 정리한다" data-report-refs="transformer attention fig-attention-original-p34 fig-attention-original-p33">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Attention Layer</span></header>
+      <h1>1. 단어의 숫자표를 먼저 정리한다</h1>
+      <p class="lead">The, class, was, about은 각각 단어와 위치를 나타내는 숫자 묶음(벡터)으로 준비된다.</p>
+      <div class="slide-body"><div class="figure-with-reading attention-reading">
+        <div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="네 토큰과 입력 벡터"><img src="assets/figs/attention-original-p33.png" alt="The, class, was, about 네 토큰과 각 토큰의 벡터 성분을 나타낸 점" data-zoomable></figure></div>
+        <aside class="slide-reading" aria-label="그림 읽기">
+          <div><h2>맨 아래 · The, class, was, about</h2><p>모델이 지금 보고 있는 네 토큰이다.</p></div>
+          <div><h2>각 토큰 옆의 긴 줄 · 벡터</h2><p>토큰과 위치를 표현하는 숫자 묶음이다. 예를 들어 특징 값 12개로 토큰 하나를 묘사한다고 생각하면 된다.</p></div>
+          <div><h2>색깔 점 · 벡터의 성분</h2><p>검은 점을 포함한 각 점은 특징 값 하나를 나타낸다. 색은 그림에서 성분을 구분하기 위한 표시다.</p></div>
+        </aside>
+      </div></div>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-attention-original-p34">상세 설명 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=34">원본 도해 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching" id="slide-main-qkv" aria-label="2. 질문(Q), 이름표(K), 알맹이(V)를 만든다" data-report-refs="transformer attention fig-attention-original-p35">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Attention Layer</span></header>
+      <h1>2. 질문(Q), 이름표(K), 알맹이(V)를 만든다</h1>
+      <p class="lead">정리한 토큰 벡터에 WQ·WK·WV를 각각 곱한다. <strong>네 토큰이 각각 Q·K·V를 하나씩 가진다.</strong><br><code>The</code> → Q·K·V　·　<code>class</code> → Q·K·V　·　<code>was</code> → Q·K·V　·　<code>about</code> → Q·K·V</p>
+      <div class="slide-body"><div class="figure-with-reading attention-reading">
+        <div class="teaching-figure"><figure class="deck-report-figure"><img src="assets/figs/attention-original-p35.png" alt="Stanford PDF 35쪽 어텐션 도해. 2. 각 토큰에서 Q·K·V를 하나씩 만든다" data-zoomable></figure></div>
+        <aside class="slide-reading" aria-label="그림 읽기"><div><h2>Q · Query · 찾는 질문</h2><p>현재 위치에서 어떤 정보가 필요한지 비교에 쓰는 벡터다.</p></div><div><h2>K · Key · 정보의 이름표</h2><p>다른 위치가 내 질문과 얼마나 잘 맞는지 비교에 쓰는 벡터다.</p></div><div><h2>V · Value · 가져올 알맹이</h2><p>관련성에 따라 실제로 가져와 섞을 정보 벡터다.</p></div></aside>
+      </div></div>
+      <p class="takeaway">도서관에서 내 질문(Q)과 책의 주제(K)가 맞는지 확인한 뒤 책 내용(V)을 읽는 것과 비슷하다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-attention-original-p35">상세 설명 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=35">원본 도해 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--score-bridge" id="slide-main-scores" aria-label="3. 질문과 이름표가 얼마나 맞는지 점수를 구한다" data-report-refs="transformer attention fig-attention-original-p36">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Attention Layer</span></header>
+      <h1>3. 질문과 이름표가 얼마나 맞는지 점수를 구한다</h1>
+      <p class="lead score-bridge-lead">노란 Q(질문)와 빨간 K(이름표)를 이용해, 특정 토큰(<code>about</code>)이 문장 속 각 단어와 얼마나 관련이 있는지 점수(Score)를 계산하는 단계입니다.<br>파란 V(알맹이)는 아직 쓰지 않고, 어떤 단어에서 정보를 얼마나 가져올지 비율(가중치)을 정하기 위한 사전 점수표를 먼저 만드는 과정입니다.</p>
+      <div class="slide-body"><div class="figure-with-reading attention-reading">
+        <div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="Stanford PDF 36쪽 어텐션 점수 계산 도식"><img src="assets/figs/attention-original-p36.png" alt="Stanford PDF 36쪽. 노란 Q와 빨간 K를 곱해 어텐션 점수 행렬을 만드는 도식" data-zoomable></figure></div>
+        <aside class="slide-reading" aria-label="점수 계산">
+          <div><h2>① about의 Q 하나를 고른다</h2><p>“내가 어떤 정보를 찾나?”에 해당하는 벡터다. 계산을 쉽게 보려고 Q를 [2, 0, 0, 0]으로 둔다.</p></div>
+          <div><h2>② 네 위치의 K와 하나씩 비교한다</h2><p>같은 자리끼리 곱해 더한다. 예를 들어 class의 K가 [3, 0, 0, 0]이면 내적은 2×3 + 0 + 0 + 0 = 6이다.</p></div>
+          <div><h2>③ 점수를 √dₖ로 나눈다</h2><p>키 벡터가 4차원이므로 √4 = 2로 나눈다. class의 점수는 6 ÷ 2 = 3이다.</p></div>
+        </aside>
+      </div></div>
+      <table class="teaching-table score-matrix">
+        <caption><span data-deck-caption="table">표 1</span> Q와 K의 4×4 점수표</caption>
+        <thead><tr><th scope="col">질문(Q) ＼ 이름표(K)</th><th scope="col">The의 K</th><th scope="col">class의 K</th><th scope="col">was의 K</th><th scope="col">about의 K</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The의 Q</th><td>(점수)</td><td>(점수)</td><td>(점수)</td><td>(점수)</td></tr>
+          <tr><th scope="row">class의 Q</th><td>(점수)</td><td>(점수)</td><td>(점수)</td><td>(점수)</td></tr>
+          <tr><th scope="row">was의 Q</th><td>(점수)</td><td>(점수)</td><td>(점수)</td><td>(점수)</td></tr>
+          <tr class="score-matrix-focus"><th scope="row">about의 Q</th><td>2 (→ 1.0)</td><td><strong>6 (→ 3.0)</strong></td><td>3 (→ 1.5)</td><td>4 (→ 2.0)</td></tr>
+        </tbody>
+      </table>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-attention-original-p36">상세 설명 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=36">원본 도해 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching" id="slide-main-mask" aria-label="4. 아직 나오지 않은 뒤쪽 토큰을 가린다" data-report-refs="transformer attention fig-attention-original-p38">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Attention Layer</span></header>
+      <h1>4. 아직 나오지 않은 뒤쪽 토큰을 가린다</h1>
+      <p class="lead">문장을 왼쪽에서 오른쪽으로 생성할 때 미래 토큰을 미리 읽으면 학습 중 정답이 샌다.</p>
+      <div class="slide-body"><div class="figure-with-reading attention-reading">
+        <div class="teaching-figure"><figure class="deck-report-figure"><img src="assets/figs/attention-original-p38.png" alt="Stanford PDF 38쪽 어텐션 도해. 4. 인과 마스크로 미래 위치를 가린다" data-zoomable></figure></div>
+        <aside class="slide-reading" aria-label="그림 읽기"><div><h2>The와 class에서 볼 수 있는 범위</h2><p>The는 자기 위치만, class는 The와 자기 위치까지 볼 수 있다. 그림의 검은 칸이 가려진 미래 위치다.</p></div><div><h2>about에서 볼 수 있는 범위</h2><p>about은 네 토큰의 마지막이므로 예시의 네 점수가 모두 남는다. 가려진 칸은 점수를 −∞로 바꿔 이후 가중치가 0이 되게 한다.</p></div></aside>
+      </div></div>
+      <p class="takeaway">인과 마스크는 지금 위치와 이미 나온 앞쪽 토큰까지만 참고하게 한다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-attention-original-p38">상세 설명 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=38">원본 도해 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--softmax-example" id="slide-main-mix" aria-label="5. 점수를 관심 비율로 바꾸고 V를 섞는다" data-report-refs="transformer attention fig-attention-original-p40">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Attention Layer</span></header>
+      <h1>5. 점수를 관심 비율로 바꾸고 V를 섞는다</h1>
+      <p class="lead">네 위치의 관련성 점수를 Softmax로 가중치로 바꾸고, 각 위치의 V에 곱해 더한다.</p>
+      <div class="slide-body">
+      <div class="qkv-softmax" aria-label="Softmax와 Value 가중합 예시">
+        <h2>Softmax · 점수를 관심 비율로 바꾸기</h2>
+        <p>마스크는 질의 위치보다 뒤에 있는 토큰을 가린다. 각 칸은 <strong>마스크를 적용한 점수 → Softmax 가중치</strong>다.</p>
+        <table class="teaching-table softmax-mask-table">
+          <caption><span data-deck-caption="table">표 2</span> 질의 위치별 마스크와 Softmax 예시</caption>
+          <thead><tr><th scope="col">질의 위치</th><th scope="col">The</th><th scope="col">class</th><th scope="col">was</th><th scope="col">about</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>class</code></th><td>1.0 → 12%</td><td>3.0 → 88%</td><td class="masked-token"><strong>−∞ → 0%</strong></td><td class="masked-token"><strong>−∞ → 0%</strong></td></tr>
+            <tr><th scope="row"><code>about</code></th><td>1.0 → 8%</td><td>3.0 → 58%</td><td>1.5 → 13%</td><td>2.0 → 21%</td></tr>
+          </tbody>
+        </table>
+        <p><code>class</code> 행은 허용된 두 위치의 점수가 1.0과 3.0인 설명용 예시다. Softmax는 미래 위치를 0%로 두고 <code>The</code>와 <code>class</code> 사이에만 비율을 나눈다.</p>
+        <p><strong><code>about</code>의 새 벡터</strong> ≈ 0.08 × V<sub>The</sub> + 0.58 × V<sub>class</sub> + 0.13 × V<sub>was</sub> + 0.21 × V<sub>about</sub>.</p>
+        <p><strong>V는 책의 내용과 같다.</strong> Q와 K로 어떤 책을 얼마나 참고할지 정했다면, V는 실제로 펼쳐 읽는 내용이다. 이 예에서는 <code>class</code>의 V 벡터에 0.58을 곱해 더하므로, 네 토큰 중 <code>class</code>의 정보가 가장 크게 반영된다.</p>
+      </div>
+      </div>
+      <p class="takeaway">가중치는 가장 높은 위치 하나만 고르는 대신, 여러 위치의 정보를 비율에 맞춰 반영한다. <strong>핵심은 살리고, 문맥도 놓치지 않음</strong></p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-attention-original-p40">상세 설명 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=40">원본 도해 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching" id="slide-attention-output" aria-label="6. 모델 차원으로 되돌리고 원래 입력을 더한다" data-report-refs="transformer attention fig-attention-original-p42">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Attention Layer</span></header>
+      <h1>6. 모델 차원으로 되돌리고 원래 입력을 더한다</h1>
+      <p class="lead">주변 토큰에서 얻은 힌트를 기존 입력과 결합해 다음 층으로 보낸다.</p>
+      <div class="slide-body"><div class="figure-with-reading attention-reading">
+        <div class="teaching-figure"><figure class="deck-report-figure"><img src="assets/figs/attention-original-p42.png" alt="Stanford PDF 42쪽 어텐션 도해. 6. 출력 투영과 잔차 연결로 마무리한다" data-zoomable></figure></div>
+        <aside class="slide-reading" aria-label="그림 읽기"><div><h2>출력 투영 · WO</h2><p>가중합으로 만든 벡터를 WO에 곱한다. 모델이 쓰는 차원으로 되돌려 원래 입력 벡터와 더할 수 있게 한다.</p></div><div><h2>잔차 연결 · +X</h2><p>해당 위치의 원래 입력 X를 투영 결과에 더한다. ‘내 원래 정보 + 주변에서 얻은 힌트’라고 생각하면 된다.</p><p><strong>원래 정보 보존</strong> · 주변 단어의 힌트를 반영할 때도, 내 원래 뜻과 위치 정보가 담긴 입력을 다음 층으로 전달할 경로를 남깁니다.</p></div></aside>
+      </div></div>
+      <p class="takeaway">잔차 연결은 원래 입력과 학습 신호가 직접 지나갈 경로를 남긴다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-attention-original-p42">상세 설명 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=42">원본 도해 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--pipeline" id="slide-main-heads" aria-label="트랜스포머의 전체 흐름" data-report-refs="attention fig-transformer-block-pipeline">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Transformer · 전체 흐름</span></header>
+      <h1>트랜스포머의 전체 흐름</h1>
+      <p class="lead"><code>The class was about</code>이 아래에서 위로 여러 블록을 통과하고, 마지막 위치의 표현이 다음 토큰의 확률로 이어진다.</p>
+      <div class="slide-body"><div class="figure-with-reading">
+        <div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="Transformer Block Pipeline"><img src="assets/figs/transformer-block-pipeline.png" alt="입력 임베딩에서 여러 트랜스포머 블록, LM Head, Softmax, 다음 토큰 선택으로 이어지는 전체 흐름" data-zoomable></figure></div>
+        <aside class="slide-reading" aria-label="전체 흐름 읽기">
+          <div><h2>① 입력 · 토큰과 위치</h2><p>네 토큰을 위치 정보가 반영된 벡터로 바꾼다.</p></div>
+          <div><h2>② 블록 · 단어별 벡터를 릴레이처럼 갱신</h2>
+            <p>각 블록은 이전 블록이 넘긴 토큰별 벡터를 받아 다듬고, 갱신한 벡터를 다음 블록에 보낸다.</p>
+            <ul class="pipeline-layers">
+              <li><strong>아래층</strong> · 단어 형태나 품사, <code>was about</code> 같은 가까운 연결</li>
+              <li><strong>중간층</strong> · 누가 무엇을 했는지 등 문장 속 역할과 연결 관계</li>
+              <li><strong>위층</strong> · 앞 문맥의 주제와 흐름, 여러 뜻 중 문맥에 맞는 해석</li>
+            </ul>
+            <p>각 층에 고정된 역할이라기보다, 더 복합적인 단서가 반영될 수 있다는 예다.</p>
+          </div>
+          <div><h2>③ 출력 · LM Head와 Softmax</h2><p>마지막 <code>about</code>의 표현으로 어휘별 점수를 구한 뒤 확률로 바꾼다. 선택된 토큰을 입력 뒤에 붙여 반복한다.</p></div>
+        </aside>
+      </div></div>
+      <p class="takeaway">다음 장에서는 가운데 쌓인 상자 중 하나를 열어, 트랜스포머 블록 안에서 일어나는 일을 본다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-transformer-block-pipeline">상세 설명 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+        <section class="slide slide--teaching slide--decoder-block" id="slide-transformer-block" aria-label="트랜스포머 블록은 어떤 일을 할까?" data-report-refs="attention transformer-block fig-decoder-transformer-block">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Transformer</span></header>
+      <h1>트랜스포머 블록은 어떤 일을 할까?</h1>
+      <p class="lead">트랜스포머 블록은 문맥의 힌트를 모으고, 각 토큰의 표현을 다듬어 다음 층으로 넘기는 한 세트의 작업대다.</p>
+      <div class="slide-body"><div class="figure-with-reading">
+        <div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="Transformer Block (Decoder-Only)"><img src="assets/figs/decoder-transformer-block.png" alt="디코더 전용 트랜스포머 블록의 원본 도식. 입력에서 마스크된 셀프 어텐션과 피드포워드를 거쳐 출력으로 이어지며, 두 단계에 정규화와 잔차 연결이 있다." data-zoomable></figure></div>
+        <aside class="slide-reading" aria-label="트랜스포머 블록의 네 가지 설명">
+          <div><h2>① Self-Attention · 문맥 힌트 모으기</h2><p><code>about</code> 등 각 토큰이 자기 위치와 앞선 토큰에서 필요한 단서를 골라 섞습니다. 여러 헤드가 다른 관점으로 동시에 살피며, 미래 토큰은 마스크로 가립니다.</p></div>
+          <div><h2>② Feed-Forward · 토큰별 의미 다듬기</h2><p>모인 힌트를 바탕으로 각 토큰의 표현을 위치마다 개별적으로 변환·정제합니다. 이 단계에서는 다른 토큰과 정보를 다시 섞지 않습니다.</p></div>
+          <div><h2>③ Residual Add &amp; Layer Norm · 정보 보존과 수치 정리</h2><p>Residual(<code>+</code>)은 연산 결과에 원래 입력을 더해 기존 정보와 학습 흐름을 지키고, Layer Norm은 한 토큰 안의 숫자 크기를 고르게 맞춥니다. 두 서브레이어마다 반복됩니다.</p></div>
+          <div><h2>④ × N 층 쌓기 · 추상화 심화</h2><p>이 블록을 여러 층 겹쳐 쌓을수록 기본 패턴에서 전체 문맥·의도로 정보가 깊어지며, 마지막 <code>LM Head + Softmax</code>에서 다음 단어 확률로 이어집니다.</p></div>
+        </aside>
+      </div></div>
+      <p class="takeaway">이 상자 하나가 블록이다. 출력 벡터를 다음 블록의 입력으로 넘기며 같은 구조를 반복한다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#transformer-block">상세 설명 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=48">원본 도해 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--attention-evidence" id="slide-transformer-depth" aria-label="어텐션의 병렬성, 비용과 번역 성능" data-report-refs="attention linear transformer-depth stanford-p61 stanford-p62 fig-stanford-p61-table fig-stanford-p62-table" data-figure-comparison="intentional">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · Transformer</span></header>
+      <h1>어텐션의 병렬성, 비용과 번역 성능</h1>
+      <div class="slide-body"><div class="attention-evidence-grid">
+        <div>
+          <h2>어텐션과 순환의 계산 구조</h2>
+          <figure class="deck-report-figure" data-deck-figure-title="Attention vs. Recurrence"><img src="assets/figs/stanford-p61-table.png" alt="층 유형별 연산량, 순차 연산 수, 최대 경로 길이" data-zoomable></figure>
+          <p><strong>순차 단계 O(1)</strong> · 한 층 안에서 토큰 위치의 계산을 GPU에서 병렬로 처리할 수 있다. 순환 층은 이전 위치의 상태를 기다린다.</p>
+          <p><strong>층당 연산량 O(n²·d)</strong> · 토큰이 n개이면 위치 쌍 비교가 제곱으로 늘어난다. 밀집 어텐션은 긴 문맥에서 계산과 메모리 부담이 커진다. d는 표현 차원이다.</p>
+        </div>
+        <div>
+          <h2>번역 품질과 훈련 연산량</h2>
+          <figure class="deck-report-figure" data-deck-figure-title="Translation Quality & Training Cost"><img src="assets/figs/stanford-p62-table.png" alt="영독·영불 번역 BLEU와 모델별 추정 훈련 FLOPs" data-zoomable></figure>
+          <p><strong>BLEU ↑</strong> · 참조 번역과의 일치도를 본다. 영어→독일어에서 Transformer base는 27.3으로 ConvS2S의 25.16보다 높았다. 영어→프랑스어에서는 Transformer big이 41.8을 기록했다.</p>
+          <p><strong>훈련 FLOPs ↓</strong> · 영어→독일어에서 Transformer base는 추정 <strong>3.3 × 10<sup>18</sup></strong> FLOPs로, ConvS2S의 9.6 × 10<sup>18</sup>보다 적은 연산량으로 더 높은 BLEU를 얻었다.</p>
+        </div>
+      </div></div>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#stanford-p61">계산 구조 해설 ↗</a><a class="report-ref" href="report.html#stanford-p62">번역 결과 해설 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=61">원본 표 61 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=62">원본 표 62 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+        <section class="slide slide--teaching slide--linear-overview" id="slide-linear-overview" aria-label="Linear Attention vs softmax attention" data-report-refs="linear fig-linear-attention-overview">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Linear Attention</span></header>
+      <h1>Linear Attention vs softmax attention</h1>
+      <div class="slide-body"><div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="밀집 어텐션과 선형 어텐션 비교"><img src="assets/figs/linear-attention-overview.png" alt="밀집 어텐션의 토큰 쌍 비교와 선형 어텐션의 고정 크기 누적 상태를 대조한 도식" data-zoomable></figure></div></div>
+      <p class="takeaway">그림은 핵심 곱셈을 단순화했다. 선형 어텐션은 특징 맵을 적용해 계산을 재배치하며, 정규화형은 분모에 쓸 상태도 따로 누적한다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-linear-attention-overview">상세 설명 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching" id="slide-loss-function" aria-label="손실함수(loss function)와 트레이닝 루프" data-report-refs="loss fig-stanford-p100">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Stanford 2강 · LLM Training</span></header>
+      <h1>손실함수(loss function)와 트레이닝 루프</h1>
+      <p class="lead">손실함수는 <strong>모델의 예측과 실제 정답이 얼마나 다른지 숫자로 나타내는 함수</strong>이며 모델은 이 기준에서 계산한 손실을 줄이는 방향으로 가중치를 업데이트한다.</p>
+      <div class="slide-body"><div class="figure-with-reading attention-reading loss-function-layout">
+        <aside class="slide-reading" aria-label="모델 학습의 네 단계">
+          <div><h2>① 예측 (Forward Pass)</h2><p>현재 모델 가중치와 입력 데이터를 바탕으로 예측값을 만듭니다. 언어 모델에서는 다음 토큰의 확률 분포가 예입니다.</p></div>
+          <div><h2>② 손실 계산 (Loss Computation)</h2><p>미리 정한 손실함수로 예측과 정답의 차이를 수치화합니다. 교차 엔트로피는 정답 토큰에 부여한 로그 확률로 손실을 계산합니다.</p></div>
+          <div><h2>③ 기울기 계산과 가중치 갱신</h2><p>손실에서 역전파로 기울기를 구하고, 옵티마이저가 그 기울기를 이용해 모델 파라미터를 업데이트합니다.</p></div>
+          <div><h2>④ 반복</h2><p>이 흐름을 여러 배치와 학습 스텝에서 반복합니다. 후속 학습에서는 목표에 따라 RLVR의 검증 가능 보상 같은 신호를 활용하기도 합니다.</p></div>
+        </aside>
+        <div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="Cross Entropy Loss"><img src="assets/figs/stanford-p100-loss.png" alt="Stanford PDF 100쪽 교차 엔트로피 식. 어휘의 각 토큰마다 정답 표시 y와 로그 확률을 곱해 합한다." data-zoomable></figure></div>
+      </div></div>
+      <p class="takeaway">오른쪽 식에서 정답 토큰의 yᵢ만 1이다. 정답에 높은 확률을 줄수록 교차 엔트로피 손실은 작아진다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-stanford-p100">상세 설명 ↗</a><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=100">원본 도해 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--linear-overview" id="slide-training-pipeline" aria-label="LLM Training Pipeline" data-report-refs="training loss posttraining coding fig-llm-training-pipeline">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">LLM Training</span></header>
+      <h1>LLM Training Pipeline</h1>
+      <div class="slide-body"><div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="LLM 훈련 파이프라인"><img src="assets/figs/llm-training-pipeline.png" alt="사전학습, 중간학습, 후속 학습, 에이전트 특화 학습을 왼쪽부터 비교한 훈련 파이프라인" data-zoomable></figure></div></div>
+      <p class="takeaway">앞서 본 교차 엔트로피로 다음 토큰을 예측하는 능력을 기르고, 이후에는 학습 데이터나 보상을 바꿔 목표 분야와 행동에 맞춘다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-llm-training-pipeline">상세 설명 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--linear-overview" id="slide-inference-overview" aria-label="LLM 추론 최적화" data-report-refs="inference fig-inference-overview">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">LLM Inference</span></header>
+      <h1>LLM 추론 최적화</h1>
+      <div class="slide-body"><div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="LLM 추론 최적화"><img src="assets/figs/inference-overview.png" alt="KV Cache · Roofline · Speculative Decoding" data-zoomable></figure></div></div>
+      <p class="takeaway">KV 캐시는 이전 K·V를 재사용한다. 새 토큰의 밀집 어텐션은 여전히 캐시를 읽으며, 추측 디코딩의 속도 향상은 후보 채택률과 실행 환경에 따라 달라진다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-inference-overview">상세 설명 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--linear-overview" id="slide-scaling-overview" aria-label="추론 시점 스케일링" data-report-refs="scaling fig-scaling-overview">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">LLM Inference</span></header>
+      <h1>추론 시점 스케일링</h1>
+      <div class="slide-body"><div class="teaching-figure"><figure class="deck-report-figure" data-deck-figure-title="추론 시점 스케일링"><img src="assets/figs/scaling-overview.png" alt="추론 강도 · 반복 샘플링 · 검증 · 자기 일관성" data-zoomable></figure></div></div>
+      <p class="takeaway">한 답에 더 많은 계산을 쓰거나 여러 답을 만들어 검증할 수 있다. 정확도 이득은 과제와 검증기에 따라 달라지며, 지연과 비용도 함께 비교해야 한다.</p>
+      <footer class="slide-footer"><span class="evidence-links"><a class="report-ref" href="report.html#fig-scaling-overview">상세 설명 ↗</a></span><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--linear-overview" id="slide-agents-key-components" aria-label="Agents: Key Components" data-report-refs="structured fig-agents-key-components">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">LLMs for Agents</span></header>
+      <h1>Agents: Key Components</h1>
+      <div class="slide-body"><div class="teaching-figure"><figure class="deck-report-figure"><img src="assets/figs/agents-key-components.png" alt="LLM 코어와 계획·추론, 메모리, 도구, 외부 환경의 관찰과 행동을 나타낸 도식" data-zoomable></figure></div></div>
+      <p class="takeaway">에이전트는 환경을 관찰하고, 계획과 메모리를 바탕으로 도구를 사용하거나 응답한다. 행동의 결과는 다음 관찰로 돌아온다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-agents-key-components">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+    <section class="slide slide--teaching slide--linear-overview" id="slide-structured-io-overview" aria-label="Structured I/O" data-report-refs="structured fig-structured-io-overview">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">LLMs for Agents</span></header>
+      <h1>Structured I/O (구조화된 입출력)</h1>
+      <div class="slide-body"><div class="teaching-figure"><figure class="deck-report-figure"><img src="assets/figs/structured-io-overview.png" alt="스키마 정의, 제약 디코딩, 구조화된 출력 생성, 검증 및 도구 실행의 네 단계" data-zoomable></figure></div></div>
+      <p class="takeaway">스키마는 출력 형식을 정한다. 응답이 끝까지 생성됐는지와 인수의 의미·권한은 도구를 실행하기 전에 확인한다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-structured-io-overview">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+        <section class="slide slide--teaching slide--prompt-context" id="slide-prompt-vs-context" aria-label="Prompt Engineering vs. Context Engineering" data-report-refs="context fig-prompt-vs-context">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">LLMs for Agents</span></header>
+      <h1>Prompt Engineering vs. Context Engineering</h1>
+      <div class="slide-body"><div class="teaching-figure"><figure class="deck-report-figure"><img src="assets/figs/prompt-vs-context-engineering.png" alt="단일 요청의 프롬프트 설계와 에이전트의 문서, 도구, 메모리, 대화 이력 선별 및 도구 결과 반영을 비교한 원본 도식" data-zoomable></figure></div>
+<table class="teaching-table prompt-context-table">
+  <caption><span data-deck-caption="table">표 3</span> 프롬프트와 컨텍스트 설계 비교</caption>
+  <thead><tr><th scope="col">비교 항목</th><th scope="col">프롬프트 엔지니어링 (Prompt Engineering)</th><th scope="col">컨텍스트 엔지니어링 (Context Engineering)</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">핵심 질문</th><td>모델에게 <strong>어떻게 지시</strong>할까?</td><td>문맥 창에 <strong>무엇을 담고 관리</strong>할까?</td></tr>
+    <tr><th scope="row">주요 대상</th><td>지시문, 역할/규칙, 예시, 출력 형식</td><td>시스템 프롬프트 + 대화 이력 + 메모리 + 도구 결과 + 참조 문서</td></tr>
+    <tr><th scope="row">적합한 상황</th><td>단일 턴 요청, 응답 스타일·형식 고정</td><td>다단계 에이전트, 긴 문맥·도구 호출이 누적되는 작업</td></tr>
+    <tr><th scope="row">주요 리스크</th><td>지시 모호함, 원하는 형식 불일치</td><td>정보 과부하(<code>Context Rot</code>), 캐시 무효화, 토큰 비용 증가</td></tr>
+  </tbody>
+</table>
+      </div>
+      <p class="takeaway">에이전트는 현재 단계에 필요한 문서와 도구, 메모리를 골라 넣고, 도구 결과를 다음 호출의 문맥에 반영한다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-prompt-vs-context">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+<section class="slide slide--teaching slide--linear-overview" id="slide-context-engineering-overview" aria-label="Context Engineering" data-report-refs="context fig-context-engineering-overview">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">LLMs for Agents</span></header>
+      <h1>Context Engineering (컨텍스트 엔지니어링)</h1>
+      <div class="slide-body"><div class="teaching-figure"><figure class="deck-report-figure"><img src="assets/figs/context-engineering-overview.png" alt="컨텍스트 비대화, 동적 조립, 관련 정보 검색, 프롬프트 압축, KV 캐시와 윈도잉 관리" data-zoomable></figure></div></div>
+      <p class="takeaway">각 단계에서 필요한 정보를 골라 문맥에 넣고, 오래된 기록은 요약하거나 필요할 때 다시 조회한다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-context-engineering-overview">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+  </main>
+
+  <button class="toc-button control" id="tocButton" type="button" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <aside class="toc" id="toc" aria-label="슬라이드 목차" aria-hidden="true"><h2>목차</h2><div id="tocItems"></div></aside>
+  <nav class="deck-controls" aria-label="슬라이드 제어">
+    <button type="button" id="prevButton" aria-label="이전 슬라이드">←</button><span id="deckCounter" aria-live="polite">1 / 1</span><button type="button" id="nextButton" aria-label="다음 슬라이드">→</button>
+  </nav>
+  <div class="deck-progress" aria-hidden="true"><span id="progress"></span></div>
+  <script src="assets/deck.js"></script>
+  <script src="assets/deck-lightbox.js"></script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/auto-render.min.js"></script>
+  <script defer src="assets/katex/katex-init.js"></script>
+</body>
+</html>

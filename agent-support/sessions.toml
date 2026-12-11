@@ -918,8 +918,11 @@ date = "2026-12-12"
 title = "Chapter 2. 개발자를 위한 대규모 언어 모델"
 presenters = ["한재연"]
 chapters = ["Chapter 2"]
-status = "scheduled"
+status = "materials-published"
 meeting_url = "https://lgehq.webex.com/lgehq-en/j.php?MTID=md08bc6a83083e88fbb83e12cf55cbd26"
+artifacts = [
+  { kind = "slides", label = "발표 슬라이드", url = "studies/engineering-ai-agents-cs329z-fall-2026/presentations/2026-12-12-ch02/index.html#/3" },
+]
 
 [[sessions]]
 id = "cs329z-ch03"
