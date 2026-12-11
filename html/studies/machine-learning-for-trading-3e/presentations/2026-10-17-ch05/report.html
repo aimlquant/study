@@ -435,7 +435,7 @@
       <p>노트북 <code>01_timegan.py</code>는 24단계 윈도(window)로 6개 주식 BA, CAT, DIS, GE, IBM, KO의 TimeGAN을 학습한다. 판별 정확도는 68%, ROC AUC는 0.87이므로 실제 시퀀스와 합성 시퀀스 사이에 아직 구별 가능한 정보가 남아 있다. 이 AUC는 판별 성능이지 생성기 품질 점수가 아니다. 판별기가 실제와 합성을 꽤 잘 맞힌다는 것은 만든 자료가 아직 실제와 구별된다는 뜻이다.</p>
       <p>1단계 예측의 TSTR 오차 비율은 1.76이다. TimeGAN이 만든 다중 주식 조정 종가로 학습하면 실제 데이터로 학습했을 때보다 예측 오차가 76% 높다. 실제 학습 오차를 100으로 놓으면 합성 학습 오차가 176인 셈이고, 수익률이 76% 늘었다는 말이 아니다. 5.2절 프레임워크로 보면 <strong>효용은 부분적으로 보존됐지만 충실도는 불완전</strong>하다. 생성 데이터에는 약한 후속 예측 과제를 수행할 정도의 구조가 있지만, 판별기와 의존성 진단을 보면 실제·합성 시퀀스가 실질적으로 분리된다. 만든 주가로 학습한 모델이 어느 정도 예측해도, 자산들이 함께 움직이는 모습은 실제보다 약할 수 있다.</p>
       <figure class="report-figure" id="fig-timegan-overlap" data-deck-use="required" data-source-kind="figure" data-source-ref="5.4">
-        <figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 8</span><span class="asset-caption__title">그림 5.4 PCA와 t-SNE가 어떻게 중첩되는지를 보여주는 TimeGAN 충실도</span></figcaption>
+        <figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 8</span><span class="asset-caption__title">그림 5.4 PCA와 t-SNE의 겹침으로 본 TimeGAN 충실도</span></figcaption>
         <img src="assets/figs/fig-timegan-overlap.svg" alt="왼쪽 PCA 투영과 오른쪽 t-SNE 투영 상자에 검은 점인 실제 표본과 주황색 x인 합성 표본이 흩어진 도식. 가운데에서는 두 표시가 겹치고, PCA의 오른쪽 끝단과 t-SNE의 위쪽 일부 구간에서는 합성 표본만 따로 놓인다">
         <small class="asset-note">점과 x가 겹치는 부분은 공유하는 구조이고, 한쪽 표시만 있는 끝단과 국소 구간은 분리된 부분이다. 겹침이 많다고 모든 관계가 같다는 보장은 아니다. 점 배치는 설명용이며, 원문 그림 5.4의 두 투영과 겹침 양상을 바탕으로 다시 그렸다.</small>
       </figure>
@@ -567,7 +567,7 @@
       <p>과거 기록에 저변동성·고변동성 표시(국면 레이블)를 붙이고, 흐트러진 기록에서도 그 표시를 맞히게 학습한 뒤, 목표 국면의 확률을 높이는 방향(기울기)으로 잡음 제거를 조정해 고변동성 쪽 기록을 만드는 흐름이다. 둘째 단계에서 분류기를 여러 잡음 수준의 자료로 학습하는 이유는, 생성 도중의 흐트러진 표본에서도 시장 상황을 판단할 수 있어야 하기 때문이다. 설명용 예시로 고변동성 상황을 지정하면 큰 등락이 있는 여러 수익률 흐름이 만들어져야 한다. AIML Quant 보충: 고변동성은 등락이 크다는 뜻이지 반드시 하락만을 뜻하지는 않으므로, 생성된 흐름이 하락 쪽으로만 치우치지 않았는지도 함께 본다.</p>
       <p>분류기 유도(Dhariwal and Nichol, 2021)는 강도를 세심하게 조절해야 한다. 유도가 너무 강하면 다양성이 줄고 희귀 국면이 과장돼 비현실적인 극단값이 생길 수 있다. 고변동성을 강하게 요구했더니 모든 모의 기록이 거의 같은 급락을 보인다면 유도 강도가 다양성을 줄인 경우다. 온도 스케일링과 $\eta > 0$인 잡음 제거 확산 암묵 모델(Denoising Diffusion Implicit Model, DDIM)의 확률적 샘플링은 목표 국면으로 향하는 힘과 표본 다양성의 균형을 잡는 데 도움을 준다. 그래서 목표 상황이 재현됐는지와 표본이 충분히 다양한지를 함께 확인하면서 유도 강도를 조절한다.</p>
       <figure class="report-figure" id="fig-regime-paths" data-deck-use="required" data-source-kind="figure" data-source-ref="5.6">
-        <figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 11</span><span class="asset-caption__title">그림 5.6 Diffusion-TS 국면 조건부 샘플 경로</span></figcaption>
+        <figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 11</span><span class="asset-caption__title">그림 5.6 Diffusion-TS 국면 조건부 표본 경로</span></figcaption>
         <img src="assets/figs/fig-regime-paths.svg" alt="60개 시간 단계의 일별 수익률 경로를 위아래 두 줄로 나눈 도식. 위 줄 저변동성 국면 경로는 기준선 근처에서 작게 오르내리고 실제 0.0111·생성 0.0104로 표기되며, 아래 줄 고변동성 국면 경로는 크게 오르내리고 실제 0.0203·생성 0.0220으로 표기된다">
         <small class="asset-note">두 줄의 진폭 차이가 국면 조건이 만든 변동성 차이이고, 오른쪽 수치는 각 국면의 실제·생성 변동성이다. 경로 모양은 설명용이며, 원문 그림 5.6의 국면 구분과 보고된 변동성 수치로 다시 그렸다.</small>
       </figure>
