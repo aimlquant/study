@@ -119,7 +119,7 @@ html/             # GitHub Pages 배포 산출물
 | 날짜 | 시간 (KST) | 범위 | 발표자 | 접속 |
 | --- | --- | --- | --- | --- |
 | 2026-12-05 | 09:00–10:00 | [Chapter 1. 에이전트 시스템이란?](https://aimlquant.github.io/study/sessions/cs329z-ch01/) | 김형균 | 종료 |
-| 2026-12-12 | 09:00–10:00 | [Chapter 2. 개발자를 위한 대규모 언어 모델](https://aimlquant.github.io/study/sessions/cs329z-ch02/) | 한재연 | [Webex 접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=md08bc6a83083e88fbb83e12cf55cbd26) |
+| 2026-12-19 | 09:00–10:00 | [Chapter 2. 개발자를 위한 대규모 언어 모델](https://aimlquant.github.io/study/sessions/cs329z-ch02/) | 한재연 | [Webex 접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=m41024f51002600d5c13fb830d52a1f2a) |
 | 2026-12-19 | 09:00–10:00 | [Chapter 3. 검색 증강 생성(RAG)](https://aimlquant.github.io/study/sessions/cs329z-ch03/) | 송종훈 | [Webex 접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=m41024f51002600d5c13fb830d52a1f2a) |
 | 2027-01-02 | 09:00–10:00 | [Chapter 4. 도구 사용과 함수 호출](https://aimlquant.github.io/study/sessions/cs329z-ch04/) | 신재익 | 추후 공지 |
 | 2027-01-09 | 09:00–10:00 | [Chapter 5. 프레임워크와 작업 흐름 조율](https://aimlquant.github.io/study/sessions/cs329z-ch05/) | 이문창 | 추후 공지 |

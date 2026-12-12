@@ -920,7 +920,8 @@ class RealBookRegistryTest(unittest.TestCase):
             and course["start_date"] <= str(row["date"]) <= course["end_date"]
         }
         self.assertEqual(len(scheduled), 16)
-        self.assertEqual({str(row["date"]) for row in scheduled.values()}, quant_dates)
+        # 2장은 발표자 사정으로 12-12 에서 12-19 로 옮겨 3장과 같은 날 한다(도라 2026-12-12 카톡).
+        self.assertEqual({str(row["date"]) for row in scheduled.values()}, quant_dates - {"2026-12-12"})
         self.assertTrue({"2026-12-26", "2027-02-06"}.isdisjoint(quant_dates))
         self.assertEqual(max(quant_dates), "2027-04-03")
         files = build_site.render_files(site, studies, sessions)
