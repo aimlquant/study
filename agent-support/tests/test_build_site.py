@@ -920,8 +920,8 @@ class RealBookRegistryTest(unittest.TestCase):
             and course["start_date"] <= str(row["date"]) <= course["end_date"]
         }
         self.assertEqual(len(scheduled), 16)
-        # 2장은 발표자 사정으로 12-12 에서 12-19 로 옮겨 3장과 같은 날 한다(도라 2026-12-12 카톡).
-        self.assertEqual({str(row["date"]) for row in scheduled.values()}, quant_dates - {"2026-12-12"})
+        # 발표자 사정으로 2장은 12-19(3장과), 4장은 01-09(5장과) 로 옮겨 두 장을 09:00–11:00 에 잇는다(도라 2026-12-12 카톡).
+        self.assertEqual({str(row["date"]) for row in scheduled.values()}, quant_dates - {"2026-12-12", "2027-01-02"})
         self.assertTrue({"2026-12-26", "2027-02-06"}.isdisjoint(quant_dates))
         self.assertEqual(max(quant_dates), "2027-04-03")
         files = build_site.render_files(site, studies, sessions)
@@ -959,7 +959,8 @@ class RealBookRegistryTest(unittest.TestCase):
                 self.assertNotIn("접속 링크", detail)
             else:
                 row = scheduled[session_id]
-                self.assertIn(f'{row["date"]} · 09:00–10:00', detail)
+                slot = f'{row.get("start_time", "09:00")}–{row.get("end_time", "10:00")}'
+                self.assertIn(f'{row["date"]} · {slot}', detail)
                 if row["status"] == "cancelled":
                     # 초청 강의는 스터디 발표에서 빼고 휴강으로 둔다(페이지 주소는 유지).
                     self.assertIn("발표: 발표 없음", detail)

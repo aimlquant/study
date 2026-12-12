@@ -470,6 +470,22 @@
     {
       "artifacts": [],
       "chapters": [
+        "Chapter 4"
+      ],
+      "date": "2027-01-09",
+      "id": "cs329z-ch04",
+      "meeting_status": "pending",
+      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch04/",
+      "presenters": [
+        "신재익"
+      ],
+      "status": "scheduled",
+      "study_id": "cs329z-fall-2026",
+      "title": "Chapter 4. 도구 사용과 함수 호출"
+    },
+    {
+      "artifacts": [],
+      "chapters": [
         "Chapter 15"
       ],
       "date": "2027-01-09",
@@ -490,22 +506,6 @@
       "status": "scheduled",
       "study_id": "machine-learning-for-trading-3e-2026",
       "title": "Chapter 15. 인과 머신러닝"
-    },
-    {
-      "artifacts": [],
-      "chapters": [
-        "Chapter 4"
-      ],
-      "date": "2027-01-02",
-      "id": "cs329z-ch04",
-      "meeting_status": "pending",
-      "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch04/",
-      "presenters": [
-        "신재익"
-      ],
-      "status": "scheduled",
-      "study_id": "cs329z-fall-2026",
-      "title": "Chapter 4. 도구 사용과 함수 호출"
     },
     {
       "artifacts": [],
