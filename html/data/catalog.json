@@ -603,8 +603,7 @@
       ],
       "date": "2026-12-12",
       "id": "2026-12-05-ml4t-ch12",
-      "meeting_status": "available",
-      "meeting_url": "https://lgehq.webex.com/lgehq-en/j.php?MTID=md08bc6a83083e88fbb83e12cf55cbd26",
+      "meeting_status": "ended",
       "page_url": "https://aimlquant.github.io/study/sessions/2026-12-05-ml4t-ch12/",
       "presenters": [
         "이문창"
@@ -617,9 +616,11 @@
           "youtube_video_id": "GZvi2_7nRnI"
         }
       ],
-      "status": "scheduled",
+      "status": "video-public",
       "study_id": "machine-learning-for-trading-3e-2026",
-      "title": "Chapter 12. 표 형식 데이터 고급 모델"
+      "title": "Chapter 12. 표 형식 데이터 고급 모델",
+      "youtube_url": "https://www.youtube.com/watch?v=278RpVjA5Pc",
+      "youtube_video_id": "278RpVjA5Pc"
     },
     {
       "artifacts": [],

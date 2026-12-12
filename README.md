@@ -93,7 +93,7 @@ html/             # GitHub Pages 배포 산출물
 | 2026-11-14 | 08:00–09:00 | Chapter 9 | 원미 | 종료 | [회차](https://aimlquant.github.io/study/sessions/2026-11-14-ml4t-ch09/) |
 | 2026-11-28 | 08:00–09:00 | Chapter 10 | 송종훈 | 종료 | [회차](https://aimlquant.github.io/study/sessions/2026-11-21-ml4t-ch10/) |
 | 2026-12-05 | 08:00–09:00 | Chapter 11 | 핀조이 | 종료 | [회차](https://aimlquant.github.io/study/sessions/2026-11-28-ml4t-ch11/) |
-| 2026-12-12 | 08:00–09:00 | Chapter 12 | 이문창 | [Webex 접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=md08bc6a83083e88fbb83e12cf55cbd26) | [회차](https://aimlquant.github.io/study/sessions/2026-12-05-ml4t-ch12/) |
+| 2026-12-12 | 08:00–09:00 | Chapter 12 | 이문창 | 종료 | [회차](https://aimlquant.github.io/study/sessions/2026-12-05-ml4t-ch12/) |
 | 2026-12-19 | 08:00–09:00 | Chapter 13 | 정세훈 | [Webex 접속](https://lgehq.webex.com/lgehq-en/j.php?MTID=m41024f51002600d5c13fb830d52a1f2a) | [회차](https://aimlquant.github.io/study/sessions/2026-12-12-ml4t-ch13/) |
 | 2027-01-02 | 08:00–09:00 | Chapter 14 | 한재연 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-19-ml4t-ch14/) |
 | 2027-01-09 | 08:00–09:00 | Chapter 15 | 원미 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2026-12-26-ml4t-ch15/) |
