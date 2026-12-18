@@ -921,7 +921,8 @@ class RealBookRegistryTest(unittest.TestCase):
         }
         self.assertEqual(len(scheduled), 16)
         # 발표자 사정으로 2장은 12-19(3장과), 4장은 01-09(5장과) 로 옮겨 두 장을 09:00–11:00 에 잇는다(도라 2026-12-12 카톡).
-        self.assertEqual({str(row["date"]) for row in scheduled.values()}, quant_dates - {"2026-12-12", "2027-01-02"})
+        # 12-19 퀀트 13장은 발표자 사정으로 휴강(날짜 추후, 도라 2026-12-19)이라 AI/ML 만 그날 연다.
+        self.assertEqual({str(row["date"]) for row in scheduled.values()}, (quant_dates | {"2026-12-19"}) - {"2026-12-12", "2027-01-02"})
         self.assertTrue({"2026-12-26", "2027-02-06"}.isdisjoint(quant_dates))
         self.assertEqual(max(quant_dates), "2027-04-03")
         files = build_site.render_files(site, studies, sessions)

@@ -578,8 +578,7 @@
       ],
       "date": "2026-12-19",
       "id": "2026-12-12-ml4t-ch13",
-      "meeting_status": "available",
-      "meeting_url": "https://lgehq.webex.com/lgehq-en/j.php?MTID=m41024f51002600d5c13fb830d52a1f2a",
+      "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/2026-12-12-ml4t-ch13/",
       "presenters": [
         "정세훈"
@@ -592,7 +591,7 @@
           "youtube_video_id": "6gh6uB-ld84"
         }
       ],
-      "status": "scheduled",
+      "status": "cancelled",
       "study_id": "machine-learning-for-trading-3e-2026",
       "title": "Chapter 13. 시계열 딥러닝"
     },
