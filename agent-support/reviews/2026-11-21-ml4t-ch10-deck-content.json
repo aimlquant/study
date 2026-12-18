@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "verdict": "reviewed",
+  "report_sha256": "d4c8a83a8f225a2bb92467efe724a3b292d1d463ae8374dc56dade954a4ae613",
+  "deck_sha256": "71b75784760dd7a83ba981ffadeb9c7887f57583ae9d509c76e9b285bd1d28d6",
+  "units": [
+    {
+      "question": "텍스트를 투자 특성으로 만들려면?",
+      "explanation": "텍스트 표현과 시간 규율의 범위를 제시한다.",
+      "evidence": "상세 리포트 summary",
+      "conditions": "개념 중심 설명; 새 전략 성과가 아니다.",
+      "report_refs": [
+        "summary"
+      ],
+      "slide_ids": [
+        "cover"
+      ]
+    },
+    {
+      "question": "문장 안에 부정적인 단어와 긍정적인 변화가 함께 있다.",
+      "explanation": "단어  loss만 세면 부정으로 읽기 쉽다.    문맥  narrowed가 손실의 감소를 뜻한다.    투자  긍정적인 문장인지와 주가가 오를지는 다른 질문이다.",
+      "evidence": "상세 리포트 summary, interpretability",
+      "conditions": "표현의 품질과 투자 신호의 유효성을 구분한다.",
+      "report_refs": [
+        "summary",
+        "interpretability"
+      ],
+      "slide_ids": [
+        "opening"
+      ]
+    },
+    {
+      "question": "문맥을 더 많이 보존할수록 무엇이 달라지는가?",
+      "explanation": "위 행은 표현의 근거, 아래 행은 한계다. 발전 순서가 모든 과제의 성능 순위는 아니다.",
+      "evidence": "상세 리포트 summary, fig-progression, table-map",
+      "conditions": "복잡한 모델도 단순 기준선·비용·시간 정렬과 함께 평가한다.",
+      "report_refs": [
+        "summary",
+        "fig-progression",
+        "table-map"
+      ],
+      "slide_ids": [
+        "roadmap"
+      ]
+    },
+    {
+      "question": "금융 사전은 단어를 범주화한다. liability는 중립적인 계정명일 수 있다.",
+      "explanation": "표 1  Loughran-McDonald 단어 목록 예시    범주  영어 예  읽을 정보      부정  loss, impairment  손실·손상    긍정  gain, favorable  유리한 변화    불확실성  may, possible  확실성 유보",
+      "evidence": "상세 리포트 s10-1, lexicon, table-lexicon",
+      "conditions": "감성 외에 소송·강한 양태(will)·약한 양태(might)도 구분한다. 실적 실현 확률은 아니다.",
+      "report_refs": [
+        "s10-1",
+        "lexicon",
+        "table-lexicon"
+      ],
+      "slide_ids": [
+        "lexicon"
+      ]
+    },
+    {
+      "question": "BoW(Bag of Words·단어 주머니)는 단어별 빈도를 저장하고 순서를 버린다.",
+      "explanation": "assets exceed liabilities  자산이 부채보다 크다.    liabilities exceed assets  부채가 자산보다 크다.    같은 벡터  assets=1, exceed=1, liabilities=1 → 두 문장을 구별하지 못한다.",
+      "evidence": "상세 리포트 s10-1, bow, lexical-limits",
+      "conditions": "bigram은 일부 어순을 보완하지만 긴 문맥 전체를 복원하지는 않는다.",
+      "report_refs": [
+        "s10-1",
+        "bow",
+        "lexical-limits"
+      ],
+      "slide_ids": [
+        "bow"
+      ]
+    },
+    {
+      "question": "TF-IDF(Term Frequency–Inverse Document Frequency): 단어 빈도 × 역문서 빈도",
+      "explanation": "\\[\\mathrm{TF}(t,d)\\log\\frac{N}{\\mathrm{DF}(t)}\\]    기호  TF(Term Frequency): 현재 문서의 단어 빈도 · DF(Document Frequency): 포함 문서 수 · N: 전체 문서 수    작은 계산  10개 중 2개 문서에 나온 단어가 현재 문서에 3회 → 3×ln(10/2)≈4.83    의미  IDF(Inverse Document Frequency)는 드문 단어의 가중치를 높인다. 수익 예측 점수는 아니다.",
+      "evidence": "상세 리포트 s10-1, bow",
+      "conditions": "비평활 기본식의 예다. 구현의 평활화·정규화에 따라 값은 달라진다.",
+      "report_refs": [
+        "s10-1",
+        "bow"
+      ],
+      "slide_ids": [
+        "tfidf"
+      ]
+    },
+    {
+      "question": "임베딩은 단어를 실수 벡터로 표현한다. 비슷한 문맥에서 나온 단어가 가까워진다.",
+      "explanation": "Word2Vec  Skip-Gram: 중심 → 주변. CBOW(Continuous Bag-of-Words·연속 단어 주머니): 주변 → 중심 단어를 예측한다.    GloVe  GloVe(Global Vectors for Word Representation)는 전체 말뭉치의 단어 쌍 동시 출현으로 벡터를 학습한다.    예  earnings rose와 profits rose가 반복되면 earnings와 profits의 문맥이 비슷해진다.",
+      "evidence": "상세 리포트 s10-2, word2vec, glove",
+      "conditions": "금융 말뭉치와 일반 말뭉치는 다르다. 학습 어휘 밖 단어의 처리도 자동 보장되지 않는다.",
+      "report_refs": [
+        "s10-2",
+        "word2vec",
+        "glove"
+      ],
+      "slide_ids": [
+        "word2vec"
+      ]
+    },
+    {
+      "question": "정적 임베딩의 핵심 한계는 다의성이다.",
+      "explanation": "operating margin expanded  영업이익률이 확대되었다.    margin call triggered  증거금 추가 납부 요구가 발생했다.",
+      "evidence": "상세 리포트 s10-2, polysemy",
+      "conditions": "두 margin에 같은 벡터를 준다. 문맥을 읽은 뒤 표현을 바꿀 방법이 필요하다.",
+      "report_refs": [
+        "s10-2",
+        "polysemy"
+      ],
+      "slide_ids": [
+        "polysemy"
+      ]
+    },
+    {
+      "question": "RNN(Recurrent Neural Network·순환 신경망)은 새 단어와 이전 상태를 함께 처리한다.",
+      "explanation": "h는 문맥을 압축한 은닉 상태다. h₁ → h₂ → h₃ 순서로 갱신하므로 뒤의 계산이 기다린다.",
+      "evidence": "상세 리포트 s10-3, fig-sequence",
+      "conditions": "LSTM(Long Short-Term Memory·장단기 기억)은 게이트로 기억을 조절하지만 순차 병목은 남는다.",
+      "report_refs": [
+        "s10-3",
+        "fig-sequence"
+      ],
+      "slide_ids": [
+        "sequence"
+      ]
+    },
+    {
+      "question": "Q(Query·질의), K(Key·키), V(Value·값)로 같은 문장 안 토큰 정보를 섞는다.",
+      "explanation": "토큰은 단어 또는 단어 일부다. growth의 Q로 K를 비교해 V를 섞는다. 선 굵기는 개념적 강조다.",
+      "evidence": "상세 리포트 s10-4, fig-attention, qkv",
+      "conditions": "각 토큰은 Q·K·V를 만든다. 가중치를 주가 영향이나 인과적 중요도로 읽지 않는다.",
+      "report_refs": [
+        "s10-4",
+        "fig-attention",
+        "qkv"
+      ],
+      "slide_ids": [
+        "attention"
+      ]
+    },
+    {
+      "question": "Q·K·V는 입력에 서로 다른 학습된 변환을 적용한 벡터다. 역할은 비교 기준·특징·전달 정보다.",
+      "explanation": "\\[0.2\\times1+0.3\\times2+0.5\\times4=2.8\\]    가중치  softmax는 Q·K의 점수를 양수 가중치로 바꾸고 합을 1로 맞추는 함수다.    작은 계산  가중치 0.2·0.3·0.5로 V의 한 좌표 1·2·4를 섞으면 새 좌표는 2.8이다.    문맥 표현  주변 토큰에 따라 혼합 결과가 달라진다. 숫자는 학습 결과가 아닌 계산 예다.",
+      "evidence": "상세 리포트 s10-4, qkv, attention-box",
+      "conditions": "실제 V는 여러 좌표의 벡터다. 기본 전역 어텐션은 T개 토큰의 T×T 쌍을 비교한다.",
+      "report_refs": [
+        "s10-4",
+        "qkv",
+        "attention-box"
+      ],
+      "slide_ids": [
+        "weighted-average"
+      ]
+    },
+    {
+      "question": "여러 헤드는 서로 다른 Q·K·V 투영으로 병렬 계산한다.",
+      "explanation": "조건  위치 정보와 순서 의존 마스크가 모두 없으면 입력 재배열을 출력도 따른다: 순열 등변.    평균 풀링  재배열된 출력의 평균은 같다: 순열 불변.    위치 정보  어순 단서를 추가한다. 헤드별 역할 분담은 학습 결과이지 보장이 아니다.",
+      "evidence": "상세 리포트 s10-4, position, notebook-order",
+      "conditions": "양방향 문맥은 문서 안의 관계다. 미래에 공개된 문서를 써도 된다는 뜻이 아니다.",
+      "report_refs": [
+        "s10-4",
+        "position",
+        "notebook-order"
+      ],
+      "slide_ids": [
+        "position"
+      ]
+    },
+    {
+      "question": "LLM(Large Language Model·대규모 언어 모델)은 많은 텍스트로 학습한 언어 모델이다.",
+      "explanation": "인코더  양방향 문맥 → 임베딩·분류·엔터티 추출    디코더  인과 마스크 아래 다음 토큰 예측 → 생성·프롬프트 기반 추출    인코더–디코더  입력 표현 + 조건부 출력 생성 → 번역·요약 등",
+      "evidence": "상세 리포트 s10-4, architectures, llm",
+      "conditions": "새로운 구조라는 이유만으로 모든 과제에 더 적합하지는 않다.",
+      "report_refs": [
+        "s10-4",
+        "architectures",
+        "llm"
+      ],
+      "slide_ids": [
+        "architectures"
+      ]
+    },
+    {
+      "question": "BERT(Bidirectional Encoder Representations from Transformers)는 양방향 문맥 표현을 학습한다.",
+      "explanation": "MLM  MLM(Masked Language Modeling·마스크 언어 모델링): 가린 토큰을 양쪽 문맥으로 예측한다.    FinBERT 이름의 범위  FinBERT는 금융용 BERT 계열이다. ProsusAI/finbert와 finbert-tone은 학습 자료·레이블이 다르다.    선택 기준  문서 장르와 레이블 정의를 확인한다. 모델명만으로 성능을 확정하지 않는다.",
+      "evidence": "상세 리포트 s10-4, bert, finbert",
+      "conditions": "문장 감성 레이블 예측은 투자 수익 예측과 별개다.",
+      "report_refs": [
+        "s10-4",
+        "bert",
+        "finbert"
+      ],
+      "slide_ids": [
+        "bert-finbert"
+      ]
+    },
+    {
+      "question": "원서 표 10.2의 대표 3개 방법 · allagree 2,264문장 · 다수 클래스 기준선 61.4%",
+      "explanation": "표 2  Financial Phrasebank 감성 분류 결과 · 발췌    방법  정확도  macro-F1      TF-IDF + 로지스틱 회귀  83.2%  0.742    GloVe 평균 + 로지스틱 회귀  80.6%  0.709    FinBERT, 과제 미세조정  97.1%  0.955     정밀도: 예측한 클래스 중 정답 비율 · 재현율: 실제 해당 클래스 중 찾아낸 비율",
+      "evidence": "상세 리포트 s10-4, table-benchmark, patterns, metric-example",
+      "conditions": "F1은 정밀도·재현율의 조화평균(F1 score), macro-F1은 클래스별 F1의 단순 평균이다. 수익률이 아니다.",
+      "report_refs": [
+        "s10-4",
+        "table-benchmark",
+        "patterns",
+        "metric-example"
+      ],
+      "slide_ids": [
+        "benchmark"
+      ]
+    },
+    {
+      "question": "원서의 PhraseBank 발표 정확도 87.0%와 FinMarBa 49.4% 비교",
+      "explanation": "차이  37.6%포인트. 같은 테스트셋에서 측정한 하락 실험이 아니다.    원인 후보  문서 장르·표본뿐 아니라 문장 감성과 시장 기반 레이블의 의미가 다를 수 있다.    해석 경계  49.4%를 근거 없이 무작위 수준이라 부르지 않는다.",
+      "evidence": "상세 리포트 s10-4, cross-dataset",
+      "conditions": "목표 문서와 레이블로 별도 평가해야 전이 가능성을 판단할 수 있다.",
+      "report_refs": [
+        "s10-4",
+        "cross-dataset"
+      ],
+      "slide_ids": [
+        "distribution-shift"
+      ]
+    },
+    {
+      "question": "공개·수신·처리 완료는 서로 다른 시각이다.",
+      "explanation": "20:04에 준비된 특성은 20:00 의사결정에 사용할 수 없다. 가상 시각 예다.",
+      "evidence": "상세 리포트 s10-5, contract, fig-time",
+      "conditions": "다음 의사결정 이후의 체결 시각과 지연도 별도로 정한다.",
+      "report_refs": [
+        "s10-5",
+        "contract",
+        "fig-time"
+      ],
+      "slide_ids": [
+        "contract"
+      ]
+    },
+    {
+      "question": "어떤 문서를 어떤 기업의 어느 날 특성으로 만들 것인가?",
+      "explanation": "대상과 중복  기업 식별자를 연결하고 전재·업데이트를 구분한다.    단위와 표본  문장·문서·기업-일 중 단위를 정하고 커버리지에 따른 제외를 기록한다.    학습 시점  PCA(Principal Component Analysis·주성분 분석)는 변수를 주요 변동 축으로 요약한다. 모델·TF-IDF와 함께 과거 자료로 적합한다.",
+      "evidence": "상세 리포트 s10-5, contract, model-cutoff",
+      "conditions": "수정본으로 과거를 덮어쓰지 않는다. 검증 간격은 레이블 중첩과 지연에 맞춘다.",
+      "report_refs": [
+        "s10-5",
+        "contract",
+        "model-cutoff"
+      ],
+      "slide_ids": [
+        "pipeline"
+      ]
+    },
+    {
+      "question": "기존 지식을 활용하되 금융 문체와 과제 레이블을 구별한다.",
+      "explanation": "일반 언어 → 금융 문체 → 과제 출력. 도메인 적응은 모든 과제에서 필수는 아니다.",
+      "evidence": "상세 리포트 s10-5, cascade, fig-cascade, pretrain, adapt, finetune",
+      "conditions": "도메인 적응만으로 서로 다른 레이블 정의의 차이가 해결되지는 않는다.",
+      "report_refs": [
+        "s10-5",
+        "cascade",
+        "fig-cascade",
+        "pretrain",
+        "adapt",
+        "finetune"
+      ],
+      "slide_ids": [
+        "cascade"
+      ]
+    },
+    {
+      "question": "원서 표 10.3 발췌 · 레이블 규모와 과제 차이에 맞춰 조정한다.",
+      "explanation": "표 3  미세조정 시나리오    조건  검토할 접근  확인할 한계      수백 개 레이블  고정 임베딩·효율적 조정  전체 미세조정의 과적합    1천–1만 레이블  미세조정·조기 종료  검증 분리와 레이블 품질    금융 어휘·문체 차이  도메인 적응 또는 과제 조정  어휘 차이와 레이블 차이 구분",
+      "evidence": "상세 리포트 s10-5, training, table-tuning",
+      "conditions": "지연이 중요하면 작은 모델, 복잡한 추출은 LLM도 비교한다. 검증셋·조기 종료·레이블 품질이 중요하다.",
+      "report_refs": [
+        "s10-5",
+        "training",
+        "table-tuning"
+      ],
+      "slide_ids": [
+        "tuning"
+      ]
+    },
+    {
+      "question": "토큰화로 금액·약어가 여러 조각이 될 수 있다. 풀링은 그 벡터들을 집계한다.",
+      "explanation": "[CLS]  [CLS](classification token·분류 토큰)는 문장 대표 표현으로 쓰는 특수 토큰이다. 과제 학습 여부를 확인한다.    평균·최대·학습 가중합  패딩을 뺀 평균, 좌표별 최대, 학습된 가중합 중 과제에 맞게 고른다.    보존할 정보  평균은 핵심 문장을 희석할 수 있다. 금액·통화·단위는 따로 추출해 대조한다.",
+      "evidence": "상세 리포트 s10-5, pooling, tokenization, embedding-choice",
+      "conditions": "토큰화·풀링·모델 버전을 함께 고정한다. 서로 다른 모델의 벡터를 같은 공간처럼 섞지 않는다.",
+      "report_refs": [
+        "s10-5",
+        "pooling",
+        "tokenization",
+        "embedding-choice"
+      ],
+      "slide_ids": [
+        "pooling"
+      ]
+    },
+    {
+      "question": "문서 전체가 모델 입력에 들어가는지 실제 토큰 수로 확인한다.",
+      "explanation": "청킹  겹치는 구간을 각각 인코딩하고 집계한다. 겹침은 경계 손실을 줄인다.    계층화·긴 문맥  문단 표현을 문서 모델에 넣거나 더 긴 입력 모델을 쓴다.    시간 경계  서로 다른 분기 공시를 한 청크로 섞지 않는다.",
+      "evidence": "상세 리포트 s10-5, long-docs, embedding-choice",
+      "conditions": "긴 문맥의 비용은 평가 개선으로 판단한다. 검색은 개별 벡터로 후보를 찾고 쌍을 함께 읽어 재순위화할 수 있다.",
+      "report_refs": [
+        "s10-5",
+        "long-docs",
+        "embedding-choice"
+      ],
+      "slide_ids": [
+        "long-docs"
+      ]
+    },
+    {
+      "question": "같은 문서에서 여러 종류의 특성을 만들 수 있다.",
+      "explanation": "감성·관심  어조가 어떤가? 보도량과 출처는 얼마나 늘었나?    새로움·토픽  평소 서사와 얼마나 다른가? 어떤 주제로 보도가 이동했나?    사건·관계  무엇을 발표했나? 어떤 기업과 연결되나?",
+      "evidence": "상세 리포트 s10-5, signal-families, surprise",
+      "conditions": "큰 변화가 긍정적인 변화라는 뜻은 아니다.",
+      "report_refs": [
+        "s10-5",
+        "signal-families",
+        "surprise"
+      ],
+      "slide_ids": [
+        "families"
+      ]
+    },
+    {
+      "question": "현재 기업-일 벡터 eₜ와 과거 20개 뉴스 보유일 평균 bₜ를 비교한다.",
+      "explanation": "\\[s_t=1-\\frac{e_t^\\top b_t}{\\|e_t\\|\\|b_t\\|}\\]    계산  ||·||는 벡터 길이. 같은 방향 0 · 직교 1 · 반대 방향 2    예  e=(1,0), b=(0,1) → 유사도 0 → 거리 1    조건  현재 날은 기준선에서 제외한다. 영벡터에는 그대로 적용할 수 없다.",
+      "evidence": "상세 리포트 s10-5, surprise",
+      "conditions": "0–2의 거리이며 긍부정이나 수익 방향 점수가 아니다.",
+      "report_refs": [
+        "s10-5",
+        "surprise"
+      ],
+      "slide_ids": [
+        "surprise"
+      ]
+    },
+    {
+      "question": "뉴스가 드문 종목은 기준선을 만들지 못할 수 있다.",
+      "explanation": "선택 편향  뉴스가 많은 기업만 남으면 그 성과를 전체 시장에 일반화할 수 없다.    처리 선택  결측 표시·업종 기준선·커버리지 특성 등 처리 방법을 정한다.    결측과 중립  NaN(Not a Number·여기서는 결측 표시)은 뉴스가 없는 상태다. 중립 기사 점수 0과 다르다.",
+      "evidence": "상세 리포트 s10-5, coverage, notebook-time",
+      "conditions": "전체 평균뿐 아니라 커버리지 집단별 평가가 필요하다.",
+      "report_refs": [
+        "s10-5",
+        "coverage",
+        "notebook-time"
+      ],
+      "slide_ids": [
+        "coverage"
+      ]
+    },
+    {
+      "question": "IC(Information Coefficient)는 특성과 이후 수익의 상관이며 전략 수익률이 아니다.",
+      "explanation": "기간  1일·5일·20일에 같은 정보가 얼마나 유지되는가?    커버리지  뉴스가 많은 기업과 적은 기업에서 결과가 같은가?    지연  현실적인 처리·진입 지연을 넣어도 관계가 남는가?",
+      "evidence": "상세 리포트 s10-5, evaluation, signal-implementation",
+      "conditions": "상관이 있어도 거래비용·포지션 중첩·실행 조건을 포함한 전략 검증은 별도다.",
+      "report_refs": [
+        "s10-5",
+        "evaluation",
+        "signal-implementation"
+      ],
+      "slide_ids": [
+        "evaluation"
+      ]
+    },
+    {
+      "question": "10-Q는 미국 기업의 분기 보고서 양식이다. 원서 사례: 기업 묶음을 재표본추출하는 부트스트랩 1,000회",
+      "explanation": "표 4  10-Q 사례의 기간별 상관과 불확실성 · 발췌    특성·기간  IC  95% 신뢰구간  표본 수      서사 변화 · 5일  −0.151  [−0.226, −0.074]  671    서사 변화 · 20일  +0.059  [−0.021, +0.138]  670     CI(Confidence Interval·신뢰구간)는 추정의 불확실성을 나타낸다. 20일 구간은 0을 포함한다.",
+      "evidence": "상세 리포트 s10-5, evaluation, table-ic, uncertainty-explained",
+      "conditions": "5일은 유의한 음의 상관, 20일은 유의한 양의 반전으로 확정할 수 없다. 인과·수익의 증명도 아니다.",
+      "report_refs": [
+        "s10-5",
+        "evaluation",
+        "table-ic",
+        "uncertainty-explained"
+      ],
+      "slide_ids": [
+        "ic-results"
+      ]
+    },
+    {
+      "question": "“2027년까지 100억 달러 자사주 매입 승인”이라는 예",
+      "explanation": "출력 예  event=buyback · magnitude=10,000,000,000 · currency=USD(US dollar·미국 달러) · horizon=2027    검증  원문 근거, 단위와 수치 범위, 필수 필드를 확인한다.    집계  문서별 추출과 기업-일 집계를 분리한다. 당시 가용한 기록만 쓴다.",
+      "evidence": "상세 리포트 s10-5, schema, schema-safety",
+      "conditions": "JSON(JavaScript Object Notation)은 키–값으로 자료를 적는 형식이다. 형식이 맞아도 사실 확인은 필요하다.",
+      "report_refs": [
+        "s10-5",
+        "schema",
+        "schema-safety"
+      ],
+      "slide_ids": [
+        "schema"
+      ]
+    },
+    {
+      "question": "SHAP(SHapley Additive exPlanations)은 특정 출력에 대한 입력별 기여를 배분하는 진단이다.",
+      "explanation": "원서 사례  “Net loss narrowed …” → 긍정 클래스 점수 69.7%, narrowed의 SHAP +0.373    읽는 법  손실 감소 문맥을 활용한 사례다. 69.7%는 주가 상승 확률이 아니다.    점검  상용구·티커·서식에 의존하는지 살핀다. 귀속은 시장 인과관계의 증명이 아니다.",
+      "evidence": "상세 리포트 s10-5, interpretability",
+      "conditions": "SHAP 수치의 척도를 확인하지 않고 %포인트나 수익률로 해석하지 않는다.",
+      "report_refs": [
+        "s10-5",
+        "interpretability"
+      ],
+      "slide_ids": [
+        "interpretability"
+      ]
+    },
+    {
+      "question": "단어 빈도에서 문맥 표현까지 발전해도, 투자 특성에는 시간 규칙이 필요하다.",
+      "explanation": "표현의 손실  같은 단어로 반대 의미가 되는 문장을 구별하는가? 문맥·순서·풀링을 확인한다.    특성의 정의  어느 기업의 언제 가용했던 정보인가? 식별·중복·집계·버전을 고정한다.    평가의 구분  좋은 감성 분류가 투자 성공인가? 기간·커버리지·지연·비용을 따로 검증한다.",
+      "evidence": "상세 리포트 s10-6, summary, questions, references",
+      "conditions": "자료:  상세 리포트  ·  회차 목록",
+      "report_refs": [
+        "s10-6",
+        "summary",
+        "questions",
+        "references"
+      ],
+      "slide_ids": [
+        "closing"
+      ]
+    }
+  ],
+  "experiments": [],
+  "visual_qa": "pending; not declared publication-ready",
+  "asset_coverage": [
+    {
+      "report_id": "fig-progression",
+      "slide_ids": [
+        "roadmap"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "fig-sequence",
+      "slide_ids": [
+        "sequence"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "fig-attention",
+      "slide_ids": [
+        "attention"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "fig-time",
+      "slide_ids": [
+        "contract"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "fig-cascade",
+      "slide_ids": [
+        "cascade"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "table-map",
+      "slide_ids": [
+        "roadmap"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "table-lexicon",
+      "slide_ids": [
+        "lexicon"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "table-benchmark",
+      "slide_ids": [
+        "benchmark"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "table-tuning",
+      "slide_ids": [
+        "tuning"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "table-ic",
+      "slide_ids": [
+        "ic-results"
+      ],
+      "omission_reason": ""
+    },
+    {
+      "report_id": "table-ledger",
+      "slide_ids": [],
+      "omission_reason": "30장 개념 중심 요청에 따라 상세 실험·부록 표는 리포트에 보존하고 발표에서 생략."
+    },
+    {
+      "report_id": "table-glossary",
+      "slide_ids": [],
+      "omission_reason": "30장 개념 중심 요청에 따라 상세 실험·부록 표는 리포트에 보존하고 발표에서 생략."
+    },
+    {
+      "report_id": "table-tfidf-full",
+      "slide_ids": [],
+      "omission_reason": "30장 개념 중심 요청에 따라 상세 실험·부록 표는 리포트에 보존하고 발표에서 생략."
+    },
+    {
+      "report_id": "fig-tfidf",
+      "slide_ids": [],
+      "omission_reason": "30장 개념 중심 요청에 따라 상세 실험·부록 표는 리포트에 보존하고 발표에서 생략."
+    }
+  ],
+  "peer_review_final": {
+    "reviewer": "review_compact30",
+    "verdict": "semantic review passed after corrections",
+    "corrections": [
+      "TeX times literal restored",
+      "QKV learned projection condition",
+      "precise F1 description",
+      "first-use expansions including NaN",
+      "cluster bootstrap explanation restored"
+    ],
+    "visual_review": "not performed; existing runner limitation"
+  },
+  "compression": {
+    "requested_pages": 30,
+    "previous_pages": 56,
+    "actual_pages": 30,
+    "decision": "사용자 요청에 따라 전용 절 구분 화면을 첫 설명 화면에 통합하고 상세 실험·수치 계산은 리포트로 이동. 글자 크기는 유지.",
+    "omitted_detail": [
+      "자산 임베딩 수치와 배수 불일치",
+      "F1 상세 계산",
+      "Attention 행렬식",
+      "README TF-IDF 및 가상 원장 실습",
+      "전체 모델 비교와 감성 IC 상세"
+    ],
+    "preserved": [
+      "six sections",
+      "five required diagrams",
+      "TF-IDF numeric example",
+      "QKV weighted example",
+      "time availability",
+      "surprise and coverage",
+      "IC uncertainty",
+      "structured extraction",
+      "interpretability"
+    ],
+    "acronym_policy": "첫 사용 화면에서 영문 전체 이름과 한국어 뜻; 문서 양식/모델명/특수 토큰은 약어와 구별."
+  }
+}

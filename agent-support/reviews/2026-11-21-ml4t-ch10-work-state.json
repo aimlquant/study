@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "task": "ML4T Chapter 10 개념 중심 발표자료 56→30장 압축",
+  "status": "draft-complete-visual-qa-pending",
+  "date": "2026-11-28",
+  "scope": "Chapter 10 only; Chapter 5/6 and shared validator untouched",
+  "artifacts": {
+    "report": "html/studies/machine-learning-for-trading-3e/presentations/2026-11-21-ch10/report.html",
+    "slides": "html/studies/machine-learning-for-trading-3e/presentations/2026-11-21-ch10/index.html",
+    "slide_count": 30,
+    "original_diagrams": 5,
+    "stored_output_chart": 1
+  },
+  "checks": {
+    "unit_tests": "292 tests, OK, skipped=6; Python 3.11; 30-slide compression run",
+    "skip_reasons": [
+      "optional httpx/neo4j/openai unavailable",
+      "unrelated KG study .venv absent"
+    ],
+    "build": "generated site already up to date",
+    "build_check": "pass",
+    "git_diff_check": "pass",
+    "chapter10_static_errors": 0,
+    "whole_site_errors": 20,
+    "whole_site_error_scope": "14 existing Chapter5/6 errors plus6 errors in user-created Chapter10 copy folder; all untouched",
+    "semantic_peer_review": "30-slide semantic review passed after corrections",
+    "visual_qa": "not rerun: existing Linux-only safe runner unavailable on macOS; no visual/PDF pass claim"
+  },
+  "publication": {
+    "upload_requested": "2026-12-19",
+    "branch": "feat/ml4t-ch10-concept-30p",
+    "base": "origin/main b08a2a9",
+    "delivery_scope": "Git upload only; no Pages publication",
+    "session_artifact_links_registered": false,
+    "reason": "Visual QA pending; historical validation results above refer to authoring checkout."
+  },
+  "next_steps": [
+    "Use the existing owner-only runner on a supported Linux host; do not bypass its guard.",
+    "Capture all30 slides at1600x900 and1366x768; inspect390px mobile with ?qa-width=390.",
+    "Capture report at1440px and390px and generate/inspect A4 PDF.",
+    "Inspect longest headings, split tables, wide diagrams, keyboard navigation, TOC, lightbox and controls.",
+    "Apply any Chapter10 layout fixes and regenerate capture evidence.",
+    "Confirm presenter metadata only if publication is requested; do not invent identity."
+  ],
+  "resume_policy": "User requested pause when5% token remainder is reported; save state and resume after reset.",
+  "current_request": "정확히30장으로 압축하고 약어의 전체 이름과 간단한 설명을 첫 사용 화면에 제공",
+  "upload_checks_2026_12_19": {
+    "base": "b08a2a9",
+    "tests": "362 tests: OK, skipped19",
+    "build": "up to date",
+    "canonical_chapter10_errors": 0,
+    "other_site_errors": 23,
+    "visual_qa": "pending; unchanged limitation",
+    "source_metadata_change": "Box10.1 standard metadata recognized by current validator",
+    "scope": "43 files: canonical presentation folder and5 review records only"
+  }
+}

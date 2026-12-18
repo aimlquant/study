@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "design": {
+    "focus": "개념 중심",
+    "question": "텍스트 표현은 무엇을 보존하고 잃는가?",
+    "artifacts": [
+      "report",
+      "slides"
+    ],
+    "time_plan_minutes": {
+      "opening": 3,
+      "10.1": 6,
+      "10.2": 7,
+      "10.3": 4,
+      "10.4": 13,
+      "10.5": 14,
+      "10.6": 3,
+      "Q&A": 10
+    },
+    "session_date": "2026-11-21 registry value",
+    "presenter": "not supplied; not invented",
+    "approval": "사용자: 개념 중심; yolo 모드; 멈추지 말고 계속 진행",
+    "parser_limitation": "Resolved on2026-12-19: latest remote validator recognizes 박스; box10.1 uses standard source coordinate metadata.",
+    "visual_gate_exception": "renderer failure reported; user explicitly instructed continued draft authoring. Visual QA remains pending."
+  },
+  "source_headings": [
+    "# 텍스트 특성 공학",
+    "### 10.1 어휘적 및 통계적 모델",
+    "#### 어휘집 기반 감성 (Lexicon-based sentiment)",
+    "#### 단어 주머니를 사용한 통계적 표현",
+    "#### 핵심 한계",
+    "### 10.2 정적 임베딩",
+    "#### Word2Vec로 국소 맥락에서 학습하기",
+    "#### GloVe를 통한 전역 동시 출현 통계",
+    "#### 포트폴리오 데이터로부터의 자산 임베딩",
+    "#### 다의성 문제",
+    "### 10.3 순차 모델",
+    "### 10.4 Transformer",
+    "#### 질의, 키, 값, 그리고 어텐션 메커니즘",
+    "#### 다중 헤드 어텐션과 위치 정보",
+    "#### 박스 10.1 스케일드 점곱 어텐션 (scaled dot-product attention)",
+    "#### Transformer 아키텍처",
+    "#### 양방향 트랜스포머",
+    "#### 금융을 위한 도메인 특화 변형",
+    "#### LLM 시대의 BERT 이후",
+    "#### 세 가지 패턴이 나타납니다:",
+    "#### 구현:",
+    "### 10.5 현대적 특성 추출 워크플로",
+    "#### 텍스트-신호 파이프라인 계약",
+    "#### 사전학습, 적응, 미세조정 캐스케이드",
+    "#### 1단계: 일반 사전학습",
+    "#### 2단계: 도메인 적응 (Domain adaptation)",
+    "#### 3단계: 과제 미세조정",
+    "#### 실제 미세조정",
+    "#### 실무자 경고: 사전 학습 모델의 선견 편향",
+    "#### 토큰화의 함정",
+    "#### 토큰에서 문서 임베딩으로",
+    "#### 임베딩 선택과 긴 문서",
+    "#### 긴 문서 처리",
+    "#### 텍스트 신호 계열과 요인 구성",
+    "#### 임베딩 기반 요인 구성",
+    "#### 실무자 경고: 커버리지 편향 (Coverage bias)",
+    "#### 구현:",
+    "#### 텍스트 유래 신호 평가",
+    "#### 추출-스키마 특성 공학",
+    "#### 체계적 사용을 위한 두 가지 안전장치:",
+    "#### 모델 해석가능성",
+    "### 10.6 요약"
+  ],
+  "source_assets": [
+    "figure:10.1",
+    "table:10.1",
+    "figure:10.2",
+    "box:10.1",
+    "table:10.2",
+    "figure:10.3",
+    "table:10.3"
+  ],
+  "notebook_scope": {
+    "included": [
+      "cell13 TF-IDF complete stored table and reconstructed chart",
+      "cell16 order invariance and future IDF",
+      "cell16 cumulative event ledger"
+    ],
+    "not_used_as_investment_evidence": [
+      "environment versions and provenance",
+      "source inventory and cache existence",
+      "five-symbol 2021 reference price diagnostic chart",
+      "harness final checks"
+    ]
+  },
+  "status": "draft content complete; static checks and visual QA tracked separately"
+}
