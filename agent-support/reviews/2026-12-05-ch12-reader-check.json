@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "report_sha256": "e9498702d53da4690df82fc540a7a6e63f0096631e4c1a781b08b53f865229aa",
-  "deck_sha256": "da0f30c737b484338ec8d33425b733d2360f2c82b0a4ebe8f04a4ab744f2221f",
+  "report_sha256": "ce2f080f472ba5878daef5b1502dfd133ce27cb20addf906264fe695147e820d",
+  "deck_sha256": "91ae6ccc31d218a70ccf5a89ce2a95666a523dcf1098ea3a6b09fe221e457649",
   "reader": "subagent reader-ch12 (independent first-time reader, separate context)",
   "reader_profile": "1~7장을 읽은 스터디원, 12장과 교재는 처음",
   "read_basis": "전체 리포트(도입 summary + 12.1~12.7, 그림 캡션·검증 메모·수식 예 포함)와 슬라이드 35장 전체 읽기. 1차 읽기에서 리포트 막힘 6건·발표자료 막힘 15건을 지적하고 수정본 재읽기에서 중복 문단 1건(3중복)·대체 텍스트 1건을 추가 지적해 모두 수정, 최종 남은 막힘 0.",

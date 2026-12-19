@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko" class="theme-light" data-deck-template="study-deck-v1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>표 형식 데이터를 위한 고급 모델</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/deck.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+</head>
+<body>
+  <a class="skip-link" href="#deck">발표자료로 건너뛰기</a>
+  <div class="deck-settings" aria-label="설정">
+    <button id="settingsToggle" class="deck-settings-toggle" type="button" aria-label="설정 열기" aria-controls="settingsPanel" aria-expanded="false" title="설정">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.04 2.34 2.34 0 0 0 0 3.82 2.34 2.34 0 0 1-2.33 4.04 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.04 2.34 2.34 0 0 0 0-3.82 2.34 2.34 0 0 1 2.33-4.04 2.34 2.34 0 0 0 3.32-1.91"/></svg>
+    </button>
+    <div id="settingsPanel" class="deck-settings-panel" aria-hidden="true">
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">화면</span><button id="themeButton" type="button" aria-label="화면 테마 전환">☀</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">발표</span><button class="deck-settings-action" type="button" id="fullscreenButton">Fullscreen</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">이동</span><nav class="deck-quick-links" aria-label="회차 링크"><a href="../../">Index</a><a href="./" aria-current="page">Slides</a><a href="report.html">Report</a></nav></div>
+    </div>
+  </div>
+
+  <!--
+    공용 덱의 완전한 레이아웃 예시다. 필요한 section 전체를 복제하고 고유 id를 부여한다.
+    표지 외 모든 화면은 header → h1 → lead → slide-body → takeaway → footer를 유지한다.
+    본문 내용·순서·장수는 검증된 리포트에서 정하며 예시 목차를 그대로 강제하지 않는다.
+    대괄호 문구·예시 수식·코드는 실제 내용으로, refs와 링크는 실제 리포트 ID로 교체한다.
+    원본 절 첫 설명 화면에는 실제 data-source-refs와 data-source-title을 함께 기록한다.
+    그림 좌우형과 전체 폭형은 선택지다. 같은 그림을 두 번 넣으라는 뜻이 아니다.
+  -->
+  <main class="stage" id="deck" aria-live="polite" data-report-source="report.html" data-caption-scope="deck" data-figure-captions="none">
+    <section class="slide slide--cover" id="slide-01" aria-label="표지" data-report-refs="summary">
+      <header class="cover-brand"><span class="brand-name">AIML Quant</span><span class="brand-sub">STUDY PRESENTATION</span></header>
+      <div class="cover-hero">
+        <p class="eyebrow">트레이딩을 위한 머신러닝 3판</p>
+        <h1>표 형식 데이터를 위한 고급 모델</h1>
+        <p class="cover-subtitle">Chapter 12 · 결정 트리에서 그래디언트 부스팅·딥러닝 대안·SHAP 검증까지</p>
+      </div>
+      <dl class="cover-meta">
+        <div><dt>발표자</dt><dd>이문창</dd></div>
+        <div><dt>범위</dt><dd>Chapter 12</dd></div>
+        <div><dt>발표일</dt><dd>2026-12-12</dd></div>
+      </dl>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-02" aria-label="이 장의 핵심 질문" data-report-refs="summary table-overview">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Chapter 12</span></header>
+      <h1>표 형식 금융 예측의 기본값은 GBM이지만, 검증은 문제별로 달라집니다</h1>
+      <p class="lead">선형 모델은 특성 효과가 더해진다고 가정했습니다. 이 장은 임계값과 상호작용을 스스로 학습하는 트리 앙상블이 왜 강한지, 어디서 실패하는지 묻습니다.</p>
+      <div class="slide-body">
+        <div class="teaching-rows">
+          <article><h2>원리</h2><p>배깅은 평균으로 분산을, 부스팅은 잔차 보정으로 편향을 줄입니다.</p></article>
+          <article><h2>선택</h2><p>XGBoost·LightGBM·CatBoost와 TabPFN·TabM·TabR을 자료·목적·검증 조건으로 고릅니다.</p></article>
+          <article><h2>통제</h2><p>탐색 과적합, SHAP 드리프트, 워크포워드 검증을 함께 봅니다.</p></article>
+        </div>
+      </div>
+      <p class="takeaway">비선형 모델의 추가 복잡성이 실제로 순위 신호와 경제적 이익을 더하는가?</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#summary">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-03" aria-label="12.1 시작" data-report-refs="s121" data-section-divider="12.1" data-source-refs="section:12.1" data-source-title="section:12.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.1</span></header>
+      <h1>12.1 결정 트리에서 앙상블로 — 분산 감소와 편향 보정의 차이</h1>
+      <p class="lead">한 그루의 트리는 유연하지만 불안정합니다. 평균과 잔차 보정은 각각 무엇을 해결할까요?</p>
+      <div class="slide-body"><div class="section-number" aria-hidden="true">12.1</div></div>
+      <p class="takeaway">배깅은 분산을, 부스팅은 공통 편향을 다룹니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s121">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual"     <section class="slide slide--teaching slide--teaching-visual" id="slide-04" aria-label="배깅과 부스팅" data-report-refs="s121 fig-src-12-1 fig-12-1-boosting-residual fig-12-1-rf-variance" data-source-refs="section:12.1 figure:12.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.1 · 그림 12.1</span></header>
+      <h1>배깅은 분산을, 부스팅은 편향을 순서대로 줄입니다</h1>
+      <p class="lead">왼쪽은 독립 표본 트리의 평균, 오른쪽은 앞선 트리가 남긴 잔차를 다음 트리가 보정하는 구조입니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="배깅과 부스팅의 비교" class="deck-report-figure"><img src="assets/figs/fig-12-1-bagging-vs-boosting.svg" alt="왼쪽 배깅은 Sample 1·2·3으로 학습한 Tree 1·2·3을 평균해 분산을 줄이고, 오른쪽 부스팅은 Tree 1의 잔차를 Tree 2·3이 이어받아 가중합을 만들어 편향을 줄이는 그림"></figure>
+        <div class="teaching-rows">
+          <article><h2>배깅</h2><p>부트스트랩 표본 + 특성 무작위화로 트리를 학습해 평균합니다.</p></article>
+          <article><h2>부스팅</h2><p>예측 2%, 실제 5%면 남은 3%를 다음 트리가 학습률 η로 보정합니다.</p></article>
+          <article><h2>실행 증거</h2><p>01_ensemble_foundations: GBM 테스트 IC 0.058–0.060이 RF 0.056보다 높았습니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">평균은 공통 편향을 못 지우고, 순차 보정이 그 편향까지 줄입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-12-1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-05" aria-label="실습 코드: 선형과 HistGradientBoosting 비교" data-report-refs="s121 nb-tabular-models-demo" data-source-refs="section:12.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.1 · 실습 코드</span></header>
+      <h1>같은 시간 분할·같은 손실에서 선형 기준선과 HistGradientBoosting을 비교합니다</h1>
+      <p class="lead">동반 노트북의 2021년 5종목 고정 표본(시드 20260830). 비교 조건이 같은지가 핵심입니다.</p>
+      <div class="slide-body">
+        <pre data-code-language="Python"><code># 앞 셀에서 불러온 이름(생략): BOOK_ROOT, pd, display
+import numpy as np
+from harness import chapter_spec, run_demo
+
+np.random.seed(20260830)
+SPEC = chapter_spec(BOOK_ROOT, 12)
+demo = run_demo(BOOK_ROOT, SPEC)
+display(demo.table.round(6))
+display(pd.Series(demo.checks, name="passed").to_frame())
+print(demo.note)</code></pre>
+        <p class="explain-line">입력·타깃 분할을 두 모델이 공유하는지, 지표가 유한한지가 비교의 전제입니다.</p>
+      </div>
+      <p class="takeaway">실습의 목적은 단일 분할의 승자보다 비교 조건을 실행 가능한 검사로 확인하는 것입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#nb-tabular-models-demo">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-06" aria-label="실습 결과와 해석" data-report-refs="s121 nb-tabular-models-demo nb-tabular-models-output" data-source-refs="section:12.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.1 · 실습 결과</span></header>
+      <h1>기록된 출력에서 Ridge는 상관이 양수, HistGradientBoosting은 음수였습니다</h1>
+      <p class="lead">같은 2021년 5종목 표본과 같은 손실을 쓴 한 번의 분할 결과입니다.</p>
+      <div class="slide-body">
+        <table class="teaching-table">
+          <caption><span data-deck-caption="table">표 1</span> 저장 출력: 2021년 5종목 고정 표본 비교</caption>
+          <thead><tr><th>모델</th><th>MSE</th><th>상관</th></tr></thead>
+          <tbody><tr><td>ridge</td><td>0.000252</td><td>0.054995</td></tr><tr><td>hist_gradient_boosting</td><td>0.000271</td><td>-0.025403</td></tr></tbody>
+        </table>
+        <p class="explain-line">Ridge는 MSE가 약간 작고 상관이 양수, HistGradientBoosting은 상관이 음수입니다. 한 번의 분할 결과라 일반화 우위를 뜻하지 않습니다.</p>
+      </div>
+      <p class="takeaway">작은 단일 분할의 승자는 일반화 우위가 아닙니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#nb-tabular-models-output">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-07" aria-label="12.2 시작" data-report-refs="s122" data-section-divider="12.2" data-source-refs="section:12.2" data-source-title="section:12.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.2</span></header>
+      <h1>12.2 그래디언트 부스팅 머신 — 공통 원리와 세 엔진의 선택 기준</h1>
+      <p class="lead">같은 부스팅 뼈대를 공유하는 세 엔진은 무엇을 다르게 해결하고, 운영에서 무엇을 기준으로 고를까요?</p>
+      <div class="slide-body"><div class="section-number" aria-hidden="true">12.2</div></div>
+      <p class="takeaway">원리는 하나, 구현과 운영 선택은 셋입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s122">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-08" aria-label="GBM 업데이트 수식과 반복 구조" data-report-refs="s122 eq-gbm-update eq-gbm-final fig-12-2-gbm-iteration" data-source-refs="section:12.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.2</span></header>
+      <h1>GBM은 초기 예측에 학습률만큼 줄인 보정을 순서대로 누적합니다</h1>
+      <p class="lead">반복 m에서 현재 예측의 음의 그래디언트(의사 잔차)를 계산해 얕은 트리 h_m의 보정을 η만큼 줄여 더합니다.</p>
+      <div class="slide-body">
+        <div class="formula-main">\[F_{m}(x)=F_{m-1}(x)+\eta\cdot h_{m}(x)\]</div>
+        <div class="teaching-rows">
+          <article><h2>기호와 예</h2><p>F_0=2%, h_1=3%, η=0.1이면 F_1=2.3%입니다.</p></article>
+          <article><h2>최종 예측</h2><p>M회 뒤 F_M(x)=F_0(x)+ηΣh_m(x)입니다.</p></article>
+          <article><h2>분류</h2><p>로그 오즈(확률 0.5→0, 0.73≈1)에서 합산한 뒤 로지스틱으로 확률을 얻습니다.</p></article>
+        </div>
+      </div>
+      <p class="takeaway">학습률 0.01–0.3은 보정 폭을 정합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#eq-gbm-update">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-09" aria-label="GBM이 표 형식 데이터에서 강한 이유" data-report-refs="s122 fig-12-2-tabular-bias" data-source-refs="section:12.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.2</span></header>
+      <h1>트리는 임계값·상호작용·결측을 별도 특성 공학 없이 다룹니다</h1>
+      <p class="lead">귀납적 편향(모델이 잘 학습하도록 미리 정해 둔 성향)이 금융 표의 혼합 구조와 맞습니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="금융 표 형식 입력과 트리 부스팅의 귀납적 편향" class="deck-report-figure"><img src="assets/figs/fig-12-2-tabular-bias.svg" alt="연속·범주형 특성이 섞인 금융 표 입력이 임계값 분할, 특성 상호작용 자동 학습, 결측·극단값 강건성으로 이어지는 관계"></figure>
+        <div class="teaching-rows">
+          <article><h2>임계값</h2><p>P/E가 문턱을 넘으면 관계가 달라지는 불연속을 표현합니다.</p></article>
+          <article><h2>상호작용</h2><p>모멘텀과 변동성이 함께 맞을 때만 나오는 신호를 찾습니다.</p></article>
+          <article><h2>실무 이점</h2><p>극단값에 강건하고 결측 방향을 학습하며 스케일링 부담을 줄입니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">이 장점의 대가는 분산과 과적합입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-12-2-tabular-bias">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-10" aria-label="세 GBM 엔진의 내부 차이" data-report-refs="s122 fig-12-2-engines fig-12-2-xgb fig-12-2-lgbm fig-12-2-catboost" data-source-refs="section:12.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.2</span></header>
+      <h1>세 엔진은 같은 뼈대에서 서로 다른 병목을 해결합니다</h1>
+      <p class="lead">XGBoost는 정규화, LightGBM은 속도, CatBoost는 범주형 누출 방지가 강점입니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="세 엔진이 각각 해결한 병목" class="deck-report-figure"><img src="assets/figs/fig-12-2-engines.svg" alt="XGBoost는 정규화·희소성·헤시안·캐시, LightGBM은 히스토그램·리프 성장·GOSS·EFB, CatBoost는 순서화 통계·누출 방지·망각형 트리·빠른 추론을 강조한다"></figure>
+        <div class="teaching-rows">
+          <article><h2>XGBoost</h2><p>목적 함수에 복잡도 비용 Ω=γT+½λΣw²를 명시합니다.</p></article>
+          <article><h2>LightGBM</h2><p>히스토그램·리프 우선 성장·GOSS·EFB로 계산을 줄입니다.</p></article>
+          <article><h2>CatBoost</h2><p>순서화 표적 통계로 자기 타깃 누출을 막습니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">조정 뒤 정확도는 비슷합니다. 선택은 운영 기준으로 좁힙니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-12-2-engines">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-11" aria-label="라이브러리 선택과 목적 함수" data-report-refs="s122 tab-src-12-1 fig-12-2-library-choice fig-12-2-importance fig-12-2-ltr-objective fig-12-2-lambdamart-mse fig-12-2-monotonic" data-source-refs="section:12.2 table:12.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.2 · 표 12.1</span></header>
+      <h1>운영 요구로 엔진을 고르고, 목적과 제약을 거래 규칙에 맞춥니다</h1>
+      <p class="lead">교재 표 12.1의 CPU/GPU·예측 속도·범주형 처리를 기준으로 정하고, 꼬리만 거래하면 순위 학습을 검토합니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="운영 요구로 GBM 라이브러리를 좁히는 기준" class="deck-report-figure"><img src="assets/figs/fig-12-2-library-choice.svg" alt="대규모 CPU는 LightGBM, 대규모 GPU와 범주형 누출 방지는 CatBoost, 생태계 통합은 XGBoost, 범주형이 많으면 CatBoost 인코딩이라는 네 갈래의 선택 기준"></figure>
+        <div class="teaching-rows">
+          <article><h2>중요도</h2><p>gain·split은 시드에 민감하니 결정에는 SHAP을 씁니다.</p></article>
+          <article><h2>순위 학습</h2><p>LambdaMART는 NDCG의 위치 교환 개선을 그래디언트로 씁니다.</p></article>
+          <article><h2>단조 제약</h2><p>부호를 강제해 잡음 구간의 비단조 인공물을 막습니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">순위 점수는 크기로 보정되지 않습니다. 필요하면 사후 보정합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-12-2-library-choice">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-12" aria-label="12.3 시작" data-report-refs="s123" data-section-divider="12.3" data-source-refs="section:12.3" data-source-title="section:12.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.3</span></header>
+      <h1>12.3 표 형식 데이터를 위한 딥러닝 대안 — GBM 밖의 선택지를 언제 시험할까?</h1>
+      <p class="lead">TabPFN·TabM·TabR은 어떤 조건에서 GBM과 경쟁하고, 벤치마크 우위를 금융으로 옮길 때 무엇을 경계해야 할까요?</p>
+      <div class="slide-body"><div class="section-number" aria-hidden="true">12.3</div></div>
+      <p class="takeaway">딥러닝 격차는 줄고 있지만 기본값은 여전히 GBM입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s123">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-13" aria-label="TabPFN과 TabM" data-report-refs="s123 fig-12-3-tfm-icl fig-12-3-tabm-rank1" data-source-refs="section:12.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.3</span></header>
+      <h1>TabPFN은 문맥으로 한 번에 예측하고, TabM은 어댑터로 앙상블을 근사합니다</h1>
+      <p class="lead">TabPFN은 경사 업데이트 없이 순전파로 예측합니다. TabM은 공유 백본에 랭크-1 어댑터를 붙입니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="표 형식 기초 모델: 사전학습 뒤 학습 자료를 문맥으로 받아 한 번에 예측" class="deck-report-figure"><img src="assets/figs/fig-12-3-tfm-icl.svg" alt="수백만 합성 데이터셋으로 한 번 사전학습한 표 형식 기초 모델이 학습 문맥과 질의 표본을 받아 문맥 내 학습 한 번의 순전파로 즉시 예측하는 흐름"></figure>
+        <div class="teaching-rows">
+          <article><h2>TabPFN</h2><p>v1은 10K 표본·500 특성, v2.5는 약 50K행·2K 특성까지.</p></article>
+          <article><h2>TabM</h2><p>한 순전파로 딥 앙상블 이점을 근사합니다.</p></article>
+          <article><h2>한계</h2><p>숫자형 위주, 합성 IID 사전학습은 국면 전환을 담지 못합니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">TabPFN은 빠른 신호 점검, TabM은 중간 규모의 신경망 기준선입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-12-3-tfm-icl">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-14" aria-label="TabR의 검색 증강과 예견 편향" data-report-refs="s123 fig-12-3-tabr-retrieval box-12-1" data-source-refs="section:12.3 box:12.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.3 · 박스 12.1</span></header>
+      <h1>TabR은 유사 이웃을 검색해 결합하지만, 시간 제약이 없으면 미래를 봅니다</h1>
+      <p class="lead">임베딩 공간에서 가까운 학습 표본을 찾아 결합하고, 그 이웃을 예측의 근거로 제시합니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="TabR: 임베딩 공간 검색으로 이웃을 찾아 예측에 결합한다" class="deck-report-figure"><img src="assets/figs/fig-12-3-tabr-retrieval.svg" alt="질의 표본이 임베딩 검색, 최근접 이웃, 어텐션 결합을 거쳐 예측을 만들고, 전체 학습 세트 인덱스의 예견 편향과 시간 격리 해결책을 함께 적는다"></figure>
+        <div class="teaching-rows">
+          <article><h2>예견 편향</h2><p>전체 학습 세트로 인덱스를 만들면 대상과 겹치거나 미래를 꺼낼 수 있습니다.</p></article>
+          <article><h2>방어</h2><p>이웃을 이전 기간으로 제한하고, 제거·엠바고를 적용합니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">격리 없는 TabR 결과는 운영 추정치가 아니라 상한입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#box-12-1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-15" aria-label="데이터 국면에 따른 모델 선택 지도" data-report-refs="s123 fig-12-3-decision-map box-12-2" data-source-refs="section:12.3 table:12.2 box:12.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.3 · 표 12.2</span></header>
+      <h1>데이터 규모·범주형·모달리티·검색 필요가 모델 계열을 가릅니다</h1>
+      <p class="lead">교재 표 12.2는 10K 미만은 TabPFN, 10K–100K 생산 자료는 LightGBM·XGBoost를 권합니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="데이터 국면에서 모델 계열로: 모델 선택 결정 지도" class="deck-report-figure"><img src="assets/figs/fig-12-3-decision-map.svg" alt="소규모·빠른 시험은 TabPFN, 중간 생산 규모는 LightGBM·XGBoost와 필요 시 TabM, 대규모·범주형은 CatBoost·LightGBM, 다중 모달·국소 유사성은 종단 간 DL이나 TabR로 이어지는 네 갈래 지도"></figure>
+        <div class="teaching-rows">
+          <article><h2>상한 점검</h2><p>AutoGluon Tabular의 스태킹 앙상블로 성능 상한을 봅니다.</p></article>
+          <article><h2>벤치마크를 비판적으로</h2><p>박스 12.2: IID 가정·튜닝 예산·사후 앙상블·누출을 확인합니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">표의 권장은 출발점이고, 워크포워드 검증으로 확정합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-12-3-decision-map">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-16" aria-label="12.4 시작" data-report-refs="s124" data-section-divider="12.4" data-source-refs="section:12.4" data-source-title="section:12.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.4</span></header>
+      <h1>12.4 Optuna를 활용한 고급 하이퍼파라미터 조정 — 적은 시행으로 좋은 영역 찾기</h1>
+      <p class="lead">깊이·학습률·정규화·샘플링·리프 수가 동시에 들어갑니다. 베이지안 탐색과 가지치기로 계산을 아끼는 방법과 그 위험을 봅니다.</p>
+      <div class="slide-body"><div class="section-number" aria-hidden="true">12.4</div></div>
+      <p class="takeaway">탐색 효율과 검증 과적합은 함께 다뤄야 합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s124">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-17" aria-label="TPE와 define-by-run 탐색" data-report-refs="s124 fig-12-4-tpe fig-12-4-define-by-run" data-source-refs="section:12.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.4</span></header>
+      <h1>TPE는 좋은 설정과 나쁜 설정의 밀도 비율로 다음 후보를 고릅니다</h1>
+      <p class="lead">좋은 목적값 밀도 l(x)와 나쁜 밀도 g(x)를 따로 추정해 l(x)/g(x)가 큰 영역을 탐색합니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="TPE: 좋은 설정과 나쁜 설정의 밀도 비율로 다음 후보를 고른다" class="deck-report-figure"><img src="assets/figs/fig-12-4-tpe.svg" alt="좋은 목적값의 밀도 l(x)와 나쁜 목적값의 밀도 g(x)를 따로 추정해 그 비율이 큰 후보를 다음 시행으로 선택하는 흐름"></figure>
+        <div class="teaching-rows">
+          <article><h2>define-by-run</h2><p>목적 함수 실행 중 suggest_int·suggest_float로 공간을 정합니다.</p></article>
+          <article><h2>가지치기</h2><p>중간 성능이 낮은 시행을 중단해 계산량을 50% 이상 줄입니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">조건부·계층 공간과 동적 중단을 한 함수에 담습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-12-4-tpe">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-18" aria-label="GBM 튜닝의 세 계열과 검증 과적합" data-report-refs="s124 fig-12-4-tuning-groups box-12-3" data-source-refs="section:12.4 box:12.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.4 · 박스 12.3</span></header>
+      <h1>트리 구조·동역학·정규화를 함께 보고, 시행 예산으로 검증 과적합을 막습니다</h1>
+      <p class="lead">저신호에서는 정규화(reg_alpha·reg_lambda)가 표본외 성능을 가릅니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="GBM 튜닝의 세 계열: 구조·동역학·정규화" class="deck-report-figure"><img src="assets/figs/fig-12-4-tuning-groups.svg" alt="트리 구조(깊이·리프·최소 표본), 부스팅 동역학(학습률·반복·서브샘플링), 정규화(L1/L2·최소 자식 가중치)의 세 열과, 낮은 신호 대 잡음에서 정규화가 성능을 가른다는 경고"></figure>
+        <div class="teaching-rows">
+          <article><h2>검증 과적합</h2><p>박스 12.3: 500회 탐색은 검증 잡음을 이용할 수 있습니다.</p></article>
+          <article><h2>방어</h2><p>보통 100~200회 시작, 저신호 과제는 50~100회 상한.</p></article>
+          <article><h2>최종 평가</h2><p>후보는 탐색에 쓰지 않은 자료에서 평가합니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">목표는 새 자료에서 유지되는 설정을 찾는 것입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#box-12-3">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-19" aria-label="다목적 최적화와 IC·회전율 상충" data-report-refs="s124 fig-12-4-pareto fig-12-4-ic-turnover fig-12-4-notebooks" data-source-refs="section:12.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.4</span></header>
+      <h1>IC를 최대화하고 회전율을 최소화하면 비지배 해의 파레토 프런티어가 나옵니다</h1>
+      <p class="lead">ETF LightGBM에서 NSGA-II가 찾은 두 해는 회전율 ≈0.004·IC ~0.029와 ≈0.005·IC ≈0.030이었습니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="다목적 탐색의 파레토 프런티어와 단일 목적 TPE의 비교" class="deck-report-figure"><img src="assets/figs/fig-12-4-pareto.svg" alt="회전율과 IC 축에서 두 비지배 해가 프런티어를 이루고, 단일 목적 TPE는 IC 약 0.010에 머문다"></figure>
+        <div class="teaching-rows">
+          <article><h2>기울기 읽기</h2><p>평탄 구간은 회전율 조금으로 IC를 얻고, 급한 구간은 비용이 급증합니다.</p></article>
+          <article><h2>다른 상충</h2><p>수익률↔낙폭, 샤프↔용량도 대표 쌍입니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">프런티어가 목표 간 실제 상충과 비용 민감도를 보여 줍니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-12-4-pareto">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-20" aria-label="12.5 시작" data-report-refs="s125" data-section-divider="12.5" data-source-refs="section:12.5" data-source-title="section:12.5">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.5</span></header>
+      <h1>12.5 SHAP을 이용한 모델 설명 가능성 — 기여도에서 드리프트까지</h1>
+      <p class="lead">예측을 주효과와 상호작용으로 나누고, 기준 기간과 최근 기간의 SHAP 분포 차이를 감시합니다.</p>
+      <div class="slide-body"><div class="section-number" aria-hidden="true">12.5</div></div>
+      <p class="takeaway">설명은 진단이고, 드리프트는 조사 신호입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s125">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-21" aria-label="TreeSHAP의 주효과와 상호작용 분해" data-report-refs="s125 fig-12-5-interaction eq-shap-decomp" data-source-refs="section:12.5">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.5</span></header>
+      <h1>TreeSHAP은 예측을 주효과와 쌍별 상호작용으로 정확히 나눕니다</h1>
+      <p class="lead">예측 하나는 E[f(X)] + Σφ_main + Σφ_interaction로 분해됩니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="SHAP 분해: 기준 예측 위에 주효과와 상호작용이 더해진다" class="deck-report-figure"><img src="assets/figs/fig-12-5-interaction.svg" alt="한 예측의 기준 예측 0.010에 주효과 +0.03과 -0.01, 상호작용 +0.02가 더해져 0.050이 되는 구조와 ETF의 수익률곡선 z점수·단기 변동성 상호작용 H 약 0.43"></figure>
+        <div class="teaching-rows">
+          <article><h2>계산 비용</h2><p>예측당 O(TLD²). T는 트리 수, L은 리프 수, D는 평균 깊이입니다.</p></article>
+          <article><h2>ETF 상호작용</h2><p>수익률곡선 z점수 × 단기 변동성 비율, H≈0.43.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">평균 중요도가 안정적으로 보여도 내부 메커니즘은 바뀔 수 있습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-12-5-interaction">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-22" aria-label="SHAP 기반 드리프트 탐지" data-report-refs="s125 fig-src-12-2 fig-12-5-drift-alert" data-source-refs="section:12.5 figure:12.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.5 · 그림 12.2</span></header>
+      <h1>기준 SHAP 분포와 최근 예측 분포를 비교해 성능 악화 전에 메커니즘 변화를 잡습니다</h1>
+      <p class="lead">검증 SHAP로 기준 분포를 만들고, 최근 SHAP를 KS 검정 또는 JS 발산으로 비교합니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="SHAP 기반 드리프트 탐지" class="deck-report-figure"><img src="assets/figs/fig-12-2-shap-drift.svg" alt="검증 세트 SHAP로 기준 분포를 만들고, 최근 예측의 SHAP를 주기적으로 계산해 KS 검정 또는 JS 발산으로 비교하며, 유의한 드리프트가 없으면 감시를 계속하고 있으면 재학습·특성 감사·국면 검토로 이어진다"></figure>
+        <div class="teaching-rows">
+          <article><h2>네 단계</h2><p>Baseline → Production Monitoring → Statistical Comparison → 드리프트 판정.</p></article>
+          <article><h2>조사 신호</h2><p>중요도 변화 50% 초과를 표시하지만 개념 드리프트 확정은 아닙니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">롤링 IC·잔차 패턴으로 교차 확인한 뒤 행동합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-12-2">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-23" aria-label="라쇼몽 효과와 SHAP 특성 선택·불확실성" data-report-refs="s125 fig-12-5-rashomon fig-12-5-shap-pruning fig-12-5-conformal" data-source-refs="section:12.5">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.5</span></header>
+      <h1>성능이 비슷한 모델도 설명이 다르고, 특성 선택과 구간도 함께 다뤄야 합니다</h1>
+      <p class="lead">예측이 약 1.3%만 달라도 상위 3개 기여 요인이 바뀔 수 있습니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="라쇼몽 효과: 성능이 같아도 모델별 설명은 다르다" class="deck-report-figure"><img src="assets/figs/fig-12-5-rashomon.svg" alt="랜덤 포레스트와 GBM이 모두 IC 0.05를 내지만 상위 SHAP 특성이 달라, 공통으로 중요한 특성과 한 모델만 강조한 특성을 구분해 조사하는 흐름"></figure>
+        <div class="teaching-rows">
+          <article><h2>특성 선택</h2><p>평균 |SHAP| 순위에서 상위 k개를 남겨 재학습합니다.</p></article>
+          <article><h2>폴드 분산</h2><p>폴드마다 0 근처면 제거 후보, 분산이 크면 국면 신호입니다.</p></article>
+          <article><h2>구간</h2><p>등각 예측(분할·CQR·ACI)으로 잔차 구간을 붙입니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">여러 모델 명세와 구간까지 보고 특성·예측을 해석합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-12-5-rashomon">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-24" aria-label="12.6 시작" data-report-refs="s126" data-section-divider="12.6" data-source-refs="section:12.6" data-source-title="section:12.6">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.6</span></header>
+      <h1>12.6 사례 연구 통찰 — 유연성이 실제 순위 신호를 더하는가?</h1>
+      <p class="lead">11장의 선형 기준선과 같은 자료·같은 질문에서 GBM과 TabM의 IC와 HAC 신뢰구간을 비교합니다.</p>
+      <div class="slide-body"><div class="section-number" aria-hidden="true">12.6</div></div>
+      <p class="takeaway">유연한 모델은 신호 사례를 넓혔지만 없는 신호를 만들지는 않았습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s126">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-25" aria-label="사례 연구별 IC와 HAC 신뢰구간" data-report-refs="s126 tab-src-12-3 fig-src-12-3" data-source-refs="section:12.6 table:12.3 figure:12.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.6 · 그림 12.3</span></header>
+      <h1>GBM은 다섯, 선형은 세, TabM은 세 사례에서 신뢰구간이 0을 벗어났습니다</h1>
+      <p class="lead">교재 표 12.3의 평균 일간 IC와 교재 그림 12.3의 HAC(이분산·자기상관 보정) 95% 구간을 함께 봅니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="기본 회귀 레이블에서 사례 연구별 각 계열의 최고 IC 구성과 HAC 95% 신뢰구간" class="deck-report-figure"><img src="assets/figs/fig-12-3-family-ic-ci.svg" alt="아홉 사례 연구별로 선형 사각형·GBM 원·TabM 삼각형의 평균 일간 IC와 HAC 95% 신뢰구간을 가로선으로 표시하고, 채운 표식은 구간이 0을 제외하고 빈 표식은 0과 겹침을 나타낸다"></figure>
+        <div class="teaching-rows">
+          <article><h2>확장된 사례</h2><p>미국 기업 +0.080, CME 선물 +0.032, SP500 옵션 +0.018은 GBM에서 유의해졌습니다.</p></article>
+          <article><h2>선형이 나은 사례</h2><p>ETF는 선형 +0.054가 가장 높고 TabM +0.041도 유의했지만 GBM +0.037은 0과 겹쳤습니다.</p></article>
+          <article><h2>잡음 구간</h2><p>FX와 SP500 주식-옵션은 세 계열 모두 0 근처였습니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">점추정치가 아니라 신뢰구간이 0을 벗어나는지가 순위 신호의 기준입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-12-3">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-26" aria-label="손실 함수와 리프 예산별 일별 IC" data-report-refs="s126 fig-src-12-4 fig-12-6-loss-choice" data-source-refs="section:12.6 figure:12.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.6 · 그림 12.4</span></header>
+      <h1>US Firms에서는 MAE가 모든 리프 예산에서 높고, US Equities에서는 손실 간 차이가 작습니다</h1>
+      <p class="lead">교재 그림 12.4의 가로축은 리프 수 7·15·31·63, 세로축은 일별 IC와 HAC 95% 신뢰구간입니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="US Firms와 US Equities에서 GBM 그리드의 손실 함수 및 리프 예산별 일별 IC와 HAC 95% 신뢰구간" class="deck-report-figure"><img src="assets/figs/fig-12-4-loss-leaf-ic.svg" alt="왼쪽 US Firms 패널은 MAE가 약 0.08로 평평하고 Huber는 약 0.034~0.035, MSE는 약 0.024~0.029이며, 오른쪽 US Equities 패널은 세 손실이 약 0.02~0.03 범위에서 리프 수에 따라 완만히 증가한다"></figure>
+        <div class="teaching-rows">
+          <article><h2>손실 선택</h2><p>MAE가 9개 중 8개에서 최고, Huber는 1위 없음.</p></article>
+          <article><h2>조기 중단</h2><p>정점은 50트리부터 500트리 상한까지 다양했습니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">조기 중단은 고정값이 아니라 조정 결과입니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-12-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-27" aria-label="상승 효과의 시간적 지속성" data-report-refs="s126 fig-src-12-5" data-source-refs="section:12.6 figure:12.5">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.6 · 그림 12.5</span></header>
+      <h1>US Equities에서는 GBM 우위가 15년간 이어졌지만, ETFs에서는 두 곡선이 계속 교차했습니다</h1>
+      <p class="lead">교재 그림 12.5는 이동 3개월 일간 IC와 워크포워드 폴드 경계를 두 사례에서 추적합니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="미국 주식(2000–2015년) 및 ETF(2015–2023년)에서 그래디언트 부스팅과 선형 기준선의 이동 3개월 일간 IC" class="deck-report-figure"><img src="assets/figs/fig-12-5-rolling-ic.svg" alt="위 패널 미국 주식 2000~2015년은 GBM 실선이 선형 점선보다 기간 대부분 높고, 아래 패널 ETF 2015~2023년은 두 곡선이 반복해서 교차하며 어느 쪽도 지속적으로 앞서지 않으며 수직선이 워크포워드 폴드 경계를 표시한다"></figure>
+        <div class="teaching-rows">
+          <article><h2>지속성</h2><p>US Equities의 개선은 2008–2009년 교란을 포함해 이어졌습니다.</p></article>
+          <article><h2>교차하는 사례</h2><p>ETF는 지속적 우위가 없어 선형 신호가 더 잘 식별됐습니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">평균 IC 하나만 보면 몇 개 윈도의 신호를 지속적 우위로 오해합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-12-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-28" aria-label="회귀와 분류의 교차 평가" data-report-refs="s126 tab-src-12-4 fig-12-6-reg-vs-cls" data-source-refs="section:12.6 table:12.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.6 · 표 12.4</span></header>
+      <h1>회귀 점수와 분류 점수는 서로 바꿔 쓸 수 없습니다</h1>
+      <p class="lead">교재 표 12.4는 Crypto·US Firms·SP500 주식-옵션에서 연속 수익률 회귀와 이진 방향 분류를 교차 평가합니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="회귀 점수와 분류 점수의 교차 평가: IC와 AUC는 서로 바꿔 쓸 수 없다" class="deck-report-figure"><img src="assets/figs/fig-12-6-reg-vs-cls.svg" alt="회귀 점수와 분류 점수를 각각 IC와 AUC로 평가하는 네 갈래와, Crypto·US Firms에서 분류기가 유의미했고 SP500 주식-옵션에서는 모든 조합이 귀무값 근처였다는 표 12.4 값"></figure>
+        <div class="teaching-rows">
+          <article><h2>회복한 방향 정보</h2><p>Crypto 8시간 분류 점수는 IC +0.020, AUC 0.513.</p></article>
+          <article><h2>US Firms</h2><p>분류 IC +0.084, AUC 0.543.</p></article>
+          <article><h2>분리되지 않은 사례</h2><p>SP500 Eq+Opt는 모든 조합이 귀무값 근처.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">로지스틱 손실과 제곱 손실은 점수에 담기는 판별 정보를 바꿉니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#tab-src-12-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-29" aria-label="SHAP 비스웜으로 모델 읽기와 IC에서 수익성으로" data-report-refs="s126 fig-src-12-6 fig-12-6-ic-to-pnl" data-source-refs="section:12.6 figure:12.6">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.6 · 그림 12.6</span></header>
+      <h1>SHAP 비스웜은 특성 기여를 보여 주지만, 0을 벗어난 IC는 수익 자체가 아닙니다</h1>
+      <p class="lead">ETFs는 수익률곡선 기울기·z점수 분포가 넓고, SP500 Options는 GARCH 위험 프리미엄과 실현 변동성 계열이 앞섭니다.</p>
+      <div class="slide-body"><div class="teaching-visual">
+        <figure data-deck-figure-title="ETF 및 SP500 옵션에 대한 GBM 부스터의 특성별 기여를 나타낸 SHAP 비스웜" class="deck-report-figure"><img src="assets/figs/fig-12-6-shap-beeswarm.svg" alt="왼쪽 ETF 패널 상위 10개 특성은 yield_curve_slope와 yield_curve_zscore의 SHAP 분포가 넓고, 오른쪽 SP500 옵션 패널은 garch_vrp·실현 변동성·iv_rv_ratio·vrp 계열이 두드러지며 각 점이 예측 하나이고 음영이 특성값을 나타낸다"></figure>
+        <div class="teaching-rows">
+          <article><h2>모델 읽기</h2><p>부스터는 내장 이득·분할 횟수만으로 일관되게 설명되지 않습니다.</p></article>
+          <article><h2>IC에서 수익성으로</h2><p>순위 신호는 16–19장의 비용·체결·위험을 거쳐 이익이 됩니다.</p></article>
+        </div>
+      </div></div>
+      <p class="takeaway">GBM 구간이 0을 벗어나지 못해도 사례 전체가 무신호는 아닙니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-12-6">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-30" aria-label="12.7 요약과 질의응답" data-report-refs="s127 fig-12-7-decision fig-12-7-workflow references" data-source-refs="section:12.7" data-source-title="section:12.7">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §12.7 · Q&amp;A</span></header>
+      <h1>12.7 요약 — 기본값은 GBM이지만 검증은 문제별로</h1>
+      <p class="lead">세 엔진의 조정 후 정확도는 비슷해 운영 기준으로 고릅니다. TabPFN은 빠른 신호 시험, TabM은 중간 규모의 신경망 기준선입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-rows">
+          <article><h2>판단</h2><p>데이터 규모·범주형·GPU, 목적(점별 대 순위), 튜닝 예산, 검증을 함께 봅니다.</p></article>
+          <article><h2>검증</h2><p>제거·엠바고를 포함한 워크포워드 절차 없이 벤치마크 우위를 옮기지 않습니다.</p></article>
+          <article><h2>토론</h2><p>비선형 조건화가 만든 순위 신호가 비용·체결을 거쳐 남는 이익은 얼마인가?</p></article>
+        </div>
+      </div>
+      <p class="takeaway">자료: <a href="report.html">상세 리포트</a> · <a href="../../">회차 목록</a> · 다음 장은 순차 모델로 시간 차원을 직접 다룹니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s127">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+</main>
+
+  <button class="toc-button control" id="tocButton" type="button" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <aside class="toc" id="toc" aria-label="슬라이드 목차" aria-hidden="true"><h2>목차</h2><div id="tocItems"></div></aside>
+  <nav class="deck-controls" aria-label="슬라이드 제어">
+    <button type="button" id="prevButton" aria-label="이전 슬라이드">←</button><span id="deckCounter" aria-live="polite">1 / 1</span><button type="button" id="nextButton" aria-label="다음 슬라이드">→</button>
+  </nav>
+  <div class="deck-progress" aria-hidden="true"><span id="progress"></span></div>
+  <script src="assets/deck.js"></script>
+  <script src="assets/deck-lightbox.js"></script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/auto-render.min.js"></script>
+  <script defer src="assets/katex/katex-init.js"></script>
+</body>
+</html>
