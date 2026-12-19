@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="400" rx="20" fill="#F5F9FC"/>
+<path d="M78 326.0 L660 326.0" fill="none" stroke="#CCDAE6" stroke-width="1"/>
+<text x="49" y="332.1" fill="#536B80" font-size="18" text-anchor="middle">40</text>
+<path d="M78 270.0 L660 270.0" fill="none" stroke="#CCDAE6" stroke-width="1"/>
+<text x="49" y="276.1" fill="#536B80" font-size="18" text-anchor="middle">50</text>
+<path d="M78 214.0 L660 214.0" fill="none" stroke="#CCDAE6" stroke-width="1"/>
+<text x="49" y="220.1" fill="#536B80" font-size="18" text-anchor="middle">60</text>
+<path d="M78 158.0 L660 158.0" fill="none" stroke="#CCDAE6" stroke-width="1"/>
+<text x="49" y="164.1" fill="#536B80" font-size="18" text-anchor="middle">70</text>
+<path d="M78 102.0 L660 102.0" fill="none" stroke="#CCDAE6" stroke-width="1"/>
+<text x="49" y="108.1" fill="#536B80" font-size="18" text-anchor="middle">80</text>
+<path d="M78 46.0 L660 46.0" fill="none" stroke="#CCDAE6" stroke-width="1"/>
+<text x="49" y="52.1" fill="#536B80" font-size="18" text-anchor="middle">90</text>
+<text x="102" y="27.5" fill="#15395A" font-size="19" text-anchor="middle">적중률 (%)</text>
+<text x="106.9" y="355.8" fill="#536B80" font-size="17" text-anchor="middle">5</text>
+<text x="135.8" y="355.8" fill="#536B80" font-size="17" text-anchor="middle">10</text>
+<text x="193.60000000000002" y="355.8" fill="#536B80" font-size="17" text-anchor="middle">20</text>
+<text x="309.20000000000005" y="355.8" fill="#536B80" font-size="17" text-anchor="middle">40</text>
+<text x="424.8" y="355.8" fill="#536B80" font-size="17" text-anchor="middle">60</text>
+<text x="540.4000000000001" y="355.8" fill="#536B80" font-size="17" text-anchor="middle">80</text>
+<text x="656.0" y="355.8" fill="#536B80" font-size="17" text-anchor="middle">100</text>
+<text x="384" y="388.8" fill="#15395A" font-size="20" text-anchor="middle">후보 수 K</text>
+<path d="M703 76 L742 76" fill="none" stroke="#2859A0" stroke-width="4"/>
+<text x="756" y="82.5" fill="#2859A0" font-size="19" text-anchor="start">BM25</text>
+<path d="M106.9 309.2 L135.8 264.4" fill="none" stroke="#2859A0" stroke-width="2.7"/>
+<path d="M135.8 264.4 L193.60000000000002 214.0" fill="none" stroke="#2859A0" stroke-width="2.7"/>
+<path d="M193.60000000000002 214.0 L309.20000000000005 174.8" fill="none" stroke="#2859A0" stroke-width="2.7"/>
+<path d="M309.20000000000005 174.8 L424.8 152.4" fill="none" stroke="#2859A0" stroke-width="2.7"/>
+<path d="M424.8 152.4 L540.4000000000001 135.60000000000002" fill="none" stroke="#2859A0" stroke-width="2.7"/>
+<path d="M540.4000000000001 135.60000000000002 L656.0 130.0" fill="none" stroke="#2859A0" stroke-width="2.7"/>
+<circle cx="106.9" cy="309.2" r="3.6" fill="#2859A0"/>
+<circle cx="135.8" cy="264.4" r="3.6" fill="#2859A0"/>
+<circle cx="193.60000000000002" cy="214.0" r="3.6" fill="#2859A0"/>
+<circle cx="309.20000000000005" cy="174.8" r="3.6" fill="#2859A0"/>
+<circle cx="424.8" cy="152.4" r="3.6" fill="#2859A0"/>
+<circle cx="540.4000000000001" cy="135.60000000000002" r="3.6" fill="#2859A0"/>
+<circle cx="656.0" cy="130.0" r="3.6" fill="#2859A0"/>
+<path d="M703 120 L742 120" fill="none" stroke="#AC4919" stroke-width="4"/>
+<text x="756" y="126.5" fill="#AC4919" font-size="19" text-anchor="start">1천</text>
+<path d="M106.9 281.2 L135.8 236.4" fill="none" stroke="#AC4919" stroke-width="2.7"/>
+<path d="M135.8 236.4 L193.60000000000002 191.60000000000002" fill="none" stroke="#AC4919" stroke-width="2.7"/>
+<path d="M193.60000000000002 191.60000000000002 L309.20000000000005 163.60000000000002" fill="none" stroke="#AC4919" stroke-width="2.7"/>
+<path d="M309.20000000000005 163.60000000000002 L424.8 141.20000000000002" fill="none" stroke="#AC4919" stroke-width="2.7"/>
+<path d="M424.8 141.20000000000002 L540.4000000000001 132.8" fill="none" stroke="#AC4919" stroke-width="2.7"/>
+<path d="M540.4000000000001 132.8 L656.0 124.4" fill="none" stroke="#AC4919" stroke-width="2.7"/>
+<circle cx="106.9" cy="281.2" r="3.6" fill="#AC4919"/>
+<circle cx="135.8" cy="236.4" r="3.6" fill="#AC4919"/>
+<circle cx="193.60000000000002" cy="191.60000000000002" r="3.6" fill="#AC4919"/>
+<circle cx="309.20000000000005" cy="163.60000000000002" r="3.6" fill="#AC4919"/>
+<circle cx="424.8" cy="141.20000000000002" r="3.6" fill="#AC4919"/>
+<circle cx="540.4000000000001" cy="132.8" r="3.6" fill="#AC4919"/>
+<circle cx="656.0" cy="124.4" r="3.6" fill="#AC4919"/>
+<path d="M703 164 L742 164" fill="none" stroke="#00796E" stroke-width="4"/>
+<text x="756" y="170.5" fill="#00796E" font-size="19" text-anchor="start">1만</text>
+<path d="M106.9 225.2 L135.8 180.4" fill="none" stroke="#00796E" stroke-width="2.7"/>
+<path d="M135.8 180.4 L193.60000000000002 141.20000000000002" fill="none" stroke="#00796E" stroke-width="2.7"/>
+<path d="M193.60000000000002 141.20000000000002 L309.20000000000005 113.20000000000002" fill="none" stroke="#00796E" stroke-width="2.7"/>
+<path d="M309.20000000000005 113.20000000000002 L424.8 102.0" fill="none" stroke="#00796E" stroke-width="2.7"/>
+<path d="M424.8 102.0 L540.4000000000001 96.4" fill="none" stroke="#00796E" stroke-width="2.7"/>
+<path d="M540.4000000000001 96.4 L656.0 90.80000000000001" fill="none" stroke="#00796E" stroke-width="2.7"/>
+<circle cx="106.9" cy="225.2" r="3.6" fill="#00796E"/>
+<circle cx="135.8" cy="180.4" r="3.6" fill="#00796E"/>
+<circle cx="193.60000000000002" cy="141.20000000000002" r="3.6" fill="#00796E"/>
+<circle cx="309.20000000000005" cy="113.20000000000002" r="3.6" fill="#00796E"/>
+<circle cx="424.8" cy="102.0" r="3.6" fill="#00796E"/>
+<circle cx="540.4000000000001" cy="96.4" r="3.6" fill="#00796E"/>
+<circle cx="656.0" cy="90.80000000000001" r="3.6" fill="#00796E"/>
+<path d="M703 208 L742 208" fill="none" stroke="#B53550" stroke-width="4"/>
+<text x="756" y="214.5" fill="#B53550" font-size="19" text-anchor="start">2만</text>
+<path d="M106.9 208.4 L135.8 160.8" fill="none" stroke="#B53550" stroke-width="2.7"/>
+<path d="M135.8 160.8 L193.60000000000002 127.20000000000002" fill="none" stroke="#B53550" stroke-width="2.7"/>
+<path d="M193.60000000000002 127.20000000000002 L309.20000000000005 102.0" fill="none" stroke="#B53550" stroke-width="2.7"/>
+<path d="M309.20000000000005 102.0 L424.8 93.60000000000002" fill="none" stroke="#B53550" stroke-width="2.7"/>
+<path d="M424.8 93.60000000000002 L540.4000000000001 85.20000000000002" fill="none" stroke="#B53550" stroke-width="2.7"/>
+<path d="M540.4000000000001 85.20000000000002 L656.0 82.4" fill="none" stroke="#B53550" stroke-width="2.7"/>
+<circle cx="106.9" cy="208.4" r="3.6" fill="#B53550"/>
+<circle cx="135.8" cy="160.8" r="3.6" fill="#B53550"/>
+<circle cx="193.60000000000002" cy="127.20000000000002" r="3.6" fill="#B53550"/>
+<circle cx="309.20000000000005" cy="102.0" r="3.6" fill="#B53550"/>
+<circle cx="424.8" cy="93.60000000000002" r="3.6" fill="#B53550"/>
+<circle cx="540.4000000000001" cy="85.20000000000002" r="3.6" fill="#B53550"/>
+<circle cx="656.0" cy="82.4" r="3.6" fill="#B53550"/>
+<path d="M703 252 L742 252" fill="none" stroke="#836AA9" stroke-width="4"/>
+<text x="756" y="258.5" fill="#836AA9" font-size="19" text-anchor="start">4만</text>
+<path d="M106.9 191.60000000000002 L135.8 146.8" fill="none" stroke="#836AA9" stroke-width="2.7"/>
+<path d="M135.8 146.8 L193.60000000000002 116.0" fill="none" stroke="#836AA9" stroke-width="2.7"/>
+<path d="M193.60000000000002 116.0 L309.20000000000005 96.4" fill="none" stroke="#836AA9" stroke-width="2.7"/>
+<path d="M309.20000000000005 96.4 L424.8 85.20000000000002" fill="none" stroke="#836AA9" stroke-width="2.7"/>
+<path d="M424.8 85.20000000000002 L540.4000000000001 79.60000000000002" fill="none" stroke="#836AA9" stroke-width="2.7"/>
+<path d="M540.4000000000001 79.60000000000002 L656.0 76.80000000000001" fill="none" stroke="#836AA9" stroke-width="2.7"/>
+<circle cx="106.9" cy="191.60000000000002" r="3.6" fill="#836AA9"/>
+<circle cx="135.8" cy="146.8" r="3.6" fill="#836AA9"/>
+<circle cx="193.60000000000002" cy="116.0" r="3.6" fill="#836AA9"/>
+<circle cx="309.20000000000005" cy="96.4" r="3.6" fill="#836AA9"/>
+<circle cx="424.8" cy="85.20000000000002" r="3.6" fill="#836AA9"/>
+<circle cx="540.4000000000001" cy="79.60000000000002" r="3.6" fill="#836AA9"/>
+<circle cx="656.0" cy="76.80000000000001" r="3.6" fill="#836AA9"/>
+<path d="M703 296 L742 296" fill="none" stroke="#15395A" stroke-width="4"/>
+<text x="756" y="302.5" fill="#15395A" font-size="19" text-anchor="start">5만 9천</text>
+<path d="M106.9 180.4 L135.8 141.20000000000002" fill="none" stroke="#15395A" stroke-width="2.7"/>
+<path d="M135.8 141.20000000000002 L193.60000000000002 110.4" fill="none" stroke="#15395A" stroke-width="2.7"/>
+<path d="M193.60000000000002 110.4 L309.20000000000005 90.80000000000001" fill="none" stroke="#15395A" stroke-width="2.7"/>
+<path d="M309.20000000000005 90.80000000000001 L424.8 82.4" fill="none" stroke="#15395A" stroke-width="2.7"/>
+<path d="M424.8 82.4 L540.4000000000001 76.80000000000001" fill="none" stroke="#15395A" stroke-width="2.7"/>
+<path d="M540.4000000000001 76.80000000000001 L656.0 74.00000000000003" fill="none" stroke="#15395A" stroke-width="2.7"/>
+<circle cx="106.9" cy="180.4" r="3.6" fill="#15395A"/>
+<circle cx="135.8" cy="141.20000000000002" r="3.6" fill="#15395A"/>
+<circle cx="193.60000000000002" cy="110.4" r="3.6" fill="#15395A"/>
+<circle cx="309.20000000000005" cy="90.80000000000001" r="3.6" fill="#15395A"/>
+<circle cx="424.8" cy="82.4" r="3.6" fill="#15395A"/>
+<circle cx="540.4000000000001" cy="76.80000000000001" r="3.6" fill="#15395A"/>
+<circle cx="656.0" cy="74.00000000000003" r="3.6" fill="#15395A"/>
+<text x="774" y="38.5" fill="#15395A" font-size="19" text-anchor="middle">훈련 사례 수</text>
+</svg>

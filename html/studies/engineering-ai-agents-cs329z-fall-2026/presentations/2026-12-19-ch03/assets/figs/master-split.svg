@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="250" rx="20" fill="#F5F9FC"/>
+<rect x="26" y="20" width="848" height="72" rx="10" fill="#15395A"/>
+<text x="450.0" y="64.5" fill="#FFFFFF" font-size="25" text-anchor="middle">ACME  ·  2023년 2분기       매출은 전 분기보다 3% 증가</text>
+<path d="M225 96 L225 146" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(225 146) rotate(90.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<path d="M667 96 L667 146" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(667 146) rotate(90.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="26" y="152" width="397" height="73" rx="10" fill="#DCEBF8"/>
+<text x="224.5" y="197.0" fill="#15395A" font-size="25" text-anchor="middle">ACME  ·  2023년 2분기</text>
+<rect x="474" y="152" width="400" height="73" rx="10" fill="#D3F3E8"/>
+<text x="674.0" y="197.0" fill="#15395A" font-size="25" text-anchor="middle">매출은 전 분기보다 3% 증가</text>
+<path d="M450 107 L450 237" fill="none" stroke="#AC4919" stroke-width="3"/>
+</svg>

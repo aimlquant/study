@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="840" height="400" rx="20" fill="#F5F9FC"/>
+<text x="109" y="74.9" text-anchor="middle" font-size="30" fill="#536B80">구절</text>
+<text x="314" y="74.9" text-anchor="middle" font-size="30" fill="#536B80">목요일</text>
+<text x="519" y="74.9" text-anchor="middle" font-size="30" fill="#536B80">인원</text>
+<text x="724" y="74.9" text-anchor="middle" font-size="30" fill="#536B80">대기</text>
+<rect x="18" y="122" width="182" height="106" rx="14" fill="#DCEBF8"/>
+<text x="109.0" y="185.2" text-anchor="middle" font-size="31" fill="#15395A">목요일</text>
+<rect x="223" y="122" width="182" height="106" rx="14" fill="#00796E"/>
+<text x="314.0" y="185.2" text-anchor="middle" font-size="31" fill="white">0.9</text>
+<rect x="428" y="122" width="182" height="106" rx="14" fill="#DCEBF8"/>
+<text x="519.0" y="185.2" text-anchor="middle" font-size="31" fill="#15395A">0.2</text>
+<rect x="633" y="122" width="182" height="106" rx="14" fill="#DCEBF8"/>
+<text x="724.0" y="185.2" text-anchor="middle" font-size="31" fill="#15395A">0.1</text>
+<rect x="18" y="254" width="182" height="106" rx="14" fill="#DCEBF8"/>
+<text x="109.0" y="317.2" text-anchor="middle" font-size="31" fill="#15395A">대기</text>
+<rect x="223" y="254" width="182" height="106" rx="14" fill="#DCEBF8"/>
+<text x="314.0" y="317.2" text-anchor="middle" font-size="31" fill="#15395A">0.1</text>
+<rect x="428" y="254" width="182" height="106" rx="14" fill="#DCEBF8"/>
+<text x="519.0" y="317.2" text-anchor="middle" font-size="31" fill="#15395A">0.6</text>
+<rect x="633" y="254" width="182" height="106" rx="14" fill="#00796E"/>
+<text x="724.0" y="317.2" text-anchor="middle" font-size="31" fill="white">0.8</text>
+</svg>

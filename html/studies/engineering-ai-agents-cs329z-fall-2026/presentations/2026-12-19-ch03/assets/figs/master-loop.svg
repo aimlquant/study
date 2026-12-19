@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 333" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="333" rx="20" fill="#F5F9FC"/>
+<text x="73" y="66.8" fill="#15395A" font-size="20" text-anchor="middle">단일 경로</text>
+<rect x="159" y="26" width="208" height="68" rx="10" fill="#DCEBF8"/>
+<text x="263.0" y="68.5" fill="#15395A" font-size="25" text-anchor="middle">질문</text>
+<path d="M371 60 L403 60" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(403 60) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="408" y="26" width="208" height="68" rx="10" fill="#DCEBF8"/>
+<text x="512.0" y="68.5" fill="#15395A" font-size="25" text-anchor="middle">검색</text>
+<path d="M620 60 L652 60" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(652 60) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="657" y="26" width="208" height="68" rx="10" fill="#15395A"/>
+<text x="761.0" y="68.5" fill="#FFFFFF" font-size="25" text-anchor="middle">응답</text>
+<text x="73" y="196.8" fill="#15395A" font-size="20" text-anchor="middle">반복 경로</text>
+<rect x="159" y="156" width="208" height="68" rx="10" fill="#DCEBF8"/>
+<text x="263.0" y="198.5" fill="#15395A" font-size="25" text-anchor="middle">검색어</text>
+<path d="M371 190 L403 190" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(403 190) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="408" y="156" width="208" height="68" rx="10" fill="#DCEBF8"/>
+<text x="512.0" y="198.5" fill="#15395A" font-size="25" text-anchor="middle">근거 평가</text>
+<path d="M620 190 L652 190" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(652 190) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="657" y="156" width="208" height="68" rx="10" fill="#00796E"/>
+<text x="761.0" y="198.5" fill="#FFFFFF" font-size="25" text-anchor="middle">응답 · 보류</text>
+<path d="M515 225 L515 290" fill="none" stroke="#00796E" stroke-width="3"/>
+<path d="M515 290 L258 290" fill="none" stroke="#00796E" stroke-width="3"/>
+<path d="M258 290 L258 227" fill="none" stroke="#00796E" stroke-width="4"/>
+<path transform="translate(258 227) rotate(-90.0)" d="M0 0 L-13 -8 V8 Z" fill="#00796E"/>
+<text x="388" y="272.8" fill="#00796E" font-size="20" text-anchor="middle">빠진 조건</text>
+</svg>

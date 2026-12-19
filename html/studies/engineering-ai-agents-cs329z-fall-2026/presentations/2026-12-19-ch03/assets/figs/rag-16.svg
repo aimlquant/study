@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="840" height="400" rx="20" fill="#F5F9FC"/>
+<rect x="24" y="42" width="582" height="302" rx="14" fill="#DCEBF8"/>
+<text x="312" y="101.9" text-anchor="middle" font-size="30" fill="#15395A">상위 3개</text>
+<text x="718" y="101.9" text-anchor="middle" font-size="30" fill="#536B80">범위 밖</text>
+<rect x="50" y="142" width="148" height="112" rx="14" fill="#00796E"/>
+<text x="124" y="214.8" text-anchor="middle" font-size="51" fill="white">A</text>
+<text x="124" y="309.9" text-anchor="middle" font-size="30" fill="#536B80">1위</text>
+<rect x="231" y="142" width="148" height="112" rx="14" fill="#FFFFFF"/>
+<text x="305" y="214.8" text-anchor="middle" font-size="51" fill="#536B80">X</text>
+<text x="305" y="309.9" text-anchor="middle" font-size="30" fill="#536B80">2위</text>
+<rect x="412" y="142" width="148" height="112" rx="14" fill="#FFFFFF"/>
+<text x="486" y="214.8" text-anchor="middle" font-size="51" fill="#536B80">Y</text>
+<text x="486" y="309.9" text-anchor="middle" font-size="30" fill="#536B80">3위</text>
+<rect x="649" y="142" width="148" height="112" rx="14" fill="#00796E"/>
+<text x="723" y="214.8" text-anchor="middle" font-size="51" fill="white">B</text>
+<text x="723" y="309.9" text-anchor="middle" font-size="30" fill="#536B80">4위</text>
+</svg>

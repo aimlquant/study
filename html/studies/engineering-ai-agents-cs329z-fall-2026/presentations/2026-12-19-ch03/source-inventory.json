@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "scope": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7"
+  ],
+  "sources": [
+    {
+      "id": "chapter-03-master-guide",
+      "path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026/chapters/03-retrieval-augmented-generation-rag/chapter-03-master-guide.md",
+      "sha256": "b86a95f7a668e6f6ec09724d728d0a80608586f2ecff57567f7906011f2aa165",
+      "lines": [
+        1,
+        31
+      ],
+      "math": [],
+      "visuals": [],
+      "images": []
+    },
+    {
+      "id": "chapter-03-guide",
+      "path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026/chapters/03-retrieval-augmented-generation-rag/chapter-03-guide.md",
+      "sha256": "213acab30985d79eb140eccd1eaaf9c3aaf6910fe443b05258813f534eb2ed3b",
+      "lines": [
+        1,
+        31
+      ],
+      "math": [],
+      "visuals": [],
+      "images": []
+    }
+  ],
+  "master_pdf": {
+    "path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026/chapters/03-retrieval-augmented-generation-rag/slides/차세대_RAG_아키텍처_마스터_가이드.pdf",
+    "sha256": "8e73bd58ec0f692f9b0b02d3b6eeb3164525c124b5d469f6d3338b9ce04e2604",
+    "pages": [
+      {
+        "page": 1,
+        "target": "page-01",
+        "title": "RAG Explained: From BM25 to Agentic RAG",
+        "assets": [
+          "guide-overview"
+        ],
+        "equations": []
+      },
+      {
+        "page": 2,
+        "target": "page-02",
+        "title": "모델이 모든 것을 외울 필요는 없습니다",
+        "assets": [
+          "guide-fresh"
+        ],
+        "equations": []
+      },
+      {
+        "page": 3,
+        "target": "page-03",
+        "title": "Retriever-Reader 프레임워크의 진화: 노동의 분업",
+        "assets": [
+          "guide-reader",
+          "guide-cutoff"
+        ],
+        "equations": [
+          "eq-3-1",
+          "eq-3-2"
+        ]
+      },
+      {
+        "page": 4,
+        "target": "page-04",
+        "title": "클래식 RAG 아키텍처: End-to-End 학습 파이프라인",
+        "assets": [
+          "guide-training",
+          "fig6",
+          "table-variants"
+        ],
+        "equations": [
+          "eq-4-1",
+          "eq-4-2"
+        ]
+      },
+      {
+        "page": 5,
+        "target": "page-05",
+        "title": "기본 청킹의 치명적 한계: 문맥의 분절과 의미 상실",
+        "assets": [
+          "guide-split"
+        ],
+        "equations": []
+      },
+      {
+        "page": 6,
+        "target": "page-06",
+        "title": "전략 1. Contextual Retrieval: 각 청크에 문서 전체의 문맥 주입",
+        "assets": [
+          "guide-prefix",
+          "guide-context"
+        ],
+        "equations": [
+          "eq-6-1"
+        ]
+      },
+      {
+        "page": 7,
+        "target": "page-07",
+        "title": "전략 2. Late Chunking: 토큰 단위 임베딩 후 청크 풀링(Pooling)",
+        "assets": [
+          "fig10",
+          "table-context-choice"
+        ],
+        "equations": []
+      },
+      {
+        "page": 8,
+        "target": "page-08",
+        "title": "전략 3. RAPTOR: 계층형 트리 기반 군집화 및 요약 검색",
+        "assets": [
+          "guide-tree",
+          "fig11"
+        ],
+        "equations": []
+      },
+      {
+        "page": 9,
+        "target": "page-09",
+        "title": "전략 4. GraphRAG: 엔티티 기반 지식 그래프와 커뮤니티 요약",
+        "assets": [
+          "guide-graph"
+        ],
+        "equations": []
+      },
+      {
+        "page": 10,
+        "target": "page-10",
+        "title": "Vector Search 최적화: HNSW (계층형 탐색 그래프)",
+        "assets": [
+          "guide-layers",
+          "fig12"
+        ],
+        "equations": []
+      },
+      {
+        "page": 11,
+        "target": "page-11",
+        "title": "검색기의 두 축: Sparse (BM25) vs. Dense (DPR)",
+        "assets": [
+          "fig13",
+          "guide-learn"
+        ],
+        "equations": [
+          "eq-11-1",
+          "eq-11-2",
+          "eq-11-3"
+        ]
+      },
+      {
+        "page": 12,
+        "target": "page-12",
+        "title": "하이브리드 검색(Hybrid Search)과 RRF 기반 랭크 융합",
+        "assets": [
+          "fig18"
+        ],
+        "equations": [
+          "eq-12-1"
+        ]
+      },
+      {
+        "page": 13,
+        "target": "page-13",
+        "title": "ColBERT: Late Interaction과 토큰 단위 정밀 채점",
+        "assets": [
+          "table-interactions",
+          "fig19",
+          "fig20"
+        ],
+        "equations": [
+          "eq-13-1"
+        ]
+      },
+      {
+        "page": 14,
+        "target": "page-14",
+        "title": "검색 모델 종합 비교: Fast vs. Slow Retrievers",
+        "assets": [
+          "table-latency",
+          "guide-cost"
+        ],
+        "equations": []
+      },
+      {
+        "page": 15,
+        "target": "page-15",
+        "title": "Agentic RAG: 루프 안으로 들어온 검색 (Retrieval inside the Loop)",
+        "assets": [
+          "guide-loop",
+          "table-loop"
+        ],
+        "equations": []
+      },
+      {
+        "page": 16,
+        "target": "page-16",
+        "title": "Self-RAG: Retrieve, Critique, Generate 구조",
+        "assets": [
+          "guide-self"
+        ],
+        "equations": []
+      },
+      {
+        "page": 17,
+        "target": "page-17",
+        "title": "CRAG: 검색 결과 평가 및 자율 라우팅 (Knowledge Correction)",
+        "assets": [
+          "guide-critic"
+        ],
+        "equations": []
+      },
+      {
+        "page": 18,
+        "target": "page-18",
+        "title": "Search-R1: 강화학습(RL)을 통한 검색 정책의 자율 최적화",
+        "assets": [
+          "guide-trajectory",
+          "guide-policy",
+          "table-agent-choices"
+        ],
+        "equations": []
+      },
+      {
+        "page": 19,
+        "target": "page-19",
+        "title": "RAG 실패의 3대 원인 매트릭스 (Failure Modes)",
+        "assets": [
+          "guide-fault",
+          "table-failure"
+        ],
+        "equations": []
+      },
+      {
+        "page": 20,
+        "target": "page-20",
+        "title": "차세대 RAG 아키텍처 구축을 위한 마스터 블루프린트",
+        "assets": [
+          "guide-blueprint",
+          "table-review"
+        ],
+        "equations": []
+      }
+    ]
+  },
+  "supplement": "chapter-03-guide.md는 발표 연습의 연결 자료다. 본문 1–20쪽의 기준은 master_pdf다."
+}
