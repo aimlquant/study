@@ -611,6 +611,11 @@
           "kind": "report",
           "label": "12장 상세 리포트",
           "url": "studies/machine-learning-for-trading-3e/presentations/2026-12-05-ch12/report.html"
+        },
+        {
+          "kind": "slides",
+          "label": "12장 발표 슬라이드",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-12-05-ch12/"
         }
       ],
       "chapters": [

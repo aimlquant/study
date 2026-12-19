@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "verdict": "reviewed",
+  "report_sha256": "ce2f080f472ba5878daef5b1502dfd133ce27cb20addf906264fe695147e820d",
+  "deck_sha256": "91ae6ccc31d218a70ccf5a89ce2a95666a523dcf1098ea3a6b09fe221e457649",
+  "units": [
+    {
+      "question": "표지 — 이 화면이 다루는 질문",
+      "explanation": "표 형식 데이터를 위한 고급 모델",
+      "evidence": "표 형식 데이터를 위한 고급 모델 | 표지",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "summary"
+      ],
+      "slide_ids": [
+        "slide-01"
+      ]
+    },
+    {
+      "question": "이 장의 핵심 질문 — 이 화면이 다루는 질문",
+      "explanation": "선형 모델은 특성 효과가 더해진다고 가정했습니다. 이 장은 임계값과 상호작용을 스스로 학습하는 트리 앙상블이 왜 강한지, 어디서 실패하는지 묻습니다.",
+      "evidence": "표 형식 금융 예측의 기본값은 GBM이지만, 검증은 문제별로 달라집니다 | 비선형 모델의 추가 복잡성이 실제로 순위 신호와 경제적 이익을 더하는가?",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "summary",
+        "table-overview"
+      ],
+      "slide_ids": [
+        "slide-02"
+      ]
+    },
+    {
+      "question": "12.1 시작 — 이 화면이 다루는 질문",
+      "explanation": "한 그루의 트리는 유연하지만 불안정합니다. 평균과 잔차 보정은 각각 무엇을 해결할까요?",
+      "evidence": "12.1 결정 트리에서 앙상블로 — 분산 감소와 편향 보정의 차이 | 배깅은 분산을, 부스팅은 공통 편향을 다룹니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s121"
+      ],
+      "slide_ids": [
+        "slide-03"
+      ]
+    },
+    {
+      "question": "배깅과 부스팅 — 이 화면이 다루는 질문",
+      "explanation": "왼쪽은 독립 표본 트리의 평균, 오른쪽은 앞선 트리가 남긴 잔차를 다음 트리가 보정하는 구조입니다.",
+      "evidence": "배깅은 분산을, 부스팅은 편향을 순서대로 줄입니다 | 평균은 공통 편향을 못 지우고, 순차 보정이 그 편향까지 줄입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s121",
+        "fig-src-12-1",
+        "fig-12-1-boosting-residual",
+        "fig-12-1-rf-variance"
+      ],
+      "slide_ids": [
+        "slide-04"
+      ]
+    },
+    {
+      "question": "실습 코드: 선형과 HistGradientBoosting 비교 — 이 화면이 다루는 질문",
+      "explanation": "동반 노트북의 2021년 5종목 고정 표본(시드 20260830). 비교 조건이 같은지가 핵심입니다.",
+      "evidence": "같은 시간 분할·같은 손실에서 선형 기준선과 HistGradientBoosting을 비교합니다 | 실습의 목적은 단일 분할의 승자보다 비교 조건을 실행 가능한 검사로 확인하는 것입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s121",
+        "nb-tabular-models-demo"
+      ],
+      "slide_ids": [
+        "slide-05"
+      ]
+    },
+    {
+      "question": "실습 결과와 해석 — 이 화면이 다루는 질문",
+      "explanation": "같은 2021년 5종목 표본과 같은 손실을 쓴 한 번의 분할 결과입니다.",
+      "evidence": "기록된 출력에서 Ridge는 상관이 양수, HistGradientBoosting은 음수였습니다 | 작은 단일 분할의 승자는 일반화 우위가 아닙니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s121",
+        "nb-tabular-models-demo",
+        "nb-tabular-models-output"
+      ],
+      "slide_ids": [
+        "slide-06"
+      ]
+    },
+    {
+      "question": "12.2 시작 — 이 화면이 다루는 질문",
+      "explanation": "같은 부스팅 뼈대를 공유하는 세 엔진은 무엇을 다르게 해결하고, 운영에서 무엇을 기준으로 고를까요? 저장 출력 표: Ridge MSE 0.000252·상관 0.054995, HistGradientBoosting MSE 0.000271·상관 −0.025403.",
+      "evidence": "12.2 그래디언트 부스팅 머신 — 공통 원리와 세 엔진의 선택 기준 | 원리는 하나, 구현과 운영 선택은 셋입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s122"
+      ],
+      "slide_ids": [
+        "slide-07"
+      ]
+    },
+    {
+      "question": "GBM 업데이트 수식과 반복 구조 — 이 화면이 다루는 질문",
+      "explanation": "반복 m에서 현재 예측의 음의 그래디언트(의사 잔차)를 계산해 얕은 트리 h_m의 보정을 η만큼 줄여 더합니다.",
+      "evidence": "GBM은 초기 예측에 학습률만큼 줄인 보정을 순서대로 누적합니다 | 학습률 0.01–0.3은 보정 폭을 정합니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s122",
+        "eq-gbm-update",
+        "eq-gbm-final",
+        "fig-12-2-gbm-iteration"
+      ],
+      "slide_ids": [
+        "slide-08"
+      ]
+    },
+    {
+      "question": "GBM이 표 형식 데이터에서 강한 이유 — 이 화면이 다루는 질문",
+      "explanation": "귀납적 편향(모델이 잘 학습하도록 미리 정해 둔 성향)이 금융 표의 혼합 구조와 맞습니다.",
+      "evidence": "트리는 임계값·상호작용·결측을 별도 특성 공학 없이 다룹니다 | 이 장점의 대가는 분산과 과적합입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s122",
+        "fig-12-2-tabular-bias"
+      ],
+      "slide_ids": [
+        "slide-09"
+      ]
+    },
+    {
+      "question": "세 GBM 엔진의 내부 차이 — 이 화면이 다루는 질문",
+      "explanation": "XGBoost는 정규화, LightGBM은 속도, CatBoost는 범주형 누출 방지가 강점입니다.",
+      "evidence": "세 엔진은 같은 뼈대에서 서로 다른 병목을 해결합니다 | 조정 뒤 정확도는 비슷합니다. 선택은 운영 기준으로 좁힙니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s122",
+        "fig-12-2-engines",
+        "fig-12-2-xgb",
+        "fig-12-2-lgbm",
+        "fig-12-2-catboost"
+      ],
+      "slide_ids": [
+        "slide-10"
+      ]
+    },
+    {
+      "question": "라이브러리 선택과 목적 함수 — 이 화면이 다루는 질문",
+      "explanation": "교재 표 12.1의 CPU/GPU·예측 속도·범주형 처리를 기준으로 정하고, 꼬리만 거래하면 순위 학습을 검토합니다.",
+      "evidence": "운영 요구로 엔진을 고르고, 목적과 제약을 거래 규칙에 맞춥니다 | 순위 점수는 크기로 보정되지 않습니다. 필요하면 사후 보정합니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s122",
+        "tab-src-12-1",
+        "fig-12-2-library-choice",
+        "fig-12-2-importance",
+        "fig-12-2-ltr-objective",
+        "fig-12-2-lambdamart-mse",
+        "fig-12-2-monotonic"
+      ],
+      "slide_ids": [
+        "slide-11"
+      ]
+    },
+    {
+      "question": "12.3 시작 — 이 화면이 다루는 질문",
+      "explanation": "TabPFN·TabM·TabR은 어떤 조건에서 GBM과 경쟁하고, 벤치마크 우위를 금융으로 옮길 때 무엇을 경계해야 할까요?",
+      "evidence": "12.3 표 형식 데이터를 위한 딥러닝 대안 — GBM 밖의 선택지를 언제 시험할까? | 딥러닝 격차는 줄고 있지만 기본값은 여전히 GBM입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s123"
+      ],
+      "slide_ids": [
+        "slide-12"
+      ]
+    },
+    {
+      "question": "TabPFN과 TabM — 이 화면이 다루는 질문",
+      "explanation": "TabPFN은 경사 업데이트 없이 순전파로 예측합니다. TabM은 공유 백본에 랭크-1 어댑터를 붙입니다.",
+      "evidence": "TabPFN은 문맥으로 한 번에 예측하고, TabM은 어댑터로 앙상블을 근사합니다 | TabPFN은 빠른 신호 점검, TabM은 중간 규모의 신경망 기준선입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s123",
+        "fig-12-3-tfm-icl",
+        "fig-12-3-tabm-rank1"
+      ],
+      "slide_ids": [
+        "slide-13"
+      ]
+    },
+    {
+      "question": "TabR의 검색 증강과 예견 편향 — 이 화면이 다루는 질문",
+      "explanation": "임베딩 공간에서 가까운 학습 표본을 찾아 결합하고, 그 이웃을 예측의 근거로 제시합니다.",
+      "evidence": "TabR은 유사 이웃을 검색해 결합하지만, 시간 제약이 없으면 미래를 봅니다 | 격리 없는 TabR 결과는 운영 추정치가 아니라 상한입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s123",
+        "fig-12-3-tabr-retrieval",
+        "box-12-1"
+      ],
+      "slide_ids": [
+        "slide-14"
+      ]
+    },
+    {
+      "question": "데이터 국면에 따른 모델 선택 지도 — 이 화면이 다루는 질문",
+      "explanation": "교재 표 12.2는 10K 미만은 TabPFN, 10K–100K 생산 자료는 LightGBM·XGBoost를 권합니다.",
+      "evidence": "데이터 규모·범주형·모달리티·검색 필요가 모델 계열을 가릅니다 | 표의 권장은 출발점이고, 워크포워드 검증으로 확정합니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s123",
+        "fig-12-3-decision-map",
+        "box-12-2"
+      ],
+      "slide_ids": [
+        "slide-15"
+      ]
+    },
+    {
+      "question": "12.4 시작 — 이 화면이 다루는 질문",
+      "explanation": "깊이·학습률·정규화·샘플링·리프 수가 동시에 들어갑니다. 베이지안 탐색과 가지치기로 계산을 아끼는 방법과 그 위험을 봅니다.",
+      "evidence": "12.4 Optuna를 활용한 고급 하이퍼파라미터 조정 — 적은 시행으로 좋은 영역 찾기 | 탐색 효율과 검증 과적합은 함께 다뤄야 합니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s124"
+      ],
+      "slide_ids": [
+        "slide-16"
+      ]
+    },
+    {
+      "question": "TPE와 define-by-run 탐색 — 이 화면이 다루는 질문",
+      "explanation": "좋은 목적값 밀도 l(x)와 나쁜 밀도 g(x)를 따로 추정해 l(x)/g(x)가 큰 영역을 탐색합니다.",
+      "evidence": "TPE는 좋은 설정과 나쁜 설정의 밀도 비율로 다음 후보를 고릅니다 | 조건부·계층 공간과 동적 중단을 한 함수에 담습니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s124",
+        "fig-12-4-tpe",
+        "fig-12-4-define-by-run"
+      ],
+      "slide_ids": [
+        "slide-17"
+      ]
+    },
+    {
+      "question": "GBM 튜닝의 세 계열과 검증 과적합 — 이 화면이 다루는 질문",
+      "explanation": "저신호에서는 정규화(reg_alpha·reg_lambda)가 표본외 성능을 가릅니다.",
+      "evidence": "트리 구조·동역학·정규화를 함께 보고, 시행 예산으로 검증 과적합을 막습니다 | 목표는 새 자료에서 유지되는 설정을 찾는 것입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s124",
+        "fig-12-4-tuning-groups",
+        "box-12-3"
+      ],
+      "slide_ids": [
+        "slide-18"
+      ]
+    },
+    {
+      "question": "다목적 최적화와 IC·회전율 상충 — 이 화면이 다루는 질문",
+      "explanation": "ETF LightGBM에서 NSGA-II가 찾은 두 해는 회전율 ≈0.004·IC ~0.029와 ≈0.005·IC ≈0.030이었습니다.",
+      "evidence": "IC를 최대화하고 회전율을 최소화하면 비지배 해의 파레토 프런티어가 나옵니다 | 프런티어가 목표 간 실제 상충과 비용 민감도를 보여 줍니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s124",
+        "fig-12-4-pareto",
+        "fig-12-4-ic-turnover",
+        "fig-12-4-notebooks"
+      ],
+      "slide_ids": [
+        "slide-19"
+      ]
+    },
+    {
+      "question": "12.5 시작 — 이 화면이 다루는 질문",
+      "explanation": "예측을 주효과와 상호작용으로 나누고, 기준 기간과 최근 기간의 SHAP 분포 차이를 감시합니다.",
+      "evidence": "12.5 SHAP을 이용한 모델 설명 가능성 — 기여도에서 드리프트까지 | 설명은 진단이고, 드리프트는 조사 신호입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s125"
+      ],
+      "slide_ids": [
+        "slide-20"
+      ]
+    },
+    {
+      "question": "TreeSHAP의 주효과와 상호작용 분해 — 이 화면이 다루는 질문",
+      "explanation": "예측 하나는 E[f(X)] + Σφ_main + Σφ_interaction로 분해됩니다.",
+      "evidence": "TreeSHAP은 예측을 주효과와 쌍별 상호작용으로 정확히 나눕니다 | 평균 중요도가 안정적으로 보여도 내부 메커니즘은 바뀔 수 있습니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s125",
+        "fig-12-5-interaction",
+        "eq-shap-decomp"
+      ],
+      "slide_ids": [
+        "slide-21"
+      ]
+    },
+    {
+      "question": "SHAP 기반 드리프트 탐지 — 이 화면이 다루는 질문",
+      "explanation": "검증 SHAP로 기준 분포를 만들고, 최근 SHAP를 KS 검정 또는 JS 발산으로 비교합니다.",
+      "evidence": "기준 SHAP 분포와 최근 예측 분포를 비교해 성능 악화 전에 메커니즘 변화를 잡습니다 | 롤링 IC·잔차 패턴으로 교차 확인한 뒤 행동합니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s125",
+        "fig-src-12-2",
+        "fig-12-5-drift-alert"
+      ],
+      "slide_ids": [
+        "slide-22"
+      ]
+    },
+    {
+      "question": "라쇼몽 효과와 SHAP 특성 선택·불확실성 — 이 화면이 다루는 질문",
+      "explanation": "예측이 약 1.3%만 달라도 상위 3개 기여 요인이 바뀔 수 있습니다.",
+      "evidence": "성능이 비슷한 모델도 설명이 다르고, 특성 선택과 구간도 함께 다뤄야 합니다 | 여러 모델 명세와 구간까지 보고 특성·예측을 해석합니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s125",
+        "fig-12-5-rashomon",
+        "fig-12-5-shap-pruning",
+        "fig-12-5-conformal"
+      ],
+      "slide_ids": [
+        "slide-23"
+      ]
+    },
+    {
+      "question": "12.6 시작 — 이 화면이 다루는 질문",
+      "explanation": "11장의 선형 기준선과 같은 자료·같은 질문에서 GBM과 TabM의 IC와 HAC 신뢰구간을 비교합니다.",
+      "evidence": "12.6 사례 연구 통찰 — 유연성이 실제 순위 신호를 더하는가? | 유연한 모델은 신호 사례를 넓혔지만 없는 신호를 만들지는 않았습니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s126"
+      ],
+      "slide_ids": [
+        "slide-24"
+      ]
+    },
+    {
+      "question": "사례 연구별 IC와 HAC 신뢰구간 — 이 화면이 다루는 질문",
+      "explanation": "교재 표 12.3의 평균 일간 IC와 교재 그림 12.3의 HAC(이분산·자기상관 보정) 95% 구간을 함께 봅니다.",
+      "evidence": "GBM은 다섯, 선형은 세, TabM은 세 사례에서 신뢰구간이 0을 벗어났습니다 | 점추정치가 아니라 신뢰구간이 0을 벗어나는지가 순위 신호의 기준입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s126",
+        "tab-src-12-3",
+        "fig-src-12-3"
+      ],
+      "slide_ids": [
+        "slide-25"
+      ]
+    },
+    {
+      "question": "손실 함수와 리프 예산별 일별 IC — 이 화면이 다루는 질문",
+      "explanation": "교재 그림 12.4의 가로축은 리프 수 7·15·31·63, 세로축은 일별 IC와 HAC 95% 신뢰구간입니다.",
+      "evidence": "US Firms에서는 MAE가 모든 리프 예산에서 높고, US Equities에서는 손실 간 차이가 작습니다 | 조기 중단은 고정값이 아니라 조정 결과입니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s126",
+        "fig-src-12-4",
+        "fig-12-6-loss-choice"
+      ],
+      "slide_ids": [
+        "slide-26"
+      ]
+    },
+    {
+      "question": "상승 효과의 시간적 지속성 — 이 화면이 다루는 질문",
+      "explanation": "교재 그림 12.5는 이동 3개월 일간 IC와 워크포워드 폴드 경계를 두 사례에서 추적합니다.",
+      "evidence": "US Equities에서는 GBM 우위가 15년간 이어졌지만, ETFs에서는 두 곡선이 계속 교차했습니다 | 평균 IC 하나만 보면 몇 개 윈도의 신호를 지속적 우위로 오해합니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s126",
+        "fig-src-12-5"
+      ],
+      "slide_ids": [
+        "slide-27"
+      ]
+    },
+    {
+      "question": "회귀와 분류의 교차 평가 — 이 화면이 다루는 질문",
+      "explanation": "교재 표 12.4는 Crypto·US Firms·SP500 주식-옵션에서 연속 수익률 회귀와 이진 방향 분류를 교차 평가합니다.",
+      "evidence": "회귀 점수와 분류 점수는 서로 바꿔 쓸 수 없습니다 | 로지스틱 손실과 제곱 손실은 점수에 담기는 판별 정보를 바꿉니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s126",
+        "tab-src-12-4",
+        "fig-12-6-reg-vs-cls"
+      ],
+      "slide_ids": [
+        "slide-28"
+      ]
+    },
+    {
+      "question": "SHAP 비스웜으로 모델 읽기와 IC에서 수익성으로 — 이 화면이 다루는 질문",
+      "explanation": "ETFs는 수익률곡선 기울기·z점수 분포가 넓고, SP500 Options는 GARCH 위험 프리미엄과 실현 변동성 계열이 앞섭니다.",
+      "evidence": "SHAP 비스웜은 특성 기여를 보여 주지만, 0을 벗어난 IC는 수익 자체가 아닙니다 | GBM 구간이 0을 벗어나지 못해도 사례 전체가 무신호는 아닙니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s126",
+        "fig-src-12-6",
+        "fig-12-6-ic-to-pnl"
+      ],
+      "slide_ids": [
+        "slide-29"
+      ]
+    },
+    {
+      "question": "12.7 요약과 질의응답 — 이 화면이 다루는 질문",
+      "explanation": "세 엔진의 조정 후 정확도는 비슷해 운영 기준으로 고릅니다. TabPFN은 빠른 신호 시험, TabM은 중간 규모의 신경망 기준선입니다.",
+      "evidence": "12.7 요약 — 기본값은 GBM이지만 검증은 문제별로 | 자료: 상세 리포트 · 회차 목록 · 다음 장은 순차 모델로 시간 차원을 직접 다룹니다.",
+      "conditions": "화면에 표시된 데이터·기간·비교 조건과 해석 경계를 그대로 따른다. 없는 실험 결과를 만들지 않는다.",
+      "report_refs": [
+        "s127",
+        "fig-12-7-decision",
+        "fig-12-7-workflow",
+        "references"
+      ],
+      "slide_ids": [
+        "slide-30"
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "report_id": "nb-tabular-models-demo",
+      "code_slides": [
+        "slide-05"
+      ],
+      "result_slides": [
+        "slide-06"
+      ],
+      "interpretation_slides": [
+        "slide-06"
+      ],
+      "interpretation": "slide-05은 2021년 5종목 고정 표본의 run_demo 코드와 입력·검사 조건을 제시하고, slide-06은 같은 실험의 저장 출력 표(Ridge 0.000252/0.054995, HistGradientBoosting 0.000271/−0.025403)와 단일 분할의 한계를 설명한다."
+    }
+  ]
+}
