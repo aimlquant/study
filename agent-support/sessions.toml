@@ -1011,7 +1011,7 @@ id = "cs329z-ch12"
 study_id = "cs329z-fall-2026"
 date = "2027-02-27"
 title = "Chapter 11. 데이터 선택과 품질"
-presenters = []
+presenters = ["김수경"]
 chapters = ["Chapter 11"]
 status = "scheduled"
 
