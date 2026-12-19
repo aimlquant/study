@@ -46,7 +46,9 @@
       "id": "cs329z-ch21",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch21/",
-      "presenters": [],
+      "presenters": [
+        "하서후"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 16. 선제적 에이전트"
@@ -82,7 +84,9 @@
       "id": "cs329z-ch20",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch20/",
-      "presenters": [],
+      "presenters": [
+        "송종훈"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 15. 코딩과 소프트웨어 에이전트"
@@ -118,7 +122,9 @@
       "id": "cs329z-ch17",
       "meeting_status": "pending",
       "page_url": "https://aimlquant.github.io/study/sessions/cs329z-ch17/",
-      "presenters": [],
+      "presenters": [
+        "김태호"
+      ],
       "status": "scheduled",
       "study_id": "cs329z-fall-2026",
       "title": "Chapter 14. 에이전트 안전과 보호 장치"

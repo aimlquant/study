@@ -1038,7 +1038,7 @@ id = "cs329z-ch17"
 study_id = "cs329z-fall-2026"
 date = "2027-03-20"
 title = "Chapter 14. 에이전트 안전과 보호 장치"
-presenters = []
+presenters = ["김태호"]
 chapters = ["Chapter 14"]
 status = "scheduled"
 
@@ -1047,7 +1047,7 @@ id = "cs329z-ch20"
 study_id = "cs329z-fall-2026"
 date = "2027-03-27"
 title = "Chapter 15. 코딩과 소프트웨어 에이전트"
-presenters = []
+presenters = ["송종훈"]
 chapters = ["Chapter 15"]
 status = "scheduled"
 
@@ -1056,6 +1056,6 @@ id = "cs329z-ch21"
 study_id = "cs329z-fall-2026"
 date = "2027-04-03"
 title = "Chapter 16. 선제적 에이전트"
-presenters = []
+presenters = ["하서후"]
 chapters = ["Chapter 16"]
 status = "scheduled"

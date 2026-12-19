@@ -131,9 +131,9 @@ html/             # GitHub Pages 배포 산출물
 | 2027-02-27 | 09:00–10:00 | [Chapter 11. 데이터 선택과 품질 (Stanford 12강)](https://aimlquant.github.io/study/sessions/cs329z-ch12/) | 김수경 | 추후 공지 |
 | 2027-03-06 | 09:00–10:00 | [Chapter 12. 평가의 기초와 벤치마크 설계 (Stanford 13강)](https://aimlquant.github.io/study/sessions/cs329z-ch13/) | 김희원 | 추후 공지 |
 | 2027-03-13 | 09:00–10:00 | [Chapter 13. 언어 모델을 활용한 채점과 평가 인프라 (Stanford 15강)](https://aimlquant.github.io/study/sessions/cs329z-ch15/) | 송태영 | 추후 공지 |
-| 2027-03-20 | 09:00–10:00 | [Chapter 14. 에이전트 안전과 보호 장치 (Stanford 17강)](https://aimlquant.github.io/study/sessions/cs329z-ch17/) | 선착순 모집 중 | 추후 공지 |
-| 2027-03-27 | 09:00–10:00 | [Chapter 15. 코딩과 소프트웨어 에이전트 (Stanford 20강)](https://aimlquant.github.io/study/sessions/cs329z-ch20/) | 선착순 모집 중 | 추후 공지 |
-| 2027-04-03 | 09:00–10:00 | [Chapter 16. 개인용 에이전트 (Stanford 21강)](https://aimlquant.github.io/study/sessions/cs329z-ch21/) | 선착순 모집 중 | 추후 공지 |
+| 2027-03-20 | 09:00–10:00 | [Chapter 14. 에이전트 안전과 보호 장치 (Stanford 17강)](https://aimlquant.github.io/study/sessions/cs329z-ch17/) | 김태호 | 추후 공지 |
+| 2027-03-27 | 09:00–10:00 | [Chapter 15. 코딩과 소프트웨어 에이전트 (Stanford 20강)](https://aimlquant.github.io/study/sessions/cs329z-ch20/) | 송종훈 | 추후 공지 |
+| 2027-04-03 | 09:00–10:00 | [Chapter 16. 선제적 에이전트 (Stanford 21강)](https://aimlquant.github.io/study/sessions/cs329z-ch21/) | 하서후 | 추후 공지 |
 
 ### 운영 회차 (정본 목록은 [운영 페이지](https://aimlquant.github.io/operations/))
 
