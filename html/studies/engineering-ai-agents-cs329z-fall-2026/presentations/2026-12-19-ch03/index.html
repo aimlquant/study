@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko" class="theme-light" data-deck-template="study-deck-v1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>검색 증강 생성(RAG)</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/deck.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+</head>
+<body>
+  <a class="skip-link" href="#deck">발표자료로 건너뛰기</a>
+  <div class="deck-settings" aria-label="설정">
+    <button id="settingsToggle" class="deck-settings-toggle" type="button" aria-label="설정 열기" aria-controls="settingsPanel" aria-expanded="false" title="설정">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.04 2.34 2.34 0 0 0 0 3.82 2.34 2.34 0 0 1-2.33 4.04 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.04 2.34 2.34 0 0 0 0-3.82 2.34 2.34 0 0 1 2.33-4.04 2.34 2.34 0 0 0 3.32-1.91"/></svg>
+    </button>
+    <div id="settingsPanel" class="deck-settings-panel" aria-hidden="true">
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">화면</span><button id="themeButton" type="button" aria-label="화면 테마 전환">☀</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">발표</span><button class="deck-settings-action" type="button" id="fullscreenButton">Fullscreen</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">이동</span><nav class="deck-quick-links" aria-label="회차 링크"><a href="../../">Index</a><a href="./" aria-current="page">Slides</a><a href="report.html">Report</a></nav></div>
+    </div>
+  </div>
+
+
+  <main class="stage" id="deck" aria-live="polite" data-report-source="report.html" data-caption-scope="deck" data-figure-captions="none">
+    <section class="slide slide--cover guide-sheet" id="slide-cover" aria-label="RAG Explained: From BM25 to Agentic RAG" data-report-refs="summary part1 page-01 guide-overview" data-source-refs="section:3.1" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>RAG Explained: From BM25 to Agentic RAG</h1><span class="section-tag">3.1 · 가이드 01쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="RAG Explained: From BM25 to Agentic RAG"><img src="assets/figs/page-01.png" alt="RAG Explained: From BM25 to Agentic RAG · “ACME의 2023년 2분기 매출은 얼마나 늘었나?” 검색 결과에 ‘3% 증가’가 보인다. 그런데 같은 회사의 1분기 공시에도, 경쟁사의 2분기 공시에도 3%가 나온다면 어느 숫자를 인용해야 할까?"></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RAG</strong> — Retrieval-Augmented Generation</span><span class="term-pair"><strong>BM25</strong> — Best Match 25</span><span class="term-pair"><strong>AI</strong> — Artificial Intelligence</span></div></aside><a class="report-ref" href="report.html#page-01">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-overview">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching chapter-divider" id="section-1" aria-label="프로젝트 설계" data-report-refs="part1" data-source-refs="section:3.1" data-section-divider="3.1" data-source-title="section:3.1">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">CS329Z · 3.1</span></header>
+<h1>프로젝트 설계</h1>
+<p class="lead">ACME의 매출 증가율을 확인하려면 공시의 어느 부분까지 읽어야 할까?</p>
+<div class="slide-body"><div class="section-number" aria-hidden="true">3.1</div></div>
+<p class="takeaway">회사, 분기, 매출 항목, 비교 기준을 모두 확인한다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#part1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-02" aria-label="모델이 모든 것을 외울 필요는 없습니다" data-report-refs="part1 page-02 guide-fresh" data-source-refs="section:3.1" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>모델이 모든 것을 외울 필요는 없습니다</h1><span class="section-tag">3.1 · 가이드 02쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="모델이 모든 것을 외울 필요는 없습니다"><img src="assets/figs/page-02.png" alt="모델이 모든 것을 외울 필요는 없습니다 · 어제 공시의 정정본이 올라왔다. 대규모 언어 모델(LLM)이 훈련 때 본 숫자가 아무리 정확했더라도 어제 생긴 변화까지 기억할 수는 없다. 모델이 빈칸을 그럴듯한 수치로 채우면 사실과 다른 답을 만들어 내는 환각이 생긴다. 어느 문장을 근거로 썼는지도 추적하기 어렵다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>LLM</strong> — Large Language Model</span><span class="term-pair"><strong>RAG</strong> — Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#page-02">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-fresh">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching chapter-divider" id="section-2" aria-label="왜 검색하는가" data-report-refs="part2" data-source-refs="section:3.2" data-section-divider="3.2" data-source-title="section:3.2">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">CS329Z · 3.2</span></header>
+<h1>왜 검색하는가</h1>
+<p class="lead">검색기가 정답 구절을 놓치면 판독기는 무엇을 읽게 될까?</p>
+<div class="slide-body"><div class="section-number" aria-hidden="true">3.2</div></div>
+<p class="takeaway">검색 후보와 판독기가 실제로 읽은 구절을 나누어 살펴본다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#part2">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-03" aria-label="Retriever-Reader 프레임워크의 진화: 노동의 분업" data-report-refs="part2 page-03 guide-reader guide-cutoff" data-source-refs="section:3.2" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>Retriever-Reader 프레임워크의 진화: 노동의 분업</h1><span class="section-tag">3.2 · 가이드 03쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="Retriever-Reader 프레임워크의 진화: 노동의 분업"><img src="assets/figs/page-03.png" alt="Retriever-Reader 프레임워크의 진화: 노동의 분업 · 어떤 문서에 정답이 있는지 미리 알려 주지 않는 개방형 질의응답을 생각해 보자. 위키백과에 문서가 수백만 개라면 모델이 매번 처음부터 끝까지 읽기 어렵다. 검색기(Retriever)는 관련성이 높은 글을 추리고, 판독기(Reader)는 남은 글에서 질문에 맞는 답을 찾는다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>TF-IDF</strong> — Term Frequency–Inverse Document Frequency</span><span class="term-pair"><strong>SQuAD</strong> — Stanford Question Answering Dataset</span><span class="term-pair"><strong>LLM</strong> — Large Language Model</span></div></aside><a class="report-ref" href="report.html#page-03">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-reader">도해1 ↗</a><a class="report-ref" href="report.html#guide-cutoff">도해2 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching chapter-divider" id="section-3" aria-label="RAG의 작동 원리" data-report-refs="part3" data-source-refs="section:3.3" data-section-divider="3.3" data-source-title="section:3.3">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">CS329Z · 3.3</span></header>
+<h1>RAG의 작동 원리</h1>
+<p class="lead">같은 답을 지지하는 여러 문서의 확률을 어떻게 합칠까?</p>
+<div class="slide-body"><div class="section-number" aria-hidden="true">3.3</div></div>
+<p class="takeaway">문서 하나를 답 전체에 쓸 때와 단어마다 다시 고를 때를 비교한다.</p>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RAG</strong> — Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#part3">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-04" aria-label="클래식 RAG 아키텍처: End-to-End 학습 파이프라인" data-report-refs="part3 page-04 guide-training table-variants" data-source-refs="section:3.3" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>클래식 RAG 아키텍처: End-to-End 학습 파이프라인</h1><span class="section-tag">3.3 · 가이드 04쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="클래식 RAG 아키텍처: End-to-End 학습 파이프라인"><img src="assets/figs/page-04.png" alt="클래식 RAG 아키텍처: End-to-End 학습 파이프라인 · 앞에서는 검색기가 넘긴 후보를 하나의 목록으로 다뤘다. 고전적 RAG는 구절마다 질문과 관련된 정도가 다르다는 점을 답의 확률 계산에 반영한다. 질문 x를 숫자 배열인 벡터 q(x)로 바꾸는 장치가 질문 인코더다. 구절 z도 미리 같은 차원의 벡터 d(z)로 바꿔 저장한다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RAG</strong> — Retrieval-Augmented Generation</span><span class="term-pair"><strong>MIPS</strong> — Maximum Inner Product Search</span><span class="term-pair"><strong>BART</strong> — Bidirectional Auto-Regressive Transformer</span></div></aside><a class="report-ref" href="report.html#page-04">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-training">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching chapter-divider" id="section-4" aria-label="색인과 문맥" data-report-refs="part4" data-source-refs="section:3.4" data-section-divider="3.4" data-source-title="section:3.4">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">CS329Z · 3.4</span></header>
+<h1>색인과 문맥</h1>
+<p class="lead">제목과 매출 수치가 떨어져 있어도 회사와 분기를 복원하려면 어떻게 할까?</p>
+<div class="slide-body"><div class="section-number" aria-hidden="true">3.4</div></div>
+<p class="takeaway">청크에 문맥을 남기는 방법과 여러 문서의 관계를 저장하는 방법을 구분한다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#part4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-05" aria-label="기본 청킹의 치명적 한계: 문맥의 분절과 의미 상실" data-report-refs="part4 page-05 guide-split" data-source-refs="section:3.4" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>기본 청킹의 치명적 한계: 문맥의 분절과 의미 상실</h1><span class="section-tag">3.4 · 가이드 05쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="기본 청킹의 치명적 한계: 문맥의 분절과 의미 상실"><img src="assets/figs/page-05.png" alt="기본 청킹의 치명적 한계: 문맥의 분절과 의미 상실 · 가이드의 ACME 공시에서 “매출은 전 분기보다 3% 늘었다”는 문장만 떼어 보자. ‘무엇이 얼마나 늘었는가’는 남아 있다. 하지만 회사, 연도, 분기는 문단 위의 제목에만 있었다. 질문에 이 세 조건이 모두 있어도 검색기는 잘린 문장만 보고 어느 회사를 뜻하는지 판별하기 어렵다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RAG</strong> — Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#page-05">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-split">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-06" aria-label="전략 1. Contextual Retrieval: 각 청크에 문서 전체의 문맥 주입" data-report-refs="part4 page-06 guide-prefix guide-context" data-source-refs="section:3.4" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>전략 1. Contextual Retrieval: 각 청크에 문서 전체의 문맥 주입</h1><span class="section-tag">3.4 · 가이드 06쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="전략 1. Contextual Retrieval: 각 청크에 문서 전체의 문맥 주입"><img src="assets/figs/page-06.png" alt="전략 1. Contextual Retrieval: 각 청크에 문서 전체의 문맥 주입 · 문맥을 보강하는 첫 방법은 빠진 단서를 검색 대상 텍스트에 직접 써 주는 것이다. 가이드의 전처리 그림에서는 언어 모델에 원문 전체와 대상 청크를 함께 준다. 모델은 이 대목이 문서에서 어떤 내용을 다루는지 약 50~100토큰으로 설명한다. 그 설명을 원래 청크 앞에 붙인다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>LLM</strong> — Large Language Model</span><span class="term-pair"><strong>TF-IDF</strong> — Term Frequency–Inverse Document Frequency</span><span class="term-pair"><strong>BM25</strong> — Best Match 25</span></div></aside><a class="report-ref" href="report.html#page-06">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-prefix">도해1 ↗</a><a class="report-ref" href="report.html#guide-context">도해2 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-07" aria-label="전략 2. Late Chunking: 토큰 단위 임베딩 후 청크 풀링(Pooling)" data-report-refs="part4 page-07 fig10 table-context-choice" data-source-refs="section:3.4" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>전략 2. Late Chunking: 토큰 단위 임베딩 후 청크 풀링(Pooling)</h1><span class="section-tag">3.4 · 가이드 07쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="전략 2. Late Chunking: 토큰 단위 임베딩 후 청크 풀링(Pooling)"><img src="assets/figs/page-07.png" alt="전략 2. Late Chunking: 토큰 단위 임베딩 후 청크 풀링(Pooling) · 문맥을 보강하는 두 번째 방법은 텍스트를 그대로 두고 벡터를 만드는 순서를 바꾼다. 텍스트를 숫자 배열로 표현하는 과정을 임베딩이라고 한다. 일반 청킹은 문서를 먼저 나누고 각 조각을 따로 읽힌다. ‘이 회사’가 가리키는 ACME가 앞 조각에 있다면 뒤 조각을 따로 읽는 모델은 그 이름을 볼 수 없다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>LLM</strong> — Large Language Model</span></div></aside><a class="report-ref" href="report.html#page-07">상세 설명 ↗</a><a class="report-ref" href="report.html#fig10">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-08" aria-label="전략 3. RAPTOR: 계층형 트리 기반 군집화 및 요약 검색" data-report-refs="part4 page-08 guide-tree" data-source-refs="section:3.4" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>전략 3. RAPTOR: 계층형 트리 기반 군집화 및 요약 검색</h1><span class="section-tag">3.4 · 가이드 08쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="전략 3. RAPTOR: 계층형 트리 기반 군집화 및 요약 검색"><img src="assets/figs/page-08.png" alt="전략 3. RAPTOR: 계층형 트리 기반 군집화 및 요약 검색 · 한 문장에 회사명을 되돌려 줘도 “올해 여러 사업부의 매출이 함께 증가한 이유는 무엇인가?”에는 답하기 어렵다. 한 사업부는 판매량이 늘었고 다른 사업부는 가격을 올렸을 수 있다. 이런 질문에는 여러 대목을 묶어 읽을 단위가 필요하다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RAPTOR</strong> — Recursive Abstractive Processing for Tree-Organized Retrieval</span><span class="term-pair"><strong>DPR</strong> — Dense Passage Retrieval</span><span class="term-pair"><strong>LLM</strong> — Large Language Model</span></div></aside><a class="report-ref" href="report.html#page-08">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-tree">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-09" aria-label="전략 4. GraphRAG: 엔티티 기반 지식 그래프와 커뮤니티 요약" data-report-refs="part4 page-09 guide-graph" data-source-refs="section:3.4" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>전략 4. GraphRAG: 엔티티 기반 지식 그래프와 커뮤니티 요약</h1><span class="section-tag">3.4 · 가이드 09쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="전략 4. GraphRAG: 엔티티 기반 지식 그래프와 커뮤니티 요약"><img src="assets/figs/page-09.png" alt="전략 4. GraphRAG: 엔티티 기반 지식 그래프와 커뮤니티 요약 · 서로 다른 사업부의 문서에서 같은 부품과 공급업체가 반복된다. 한 문서는 “납품이 밀렸다”고 쓰고 다른 문서는 “조립이 지연됐다”고 썼다. 표현이 다른 두 문서가 사실 같은 공급업체를 가리킨다면 어떻게 연결할까?"></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>GraphRAG</strong> — Graph Retrieval-Augmented Generation</span><span class="term-pair"><strong>LLM</strong> — Large Language Model</span></div></aside><a class="report-ref" href="report.html#page-09">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-graph">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-10" aria-label="Vector Search 최적화: HNSW (계층형 탐색 그래프)" data-report-refs="part4 page-10 guide-layers" data-source-refs="section:3.4" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>Vector Search 최적화: HNSW (계층형 탐색 그래프)</h1><span class="section-tag">3.4 · 가이드 10쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="Vector Search 최적화: HNSW (계층형 탐색 그래프)"><img src="assets/figs/page-10.png" alt="Vector Search 최적화: HNSW (계층형 탐색 그래프) · 그래프를 한 번 더 만나지만 선의 의미가 달라진다. 앞의 GraphRAG에서는 한 회사가 어떤 부품을 공급하는지 표시했다. HNSW에서는 한 벡터에서 가까운 다른 벡터로 이동할 수 있다는 뜻이다. 같은 문서를 두 그래프에 넣어도 선은 서로 다르게 생긴다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>HNSW</strong> — Hierarchical Navigable Small World</span><span class="term-pair"><strong>ANN</strong> — Approximate Nearest Neighbor</span><span class="term-pair"><strong>GraphRAG</strong> — Graph Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#page-10">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-layers">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching chapter-divider" id="section-5" aria-label="검색과 순위 평가" data-report-refs="part5" data-source-refs="section:3.5" data-section-divider="3.5" data-source-title="section:3.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">CS329Z · 3.5</span></header>
+<h1>검색과 순위 평가</h1>
+<p class="lead">오류 코드와 증상을 함께 검색할 때 어떤 후보를 먼저 읽어야 할까?</p>
+<div class="slide-body"><div class="section-number" aria-hidden="true">3.5</div></div>
+<p class="takeaway">먼저 후보를 모으고, 순위를 합친 다음, 토큰별로 일치하는 정도를 계산한다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#part5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-11" aria-label="검색기의 두 축: Sparse (BM25) vs. Dense (DPR)" data-report-refs="part5 page-11 guide-learn" data-source-refs="section:3.5" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>검색기의 두 축: Sparse (BM25) vs. Dense (DPR)</h1><span class="section-tag">3.5 · 가이드 11쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="검색기의 두 축: Sparse (BM25) vs. Dense (DPR)"><img src="assets/figs/page-11.png" alt="검색기의 두 축: Sparse (BM25) vs. Dense (DPR) · “E17 로그인 오류”를 찾는 사람과 “계정에 들어갈 수 없어요”라고 묻는 사람을 생각해 보자. 첫 질문은 오류 코드 한 글자만 달라도 다른 문제를 가리킬 수 있다. 둘째 질문에는 문서에 적힌 ‘로그인 실패’와 같은 표현이 없다. 한 검색기로 두 질문을 모두 잘 처리하기 어려운 이유다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>BM25</strong> — Best Match 25</span><span class="term-pair"><strong>IDF</strong> — Inverse Document Frequency</span><span class="term-pair"><strong>DPR</strong> — Dense Passage Retrieval</span><span class="term-pair"><strong>BERT</strong> — Bidirectional Encoder Representations from Transformers</span></div></aside><a class="report-ref" href="report.html#page-11">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-learn">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-12" aria-label="하이브리드 검색(Hybrid Search)과 RRF 기반 랭크 융합" data-report-refs="part5 page-12 fig18" data-source-refs="section:3.5" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>하이브리드 검색(Hybrid Search)과 RRF 기반 랭크 융합</h1><span class="section-tag">3.5 · 가이드 12쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="하이브리드 검색(Hybrid Search)과 RRF 기반 랭크 융합"><img src="assets/figs/page-12.png" alt="하이브리드 검색(Hybrid Search)과 RRF 기반 랭크 융합 · 한 검색기는 ‘E17’이 적힌 문서를 찾고 다른 검색기는 ‘로그인 실패’와 의미가 가까운 문서를 찾았다. BM25의 12점과 DPR의 내적 0.8을 그냥 더하면 큰 수를 쓰는 쪽이 순서를 지배할 수 있다. 두 점수가 같은 정도의 관련성을 나타내는지 알기 어렵기 때문이다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>BM25</strong> — Best Match 25</span><span class="term-pair"><strong>DPR</strong> — Dense Passage Retrieval</span><span class="term-pair"><strong>RRF</strong> — Reciprocal Rank Fusion</span></div></aside><a class="report-ref" href="report.html#page-12">상세 설명 ↗</a><a class="report-ref" href="report.html#fig18">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-13" aria-label="ColBERT: Late Interaction과 토큰 단위 정밀 채점" data-report-refs="part5 page-13 fig19 fig20 table-interactions" data-source-refs="section:3.5" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>ColBERT: Late Interaction과 토큰 단위 정밀 채점</h1><span class="section-tag">3.5 · 가이드 13쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="ColBERT: Late Interaction과 토큰 단위 정밀 채점"><img src="assets/figs/page-13.png" alt="ColBERT: Late Interaction과 토큰 단위 정밀 채점 · “E17 비밀번호 재설정”에는 오류 코드와 해결 행동이 함께 있다. 문서 하나를 벡터 하나로 압축하면 ‘비밀번호 재설정’은 잘 반영해도 짧은 코드의 영향은 약해질 수 있다. ColBERT는 문서를 미리 읽는 이점은 남기면서 토큰별 구별도 유지하려는 방법이다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>ColBERT</strong> — Contextualized Late Interaction over BERT</span><span class="term-pair"><strong>BERT</strong> — Bidirectional Encoder Representations from Transformers</span><span class="term-pair"><strong>MaxSim</strong> — Maximum Similarity</span><span class="term-pair"><strong>DPR</strong> — Dense Passage Retrieval</span></div></aside><a class="report-ref" href="report.html#page-13">상세 설명 ↗</a><a class="report-ref" href="report.html#fig19">도해1 ↗</a><a class="report-ref" href="report.html#fig20">도해2 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-14" aria-label="검색 모델 종합 비교: Fast vs. Slow Retrievers" data-report-refs="part5 page-14 guide-cost table-latency" data-source-refs="section:3.5" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>검색 모델 종합 비교: Fast vs. Slow Retrievers</h1><span class="section-tag">3.5 · 가이드 14쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="검색 모델 종합 비교: Fast vs. Slow Retrievers"><img src="assets/figs/page-14.png" alt="검색 모델 종합 비교: Fast vs. Slow Retrievers · 가이드의 시간 열에서 눈에 띄는 숫자는 62, 458, 10,700이다. 먼저 각 행에서 초시계를 언제 켰는지 살펴보자. 전체 문서 중 후보를 찾는 작업과 이미 정해진 후보를 정밀하게 읽는 작업은 출발점이 다르다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>BM25</strong> — Best Match 25</span><span class="term-pair"><strong>DPR</strong> — Dense Passage Retrieval</span><span class="term-pair"><strong>ColBERT</strong> — Contextualized Late Interaction over BERT</span><span class="term-pair"><strong>BERT</strong> — Bidirectional Encoder Representations from Transformers</span><span class="term-pair"><strong>MS MARCO</strong> — Microsoft Machine Reading Comprehension</span></div></aside><a class="report-ref" href="report.html#page-14">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-cost">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching chapter-divider" id="section-6" aria-label="에이전트의 검색 결정" data-report-refs="part6" data-source-refs="section:3.6" data-section-divider="3.6" data-source-title="section:3.6">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">CS329Z · 3.6</span></header>
+<h1>에이전트의 검색 결정</h1>
+<p class="lead">두 회사의 성장률을 비교하다가 근거가 부족하면 무엇을 다시 찾아야 할까?</p>
+<div class="slide-body"><div class="section-number" aria-hidden="true">3.6</div></div>
+<p class="takeaway">다음 질문을 정하기 전에 빠진 근거와 검색을 끝낼 조건을 확인한다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#part6">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-15" aria-label="Agentic RAG: 루프 안으로 들어온 검색 (Retrieval inside the Loop)" data-report-refs="part6 page-15 guide-loop table-loop" data-source-refs="section:3.6" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>Agentic RAG: 루프 안으로 들어온 검색 (Retrieval inside the Loop)</h1><span class="section-tag">3.6 · 가이드 15쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="Agentic RAG: 루프 안으로 들어온 검색 (Retrieval inside the Loop)"><img src="assets/figs/page-15.png" alt="Agentic RAG: 루프 안으로 들어온 검색 (Retrieval inside the Loop) · 한 번만 검색하는 시스템에서는 질문을 받은 뒤 구절을 찾아 답을 쓴다. “ACME의 2023년 2분기 매출은 전 분기보다 3% 늘었다”라는 구절을 찾으면 증가율을 답할 수 있다. 그런데 “경쟁사보다 더 많이 성장했나?”라는 질문으로 바꾸면 같은 구절만으로는 부족하다. 경쟁사의 같은 분기와 비교 기준이 필요하다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RAG</strong> — Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#page-15">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-loop">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-16" aria-label="Self-RAG: Retrieve, Critique, Generate 구조" data-report-refs="part6 page-16 guide-self" data-source-refs="section:3.6" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>Self-RAG: Retrieve, Critique, Generate 구조</h1><span class="section-tag">3.6 · 가이드 16쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="Self-RAG: Retrieve, Critique, Generate 구조"><img src="assets/figs/page-16.png" alt="Self-RAG: Retrieve, Critique, Generate 구조 · 미국의 주 이름은 어디에서 왔을까? 가이드의 모델은 유래가 여러 가지라는 도입을 쓴 뒤 구체적인 사례가 필요하다고 판단한다. 이 시점에 검색 요청을 표시하는 특수 토큰을 출력한다. 질문을 받을 때마다 똑같이 검색하는 방식과 달리 문장을 쓰던 중에도 검색을 선택할 수 있다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>Self-RAG</strong> — Self-Reflective Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#page-16">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-self">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-17" aria-label="CRAG: 검색 결과 평가 및 자율 라우팅 (Knowledge Correction)" data-report-refs="part6 page-17 guide-critic" data-source-refs="section:3.6" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>CRAG: 검색 결과 평가 및 자율 라우팅 (Knowledge Correction)</h1><span class="section-tag">3.6 · 가이드 17쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="CRAG: 검색 결과 평가 및 자율 라우팅 (Knowledge Correction)"><img src="assets/figs/page-17.png" alt="CRAG: 검색 결과 평가 및 자율 라우팅 (Knowledge Correction) · 가이드의 질문은 영화 Death of a Batman의 각본가를 묻는다. 제목이 맞는 문서가 두 건이나 검색됐지만 둘 다 배우와 감독만 소개한다면 어떻게 해야 할까? CRAG는 자료를 생성기에 넘기기 전에 별도의 검색 평가기가 다음 행동을 고르게 한다. 이처럼 평가 결과에 따라 처리 경로를 바꾸는 것을 라우팅이라고 한다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>CRAG</strong> — Corrective Retrieval-Augmented Generation</span><span class="term-pair"><strong>Self-RAG</strong> — Self-Reflective Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#page-17">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-critic">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-18" aria-label="Search-R1: 강화학습(RL)을 통한 검색 정책의 자율 최적화" data-report-refs="part6 page-18 guide-trajectory guide-policy table-agent-choices" data-source-refs="section:3.6" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>Search-R1: 강화학습(RL)을 통한 검색 정책의 자율 최적화</h1><span class="section-tag">3.6 · 가이드 18쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="Search-R1: 강화학습(RL)을 통한 검색 정책의 자율 최적화"><img src="assets/figs/page-18.png" alt="Search-R1: 강화학습(RL)을 통한 검색 정책의 자율 최적화 · 가이드가 묻는 것은 제드 호이어와 존 윌리엄 헨리 2세 중 누가 더 나이가 많은가이다. 두 사람의 경력을 길게 읽어도 생년을 모르면 답하지 못한다. 이 문제를 풀려면 각 사람의 출생 정보를 얻고, 어느 쪽이 먼저 태어났는지 비교해야 한다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RL</strong> — Reinforcement Learning</span><span class="term-pair"><strong>PPO</strong> — Proximal Policy Optimization</span><span class="term-pair"><strong>GRPO</strong> — Group Relative Policy Optimization</span><span class="term-pair"><strong>SFT</strong> — Supervised Fine-Tuning</span><span class="term-pair"><strong>LLM</strong> — Large Language Model</span></div></aside><a class="report-ref" href="report.html#page-18">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-trajectory">도해1 ↗</a><a class="report-ref" href="report.html#guide-policy">도해2 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching chapter-divider" id="section-7" aria-label="RAG의 실패 원인" data-report-refs="part7" data-source-refs="section:3.7" data-section-divider="3.7" data-source-title="section:3.7">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">CS329Z · 3.7</span></header>
+<h1>RAG의 실패 원인</h1>
+<p class="lead">검색 결과에 정답이 있는데도 왜 다른 분기의 수치를 답했을까?</p>
+<div class="slide-body"><div class="section-number" aria-hidden="true">3.7</div></div>
+<p class="takeaway">후보 목록과 입력 문맥, 모델이 선택한 행동을 차례로 추적한다.</p>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RAG</strong> — Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#part7">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-19" aria-label="RAG 실패의 3대 원인 매트릭스 (Failure Modes)" data-report-refs="part7 page-19 guide-fault table-failure" data-source-refs="section:3.7" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>RAG 실패의 3대 원인 매트릭스 (Failure Modes)</h1><span class="section-tag">3.7 · 가이드 19쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="RAG 실패의 3대 원인 매트릭스 (Failure Modes)"><img src="assets/figs/page-19.png" alt="RAG 실패의 3대 원인 매트릭스 (Failure Modes) · “ACME의 매출은 전년 동기보다 3% 증가했다.” 숫자는 맞지만 원문은 전 분기 대비라고 했다. 틀린 답만 보면 검색기가 잘못된 문서를 골랐는지, 생성기가 문장을 잘못 읽었는지, 재검색하면서 질문이 바뀌었는지 알 수 없다. 가장 먼저 조건이 사라진 지점을 찾자."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RAG</strong> — Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#page-19">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-fault">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching guide-sheet" id="guide-page-20" aria-label="차세대 RAG 아키텍처 구축을 위한 마스터 블루프린트" data-report-refs="part7 page-20 guide-blueprint table-review" data-source-refs="section:3.7" data-report-visual-adaptation="intentional">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><h1>차세대 RAG 아키텍처 구축을 위한 마스터 블루프린트</h1><span class="section-tag">3.7 · 가이드 20쪽</span></header>
+<div class="slide-body"><figure class="deck-report-figure" data-deck-figure-title="차세대 RAG 아키텍처 구축을 위한 마스터 블루프린트"><img src="assets/figs/page-20.png" alt="차세대 RAG 아키텍처 구축을 위한 마스터 블루프린트 · 처음 질문으로 돌아가자. ACME의 2023년 2분기 매출 성장률을 묻는다면 “가이드 예시에서 ACME의 2023년 2분기 매출은 전 분기보다 3% 증가했다”라고 답할 수 있다. 회사와 분기는 문서 제목에서, 증가율과 비교 기준은 본문에서 확인한다. 이 두 곳을 함께 제시해야 다른 사람이 같은 답을 검증할 수 있다."></figure></div>
+<footer class="slide-footer has-terms"><aside class="term-note" role="note" lang="en" aria-label="Acronyms"><span class="term-label">Note</span><div class="term-list"><span class="term-pair"><strong>RAG</strong> — Retrieval-Augmented Generation</span><span class="term-pair"><strong>BM25</strong> — Best Match 25</span><span class="term-pair"><strong>DPR</strong> — Dense Passage Retrieval</span><span class="term-pair"><strong>RRF</strong> — Reciprocal Rank Fusion</span><span class="term-pair"><strong>ColBERT</strong> — Contextualized Late Interaction over BERT</span><span class="term-pair"><strong>BERT</strong> — Bidirectional Encoder Representations from Transformers</span><span class="term-pair"><strong>RAPTOR</strong> — Recursive Abstractive Processing for Tree-Organized Retrieval</span><span class="term-pair"><strong>GraphRAG</strong> — Graph Retrieval-Augmented Generation</span><span class="term-pair"><strong>Self-RAG</strong> — Self-Reflective Retrieval-Augmented Generation</span><span class="term-pair"><strong>CRAG</strong> — Corrective Retrieval-Augmented Generation</span></div></aside><a class="report-ref" href="report.html#page-20">상세 설명 ↗</a><a class="report-ref" href="report.html#guide-blueprint">도해 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+</main>
+
+  <button class="toc-button control" id="tocButton" type="button" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <aside class="toc" id="toc" aria-label="슬라이드 목차" aria-hidden="true"><h2>목차</h2><div id="tocItems"></div></aside>
+  <nav class="deck-controls" aria-label="슬라이드 제어">
+    <button type="button" id="prevButton" aria-label="이전 슬라이드">←</button><span id="deckCounter" aria-live="polite">1 / 1</span><button type="button" id="nextButton" aria-label="다음 슬라이드">→</button>
+  </nav>
+  <div class="deck-progress" aria-hidden="true"><span id="progress"></span></div>
+  <script src="assets/deck.js"></script>
+  <script src="assets/deck-lightbox.js"></script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/auto-render.min.js"></script>
+  <script defer src="assets/katex/katex-init.js"></script>
+</body>
+</html>

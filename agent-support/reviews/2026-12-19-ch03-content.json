@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "report_sha256": "596b4274dc9f856ca35247d4ff821f101e2e4469c2a54abdbaa489ee95a585a0",
+  "sources": [
+    {
+      "role": "outline",
+      "path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026/chapters/03-retrieval-augmented-generation-rag/chapter-03-master-guide.md",
+      "sha256": "b86a95f7a668e6f6ec09724d728d0a80608586f2ecff57567f7906011f2aa165"
+    },
+    {
+      "role": "original",
+      "path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026/chapters/03-retrieval-augmented-generation-rag/slides/차세대_RAG_아키텍처_마스터_가이드.pdf",
+      "sha256": "8e73bd58ec0f692f9b0b02d3b6eeb3164525c124b5d469f6d3338b9ce04e2604"
+    },
+    {
+      "role": "reading",
+      "path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026/chapters/03-retrieval-augmented-generation-rag/readings/arxiv-2004.04906.pdf",
+      "sha256": "3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f"
+    },
+    {
+      "role": "reading",
+      "path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026/chapters/03-retrieval-augmented-generation-rag/readings/arxiv-2004.12832.pdf",
+      "sha256": "2e487d9b96e3c2e5e286d843e98a066adc0442faa3a6e8ddbd1771221bf9ae14"
+    },
+    {
+      "role": "reading",
+      "path": "materials/aiml/active/engineering-ai-agents-cs329z-fall-2026/chapters/03-retrieval-augmented-generation-rag/readings/arxiv-2005.11401.pdf",
+      "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233"
+    }
+  ],
+  "sections": [
+    {
+      "ref": "3.1",
+      "report_id": "part1",
+      "explanation": "ACME 공시의 회사와 비교 기간을 확인한다.",
+      "evidence": "가이드 1–2쪽과 정정 공시 예시를 연결했다.",
+      "limits": "색인을 갱신해도 검색 성공은 보장되지 않는다.",
+      "visuals": "공시 처리 경로와 갱신 시점"
+    },
+    {
+      "ref": "3.2",
+      "report_id": "part2",
+      "explanation": "검색과 판독을 구분했다.",
+      "evidence": "3쪽의 두 함수와 12위 후보 예를 대조했다.",
+      "limits": "후보 수를 늘린 효과는 판독과 구분한다.",
+      "visuals": "후보 순위와 검색기·판독기"
+    },
+    {
+      "ref": "3.3",
+      "report_id": "part3",
+      "explanation": "학습과 생성에서 구절이 하는 일을 설명했다.",
+      "evidence": "4쪽 구성과 가중합 0.62를 확인했다.",
+      "limits": "두 토큰의 계산은 설명용이다.",
+      "visuals": "질문 인코더와 생성기, 두 주변화 방식"
+    },
+    {
+      "ref": "3.4",
+      "report_id": "part4",
+      "explanation": "문맥을 보존하는 네 방법과 근사 탐색을 구분했다.",
+      "evidence": "5–10쪽의 회사·분기와 5.7%에서 2.9%로의 변화를 대조했다.",
+      "limits": "상대 감소율과 2.8%포인트 차이를 구별했다.",
+      "visuals": "트리, 커뮤니티, 탐색 그래프와 실패율"
+    },
+    {
+      "ref": "3.5",
+      "report_id": "part5",
+      "explanation": "단어와 의미 검색, 순위 융합과 토큰별 비교를 설명했다.",
+      "evidence": "11–14쪽의 학습 곡선과 458ms, 1천 후보 범위를 대조했다.",
+      "limits": "곡선은 근삿값이며 장비와 측정 범위가 다르다.",
+      "visuals": "적중률 곡선과 시간 비교표"
+    },
+    {
+      "ref": "3.6",
+      "report_id": "part6",
+      "explanation": "검색을 다시 할 조건과 학습 방식을 비교했다.",
+      "evidence": "15–18쪽의 문장 평가, 세 경로, 두 인물의 생년월일을 확인했다.",
+      "limits": "근거의 관련성과 문장 전체의 지지를 구분한다.",
+      "visuals": "반복 경로와 세 번의 검색"
+    },
+    {
+      "ref": "3.7",
+      "report_id": "part7",
+      "explanation": "후보와 문맥, 다음 행동을 점검한다.",
+      "evidence": "19–20쪽 아홉 실패와 네 가지 설계 질문을 연결했다.",
+      "limits": "재시도는 진단 단서이며 해결을 보증하지 않는다.",
+      "visuals": "실패 원인 표와 설계 순서"
+    }
+  ],
+  "experiments": [],
+  "review_basis": "마스터 가이드 20쪽의 구성, 도해, 수치와 조건을 검토하고 계산 예시와 보충 출처를 구별했다. 실행 노트북은 없으며 독립 독해는 별도 기록한다.",
+  "verdict": "reviewed"
+}

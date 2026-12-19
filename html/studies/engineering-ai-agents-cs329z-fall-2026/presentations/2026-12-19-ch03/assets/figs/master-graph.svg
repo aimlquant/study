@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="310" rx="20" fill="#F5F9FC"/>
+<text x="96" y="89.8" fill="#15395A" font-size="23" text-anchor="middle">색인 단계</text>
+<text x="96" y="234.8" fill="#15395A" font-size="23" text-anchor="middle">질문 단계</text>
+<rect x="177" y="48" width="206" height="68" rx="10" fill="#DCEBF8"/>
+<text x="280.0" y="90.5" fill="#15395A" font-size="25" text-anchor="middle">개체와 관계</text>
+<path d="M387 82 L419 82" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(419 82) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="424" y="48" width="206" height="68" rx="10" fill="#DCEBF8"/>
+<text x="527.0" y="90.5" fill="#15395A" font-size="25" text-anchor="middle">그래프 구성</text>
+<path d="M634 82 L666 82" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(666 82) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="671" y="48" width="206" height="68" rx="10" fill="#15395A"/>
+<text x="774.0" y="90.5" fill="#FFFFFF" font-size="25" text-anchor="middle">집단별 요약</text>
+<path d="M775 119 L775 190" fill="none" stroke="#00796E" stroke-width="4"/>
+<path transform="translate(775 190) rotate(90.0)" d="M0 0 L-13 -8 V8 Z" fill="#00796E"/>
+<rect x="177" y="193" width="206" height="68" rx="10" fill="#00796E"/>
+<text x="280.0" y="235.5" fill="#FFFFFF" font-size="25" text-anchor="middle">종합 답변</text>
+<path d="M419 227 L387 227" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(387 227) rotate(180.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="424" y="193" width="206" height="68" rx="10" fill="#D3F3E8"/>
+<text x="527.0" y="235.5" fill="#15395A" font-size="25" text-anchor="middle">집단별 답변</text>
+<path d="M666 227 L634 227" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(634 227) rotate(180.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="671" y="193" width="206" height="68" rx="10" fill="#D3F3E8"/>
+<text x="774.0" y="235.5" fill="#15395A" font-size="25" text-anchor="middle">질문 + 요약</text>
+</svg>

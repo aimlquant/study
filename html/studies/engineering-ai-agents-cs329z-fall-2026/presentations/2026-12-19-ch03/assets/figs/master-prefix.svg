@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 276" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="276" rx="20" fill="#F5F9FC"/>
+<rect x="24" y="26" width="169" height="68" rx="10" fill="#DCEBF8"/>
+<text x="108.5" y="68.5" fill="#15395A" font-size="25" text-anchor="middle">문서 전체</text>
+<path d="M197 60 L229 60" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(229 60) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="234" y="26" width="169" height="68" rx="10" fill="#DCEBF8"/>
+<text x="318.5" y="68.5" fill="#15395A" font-size="25" text-anchor="middle">청크별 문맥</text>
+<path d="M407 60 L439 60" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(439 60) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="444" y="26" width="169" height="68" rx="10" fill="#15395A"/>
+<text x="528.5" y="68.5" fill="#FFFFFF" font-size="25" text-anchor="middle">설명 + 본문</text>
+<path d="M518 94 L518 189" fill="none" stroke="#536B80" stroke-width="3"/>
+<path d="M518 189 L645 189" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(645 189) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<path d="M616 60 L645 60" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(645 60) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="650" y="24" width="224" height="72" rx="10" fill="#00796E"/>
+<text x="762.0" y="68.5" fill="#FFFFFF" font-size="25" text-anchor="middle">벡터 색인</text>
+<rect x="650" y="153" width="224" height="72" rx="10" fill="#00796E"/>
+<text x="762.0" y="197.5" fill="#FFFFFF" font-size="25" text-anchor="middle">단어별 역색인</text>
+<rect x="24" y="154" width="262" height="70" rx="10" fill="#D3F3E8"/>
+<text x="155.0" y="197.5" fill="#15395A" font-size="25" text-anchor="middle">원래 청크</text>
+<path d="M286 189 L321 189" fill="none" stroke="#536B80" stroke-width="3"/>
+<path d="M321 189 L321 98" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(321 98) rotate(-90.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<text x="398" y="135.5" fill="#536B80" font-size="19" text-anchor="middle">50~100토큰</text>
+</svg>
