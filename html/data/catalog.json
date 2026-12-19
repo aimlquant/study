@@ -606,7 +606,13 @@
       "title": "Chapter 13. 시계열 딥러닝"
     },
     {
-      "artifacts": [],
+      "artifacts": [
+        {
+          "kind": "report",
+          "label": "12장 상세 리포트",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-12-05-ch12/report.html"
+        }
+      ],
       "chapters": [
         "Chapter 12"
       ],

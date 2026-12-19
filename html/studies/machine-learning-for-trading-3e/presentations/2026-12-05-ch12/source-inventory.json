@@ -1,0 +1,670 @@
+{
+  "version": 1,
+  "scope": [
+    "12.1",
+    "12.2",
+    "12.3",
+    "12.4",
+    "12.5",
+    "12.6",
+    "12.7"
+  ],
+  "sources": [
+    {
+      "id": "original",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_12_advanced_models_for_tabular_data/12_chapter_12_advanced_models_for_tabular_data.md",
+      "sha256": "96f7c1ef4627a36618d703221ca4362b8681a794ca4361301ef8ff89b8454d0a",
+      "lines": [
+        1,
+        546
+      ],
+      "math": [
+        {
+          "offset": 3535,
+          "tex": "$$\n\\widehat { y } = \\frac { 1 } { M } \\sum_{m = 1} ^ { M } T_{m} \\left( x \\right)\n$$",
+          "report_id": "eq-rf-average",
+          "purpose_id": "rf-avg-purpose",
+          "symbols_id": "rf-avg-symbols",
+          "example_id": "rf-avg-example"
+        },
+        {
+          "offset": 3656,
+          "tex": "$T_{m} ( x )$",
+          "classification": "symbol",
+          "reason": "T_m(x): 랜덤 포레스트 m번째 트리 예측 기호"
+        },
+        {
+          "offset": 6282,
+          "tex": "$m = 1 , 2 , \\dots , M ;$",
+          "report_id": "eq-gbm-update",
+          "purpose_id": "gbm-update-purpose",
+          "symbols_id": "gbm-update-symbols",
+          "example_id": "gbm-update-example"
+        },
+        {
+          "offset": 6599,
+          "tex": "$$\nF_{m} ( x ) = F_{m - 1} ( x ) + \\eta \\cdot h_{m} ( x )\n$$",
+          "report_id": "eq-gbm-update",
+          "purpose_id": "gbm-update-purpose",
+          "symbols_id": "gbm-update-symbols",
+          "example_id": "gbm-update-example"
+        },
+        {
+          "offset": 6667,
+          "tex": "$h_{m}$",
+          "classification": "symbol",
+          "reason": "h_m: m번째 약한 학습기 보정 트리"
+        },
+        {
+          "offset": 6779,
+          "tex": "$$\n\\hat { y } = F_{M} ( x ) = F_{0} ( x ) + \\eta \\sum_{m = 1} ^ { M } h_{m} \\left( x \\right)\n$$",
+          "report_id": "eq-gbm-final",
+          "purpose_id": "gbm-final-purpose",
+          "symbols_id": "gbm-final-symbols",
+          "example_id": "gbm-final-example"
+        },
+        {
+          "offset": 6882,
+          "tex": "$F_{0} ( x )$",
+          "classification": "symbol",
+          "reason": "F_0(x): 초기 상수 예측"
+        },
+        {
+          "offset": 6999,
+          "tex": "$h_{m} ( x )$",
+          "classification": "symbol",
+          "reason": "h_m(x): m번째 트리 예측"
+        },
+        {
+          "offset": 7376,
+          "tex": "$\\hat { y }_{;}$",
+          "classification": "symbol",
+          "reason": "원문에 잘린 ŷ 표기"
+        },
+        {
+          "offset": 10978,
+          "tex": "$$\n\\mathcal{L} = \\sum_{i} l \\left( y_{i} , \\hat { y }_{i} \\right) + \\sum_{k} \\Omega \\left( f_{k} \\right)\n$$",
+          "report_id": "eq-xgb-objective",
+          "purpose_id": "xgb-obj-purpose",
+          "symbols_id": "xgb-obj-symbols",
+          "example_id": "xgb-obj-example"
+        },
+        {
+          "offset": 11095,
+          "tex": "$$\n\\Omega ( f_{k} ) = \\gamma T + \\frac { 1 } { 2 } \\lambda \\sum_{j = 1} ^ { T } w_{j} ^ { 2 }\n$$",
+          "report_id": "eq-xgb-tree-cost",
+          "purpose_id": "xgb-cost-purpose",
+          "symbols_id": "xgb-cost-symbols",
+          "example_id": "xgb-cost-example"
+        },
+        {
+          "offset": 54466,
+          "tex": "$$\nf ( x ) = E [ f ( X ) ] + \\sum_{j} \\phi_{j} ^ { \\mathrm { { m a i n } } } + \\sum_{j < k} \\phi_{j k} ^ { \\mathrm { { i n t e r a c t i o n } } }\n$$",
+          "report_id": "eq-shap-decomp",
+          "purpose_id": "shap-decomp-purpose",
+          "symbols_id": "shap-decomp-symbols",
+          "example_id": "shap-decomp-example"
+        },
+        {
+          "offset": 71959,
+          "tex": "$( t_{H A C} )$",
+          "classification": "symbol",
+          "reason": "t_HAC: HAC 보정 t 통계량"
+        },
+        {
+          "offset": 72190,
+          "tex": "$( t_{H A C} \\approx 1 7$",
+          "report_id": "eq-hac-t",
+          "purpose_id": "hac-t-purpose",
+          "symbols_id": "hac-t-symbols",
+          "example_id": "hac-t-example"
+        },
+        {
+          "offset": 72220,
+          "tex": "$\\approx 4 )$",
+          "report_id": "eq-hac-t",
+          "purpose_id": "hac-t-purpose",
+          "symbols_id": "hac-t-symbols",
+          "example_id": "hac-t-example"
+        }
+      ],
+      "images": [
+        {
+          "offset": 4101,
+          "path": "images/13ae7d0264eeae554b354cc805da402d8300b6581e35af5ba9c1ab6896bde5cb.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-1"
+        },
+        {
+          "offset": 39574,
+          "path": "images/958ad2851ef89af507c6232d7a469aaa61d2fbfea66f5044949c5987eda75d2d.jpg",
+          "classification": "decoration",
+          "reason": "박스 항목을 표시하는 펜 모양 장식 아이콘"
+        },
+        {
+          "offset": 45120,
+          "path": "images/a4eeffb462a9da4cba1afceec92c8790ac789a489bc8cc19d0b6e18313a07177.jpg",
+          "classification": "decoration",
+          "reason": "박스 내용을 구분하는 펜 모양 장식 아이콘"
+        },
+        {
+          "offset": 50025,
+          "path": "images/167ec6aa318c9f1e2864731111623bdccb40b5782f75ee3e3eb2fa82f32ada8d.jpg",
+          "classification": "decoration",
+          "reason": "검증 과적합 경고 박스를 표시하는 장식 아이콘"
+        },
+        {
+          "offset": 52794,
+          "path": "images/3d372c33721c546c35c894264ffee2407d8fe3f18bda31e8fdc4a978429405b1.jpg",
+          "classification": "decoration",
+          "reason": "구현 목록을 구분하는 장식 아이콘"
+        },
+        {
+          "offset": 55987,
+          "path": "images/b1d6cb32aadee830e660ecc30f05730e225605949d1fd7080869e40f856c2bb5.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-2"
+        },
+        {
+          "offset": 65964,
+          "path": "images/a73d489069e2867f86fb9488a39f8e3e217ddd7833f62fb435f4c5c86c878f8e.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-3"
+        },
+        {
+          "offset": 70661,
+          "path": "images/1c1aba258defe0ad0ece199f1f6c2cabd27c78f0aabcbc5976aa08b8e3a36bc8.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-4"
+        },
+        {
+          "offset": 73331,
+          "path": "images/2280c6e11b2240c730c36b622d31252534f2fd26bee8731e4e2c778567a78f2e.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-5"
+        },
+        {
+          "offset": 77585,
+          "path": "images/327209c17724309ddff77b20e23b473126cb24b3193a8812294692da5be8e01f.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-6"
+        },
+        {
+          "offset": 77667,
+          "path": "images/b390f9b0ea4804faa1e39d4b324c08641a4e5560679507a849e7aadc9d15882f.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-6"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "figure",
+          "ref": "12.1",
+          "report_id": "fig-src-12-1",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "12.1",
+          "report_id": "tab-src-12-1",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "12.2",
+          "report_id": "tab-src-12-2",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.2",
+          "report_id": "fig-src-12-2",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "12.3",
+          "report_id": "tab-src-12-3",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.3",
+          "report_id": "fig-src-12-3",
+          "method": "source-reading"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.4",
+          "report_id": "fig-src-12-4",
+          "method": "source-reading"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.5",
+          "report_id": "fig-src-12-5",
+          "method": "source-reading"
+        },
+        {
+          "kind": "table",
+          "ref": "12.4",
+          "report_id": "tab-src-12-4",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.6",
+          "report_id": "fig-src-12-6",
+          "method": "source-reading"
+        }
+      ]
+    },
+    {
+      "id": "explainer",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_12_advanced_models_for_tabular_data/12_chapter_12_advanced_models_for_tabular_data_ko_explained.md",
+      "sha256": "93e60dbbe62a047f00c369ae3600056bcc131d45e5a1447a3b843d0b311aa1ee",
+      "lines": [
+        1,
+        604
+      ],
+      "math": [
+        {
+          "offset": 2015,
+          "tex": "$$\n\\widehat{y} = \\frac{1}{M} \\sum_{m=1}^{M} T_{m}\\left(x\\right)\n$$",
+          "report_id": "eq-rf-average",
+          "purpose_id": "rf-avg-purpose",
+          "symbols_id": "rf-avg-symbols",
+          "example_id": "rf-avg-example"
+        },
+        {
+          "offset": 2086,
+          "tex": "$M$",
+          "classification": "symbol",
+          "reason": "M: 트리 수"
+        },
+        {
+          "offset": 2112,
+          "tex": "$T_{m}(x)$",
+          "classification": "symbol",
+          "reason": "T_m(x): m번째 트리 예측"
+        },
+        {
+          "offset": 2127,
+          "tex": "$x$",
+          "classification": "symbol",
+          "reason": "x: 입력 특성 벡터"
+        },
+        {
+          "offset": 2135,
+          "tex": "$m$",
+          "classification": "symbol",
+          "reason": "m: 트리 번호"
+        },
+        {
+          "offset": 2155,
+          "tex": "$\\widehat{y}$",
+          "classification": "symbol",
+          "reason": "ŷ: 평균 예측"
+        },
+        {
+          "offset": 2172,
+          "tex": "$M$",
+          "classification": "symbol",
+          "reason": "M: 트리 수"
+        },
+        {
+          "offset": 3726,
+          "tex": "$F_0$",
+          "classification": "symbol",
+          "reason": "F_0: 초기 예측"
+        },
+        {
+          "offset": 3753,
+          "tex": "$m = 1, 2, \\dots, M;$",
+          "report_id": "eq-gbm-update",
+          "purpose_id": "gbm-update-purpose",
+          "symbols_id": "gbm-update-symbols",
+          "example_id": "gbm-update-example"
+        },
+        {
+          "offset": 3950,
+          "tex": "$m$",
+          "classification": "symbol",
+          "reason": "m: 부스팅 반복 번호"
+        },
+        {
+          "offset": 3974,
+          "tex": "$$\nF_{m}(x) = F_{m - 1}(x) + \\eta \\cdot h_{m}(x)\n$$",
+          "report_id": "eq-gbm-update",
+          "purpose_id": "gbm-update-purpose",
+          "symbols_id": "gbm-update-symbols",
+          "example_id": "gbm-update-example"
+        },
+        {
+          "offset": 4030,
+          "tex": "$F_{m-1}(x)$",
+          "classification": "symbol",
+          "reason": "F_{m-1}(x): 갱신 전 앙상블 예측"
+        },
+        {
+          "offset": 4071,
+          "tex": "$h_{m}$",
+          "classification": "symbol",
+          "reason": "h_m: m번째 약한 학습기"
+        },
+        {
+          "offset": 4083,
+          "tex": "$m$",
+          "classification": "symbol",
+          "reason": "m: 부스팅 반복 번호"
+        },
+        {
+          "offset": 4109,
+          "tex": "$\\eta$",
+          "classification": "symbol",
+          "reason": "η: 학습률"
+        },
+        {
+          "offset": 4142,
+          "tex": "$M$",
+          "classification": "symbol",
+          "reason": "M: 부스팅 반복 수"
+        },
+        {
+          "offset": 4180,
+          "tex": "$$\n\\hat{y} = F_{M}(x) = F_{0}(x) + \\eta \\sum_{m = 1}^{M} h_{m}\\left(x\\right)\n$$",
+          "report_id": "eq-gbm-final",
+          "purpose_id": "gbm-final-purpose",
+          "symbols_id": "gbm-final-symbols",
+          "example_id": "gbm-final-example"
+        },
+        {
+          "offset": 4264,
+          "tex": "$F_{0}(x)$",
+          "classification": "symbol",
+          "reason": "F_0(x): 초기 상수 예측"
+        },
+        {
+          "offset": 4320,
+          "tex": "$h_{m}(x)$",
+          "classification": "symbol",
+          "reason": "h_m(x): m번째 트리 예측"
+        },
+        {
+          "offset": 4369,
+          "tex": "$\\hat{y}$",
+          "classification": "symbol",
+          "reason": "ŷ: 최종 예측"
+        },
+        {
+          "offset": 4428,
+          "tex": "$\\hat{y}$",
+          "classification": "symbol",
+          "reason": "ŷ: 최종 예측"
+        },
+        {
+          "offset": 5956,
+          "tex": "$$\n\\mathcal{L} = \\sum_{i} l \\left( y_{i}, \\hat{y}_{i} \\right) + \\sum_{k} \\Omega \\left( f_{k} \\right)\n$$",
+          "report_id": "eq-xgb-objective",
+          "purpose_id": "xgb-obj-purpose",
+          "symbols_id": "xgb-obj-symbols",
+          "example_id": "xgb-obj-example"
+        },
+        {
+          "offset": 6110,
+          "tex": "$k$",
+          "classification": "symbol",
+          "reason": "k: 트리 번호"
+        },
+        {
+          "offset": 6130,
+          "tex": "$$\n\\Omega ( f_{k} ) = \\gamma T + \\frac{1}{2} \\lambda \\sum_{j = 1}^{T} w_{j}^{2}\n$$",
+          "report_id": "eq-xgb-tree-cost",
+          "purpose_id": "xgb-cost-purpose",
+          "symbols_id": "xgb-cost-symbols",
+          "example_id": "xgb-cost-example"
+        },
+        {
+          "offset": 6217,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "T: 트리의 리프 수"
+        },
+        {
+          "offset": 6225,
+          "tex": "$k$",
+          "classification": "symbol",
+          "reason": "k: 트리 번호"
+        },
+        {
+          "offset": 6237,
+          "tex": "$w_j$",
+          "classification": "symbol",
+          "reason": "w_j: 리프 j의 가중치"
+        },
+        {
+          "offset": 6247,
+          "tex": "$j$",
+          "classification": "symbol",
+          "reason": "j: 리프 번호"
+        },
+        {
+          "offset": 6263,
+          "tex": "$\\gamma$",
+          "classification": "symbol",
+          "reason": "γ: 리프 추가 비용"
+        },
+        {
+          "offset": 6320,
+          "tex": "$\\lambda$",
+          "classification": "symbol",
+          "reason": "λ: L2 페널티 계수"
+        },
+        {
+          "offset": 27281,
+          "tex": "$O(TLD^2)$",
+          "report_id": "eq-treeshap-cost",
+          "purpose_id": "treeshap-purpose",
+          "symbols_id": "treeshap-symbols",
+          "example_id": "treeshap-example"
+        },
+        {
+          "offset": 27635,
+          "tex": "$$\nf(x) = E[f(X)] + \\sum_{j} \\phi_{j}^{\\mathrm{main}} + \\sum_{j < k} \\phi_{jk}^{\\mathrm{interaction}}\n$$",
+          "report_id": "eq-shap-decomp",
+          "purpose_id": "shap-decomp-purpose",
+          "symbols_id": "shap-decomp-symbols",
+          "example_id": "shap-decomp-example"
+        },
+        {
+          "offset": 27744,
+          "tex": "$E[f(X)]$",
+          "classification": "symbol",
+          "reason": "E[f(X)]: 자료 전체 기준 예측"
+        },
+        {
+          "offset": 27775,
+          "tex": "$\\phi_{j}^{\\mathrm{main}}$",
+          "classification": "symbol",
+          "reason": "phi_j^main: 특성 j의 주효과"
+        },
+        {
+          "offset": 27806,
+          "tex": "$j$",
+          "classification": "symbol",
+          "reason": "j: 특성 번호"
+        },
+        {
+          "offset": 27831,
+          "tex": "$\\phi_{jk}^{\\mathrm{interaction}}$",
+          "classification": "symbol",
+          "reason": "phi_jk^interaction: 쌍별 상호작용"
+        },
+        {
+          "offset": 27870,
+          "tex": "$j$",
+          "classification": "symbol",
+          "reason": "j: 특성 번호"
+        },
+        {
+          "offset": 27875,
+          "tex": "$k$",
+          "classification": "symbol",
+          "reason": "k: 특성 번호"
+        },
+        {
+          "offset": 37943,
+          "tex": "$(t_{HAC})$",
+          "classification": "symbol",
+          "reason": "t_HAC: HAC 보정 t 통계량 표기"
+        },
+        {
+          "offset": 38056,
+          "tex": "$(t_{HAC} \\approx 17$",
+          "report_id": "eq-hac-t",
+          "purpose_id": "hac-t-purpose",
+          "symbols_id": "hac-t-symbols",
+          "example_id": "hac-t-example"
+        },
+        {
+          "offset": 38080,
+          "tex": "$\\approx 4)$",
+          "report_id": "eq-hac-t",
+          "purpose_id": "hac-t-purpose",
+          "symbols_id": "hac-t-symbols",
+          "example_id": "hac-t-example"
+        }
+      ],
+      "images": [
+        {
+          "offset": 2327,
+          "path": "images/13ae7d0264eeae554b354cc805da402d8300b6581e35af5ba9c1ab6896bde5cb.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-1"
+        },
+        {
+          "offset": 19559,
+          "path": "images/958ad2851ef89af507c6232d7a469aaa61d2fbfea66f5044949c5987eda75d2d.jpg",
+          "classification": "decoration",
+          "reason": "박스 항목을 표시하는 펜 모양 장식 아이콘"
+        },
+        {
+          "offset": 22784,
+          "path": "images/a4eeffb462a9da4cba1afceec92c8790ac789a489bc8cc19d0b6e18313a07177.jpg",
+          "classification": "decoration",
+          "reason": "박스 내용을 구분하는 펜 모양 장식 아이콘"
+        },
+        {
+          "offset": 25147,
+          "path": "images/167ec6aa318c9f1e2864731111623bdccb40b5782f75ee3e3eb2fa82f32ada8d.jpg",
+          "classification": "decoration",
+          "reason": "검증 과적합 경고 박스를 표시하는 장식 아이콘"
+        },
+        {
+          "offset": 26654,
+          "path": "images/3d372c33721c546c35c894264ffee2407d8fe3f18bda31e8fdc4a978429405b1.jpg",
+          "classification": "decoration",
+          "reason": "구현 목록을 구분하는 장식 아이콘"
+        },
+        {
+          "offset": 28480,
+          "path": "images/b1d6cb32aadee830e660ecc30f05730e225605949d1fd7080869e40f856c2bb5.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-2"
+        },
+        {
+          "offset": 34646,
+          "path": "images/a73d489069e2867f86fb9488a39f8e3e217ddd7833f62fb435f4c5c86c878f8e.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-3"
+        },
+        {
+          "offset": 37022,
+          "path": "images/1c1aba258defe0ad0ece199f1f6c2cabd27c78f0aabcbc5976aa08b8e3a36bc8.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-4"
+        },
+        {
+          "offset": 38344,
+          "path": "images/2280c6e11b2240c730c36b622d31252534f2fd26bee8731e4e2c778567a78f2e.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-5"
+        },
+        {
+          "offset": 40901,
+          "path": "images/327209c17724309ddff77b20e23b473126cb24b3193a8812294692da5be8e01f.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-6"
+        },
+        {
+          "offset": 41306,
+          "path": "images/b390f9b0ea4804faa1e39d4b324c08641a4e5560679507a849e7aadc9d15882f.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-12-6"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "figure",
+          "ref": "12.1",
+          "report_id": "fig-src-12-1",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "12.1",
+          "report_id": "tab-src-12-1",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "12.2",
+          "report_id": "tab-src-12-2",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.2",
+          "report_id": "fig-src-12-2",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "12.3",
+          "report_id": "tab-src-12-3",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.3",
+          "report_id": "fig-src-12-3",
+          "method": "source-reading"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.4",
+          "report_id": "fig-src-12-4",
+          "method": "source-reading"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.5",
+          "report_id": "fig-src-12-5",
+          "method": "source-reading"
+        },
+        {
+          "kind": "table",
+          "ref": "12.4",
+          "report_id": "tab-src-12-4",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "12.6",
+          "report_id": "fig-src-12-6",
+          "method": "source-reading"
+        }
+      ]
+    }
+  ]
+}

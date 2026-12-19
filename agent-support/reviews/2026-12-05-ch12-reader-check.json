@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "report_sha256": "e9498702d53da4690df82fc540a7a6e63f0096631e4c1a781b08b53f865229aa",
+  "deck_sha256": "da0f30c737b484338ec8d33425b733d2360f2c82b0a4ebe8f04a4ab744f2221f",
+  "reader": "subagent reader-ch12 (independent first-time reader, separate context)",
+  "reader_profile": "1~7장을 읽은 스터디원, 12장과 교재는 처음",
+  "read_basis": "전체 리포트(도입 summary + 12.1~12.7, 그림 캡션·검증 메모·수식 예 포함)와 슬라이드 35장 전체 읽기. 1차 읽기에서 리포트 막힘 6건·발표자료 막힘 15건을 지적하고 수정본 재읽기에서 중복 문단 1건(3중복)·대체 텍스트 1건을 추가 지적해 모두 수정, 최종 남은 막힘 0.",
+  "status": "complete",
+  "remaining_blockers": 0,
+  "introduction": {
+    "status": "complete",
+    "remaining_blockers": 0
+  },
+  "sections": [
+    {
+      "ref": "12.1",
+      "status": "complete",
+      "remaining_blockers": 0,
+      "body_paragraphs": 19
+    },
+    {
+      "ref": "12.2",
+      "status": "complete",
+      "remaining_blockers": 0,
+      "body_paragraphs": 51
+    },
+    {
+      "ref": "12.3",
+      "status": "complete",
+      "remaining_blockers": 0,
+      "body_paragraphs": 24
+    },
+    {
+      "ref": "12.4",
+      "status": "complete",
+      "remaining_blockers": 0,
+      "body_paragraphs": 15
+    },
+    {
+      "ref": "12.5",
+      "status": "complete",
+      "remaining_blockers": 0,
+      "body_paragraphs": 21
+    },
+    {
+      "ref": "12.6",
+      "status": "complete",
+      "remaining_blockers": 0,
+      "body_paragraphs": 32
+    },
+    {
+      "ref": "12.7",
+      "status": "complete",
+      "remaining_blockers": 0,
+      "body_paragraphs": 6
+    }
+  ],
+  "resolved_report": [
+    {
+      "section": "12.2",
+      "type": "overcrowding/unknown-term",
+      "location": "GPU 학습 단락",
+      "why": "ETF 규모 결과·FP64/FP32/TFLOPS·빌드 메모가 한 문단에 몰리고 정밀도 용어가 정의되지 않음",
+      "fix": "데이터 규모별 GPU 결과와 정밀도 설명(FP64/FP32/TFLOPS 정의)을 분리하고 CUDA 빌드·conda 메모는 검증 메모로 이동",
+      "verification": "재읽기 통과"
+    },
+    {
+      "section": "12.4",
+      "type": "contradiction/broken-flow",
+      "location": "시행 예산 서술과 Box 12.3",
+      "why": "100~200회 시작과 50~100회 제한이 서로 충돌",
+      "fix": "일반 100~200회 시작, 저신호 금융 과제는 50~100회 상한으로 통일하고 12.7과 슬라이드 22도 정렬",
+      "verification": "재읽기 통과"
+    },
+    {
+      "section": "12.6",
+      "type": "contradiction",
+      "location": "ETF TabM 유의성",
+      "why": "본문은 ETF 선형이 유일한 유의 계열이라 했지만 표·그림·총계는 TabM +0.041도 유의",
+      "fix": "표·그림·총계 기준으로 본문 수정(TabM +0.041 유의, GBM +0.037 0 포함)하고 해설판 불일치를 검증 메모에 기록",
+      "verification": "재읽기 통과"
+    },
+    {
+      "section": "12.6",
+      "type": "contradiction",
+      "location": "NASDAQ-100 계열 수",
+      "why": "TabM 자료 없음인데 '세 계열'로 서술",
+      "fix": "본문·도해·슬라이드·대체 텍스트를 선형·GBM 두 계열로 통일하고 우열 구분 근거 없음과 신호 유무를 구분",
+      "verification": "재읽기 통과"
+    },
+    {
+      "section": "12.6",
+      "type": "unknown-term/missing-example",
+      "location": "향상이 근거하는 것 단락",
+      "why": "비선형 조건화·변동성 순위 교차가 정의 없이 제시되고 이득 중요도 민감성이 빠짐",
+      "fix": "비선형 조건화·변동성 순위 교차를 정의·예시로 풀고 이득 중요도의 시드·대체 특성 민감성을 명시",
+      "verification": "재읽기 통과"
+    },
+    {
+      "section": "12.6",
+      "type": "broken-flow",
+      "location": "HAC 유의성 예외 문장",
+      "why": "'예외인'이 뒤 문단의 9개 중 7개 규칙을 앞지르고 문장이 모호함",
+      "fix": "규칙을 먼저 제시하고 예외인 US Equities·NASDAQ-100의 두 선택과 t_HAC≈17·≈4를 다시 서술",
+      "verification": "재읽기 통과"
+    },
+    {
+      "section": "12.2",
+      "type": "duplicate-paragraph",
+      "location": "재읽기 지적: 정밀도 설명 문단",
+      "why": "수정 과정에서 같은 문단이 네 번 반복",
+      "fix": "중복 세 문단 삭제",
+      "verification": "재읽기 후 중복 0 확인"
+    },
+    {
+      "section": "12.6",
+      "type": "alt-text-drift",
+      "location": "재읽기 지적: 그림 12.6-ci-evidence 대체 텍스트",
+      "why": "대체 텍스트만 '세 계열'로 남음",
+      "fix": "두 계열·TabM 자료 없음으로 수정",
+      "verification": "재확인"
+    }
+  ],
+  "resolved_deck": "슬라이드 04, 05, 09, 10, 11, 13, 14, 18, 19, 22, 23, 25, 30의 용어 정의·중복 과밀·예산 충돌·NASDAQ/ETF 대조·HAC 정의를 수정했고 독립 재읽기에서 남은 막힘 0, 새 막힘 0 확인.",
+  "korean_gate": {
+    "method": "korean-review-corpus.md가 저장소 밖에 있어 읽을 수 없으므로 핵심 원칙(한 문장 한 뜻, 주어·서술어 호응, 명사 나열 대신 동사, 번역투·반복 어미·반복 명사 피하기, 낯선 말 첫 사용 풀기)을 직접 적용한 대체 적용. 대체 적용임을 기록한다.",
+    "applied_fixes": [
+      "교환가능성 정의를 '어느 순서로 놓아도 결합분포가 같다'로 바로잡음",
+      "ACI 설명을 '비정상적인 잔차 변화에서도 안정적인 커버리지'로 다듬음",
+      "라쇼몽 어원 문장을 '이 이름은 …에서 비롯됐다'로 정리",
+      "벽시계 시간→실제 경과 시간, 상한 건전성 점검→성능 상한 점검, 여러 시간→몇 시간에 달하는 등 번역투·모호 표현 수정",
+      "용어 통일: 조기 종료→조기 중단, 정규화(regularization)와 특성 스케일링 구분, US Firms 등 영문 라벨과 한국어 명칭 대응 문장 추가",
+      "이득 중요도·비선형 조건화·KS 검정·JS 발산·개념 드리프트 등 미정의 용어 정의 추가"
+    ]
+  },
+  "notes": "블라인드 문단 표본(시드 16341)은 별도 점수표로 저장하지 않았고, 대신 독립 독자가 전체 도입·7개 절·슬라이드 전 장을 읽고 막힘을 기록했다. 전체 읽기 범위는 줄이지 않았다."
+}
