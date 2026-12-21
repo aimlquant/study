@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko" class="theme-light" data-deck-template="study-deck-v1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 10. 텍스트 특성 공학</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/deck.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+</head>
+<body>
+  <a class="skip-link" href="#deck">발표자료로 건너뛰기</a>
+  <div class="deck-settings" aria-label="설정">
+    <button id="settingsToggle" class="deck-settings-toggle" type="button" aria-label="설정 열기" aria-controls="settingsPanel" aria-expanded="false" title="설정">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.04 2.34 2.34 0 0 0 0 3.82 2.34 2.34 0 0 1-2.33 4.04 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.04 2.34 2.34 0 0 0 0-3.82 2.34 2.34 0 0 1 2.33-4.04 2.34 2.34 0 0 0 3.32-1.91"/></svg>
+    </button>
+    <div id="settingsPanel" class="deck-settings-panel" aria-hidden="true">
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">화면</span><button id="themeButton" type="button" aria-label="화면 테마 전환">☀</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">발표</span><button class="deck-settings-action" type="button" id="fullscreenButton">Fullscreen</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">이동</span><nav class="deck-quick-links" aria-label="회차 링크"><a href="../../">Index</a><a href="./" aria-current="page">Slides</a><a href="report.html">Report</a></nav></div>
+    </div>
+  </div>
+
+
+  <main class="stage" id="deck" aria-live="polite" data-report-source="report.html" data-caption-scope="deck" data-figure-captions="none">
+<section class="slide slide--cover" id="cover" aria-label="텍스트 특성 공학" data-report-refs="summary">
+<header class="cover-brand"><span class="brand-name">AIML Quant</span><span class="brand-sub">STUDY PRESENTATION</span></header>
+<div class="cover-hero"><p class="eyebrow">Machine Learning for Trading · 3판</p><h1>텍스트 특성 공학</h1><p class="cover-subtitle">단어의 빈도에서 문맥과 투자 특성까지</p></div><dl class="cover-meta"><div><dt>범위</dt><dd>Chapter 10</dd></div><div><dt>회차</dt><dd>2026-11-21</dd></div></dl>
+<footer class="slide-footer"><a class="report-ref" href="report.html#summary">상세 리포트 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="opening" aria-label="“손실이 줄었다”는 긍정일까?" data-report-refs="summary interpretability" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>“손실이 줄었다”는 긍정일까?</h1><p class="lead">문장 안에 부정적인 단어와 긍정적인 변화가 함께 있다.</p><div class="slide-body"><div class="teaching-columns"><article><h2>단어</h2><p>loss만 세면 부정으로 읽기 쉽다.</p></article><article><h2>문맥</h2><p>narrowed가 손실의 감소를 뜻한다.</p></article><article><h2>투자</h2><p>긍정적인 문장인지와 주가가 오를지는 다른 질문이다.</p></article></div></div><p class="takeaway">표현의 품질과 투자 신호의 유효성을 구분한다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#summary">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching slide--teaching-visual" id="roadmap" aria-label="표현 방법마다 남기는 정보가 다르다" data-report-refs="summary fig-progression table-map" data-source-refs="figure:10.1">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Chapter 10 · 그림 10.1</span></header>
+<h1>표현 방법마다 남기는 정보가 다르다</h1><p class="lead">문맥을 더 많이 보존할수록 무엇이 달라지는가?</p><div class="slide-body"><div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="그림 10.1 · 규칙 기반에서 데이터 기반 텍스트 이해로"><img src="assets/figs/representation.svg" alt="그림 10.1 · 규칙 기반에서 데이터 기반 텍스트 이해로"></figure>
+<p class="figure-reading">위 행은 표현의 근거, 아래 행은 한계다. 발전 순서가 모든 과제의 성능 순위는 아니다.</p></div></div><p class="takeaway">복잡한 모델도 단순 기준선·비용·시간 정렬과 함께 평가한다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#summary">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="lexicon" aria-label="어휘적 및 통계적 모델" data-source-title="section:10.1" data-report-refs="s10-1 lexicon table-lexicon" data-source-refs="section:10.1 table:10.1">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.1</span></header>
+<h1>어휘적 및 통계적 모델</h1><p class="lead">금융 사전은 단어를 범주화한다. liability는 중립적인 계정명일 수 있다.</p><div class="slide-body">
+<table class="teaching-table"><caption><span data-deck-caption="table">표 1</span> Loughran-McDonald 단어 목록 예시</caption><thead><tr><th>범주</th><th>영어 예</th><th>읽을 정보</th></tr></thead><tbody><tr><td>부정</td><td>loss, impairment</td><td>손실·손상</td></tr><tr><td>긍정</td><td>gain, favorable</td><td>유리한 변화</td></tr><tr><td>불확실성</td><td>may, possible</td><td>확실성 유보</td></tr></tbody></table>
+</div><p class="takeaway">감성 외에 소송·강한 양태(will)·약한 양태(might)도 구분한다. 실적 실현 확률은 아니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="bow" aria-label="같은 단어 개수로 반대 의미가 만들어진다" data-report-refs="s10-1 bow lexical-limits" data-source-refs="section:10.1">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.1</span></header>
+<h1>같은 단어 개수로 반대 의미가 만들어진다</h1><p class="lead">BoW(Bag of Words·단어 주머니)는 단어별 빈도를 저장하고 순서를 버린다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>assets exceed liabilities</h2><p>자산이 부채보다 크다.</p></article><article><h2>liabilities exceed assets</h2><p>부채가 자산보다 크다.</p></article><article><h2>같은 벡터</h2><p>assets=1, exceed=1, liabilities=1 → 두 문장을 구별하지 못한다.</p></article></div></div><p class="takeaway">bigram은 일부 어순을 보완하지만 긴 문맥 전체를 복원하지는 않는다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="tfidf" aria-label="자주 나오되 다른 문서에는 드문 단어를 강조한다" data-report-refs="s10-1 bow" data-source-refs="section:10.1">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.1</span></header>
+<h1>자주 나오되 다른 문서에는 드문 단어를 강조한다</h1><p class="lead">TF-IDF(Term Frequency–Inverse Document Frequency): 단어 빈도 × 역문서 빈도</p><div class="slide-body"><div class="formula-main">\[\mathrm{TF}(t,d)\log\frac{N}{\mathrm{DF}(t)}\]</div><div class="teaching-rows"><article><h2>기호</h2><p>TF(Term Frequency): 현재 문서의 단어 빈도 · DF(Document Frequency): 포함 문서 수 · N: 전체 문서 수</p></article><article><h2>작은 계산</h2><p>10개 중 2개 문서에 나온 단어가 현재 문서에 3회 → 3×ln(10/2)≈4.83</p></article><article><h2>의미</h2><p>IDF(Inverse Document Frequency)는 드문 단어의 가중치를 높인다. 수익 예측 점수는 아니다.</p></article></div></div><p class="takeaway">비평활 기본식의 예다. 구현의 평활화·정규화에 따라 값은 달라진다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="word2vec" aria-label="정적 임베딩" data-source-title="section:10.2" data-report-refs="s10-2 word2vec glove" data-source-refs="section:10.2">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.2</span></header>
+<h1>정적 임베딩</h1><p class="lead">임베딩은 단어를 실수 벡터로 표현한다. 비슷한 문맥에서 나온 단어가 가까워진다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>Word2Vec</h2><p>Skip-Gram: 중심 → 주변. CBOW(Continuous Bag-of-Words·연속 단어 주머니): 주변 → 중심 단어를 예측한다.</p></article><article><h2>GloVe</h2><p>GloVe(Global Vectors for Word Representation)는 전체 말뭉치의 단어 쌍 동시 출현으로 벡터를 학습한다.</p></article><article><h2>예</h2><p>earnings rose와 profits rose가 반복되면 earnings와 profits의 문맥이 비슷해진다.</p></article></div></div><p class="takeaway">금융 말뭉치와 일반 말뭉치는 다르다. 학습 어휘 밖 단어의 처리도 자동 보장되지 않는다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-2">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="polysemy" aria-label="margin의 뜻은 문맥이 정하지만 벡터는 하나다" data-report-refs="s10-2 polysemy" data-source-refs="section:10.2">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.2</span></header>
+<h1>margin의 뜻은 문맥이 정하지만 벡터는 하나다</h1><p class="lead">정적 임베딩의 핵심 한계는 다의성이다.</p><div class="slide-body"><div class="teaching-columns"><article><h2>operating margin expanded</h2><p>영업이익률이 확대되었다.</p></article><article><h2>margin call triggered</h2><p>증거금 추가 납부 요구가 발생했다.</p></article></div></div><p class="takeaway">두 margin에 같은 벡터를 준다. 문맥을 읽은 뒤 표현을 바꿀 방법이 필요하다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-2">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching slide--teaching-visual" id="sequence" aria-label="순차 모델" data-source-title="section:10.3" data-report-refs="s10-3 fig-sequence" data-source-refs="section:10.3">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.3</span></header>
+<h1>순차 모델</h1><p class="lead">RNN(Recurrent Neural Network·순환 신경망)은 새 단어와 이전 상태를 함께 처리한다.</p><div class="slide-body"><div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="단어와 이전 상태를 함께 처리하는 순차 모델"><img src="assets/figs/sequence.svg" alt="단어와 이전 상태를 함께 처리하는 순차 모델"></figure>
+<p class="figure-reading">h는 문맥을 압축한 은닉 상태다. h₁ → h₂ → h₃ 순서로 갱신하므로 뒤의 계산이 기다린다.</p></div></div><p class="takeaway">LSTM(Long Short-Term Memory·장단기 기억)은 게이트로 기억을 조절하지만 순차 병목은 남는다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-3">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching slide--teaching-visual" id="attention" aria-label="Transformer" data-source-title="section:10.4" data-report-refs="s10-4 fig-attention qkv" data-source-refs="section:10.4 figure:10.2">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.4 · 그림 10.2</span></header>
+<h1>Transformer</h1><p class="lead">Q(Query·질의), K(Key·키), V(Value·값)로 같은 문장 안 토큰 정보를 섞는다.</p><div class="slide-body"><div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="그림 10.2 · 자기 어텐션 메커니즘"><img src="assets/figs/attention.svg" alt="그림 10.2 · 자기 어텐션 메커니즘"></figure>
+<p class="figure-reading">토큰은 단어 또는 단어 일부다. growth의 Q로 K를 비교해 V를 섞는다. 선 굵기는 개념적 강조다.</p></div></div><p class="takeaway">각 토큰은 Q·K·V를 만든다. 가중치를 주가 영향이나 인과적 중요도로 읽지 않는다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="weighted-average" aria-label="Q·K로 관련도를 계산하고 V를 가중합한다" data-report-refs="s10-4 qkv attention-box" data-source-refs="section:10.4">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.4</span></header>
+<h1>Q·K로 관련도를 계산하고 V를 가중합한다</h1><p class="lead">Q·K·V는 입력에 서로 다른 학습된 변환을 적용한 벡터다. 역할은 비교 기준·특징·전달 정보다.</p><div class="slide-body"><div class="formula-main">\[0.2\times1+0.3\times2+0.5\times4=2.8\]</div><div class="teaching-rows"><article><h2>가중치</h2><p>softmax는 Q·K의 점수를 양수 가중치로 바꾸고 합을 1로 맞추는 함수다.</p></article><article><h2>작은 계산</h2><p>가중치 0.2·0.3·0.5로 V의 한 좌표 1·2·4를 섞으면 새 좌표는 2.8이다.</p></article><article><h2>문맥 표현</h2><p>주변 토큰에 따라 혼합 결과가 달라진다. 숫자는 학습 결과가 아닌 계산 예다.</p></article></div></div><p class="takeaway">실제 V는 여러 좌표의 벡터다. 기본 전역 어텐션은 T개 토큰의 T×T 쌍을 비교한다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="position" aria-label="문맥 연결에 순서 정보도 더해야 한다" data-report-refs="s10-4 position notebook-order" data-source-refs="section:10.4">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.4</span></header>
+<h1>문맥 연결에 순서 정보도 더해야 한다</h1><p class="lead">여러 헤드는 서로 다른 Q·K·V 투영으로 병렬 계산한다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>조건</h2><p>위치 정보와 순서 의존 마스크가 모두 없으면 입력 재배열을 출력도 따른다: 순열 등변.</p></article><article><h2>평균 풀링</h2><p>재배열된 출력의 평균은 같다: 순열 불변.</p></article><article><h2>위치 정보</h2><p>어순 단서를 추가한다. 헤드별 역할 분담은 학습 결과이지 보장이 아니다.</p></article></div></div><p class="takeaway">양방향 문맥은 문서 안의 관계다. 미래에 공개된 문서를 써도 된다는 뜻이 아니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="architectures" aria-label="표현을 뽑는 모델과 생성하는 모델의 계약은 다르다" data-report-refs="s10-4 architectures llm" data-source-refs="section:10.4">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.4</span></header>
+<h1>표현을 뽑는 모델과 생성하는 모델의 계약은 다르다</h1><p class="lead">LLM(Large Language Model·대규모 언어 모델)은 많은 텍스트로 학습한 언어 모델이다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>인코더</h2><p>양방향 문맥 → 임베딩·분류·엔터티 추출</p></article><article><h2>디코더</h2><p>인과 마스크 아래 다음 토큰 예측 → 생성·프롬프트 기반 추출</p></article><article><h2>인코더–디코더</h2><p>입력 표현 + 조건부 출력 생성 → 번역·요약 등</p></article></div></div><p class="takeaway">새로운 구조라는 이유만으로 모든 과제에 더 적합하지는 않다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="bert-finbert" aria-label="언어를 아는 것과 금융 레이블을 맞히는 것은 다르다" data-report-refs="s10-4 bert finbert" data-source-refs="section:10.4">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.4</span></header>
+<h1>언어를 아는 것과 금융 레이블을 맞히는 것은 다르다</h1><p class="lead">BERT(Bidirectional Encoder Representations from Transformers)는 양방향 문맥 표현을 학습한다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>MLM</h2><p>MLM(Masked Language Modeling·마스크 언어 모델링): 가린 토큰을 양쪽 문맥으로 예측한다.</p></article><article><h2>FinBERT 이름의 범위</h2><p>FinBERT는 금융용 BERT 계열이다. ProsusAI/finbert와 finbert-tone은 학습 자료·레이블이 다르다.</p></article><article><h2>선택 기준</h2><p>문서 장르와 레이블 정의를 확인한다. 모델명만으로 성능을 확정하지 않는다.</p></article></div></div><p class="takeaway">문장 감성 레이블 예측은 투자 수익 예측과 별개다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="benchmark" aria-label="이 표본에서는 문맥 모델이 더 높은 분류 성능을 보였다" data-report-refs="s10-4 table-benchmark patterns metric-example" data-source-refs="section:10.4 table:10.2">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.4</span></header>
+<h1>이 표본에서는 문맥 모델이 더 높은 분류 성능을 보였다</h1><p class="lead">원서 표 10.2의 대표 3개 방법 · allagree 2,264문장 · 다수 클래스 기준선 61.4%</p><div class="slide-body"><table class="teaching-table"><caption><span data-deck-caption="table">표 2</span> Financial Phrasebank 감성 분류 결과 · 발췌</caption><thead><tr><th>방법</th><th>정확도</th><th>macro-F1</th></tr></thead><tbody><tr><td>TF-IDF + 로지스틱 회귀</td><td>83.2%</td><td>0.742</td></tr><tr><td>GloVe 평균 + 로지스틱 회귀</td><td>80.6%</td><td>0.709</td></tr><tr><td>FinBERT, 과제 미세조정</td><td>97.1%</td><td>0.955</td></tr></tbody></table><p class="explain-line">정밀도: 예측한 클래스 중 정답 비율 · 재현율: 실제 해당 클래스 중 찾아낸 비율</p></div><p class="takeaway">F1은 정밀도·재현율의 조화평균(F1 score), macro-F1은 클래스별 F1의 단순 평균이다. 수익률이 아니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="distribution-shift" aria-label="레이블 이름이 같아도 의미와 문서 분포는 다를 수 있다" data-report-refs="s10-4 cross-dataset" data-source-refs="section:10.4">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.4</span></header>
+<h1>레이블 이름이 같아도 의미와 문서 분포는 다를 수 있다</h1><p class="lead">원서의 PhraseBank 발표 정확도 87.0%와 FinMarBa 49.4% 비교</p><div class="slide-body"><div class="teaching-rows"><article><h2>차이</h2><p>37.6%포인트. 같은 테스트셋에서 측정한 하락 실험이 아니다.</p></article><article><h2>원인 후보</h2><p>문서 장르·표본뿐 아니라 문장 감성과 시장 기반 레이블의 의미가 다를 수 있다.</p></article><article><h2>해석 경계</h2><p>49.4%를 근거 없이 무작위 수준이라 부르지 않는다.</p></article></div></div><p class="takeaway">목표 문서와 레이블로 별도 평가해야 전이 가능성을 판단할 수 있다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching slide--teaching-visual" id="contract" aria-label="현대적 특성 추출 워크플로" data-source-title="section:10.5" data-report-refs="s10-5 contract fig-time" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>현대적 특성 추출 워크플로</h1><p class="lead">공개·수신·처리 완료는 서로 다른 시각이다.</p><div class="slide-body"><div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="공개 시각과 특성 준비 시각의 차이"><img src="assets/figs/time.svg" alt="공개 시각과 특성 준비 시각의 차이"></figure>
+<p class="figure-reading">20:04에 준비된 특성은 20:00 의사결정에 사용할 수 없다. 가상 시각 예다.</p></div></div><p class="takeaway">다음 의사결정 이후의 체결 시각과 지연도 별도로 정한다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="pipeline" aria-label="텍스트 특성에는 시간·기업·집계 규칙이 필요하다" data-report-refs="s10-5 contract model-cutoff" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>텍스트 특성에는 시간·기업·집계 규칙이 필요하다</h1><p class="lead">어떤 문서를 어떤 기업의 어느 날 특성으로 만들 것인가?</p><div class="slide-body"><div class="teaching-rows"><article><h2>대상과 중복</h2><p>기업 식별자를 연결하고 전재·업데이트를 구분한다.</p></article><article><h2>단위와 표본</h2><p>문장·문서·기업-일 중 단위를 정하고 커버리지에 따른 제외를 기록한다.</p></article><article><h2>학습 시점</h2><p>PCA(Principal Component Analysis·주성분 분석)는 변수를 주요 변동 축으로 요약한다. 모델·TF-IDF와 함께 과거 자료로 적합한다.</p></article></div></div><p class="takeaway">수정본으로 과거를 덮어쓰지 않는다. 검증 간격은 레이블 중첩과 지연에 맞춘다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching slide--teaching-visual" id="cascade" aria-label="데이터와 학습 목적을 세 단계로 구분한다" data-report-refs="s10-5 cascade fig-cascade pretrain adapt finetune" data-source-refs="section:10.5 figure:10.3">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5 · 그림 10.3</span></header>
+<h1>데이터와 학습 목적을 세 단계로 구분한다</h1><p class="lead">기존 지식을 활용하되 금융 문체와 과제 레이블을 구별한다.</p><div class="slide-body"><div class="teaching-wide-visual">
+<figure class="deck-report-figure" data-deck-figure-title="그림 10.3 · 사전학습에서 미세조정까지"><img src="assets/figs/cascade.svg" alt="그림 10.3 · 사전학습에서 미세조정까지"></figure>
+<p class="figure-reading">일반 언어 → 금융 문체 → 과제 출력. 도메인 적응은 모든 과제에서 필수는 아니다.</p></div></div><p class="takeaway">도메인 적응만으로 서로 다른 레이블 정의의 차이가 해결되지는 않는다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="tuning" aria-label="미세조정의 선택은 레이블과 운영 조건에 달려 있다" data-report-refs="s10-5 training table-tuning" data-source-refs="section:10.5 table:10.3">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>미세조정의 선택은 레이블과 운영 조건에 달려 있다</h1><p class="lead">원서 표 10.3 발췌 · 레이블 규모와 과제 차이에 맞춰 조정한다.</p><div class="slide-body">
+<table class="teaching-table"><caption><span data-deck-caption="table">표 3</span> 미세조정 시나리오</caption><thead><tr><th>조건</th><th>검토할 접근</th><th>확인할 한계</th></tr></thead><tbody><tr><td>수백 개 레이블</td><td>고정 임베딩·효율적 조정</td><td>전체 미세조정의 과적합</td></tr><tr><td>1천–1만 레이블</td><td>미세조정·조기 종료</td><td>검증 분리와 레이블 품질</td></tr><tr><td>금융 어휘·문체 차이</td><td>도메인 적응 또는 과제 조정</td><td>어휘 차이와 레이블 차이 구분</td></tr></tbody></table>
+</div><p class="takeaway">지연이 중요하면 작은 모델, 복잡한 추출은 LLM도 비교한다. 검증셋·조기 종료·레이블 품질이 중요하다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="pooling" aria-label="토큰 벡터를 문서 하나의 벡터로 모은다" data-report-refs="s10-5 pooling tokenization embedding-choice" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>토큰 벡터를 문서 하나의 벡터로 모은다</h1><p class="lead">토큰화로 금액·약어가 여러 조각이 될 수 있다. 풀링은 그 벡터들을 집계한다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>[CLS]</h2><p>[CLS](classification token·분류 토큰)는 문장 대표 표현으로 쓰는 특수 토큰이다. 과제 학습 여부를 확인한다.</p></article><article><h2>평균·최대·학습 가중합</h2><p>패딩을 뺀 평균, 좌표별 최대, 학습된 가중합 중 과제에 맞게 고른다.</p></article><article><h2>보존할 정보</h2><p>평균은 핵심 문장을 희석할 수 있다. 금액·통화·단위는 따로 추출해 대조한다.</p></article></div></div><p class="takeaway">토큰화·풀링·모델 버전을 함께 고정한다. 서로 다른 모델의 벡터를 같은 공간처럼 섞지 않는다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="long-docs" aria-label="긴 문서는 나누거나 계층적으로 집계한다" data-report-refs="s10-5 long-docs embedding-choice" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>긴 문서는 나누거나 계층적으로 집계한다</h1><p class="lead">문서 전체가 모델 입력에 들어가는지 실제 토큰 수로 확인한다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>청킹</h2><p>겹치는 구간을 각각 인코딩하고 집계한다. 겹침은 경계 손실을 줄인다.</p></article><article><h2>계층화·긴 문맥</h2><p>문단 표현을 문서 모델에 넣거나 더 긴 입력 모델을 쓴다.</p></article><article><h2>시간 경계</h2><p>서로 다른 분기 공시를 한 청크로 섞지 않는다.</p></article></div></div><p class="takeaway">긴 문맥의 비용은 평가 개선으로 판단한다. 검색은 개별 벡터로 후보를 찾고 쌍을 함께 읽어 재순위화할 수 있다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="families" aria-label="감성·새로움·사건은 서로 다른 질문이다" data-report-refs="s10-5 signal-families surprise" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>감성·새로움·사건은 서로 다른 질문이다</h1><p class="lead">같은 문서에서 여러 종류의 특성을 만들 수 있다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>감성·관심</h2><p>어조가 어떤가? 보도량과 출처는 얼마나 늘었나?</p></article><article><h2>새로움·토픽</h2><p>평소 서사와 얼마나 다른가? 어떤 주제로 보도가 이동했나?</p></article><article><h2>사건·관계</h2><p>무엇을 발표했나? 어떤 기업과 연결되나?</p></article></div></div><p class="takeaway">큰 변화가 긍정적인 변화라는 뜻은 아니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="surprise" aria-label="서사 서프라이즈는 과거 방향과의 거리다" data-report-refs="s10-5 surprise" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>서사 서프라이즈는 과거 방향과의 거리다</h1><p class="lead">현재 기업-일 벡터 eₜ와 과거 20개 뉴스 보유일 평균 bₜ를 비교한다.</p><div class="slide-body"><div class="formula-main">\[s_t=1-\frac{e_t^\top b_t}{\|e_t\|\|b_t\|}\]</div><div class="teaching-rows"><article><h2>계산</h2><p>||·||는 벡터 길이. 같은 방향 0 · 직교 1 · 반대 방향 2</p></article><article><h2>예</h2><p>e=(1,0), b=(0,1) → 유사도 0 → 거리 1</p></article><article><h2>조건</h2><p>현재 날은 기준선에서 제외한다. 영벡터에는 그대로 적용할 수 없다.</p></article></div></div><p class="takeaway">0–2의 거리이며 긍부정이나 수익 방향 점수가 아니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="coverage" aria-label="20개 뉴스 보유일은 20거래일과 다르다" data-report-refs="s10-5 coverage notebook-time" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>20개 뉴스 보유일은 20거래일과 다르다</h1><p class="lead">뉴스가 드문 종목은 기준선을 만들지 못할 수 있다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>선택 편향</h2><p>뉴스가 많은 기업만 남으면 그 성과를 전체 시장에 일반화할 수 없다.</p></article><article><h2>처리 선택</h2><p>결측 표시·업종 기준선·커버리지 특성 등 처리 방법을 정한다.</p></article><article><h2>결측과 중립</h2><p>NaN(Not a Number·여기서는 결측 표시)은 뉴스가 없는 상태다. 중립 기사 점수 0과 다르다.</p></article></div></div><p class="takeaway">전체 평균뿐 아니라 커버리지 집단별 평가가 필요하다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="evaluation" aria-label="수익 관계는 기간·커버리지·지연으로 평가한다" data-report-refs="s10-5 evaluation signal-implementation" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>수익 관계는 기간·커버리지·지연으로 평가한다</h1><p class="lead">IC(Information Coefficient)는 특성과 이후 수익의 상관이며 전략 수익률이 아니다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>기간</h2><p>1일·5일·20일에 같은 정보가 얼마나 유지되는가?</p></article><article><h2>커버리지</h2><p>뉴스가 많은 기업과 적은 기업에서 결과가 같은가?</p></article><article><h2>지연</h2><p>현실적인 처리·진입 지연을 넣어도 관계가 남는가?</p></article></div></div><p class="takeaway">상관이 있어도 거래비용·포지션 중첩·실행 조건을 포함한 전략 검증은 별도다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="ic-results" aria-label="양의 추정값만으로 유의한 반전이라 할 수 없다" data-report-refs="s10-5 evaluation table-ic uncertainty-explained" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>양의 추정값만으로 유의한 반전이라 할 수 없다</h1><p class="lead">10-Q는 미국 기업의 분기 보고서 양식이다. 원서 사례: 기업 묶음을 재표본추출하는 부트스트랩 1,000회</p><div class="slide-body"><table class="teaching-table"><caption><span data-deck-caption="table">표 4</span> 10-Q 사례의 기간별 상관과 불확실성 · 발췌</caption><thead><tr><th>특성·기간</th><th>IC</th><th>95% 신뢰구간</th><th>표본 수</th></tr></thead><tbody><tr><td>서사 변화 · 5일</td><td>−0.151</td><td>[−0.226, −0.074]</td><td>671</td></tr><tr><td>서사 변화 · 20일</td><td>+0.059</td><td>[−0.021, +0.138]</td><td>670</td></tr></tbody></table><p class="explain-line">CI(Confidence Interval·신뢰구간)는 추정의 불확실성을 나타낸다. 20일 구간은 0을 포함한다.</p></div><p class="takeaway">5일은 유의한 음의 상관, 20일은 유의한 양의 반전으로 확정할 수 없다. 인과·수익의 증명도 아니다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="schema" aria-label="자사주 매입은 사건·금액·기간으로 추출한다" data-report-refs="s10-5 schema schema-safety" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>자사주 매입은 사건·금액·기간으로 추출한다</h1><p class="lead">“2027년까지 100억 달러 자사주 매입 승인”이라는 예</p><div class="slide-body"><div class="teaching-rows"><article><h2>출력 예</h2><p>event=buyback · magnitude=10,000,000,000 · currency=USD(US dollar·미국 달러) · horizon=2027</p></article><article><h2>검증</h2><p>원문 근거, 단위와 수치 범위, 필수 필드를 확인한다.</p></article><article><h2>집계</h2><p>문서별 추출과 기업-일 집계를 분리한다. 당시 가용한 기록만 쓴다.</p></article></div></div><p class="takeaway">JSON(JavaScript Object Notation)은 키–값으로 자료를 적는 형식이다. 형식이 맞아도 사실 확인은 필요하다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="interpretability" aria-label="모델이 어떤 언어 단서에 의존했는지 감사한다" data-report-refs="s10-5 interpretability" data-source-refs="section:10.5">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.5</span></header>
+<h1>모델이 어떤 언어 단서에 의존했는지 감사한다</h1><p class="lead">SHAP(SHapley Additive exPlanations)은 특정 출력에 대한 입력별 기여를 배분하는 진단이다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>원서 사례</h2><p>“Net loss narrowed …” → 긍정 클래스 점수 69.7%, narrowed의 SHAP +0.373</p></article><article><h2>읽는 법</h2><p>손실 감소 문맥을 활용한 사례다. 69.7%는 주가 상승 확률이 아니다.</p></article><article><h2>점검</h2><p>상용구·티커·서식에 의존하는지 살핀다. 귀속은 시장 인과관계의 증명이 아니다.</p></article></div></div><p class="takeaway">SHAP 수치의 척도를 확인하지 않고 %포인트나 수익률로 해석하지 않는다.</p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+<section class="slide slide--teaching" id="closing" aria-label="요약" data-source-title="section:10.6" data-report-refs="s10-6 summary questions references" data-source-refs="section:10.6">
+<header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §10.6</span></header>
+<h1>요약</h1><p class="lead">단어 빈도에서 문맥 표현까지 발전해도, 투자 특성에는 시간 규칙이 필요하다.</p><div class="slide-body"><div class="teaching-rows"><article><h2>표현의 손실</h2><p>같은 단어로 반대 의미가 되는 문장을 구별하는가? 문맥·순서·풀링을 확인한다.</p></article><article><h2>특성의 정의</h2><p>어느 기업의 언제 가용했던 정보인가? 식별·중복·집계·버전을 고정한다.</p></article><article><h2>평가의 구분</h2><p>좋은 감성 분류가 투자 성공인가? 기간·커버리지·지연·비용을 따로 검증한다.</p></article></div></div><p class="takeaway">자료: <a href="report.html">상세 리포트</a> · <a href="../../">회차 목록</a></p>
+<footer class="slide-footer"><a class="report-ref" href="report.html#s10-6">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+</section>
+</main>
+
+  <button class="toc-button control" id="tocButton" type="button" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <aside class="toc" id="toc" aria-label="슬라이드 목차" aria-hidden="true"><h2>목차</h2><div id="tocItems"></div></aside>
+  <nav class="deck-controls" aria-label="슬라이드 제어">
+    <button type="button" id="prevButton" aria-label="이전 슬라이드">←</button><span id="deckCounter" aria-live="polite">1 / 1</span><button type="button" id="nextButton" aria-label="다음 슬라이드">→</button>
+  </nav>
+  <div class="deck-progress" aria-hidden="true"><span id="progress"></span></div>
+  <script src="assets/deck.js"></script>
+  <script src="assets/deck-lightbox.js"></script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/auto-render.min.js"></script>
+  <script defer src="assets/katex/katex-init.js"></script>
+</body>
+</html>

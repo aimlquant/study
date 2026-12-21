@@ -1,0 +1,26 @@
+{
+  "request": "56페이지를30페이지로 압축",
+  "scope": "Chapter10 canonical index.html and review records only; existing copy directory untouched",
+  "before": 56,
+  "after": 30,
+  "design": {
+    "intro": 3,
+    "lexical": 3,
+    "static_sequential": 3,
+    "transformer": 7,
+    "workflow": 13,
+    "summary": 1
+  },
+  "changes": [
+    "6 dedicated dividers merged with first teaching slides",
+    "Word2Vec/GloVe combined",
+    "RNN/LSTM combined",
+    "QKV explanation and weighted example combined",
+    "tokenization/pooling combined",
+    "benchmark subset and metric definitions combined",
+    "notebook/asset detail left in unchanged report"
+  ],
+  "validation": "30 sections; canonical static errors0; tests292 OK skipped6; peer semantic review corrected and passed; visual QA pending",
+  "visual_qa": "existing macOS runner incompatibility remains; no visual pass claim",
+  "acronym_policy": "first-use expansion and short meaning;19 reference glossary entries"
+}
