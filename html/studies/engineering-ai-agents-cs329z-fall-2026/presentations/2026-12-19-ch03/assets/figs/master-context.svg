@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 347" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="347" rx="20" fill="#F5F9FC"/>
+<text x="261" y="52.1" fill="#15395A" font-size="21" text-anchor="end">일반 벡터</text>
+<rect x="281" y="28" width="510" height="35" rx="4" fill="#E1EBF4"/>
+<rect x="281" y="28" width="484.5" height="35" rx="4" fill="#15395A"/>
+<text x="845" y="52.8" fill="#15395A" font-size="23" text-anchor="middle">5.7%</text>
+<text x="261" y="124.1" fill="#15395A" font-size="21" text-anchor="end">벡터 + BM25</text>
+<rect x="281" y="100" width="510" height="35" rx="4" fill="#E1EBF4"/>
+<rect x="281" y="100" width="425" height="35" rx="4" fill="#15395A"/>
+<text x="845" y="124.8" fill="#15395A" font-size="23" text-anchor="middle">5.0%</text>
+<text x="261" y="196.1" fill="#15395A" font-size="21" text-anchor="end">문맥 벡터</text>
+<rect x="281" y="172" width="510" height="35" rx="4" fill="#E1EBF4"/>
+<rect x="281" y="172" width="314.5" height="35" rx="4" fill="#00796E"/>
+<text x="845" y="196.8" fill="#15395A" font-size="23" text-anchor="middle">3.7%</text>
+<text x="261" y="268.1" fill="#15395A" font-size="21" text-anchor="end">문맥 벡터 + 문맥 BM25</text>
+<rect x="281" y="244" width="510" height="35" rx="4" fill="#E1EBF4"/>
+<rect x="281" y="244" width="246.5" height="35" rx="4" fill="#00796E"/>
+<text x="845" y="268.8" fill="#15395A" font-size="23" text-anchor="middle">2.9%</text>
+<text x="281" y="322.5" fill="#536B80" font-size="19" text-anchor="middle">0%</text>
+<text x="366" y="322.5" fill="#536B80" font-size="19" text-anchor="middle">1%</text>
+<text x="451" y="322.5" fill="#536B80" font-size="19" text-anchor="middle">2%</text>
+<text x="536" y="322.5" fill="#536B80" font-size="19" text-anchor="middle">3%</text>
+<text x="621" y="322.5" fill="#536B80" font-size="19" text-anchor="middle">4%</text>
+<text x="706" y="322.5" fill="#536B80" font-size="19" text-anchor="middle">5%</text>
+<text x="791" y="322.5" fill="#536B80" font-size="19" text-anchor="middle">6%</text>
+</svg>

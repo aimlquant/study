@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="840" height="400" rx="20" fill="#F5F9FC"/>
+<rect x="18" y="58" width="234" height="114" rx="14" fill="#DCEBF8"/>
+<text x="135.0" y="123.9" text-anchor="middle" font-size="27" fill="#15395A">A · 2위와 3위</text>
+<path d="M258 115 L296 115" stroke="#536B80" stroke-width="4" fill="none"/>
+<path transform="translate(296 115) rotate(0)" d="M0 0 L-15 -10 V10 Z" fill="#536B80"/>
+<rect x="303" y="58" width="234" height="114" rx="14" fill="#DCEBF8"/>
+<text x="420.0" y="125.2" text-anchor="middle" font-size="31" fill="#15395A">1/62 + 1/63</text>
+<path d="M543 115 L581 115" stroke="#536B80" stroke-width="4" fill="none"/>
+<path transform="translate(581 115) rotate(0)" d="M0 0 L-15 -10 V10 Z" fill="#536B80"/>
+<rect x="588" y="58" width="234" height="114" rx="14" fill="#15395A"/>
+<text x="705.0" y="125.2" text-anchor="middle" font-size="31" fill="white">0.0320</text>
+<rect x="18" y="228" width="234" height="114" rx="14" fill="#D3F3E8"/>
+<text x="135.0" y="295.2" text-anchor="middle" font-size="31" fill="#15395A">B · 1위</text>
+<path d="M258 285 L296 285" stroke="#536B80" stroke-width="4" fill="none"/>
+<path transform="translate(296 285) rotate(0)" d="M0 0 L-15 -10 V10 Z" fill="#536B80"/>
+<rect x="303" y="228" width="234" height="114" rx="14" fill="#D3F3E8"/>
+<text x="420.0" y="295.2" text-anchor="middle" font-size="31" fill="#15395A">1/61</text>
+<path d="M543 285 L581 285" stroke="#536B80" stroke-width="4" fill="none"/>
+<path transform="translate(581 285) rotate(0)" d="M0 0 L-15 -10 V10 Z" fill="#536B80"/>
+<rect x="588" y="228" width="234" height="114" rx="14" fill="#00796E"/>
+<text x="705.0" y="295.2" text-anchor="middle" font-size="31" fill="white">0.0164</text>
+</svg>

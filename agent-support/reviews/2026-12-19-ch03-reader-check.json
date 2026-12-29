@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "report_sha256": "596b4274dc9f856ca35247d4ff821f101e2e4469c2a54abdbaa489ee95a585a0",
+  "status": "complete",
+  "remaining_blockers": 0,
+  "introduction": {"status": "complete", "remaining_blockers": 0},
+  "sections": [
+    {"ref": "3.1", "status": "complete", "remaining_blockers": 0},
+    {"ref": "3.2", "status": "complete", "remaining_blockers": 0},
+    {"ref": "3.3", "status": "complete", "remaining_blockers": 0},
+    {"ref": "3.4", "status": "complete", "remaining_blockers": 0},
+    {"ref": "3.5", "status": "complete", "remaining_blockers": 0},
+    {"ref": "3.6", "status": "complete", "remaining_blockers": 0},
+    {"ref": "3.7", "status": "complete", "remaining_blockers": 0}
+  ]
+}

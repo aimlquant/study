@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 225" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="225" rx="20" fill="#F5F9FC"/>
+<rect x="26" y="36" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="52" y="36" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="78" y="36" width="19" height="19" rx="2" fill="#00796E"/>
+<rect x="104" y="36" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="130" y="36" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="156" y="36" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="26" y="62" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="52" y="62" width="19" height="19" rx="2" fill="#00796E"/>
+<rect x="78" y="62" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="104" y="62" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="130" y="62" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="156" y="62" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="26" y="88" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="52" y="88" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="78" y="88" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="104" y="88" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="130" y="88" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="156" y="88" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="26" y="114" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="52" y="114" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="78" y="114" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="104" y="114" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="130" y="114" width="19" height="19" rx="2" fill="#00796E"/>
+<rect x="156" y="114" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="26" y="140" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="52" y="140" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="78" y="140" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="104" y="140" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="130" y="140" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<rect x="156" y="140" width="19" height="19" rx="2" fill="#C6D7E9"/>
+<text x="104" y="196.8" fill="#15395A" font-size="20" text-anchor="middle">문서 모음</text>
+<path d="M191 99 L236 99" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(236 99) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="242" y="65" width="127" height="68" rx="10" fill="#DCEBF8"/>
+<text x="305.5" y="107.5" fill="#15395A" font-size="25" text-anchor="middle">검색기</text>
+<path d="M373 99 L405 99" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(405 99) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="410" y="65" width="127" height="68" rx="10" fill="#DCEBF8"/>
+<text x="473.5" y="107.5" fill="#15395A" font-size="25" text-anchor="middle">상위 K개</text>
+<path d="M541 99 L573 99" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(573 99) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="578" y="65" width="127" height="68" rx="10" fill="#DCEBF8"/>
+<text x="641.5" y="107.5" fill="#15395A" font-size="25" text-anchor="middle">판독기</text>
+<path d="M709 99 L741 99" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(741 99) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="746" y="65" width="127" height="68" rx="10" fill="#00796E"/>
+<text x="809.5" y="107.5" fill="#FFFFFF" font-size="25" text-anchor="middle">답 A</text>
+<text x="305" y="36.5" fill="#00796E" font-size="19" text-anchor="middle">질문 Q</text>
+<text x="651" y="36.5" fill="#00796E" font-size="19" text-anchor="middle">질문 Q</text>
+</svg>

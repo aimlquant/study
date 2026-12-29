@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 256" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="256" rx="20" fill="#F5F9FC"/>
+<text x="84" y="77.8" fill="#15395A" font-size="23" text-anchor="middle">K = 10</text>
+<rect x="152" y="40" width="362" height="66" rx="8" fill="#DCEBF8"/>
+<rect x="158" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<text x="171" y="130.1" fill="#15395A" font-size="18" text-anchor="middle">1위</text>
+<rect x="194" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="230" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="266" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="302" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="338" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="374" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="410" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="446" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="482" y="52" width="26" height="40" rx="4" fill="#2859A0"/>
+<text x="495" y="130.1" fill="#15395A" font-size="18" text-anchor="middle">10위</text>
+<rect x="518" y="52" width="26" height="40" rx="4" fill="#D3DCE6"/>
+<rect x="554" y="52" width="26" height="40" rx="4" fill="#AC4919"/>
+<text x="567" y="130.1" fill="#15395A" font-size="18" text-anchor="middle">12위</text>
+<rect x="590" y="52" width="26" height="40" rx="4" fill="#D3DCE6"/>
+<rect x="626" y="52" width="26" height="40" rx="4" fill="#D3DCE6"/>
+<rect x="662" y="52" width="26" height="40" rx="4" fill="#D3DCE6"/>
+<rect x="698" y="52" width="26" height="40" rx="4" fill="#D3DCE6"/>
+<rect x="734" y="52" width="26" height="40" rx="4" fill="#D3DCE6"/>
+<rect x="770" y="52" width="26" height="40" rx="4" fill="#D3DCE6"/>
+<rect x="806" y="52" width="26" height="40" rx="4" fill="#D3DCE6"/>
+<rect x="842" y="52" width="26" height="40" rx="4" fill="#D3DCE6"/>
+<text x="855" y="130.1" fill="#15395A" font-size="18" text-anchor="middle">20위</text>
+<text x="84" y="194.8" fill="#15395A" font-size="23" text-anchor="middle">K = 20</text>
+<rect x="152" y="157" width="722" height="66" rx="8" fill="#DCEBF8"/>
+<rect x="158" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<text x="171" y="247.1" fill="#15395A" font-size="18" text-anchor="middle">1위</text>
+<rect x="194" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="230" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="266" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="302" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="338" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="374" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="410" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="446" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="482" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<text x="495" y="247.1" fill="#15395A" font-size="18" text-anchor="middle">10위</text>
+<rect x="518" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="554" y="169" width="26" height="40" rx="4" fill="#00796E"/>
+<text x="567" y="247.1" fill="#15395A" font-size="18" text-anchor="middle">12위</text>
+<rect x="590" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="626" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="662" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="698" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="734" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="770" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="806" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<rect x="842" y="169" width="26" height="40" rx="4" fill="#2859A0"/>
+<text x="855" y="247.1" fill="#15395A" font-size="18" text-anchor="middle">20위</text>
+<text x="567" y="28.5" fill="#AC4919" font-size="19" text-anchor="middle">정답 공시</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 274" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="274" rx="20" fill="#F5F9FC"/>
+<rect x="24" y="31" width="182" height="68" rx="10" fill="#DCEBF8"/>
+<text x="115.0" y="73.5" fill="#15395A" font-size="25" text-anchor="middle">문맥 보존</text>
+<path d="M210 65 L242 65" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(242 65) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="247" y="31" width="182" height="68" rx="10" fill="#DCEBF8"/>
+<text x="338.0" y="73.5" fill="#15395A" font-size="25" text-anchor="middle">자료 구조</text>
+<path d="M433 65 L465 65" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(465 65) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="470" y="31" width="182" height="68" rx="10" fill="#DCEBF8"/>
+<text x="561.0" y="73.5" fill="#15395A" font-size="25" text-anchor="middle">후보 순위</text>
+<path d="M656 65 L688 65" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(688 65) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="693" y="31" width="182" height="68" rx="10" fill="#00796E"/>
+<text x="784.0" y="73.5" fill="#FFFFFF" font-size="25" text-anchor="middle">행동 결정</text>
+<path d="M114 104 L114 139" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(114 139) rotate(90.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="25" y="147" width="178" height="47" rx="10" fill="#D3F3E8"/>
+<text x="114.0" y="179.0" fill="#15395A" font-size="25" text-anchor="middle">제목 추가</text>
+<rect x="25" y="203" width="178" height="47" rx="10" fill="#DCEBF8"/>
+<text x="114.0" y="235.0" fill="#15395A" font-size="25" text-anchor="middle">늦은 청킹</text>
+<path d="M337 104 L337 139" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(337 139) rotate(90.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="248" y="147" width="178" height="47" rx="10" fill="#D3F3E8"/>
+<text x="337.0" y="179.0" fill="#15395A" font-size="25" text-anchor="middle">요약 트리</text>
+<rect x="248" y="203" width="178" height="47" rx="10" fill="#DCEBF8"/>
+<text x="337.0" y="235.0" fill="#15395A" font-size="25" text-anchor="middle">관계 그래프</text>
+<path d="M560 104 L560 139" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(560 139) rotate(90.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="471" y="147" width="178" height="47" rx="10" fill="#D3F3E8"/>
+<text x="560.0" y="179.0" fill="#15395A" font-size="25" text-anchor="middle">순위 융합</text>
+<rect x="471" y="203" width="178" height="47" rx="10" fill="#DCEBF8"/>
+<text x="560.0" y="235.0" fill="#15395A" font-size="25" text-anchor="middle">재정렬</text>
+<path d="M783 104 L783 139" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(783 139) rotate(90.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="694" y="147" width="178" height="47" rx="10" fill="#D3F3E8"/>
+<text x="783.0" y="179.0" fill="#15395A" font-size="25" text-anchor="middle">추가 검색</text>
+<rect x="694" y="203" width="178" height="47" rx="10" fill="#DCEBF8"/>
+<text x="783.0" y="235.0" fill="#15395A" font-size="25" text-anchor="middle">응답 · 보류</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 332" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="900" height="332" rx="20" fill="#F5F9FC"/>
+<text x="86" y="72.1" fill="#15395A" font-size="21" text-anchor="middle">충분</text>
+<rect x="172" y="30" width="207" height="70" rx="10" fill="#DCEBF8"/>
+<text x="275.5" y="73.5" fill="#15395A" font-size="25" text-anchor="middle">내부 문서</text>
+<path d="M382 65 L414 65" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(414 65) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="419" y="30" width="207" height="70" rx="10" fill="#D3F3E8"/>
+<text x="522.5" y="73.5" fill="#15395A" font-size="25" text-anchor="middle">분해 · 선별</text>
+<path d="M629 65 L661 65" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(661 65) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="666" y="30" width="207" height="70" rx="10" fill="#00796E"/>
+<text x="769.5" y="73.5" fill="#FFFFFF" font-size="25" text-anchor="middle">내부 근거</text>
+<text x="86" y="172.1" fill="#15395A" font-size="21" text-anchor="middle">애매</text>
+<rect x="172" y="130" width="207" height="70" rx="10" fill="#DCEBF8"/>
+<text x="275.5" y="173.2" fill="#15395A" font-size="24" text-anchor="middle">내부 문서 + 웹</text>
+<path d="M382 165 L414 165" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(414 165) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="419" y="130" width="207" height="70" rx="10" fill="#D3F3E8"/>
+<text x="522.5" y="173.5" fill="#15395A" font-size="25" text-anchor="middle">선별 · 결합</text>
+<path d="M629 165 L661 165" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(661 165) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="666" y="130" width="207" height="70" rx="10" fill="#AC4919"/>
+<text x="769.5" y="173.5" fill="#FFFFFF" font-size="25" text-anchor="middle">두 출처의 근거</text>
+<text x="86" y="272.1" fill="#15395A" font-size="21" text-anchor="middle">부적절</text>
+<rect x="172" y="230" width="207" height="70" rx="10" fill="#DCEBF8"/>
+<text x="275.5" y="273.5" fill="#15395A" font-size="25" text-anchor="middle">질문 재작성</text>
+<path d="M382 265 L414 265" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(414 265) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="419" y="230" width="207" height="70" rx="10" fill="#D3F3E8"/>
+<text x="522.5" y="273.5" fill="#15395A" font-size="25" text-anchor="middle">웹 검색</text>
+<path d="M629 265 L661 265" fill="none" stroke="#536B80" stroke-width="4"/>
+<path transform="translate(661 265) rotate(0.0)" d="M0 0 L-13 -8 V8 Z" fill="#536B80"/>
+<rect x="666" y="230" width="207" height="70" rx="10" fill="#15395A"/>
+<text x="769.5" y="273.5" fill="#FFFFFF" font-size="25" text-anchor="middle">외부 근거</text>
+</svg>

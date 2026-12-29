@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, NanumGothic, Inter, system-ui, sans-serif" font-weight="700">
+<rect x="0" y="0" width="840" height="400" rx="20" fill="#F5F9FC"/>
+<text x="125" y="120.9" text-anchor="middle" font-size="30" fill="#15395A">화 16시</text>
+<rect x="245" y="75" width="450" height="72" rx="5" fill="#E0E9F0"/>
+<rect x="245" y="75" width="420.0" height="72" rx="5" fill="#15395A"/>
+<text x="764" y="120.9" text-anchor="middle" font-size="30" fill="#15395A">14명</text>
+<text x="125" y="275.9" text-anchor="middle" font-size="30" fill="#15395A">목 09시</text>
+<rect x="245" y="230" width="450" height="72" rx="5" fill="#E0E9F0"/>
+<rect x="245" y="230" width="90.0" height="72" rx="5" fill="#00796E"/>
+<text x="764" y="275.9" text-anchor="middle" font-size="30" fill="#15395A">3명</text>
+<text x="245" y="354.9" text-anchor="middle" font-size="24" fill="#536B80">0</text>
+<text x="695" y="354.9" text-anchor="middle" font-size="24" fill="#536B80">15명</text>
+</svg>
