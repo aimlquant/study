@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "verdict": "reviewed",
-  "report_sha256": "d4c8a83a8f225a2bb92467efe724a3b292d1d463ae8374dc56dade954a4ae613",
-  "deck_sha256": "71b75784760dd7a83ba981ffadeb9c7887f57583ae9d509c76e9b285bd1d28d6",
+  "report_sha256": "a5c6ccc2cbe37fe34b064f32df8238ffa38e57d74cb6db8c36b957cb4366c325",
+  "deck_sha256": "265d574e5778ee8f693bc8e4ce922ef2c61c9d71d2926194962bb63690b83016",
   "units": [
     {
       "question": "텍스트를 투자 특성으로 만들려면?",

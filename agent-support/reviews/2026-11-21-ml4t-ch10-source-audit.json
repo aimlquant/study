@@ -17,8 +17,8 @@
       "10.6": 3,
       "Q&A": 10
     },
-    "session_date": "2026-11-21 registry value",
-    "presenter": "not supplied; not invented",
+    "session_date": "2026-11-28 registry value",
+    "presenter": "송종훈",
     "approval": "사용자: 개념 중심; yolo 모드; 멈추지 말고 계속 진행",
     "parser_limitation": "Resolved on2026-12-19: latest remote validator recognizes 박스; box10.1 uses standard source coordinate metadata.",
     "visual_gate_exception": "renderer failure reported; user explicitly instructed continued draft authoring. Visual QA remains pending."

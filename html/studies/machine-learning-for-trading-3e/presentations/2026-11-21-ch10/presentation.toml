@@ -1,8 +1,8 @@
 study_id = "machine-learning-for-trading-3e-2026"
 session_id = "2026-11-21-ch10"
 title = "Chapter 10. 텍스트 특성 공학"
-date = "2026-11-21"
-presenters = ["발표자 미정"]
+date = "2026-11-28"
+presenters = ["송종훈"]
 chapters = ["Chapter 10"]
 template = "study-deck-v1"
 report_template = "study-report-v1"
