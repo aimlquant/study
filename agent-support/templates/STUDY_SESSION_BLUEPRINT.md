@@ -172,7 +172,7 @@ python3 agent-support/scripts/validate-site.py --site html --check-materials
 나는 <날짜> <챕터> 발표 담당이야. 프로젝트의 study-presentation 스킬과 공용 study-report·study-deck 템플릿을 사용해 원자료를 먼저 상세 리포트로 완성·검증하고, 그 리포트의 내용·표·SVG를 적극 반영한 HTML 슬라이드와 자동 목차를 만든 뒤 실제 브라우저와 PDF까지 검증해줘.
 ```
 
-게시까지 원할 때만 다음 문장을 덧붙인다.
+게시까지 요청하려면 [첫 커밋 전에 GitHub 이메일 비공개 켜기](../../QUICKSTART.md#첫-커밋-전에-github-이메일-비공개-켜기)를 먼저 마치고 다음 문장을 덧붙인다.
 
 ```text
 검증이 끝나면 내 변경만 커밋하고 PR을 만들어 병합한 뒤 GitHub Pages 배포까지 확인해줘.

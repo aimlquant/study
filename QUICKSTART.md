@@ -43,8 +43,26 @@ aimlquant/
 슬라이드는 [`study-presentation` 절차](agent-support/procedures/study-presentation.md)를 따른다. 새 회차는 도해·원본 충실도 관문이 기본이므로 작업 브랜치에서 작성하고, 원장·검토를 채우기 전에는 main에 push하지 않는다.
 새 회차는 가능하면 상세 리포트를 먼저 완성·검토하고 그 내용을 발표자료로 압축한다.
 
+### 첫 커밋 전에 GitHub 이메일 비공개 켜기
+
+공개 저장소에 브랜치를 올리면 PR을 병합하기 전에도 커밋에 기록된 이메일 주소가 보인다.
+
+1. [GitHub 이메일 설정](https://github.com/settings/emails)에서 **Keep my email addresses private**를 켠다.
+2. 같은 화면에서 **Block command line pushes that expose my email**을 켜고 GitHub가 제공하는 `noreply` 주소를 복사한다.
+3. 로컬 `study` 폴더에서 아래 명령의 따옴표 안을 복사한 주소로 바꿔 실행한다. 두 번째 명령의 결과가 복사한 주소와 같은지 확인한다.
+
+```bash
+git config --local user.email "복사한 noreply 주소"
+git config --get user.email
+```
+
+설정을 바꿔도 이전 커밋의 주소는 그대로 남는다. 이미 커밋했다면 브랜치를 올리기 전에 작성자 주소를 확인한다.
+
+### 발표자료 PR 올리기
+
 교재를 고쳤으면 `study-materials` 에서 커밋·push하고, 발표자료를 고쳤으면
 `study` 에서 커밋·push한다. 저장소가 다르므로 한 번에 커밋되지 않는다.
+발표자료를 올린 작업 브랜치에서 `main`으로 PR을 열고, 필수 검사를 통과하면 발표자가 직접 병합한다.
 
 발표자료에서 교재 파일을 링크할 때는 GitHub 주소를 직접 쓰지 않는다.
 교재 저장소가 비공개라 외부 방문자에게 404가 되기 때문이다. 대신 안내
