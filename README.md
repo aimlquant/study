@@ -100,7 +100,7 @@ html/             # GitHub Pages 배포 산출물
 | 2027-01-16 | 08:00–09:00 | Chapter 16 | 이종훈 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-02-ml4t-ch16/) |
 | 2027-01-23 | 08:00–09:00 | Chapter 17 | 김태호 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-09-ml4t-ch17/) |
 | 2027-01-30 | 08:00–09:00 | Chapter 18 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-16-ml4t-ch18/) |
-| 2027-02-13 | 08:00–09:00 | Chapter 19 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-23-ml4t-ch19/) |
+| 2027-02-13 | 08:00–09:00 | Chapter 19 | 원미 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-23-ml4t-ch19/) |
 | 2027-02-20 | 08:00–09:00 | Chapter 20 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-01-30-ml4t-ch20/) |
 | 2027-02-27 | 08:00–09:00 | Chapter 21 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-02-13-ml4t-ch21/) |
 | 2027-03-06 | 08:00–09:00 | Chapter 22 | 미정 | 추후 공지 | [회차](https://aimlquant.github.io/study/sessions/2027-02-20-ml4t-ch22/) |
