@@ -566,7 +566,18 @@
       "title": "Chapter 13. 시계열 딥러닝"
     },
     {
-      "artifacts": [],
+      "artifacts": [
+        {
+          "kind": "report",
+          "label": "상세 리포트",
+          "url": "studies/engineering-ai-agents-cs329z-fall-2026/presentations/2026-12-19-ch03/report.html"
+        },
+        {
+          "kind": "slides",
+          "label": "발표자료",
+          "url": "studies/engineering-ai-agents-cs329z-fall-2026/presentations/2026-12-19-ch03/"
+        }
+      ],
       "chapters": [
         "Chapter 3"
       ],
@@ -700,7 +711,18 @@
       "youtube_video_id": "LS9QVtym9TA"
     },
     {
-      "artifacts": [],
+      "artifacts": [
+        {
+          "kind": "report",
+          "label": "상세 리포트",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-11-21-ch10/report.html"
+        },
+        {
+          "kind": "slides",
+          "label": "발표자료",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-11-21-ch10/"
+        }
+      ],
       "chapters": [
         "Chapter 10"
       ],
