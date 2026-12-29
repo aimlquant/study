@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "verdict": "reviewed",
+  "report_sha256": "d4c8a83a8f225a2bb92467efe724a3b292d1d463ae8374dc56dade954a4ae613",
+  "sources": [
+    {
+      "role": "original",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_10_text_feature_engineering/10_chapter_10_text_feature_engineering.md",
+      "sha256": "7c04fc52bffcf3ebb233c52a2c42fc06538221a2fb3f865c0afd5b5780619160",
+      "revision": "c579bc67e2ec2ce664059f4bfdf3393f5a5f78f4"
+    },
+    {
+      "role": "outline",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_10_text_feature_engineering/10_chapter_10_text_feature_engineering_ko.md",
+      "sha256": "ce33db90706548ec569a722ad1e856ec3100601b9ad335b819b946db4822df04",
+      "revision": "c579bc67e2ec2ce664059f4bfdf3393f5a5f78f4"
+    },
+    {
+      "role": "explainer",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_10_text_feature_engineering/10_chapter_10_text_feature_engineering_ko_explained.md",
+      "sha256": "1d3efad2bbce7983a694fcd1aeb315d0d439bf44e4edfce5bc2fcb6e65217191",
+      "revision": "c579bc67e2ec2ce664059f4bfdf3393f5a5f78f4"
+    },
+    {
+      "role": "notebook",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_10_text_feature_engineering/src/ch10/10_chapter_guide.ipynb",
+      "sha256": "2c7002b841cbd84804fd1b4837d1ffbffe4ce7e88e8b7f0f5d065bb485eb5827",
+      "revision": "c579bc67e2ec2ce664059f4bfdf3393f5a5f78f4"
+    },
+    {
+      "role": "errata",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_10_text_feature_engineering/reviews/2026-09-21-explainer-rebuild.md",
+      "sha256": "4736b1ecdd831c894990590cac7bd7ce22c9d81b2fd228fbb3380e1c710bc9ce",
+      "revision": "c579bc67e2ec2ce664059f4bfdf3393f5a5f78f4"
+    }
+  ],
+  "sections": [
+    {
+      "ref": "10.1",
+      "report_id": "s10-1",
+      "explanation": "사전 범주, BoW의 어순 손실, TF-IDF 정의와 4.83 계산",
+      "evidence": "표10.1과 두 문장 반례, lexical-limits",
+      "limits": "문서 구별과 수익 예측 구분",
+      "visuals": "table-lexicon"
+    },
+    {
+      "ref": "10.2",
+      "report_id": "s10-2",
+      "explanation": "Word2Vec의 두 학습 방향, GloVe, 다의성",
+      "evidence": "13F 2024Q3 보고값과 229배 불일치, margin 두 문맥",
+      "limits": "보유 유사성과 수익 구분, OOV 한계",
+      "visuals": "수치는 asset-embedding 본문; 별도 성과 차트는 불일치 때문에 생략"
+    },
+    {
+      "ref": "10.3",
+      "report_id": "s10-3",
+      "explanation": "RNN 상태 전달과 LSTM 게이트",
+      "evidence": "fig-sequence의 단어·상태 흐름",
+      "limits": "기억 완화와 순차 병목 구분",
+      "visuals": "fig-sequence"
+    },
+    {
+      "ref": "10.4",
+      "report_id": "s10-4",
+      "explanation": "QKV, 작은 가중합, 위치, 마스크, 구조와 BERT",
+      "evidence": "그림10.2, 박스10.1, 표10.2와 교차 자료 비교",
+      "limits": "모식도 가중치, 비인과 해석, 37.6%p와 다른 레이블",
+      "visuals": "fig-attention; table-benchmark"
+    },
+    {
+      "ref": "10.5",
+      "report_id": "s10-5",
+      "explanation": "가용 시각·학습 단계·풀링·청킹·특성·평가·추출·진단",
+      "evidence": "그림10.3, 표10.3, IC/CI, SHAP 원서 사례",
+      "limits": "뉴스 보유일과 거래일, IC와 비용 후 수익 구분",
+      "visuals": "fig-time; fig-cascade; table-ic"
+    },
+    {
+      "ref": "10.6",
+      "report_id": "s10-6",
+      "explanation": "표현 손실과 시간 규율의 종합",
+      "evidence": "questions의 네 질문과 답",
+      "limits": "분류 정확도로 투자 성공을 주장하지 않음",
+      "visuals": "앞 절 표와 도형을 재참조; 반복 자산 불필요"
+    }
+  ],
+  "experiments": [
+    {
+      "status": "book-only",
+      "scope": "13F 자산 임베딩",
+      "source": "원서 §10.2 / 02_asset_embeddings 참조",
+      "report_ids": [
+        "asset-embedding"
+      ],
+      "interpretation": "30.6/0.055와 229배를 분리. 원인 미확정, 재실행 아님."
+    },
+    {
+      "status": "book-only",
+      "scope": "PhraseBank 분류와 FinMarBa 비교",
+      "source": "원서 §10.4 / 04_bert_finetuning 및 06_finbert_cross_dataset 참조",
+      "report_ids": [
+        "table-benchmark",
+        "cross-dataset"
+      ],
+      "interpretation": "서로 다른 표본·레이블 의미. 수익 성과 아님."
+    },
+    {
+      "status": "book-only",
+      "scope": "10-Q IC와 SHAP 예",
+      "source": "원서 §10.5",
+      "report_ids": [
+        "table-ic",
+        "interpretability"
+      ],
+      "interpretation": "서사 변화 5일만 제시된 CI가 0 제외. SHAP은 비인과 진단."
+    },
+    {
+      "status": "stored-output",
+      "scope": "README TF-IDF",
+      "source": "10_chapter_guide.ipynb / a3a6be2e2bf94a54; harness.corpus_tfidf_terms",
+      "report_ids": [
+        "notebook-tfidf",
+        "table-tfidf-full",
+        "fig-tfidf"
+      ],
+      "interpretation": "12행과 차트 보존, 핵심 코드 재구성. 문서 탐색 결과이며 금융 예측 아님."
+    },
+    {
+      "status": "stored-output",
+      "scope": "순서·train-only IDF·가상 사건 원장",
+      "source": "10_chapter_guide.ipynb / 5f8738e83c0525fb",
+      "report_ids": [
+        "notebook-order",
+        "notebook-time",
+        "table-ledger"
+      ],
+      "interpretation": "합성 데이터 저장 출력. 핵심 코드와 입력·출력 의미 연결. 미실행 발췌와 실제 저장 출력을 구분."
+    }
+  ],
+  "review_scope": "원문 대조와 동료 의미 검토. 화면/PDF 검증은 별도 pending.",
+  "visual_qa": "blocked: installed runner requires flock/systemd/cgroup v2; macOS host",
+  "peer_review": {
+    "reviewer": "review_ch10",
+    "status": "semantic review with corrections applied",
+    "changes": [
+      "notebook evidence chain",
+      "box metadata",
+      "remove production prose",
+      "precision and recall definitions"
+    ]
+  },
+  "peer_review_final": {
+    "reviewer": "review_ch10",
+    "scope": "semantic fidelity and standalone explanation",
+    "verdict": "pass",
+    "note": "All identified issues corrected; no additional semantic contradiction found. No visual/mobile/PDF pass claimed."
+  },
+  "terminology_update": "약어·이름 19개 항목을 용어표에 추가; 첫 사용 슬라이드에 영문 전체 이름과 간단한 뜻 제공."
+}
