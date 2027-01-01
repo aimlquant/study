@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "verdict": "reviewed",
+  "report_sha256": "5e21fc941e308820cda53ab0561890927f66d820a76848cc7510cdbda57306c0",
+  "sources": [
+    {
+      "role": "original",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_13_deep_learning_for_time_series/13_chapter_13_deep_learning_for_time_series.md",
+      "sha256": "135f97bf9478898e82b25366a5212875a09b4cc7c84c7b375943a9e1cf5e0a1d"
+    },
+    {
+      "role": "outline",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_13_deep_learning_for_time_series/13_chapter_13_deep_learning_for_time_series_ko_explained.md",
+      "sha256": "b54e0e3316725056e46dd51a1a3bbebfcc61069c7fd07a23395b5f282d4a6e66"
+    },
+    {
+      "role": "translation",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_13_deep_learning_for_time_series/13_chapter_13_deep_learning_for_time_series_ko.md",
+      "sha256": "94aada65707373a73789af34faf4f5bc0de721eafed315ee42a56e638c41c001"
+    }
+  ],
+  "sections": [
+    {
+      "ref": "13.1",
+      "report_id": "s131",
+      "explanation": "LSTM의 세 게이트와 셀 상태 갱신을 숫자 예로 설명하고, 순차 계산과 기울기 감쇠라는 두 한계, 자기상관 진단으로 이어 가고, 실습 1로 네 신경망의 비용과 점수를 비교한다.",
+      "evidence": "교재 그림 13.2 재작도, 셀 상태 식, 01_core_architectures의 학습 시간 32초와 17초, 실습 1의 IC(교재 CNN 0.035와 LSTM 0.001, 직접 실행 −0.005와 0.025), 공식 Primer의 역전파와 ACF, Ljung-Box 계산.",
+      "limits": "교재와 직접 실행 모두 한 번의 기간 나누기와 시드 하나의 결과다. 단계마다 같은 배율로 줄어드는 곡선은 단순화한 계산이다.",
+      "visuals": "src-13-2, fig-two-limits, table-lab-arch, table-lab-curve"
+    },
+    {
+      "ref": "13.2",
+      "report_id": "s132",
+      "explanation": "N-BEATS의 백캐스트와 이중 잔차, 기저 확장, 추세와 계절성 분해, 푸리에 표현의 한계, N-BEATSx와 N-HiTS를 설명한다.",
+      "evidence": "교재 그림 13.3 재작도, 잔차와 기저 식의 숫자 예, 공식 Primer의 DFT와 나이퀴스트.",
+      "limits": "합성한 추세와 파동 그림은 실제 예측이 아니며 금융 수익률에 맞는다는 근거가 아니다.",
+      "visuals": "src-13-3, fig-basis, fig-trend-season, fig-nhits, fig-lookback"
+    },
+    {
+      "ref": "13.3",
+      "report_id": "s133",
+      "explanation": "패칭, 정규화 누출, 세 예측 정식화, 셀프 어텐션 계산을 설명하고 누출을 찾는 두 검사를 말로 정리한다.",
+      "evidence": "교재 그림 13.4와 13.5 재작도, 어텐션 숫자 예.",
+      "limits": "미래를 바꿔 보는 검사는 미래 통계를 쓰는 전처리만 찾고 정답 날짜가 입력에 든 실수는 찾지 못한다.",
+      "visuals": "fig-patching, fig-leak, fig-position, fig-encdec, src-13-4, src-13-5, table-formulations"
+    },
+    {
+      "ref": "13.4",
+      "report_id": "s134",
+      "explanation": "순열 등변성과 위치 정보, LTSF-Linear 세 모델, 뒤섞기 실험, 반론과 튜닝의 과적합을 설명하고, 실습 3으로 0 예측과의 비교와 뒤섞기 진단을 수익률에서 확인한다.",
+      "evidence": "교재 그림 13.6의 D-Linear 0.345에서 1.406, Transformer 0.379에서 0.391, 공식 Primer의 강건 목적 함수 예, 실습 3의 0 예측 대비 오차(선형 1.10~1.11, Transformer 2.66)와 예측 변화(1.33, 0.084).",
+      "limits": "벤치마크 데이터에서의 결과이며 어텐션이 언제나 순서를 무시한다는 증명이 아니다. 실습은 SPY 한 종목, 기간 나누기 한 번, 뒤섞기 한 번이다.",
+      "visuals": "fig-permute, fig-ltsf, src-13-6, fig-caveats, table-shuffle, table-hpo, table-lab-debate, table-lab-shuffle, fig-lab-debate"
+    },
+    {
+      "ref": "13.5",
+      "report_id": "s135",
+      "explanation": "PatchTST, RevIN과 정상성, iTransformer, TFT를 무엇을 토큰으로 삼는지로 비교한다.",
+      "evidence": "교재 표 13.1, 04_transformers의 Ridge IC +0.010과 재실행 시 순위 변동.",
+      "limits": "벤치마크 순위는 금융 데이터에서의 검증을 대신하지 않는다.",
+      "visuals": "fig-patchtst, fig-itransformer, fig-tft, table-transformers"
+    },
+    {
+      "ref": "13.6",
+      "report_id": "s136",
+      "explanation": "TCN, 상태 공간 모델과 Mamba, 재실행에 따른 IC 변화, 기초 모델의 적응 방식과 금융 전이 격차를 설명한다.",
+      "evidence": "교재가 보고한 재실행 IC, 미국 일별 수익률의 R제곱, 09_foundation_models의 IC.",
+      "limits": "논문 수치는 교재 인용값이며 원문을 대조하지 않았다. 표마다 실험 설정이 달라 표 사이의 IC를 비교하지 않는다.",
+      "visuals": "fig-tcn, fig-ssm, fig-impl, fig-tsfm, fig-adapt, fig-scaling, fig-transfer, table-rerun, table-fm"
+    },
+    {
+      "ref": "13.7",
+      "report_id": "s137",
+      "explanation": "기준선 사다리, 진단 질문, 선택 행렬, 경로와 기간 레이블의 차이, 손실 함수, 라이브러리를 설명하고 기준선은 실습 3의 결과와 잇는다.",
+      "evidence": "교재 표 13.2와 13.3.",
+      "limits": "사다리의 높이는 복잡한 순서이지 성능의 순서가 아니다.",
+      "visuals": "fig-ladder, fig-diagnose, fig-choice, fig-path-label, fig-library, table-samples, table-matrix, table-libraries"
+    },
+    {
+      "ref": "13.8",
+      "report_id": "s138",
+      "explanation": "MC 드롭아웃과 딥 앙상블, 분산 분해, 컨포멀 보정과 ACI를 설명하고 실습 10으로 불확실성과 오차의 관계, 커버리지를 확인한다.",
+      "evidence": "교재의 보정 전후 커버리지, 공식 Primer의 국면별 커버리지와 식, 실습 10의 95% 구간 커버리지(퍼짐만 쓴 경우 17.3%와 2.9%, 컨포멀 뒤 94~98%).",
+      "limits": "교환 가능성이 깨지면 보장이 사라진다. 실습은 종목과 학습량을 줄인 한 번의 실행이며, 커버리지를 맞춰도 IC는 0 이하였다.",
+      "visuals": "fig-band, fig-mc-ens, fig-regime, table-lab-quartile, table-lab-coverage"
+    },
+    {
+      "ref": "13.9",
+      "report_id": "s139",
+      "explanation": "여덟 사례에서 0을 넘는 것과 기준선을 넘는 것을 나누고, 짝지은 차이, 커버리지, 직접 예측과 경로 예측을 비교한다.",
+      "evidence": "교재 표 13.4와 13.5, 교재 그림 13.7(판독값)과 13.8.",
+      "limits": "NLinear는 선형 모델이므로 딥 모델의 우위를 비선형 구조의 이득으로 읽지 않는다. 검증 점수가 가장 높은 모델을 고른 값이다.",
+      "visuals": "fig-two-tests, src-13-7, fig-arch, fig-coverage, fig-direct-path, src-13-8, table-case, table-weekly"
+    },
+    {
+      "ref": "13.10",
+      "report_id": "s1310",
+      "explanation": "목표 정의, 기준선, 시간 순서의 이득, 구조, 불확실성의 순서와 확인 질문 세 개로 정리한다.",
+      "evidence": "교재 요약과 확인 질문, 앞 절의 결과.",
+      "limits": "답은 본문 근거를 모은 보충이며 공식 해답이 아니다.",
+      "visuals": "fig-goal-first, fig-check"
+    }
+  ],
+  "experiments": [
+    {
+      "status": "executed",
+      "scope": "교재 공식 코드 01_core_architectures. ETF 8개, 60일 입력, 다음 날 수익률, MLP와 CNN, LSTM, GRU. 50에포크를 10에포크로, 배치 32를 128로 줄여 CPU에서 한 번 실행.",
+      "source": "html/studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/assets/lab/ch13_lab.ipynb",
+      "report_ids": [
+        "nb-architectures",
+        "table-lab-arch",
+        "table-lab-curve"
+      ],
+      "interpretation": "IC는 MLP −0.006, CNN −0.005, LSTM 0.025, GRU 0.019로 교재의 순위와 뒤집혔다. 한 번의 실행으로 순위를 정할 수 없다. MLP는 학습 오차가 주는 동안 검증 오차가 늘었다."
+    },
+    {
+      "status": "executed",
+      "scope": "교재 공식 코드 03_great_debate. SPY 96일 입력, 24일 출력, 선형 세 모델과 Transformer, 두 기준선. 설정은 원본과 같다.",
+      "source": "html/studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/assets/lab/ch13_lab.ipynb",
+      "report_ids": [
+        "nb-debate",
+        "table-lab-debate",
+        "table-lab-shuffle",
+        "fig-lab-debate"
+      ],
+      "interpretation": "0 예측 대비 오차는 선형 1.104~1.114, Transformer 2.655로 모두 0 예측에 졌다. 입력을 섞었을 때 예측 변화는 선형 1.27~1.33, Transformer 0.084다."
+    },
+    {
+      "status": "executed",
+      "scope": "교재 공식 코드 10_uncertainty. ETF 20개, 수익률 특징 8개의 60일 입력, 21일 수익률. MC 20회, 앙상블 3개, 최대 5에포크로 줄여 CPU에서 한 번 실행.",
+      "source": "html/studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/assets/lab/ch13_lab.ipynb",
+      "report_ids": [
+        "nb-uncertainty",
+        "table-lab-quartile",
+        "table-lab-coverage"
+      ],
+      "interpretation": "퍼짐만 쓴 95% 구간의 커버리지는 MC 17.3%, 앙상블 2.9%이고 컨포멀 뒤에는 94.3~98.2%다. IC는 Ridge 0.000, MC −0.043, 앙상블 −0.083으로 예측력은 확인되지 않았다."
+    }
+  ],
+  "review_basis": {
+    "content_review": "작성자가 원문, 번역, 해설판을 대조하고 source-inventory.json으로 수식과 그림, 표를 전수 대응시켰다.",
+    "independent_reader_gate": "리포트를 쓰지 않은 별도 문맥의 서브에이전트가 전체를 읽고 막힘 21개를 지적했다. 수정본 재확인에서 나온 5개도 고쳤다. 리포트 실습을 교재 공식 코드로 바꾼 뒤의 재검토에서 리포트 4개, 슬라이드 4개, 노트북 4개의 막힘이 나왔다. 모두 고쳐 리포트에 남은 막힘은 0이다. 2026-12-12-ch13-reader-check.md 참조.",
+    "render": "사전 설치된 Playwright로 1280px 리포트 전체와 390px를 확인했다. 저장소의 안전 캡처 실행기는 이 환경에 없어 쓰지 못했다."
+  }
+}

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13장 혼자 공부하기 · AIML Quant</title>
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="시계열 딥러닝을 그림과 확인 질문으로 혼자 공부하는 학습 페이지">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Outfit:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--pd:#1269a3;--ph:#b84a00;--pk:light-dark(#10223a,#4a5f7a);--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eef5fb);--mute:light-dark(#50627a,#a3b5c9);--sky:light-dark(#4fb3e8,#123f5e);--skyink:light-dark(#10223a,#eef5fb);--card:light-dark(#fff,#12233a);--line:light-dark(#d5dee8,#2b405a);--deep:light-dark(#1478b8,#3a9bd6);--hot:light-dark(#f06a0a,#f0701c);--hotbg:light-dark(#ffe9d9,#43260f);--gray:light-dark(#a9b6c4,#566b84);--wash:light-dark(#dff1fb,#173350)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.15;max-width:17em}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px}
+p{margin:0;max-width:44em}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.sky{background:var(--sky);color:var(--skyink)}
+.lead{font-size:17px;margin-top:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button,a,input,textarea,summary{outline-offset:3px}:focus-visible{outline:3px solid var(--hot)}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .in{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:0 max(5vw,16px);max-width:none}
+nav a{flex:none;text-decoration:none;padding:12px 10px;font-weight:500;font-size:15px}
+#prog{flex:none;margin-left:auto;font-size:14px;font-weight:700;padding-left:12px}
+/* map */
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:34px}
+.st{background:var(--card);color:var(--ink);border-radius:10px;padding:14px 14px 10px;display:flex;flex-direction:column}
+.st svg{width:100%;height:auto;display:block}
+.st b{font-size:17px;margin:8px 0 2px}.st>span{font-size:14px;color:var(--mute);margin-bottom:8px}
+.st a{display:block;text-decoration:none;border-top:1px solid var(--line);padding:9px 0;font-size:14.5px;font-weight:500}
+.st a i,.num{font:700 15px Outfit,sans-serif;font-style:normal;color:var(--hot);margin-right:6px}
+/* know list */
+.know{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.know li{border-top:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr) auto;padding:14px 0;align-items:start}
+.know .n{font:700 28px/1.1 Outfit,sans-serif}
+.know b{display:block;font-size:17px}.know small{font-size:14.5px;color:var(--mute);display:block}
+.know a{font-size:14.5px;white-space:nowrap;padding:4px 0 10px 12px}
+.lab{display:inline-block;background:var(--hotbg);border-radius:4px;padding:0 7px;font-size:13px;font-weight:700;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:36px}.tiers p{margin-top:6px}
+/* questions */
+.q{background:var(--card);color:var(--ink);border-radius:10px;margin-top:12px;padding:16px 18px}
+.q h3{display:grid;grid-template-columns:48px minmax(0,1fr);font-size:17.5px;line-height:1.5}
+.q h3>span:first-child{font:700 20px/1.3 Outfit,sans-serif}
+.q .row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 0 48px}
+.q textarea{display:block;width:100%;min-height:72px;font:inherit;color:inherit;background:transparent;border:1px solid var(--gray);border-radius:6px;padding:8px 10px;resize:vertical}
+.q details{margin:2px 0 0 48px}.q summary,.more summary{cursor:pointer;font-weight:700;padding:9px 0}
+.ans{padding:4px 0 10px}.ans ul{margin:6px 0 10px;padding-left:20px}.ans h4{margin:12px 0 0;font-size:15px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{min-height:44px;border:1.5px solid var(--gray);background:transparent;border-radius:8px;padding:6px 14px;font-weight:500;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.btn{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+/* lessons */
+.ref{font-size:14.5px;color:var(--mute);margin-top:8px!important;max-width:none}.ref b{color:var(--ink);background:var(--wash);border-radius:4px;padding:2px 8px;margin-right:8px;white-space:nowrap}.fig .ref b,#later .ref b{background:var(--card)}.q .ref{margin:4px 0 0 48px!important}
+.deep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px 44px;margin-top:30px;align-items:start}
+.deep h3{margin-bottom:6px}.deep section{scroll-margin-top:84px}.deep section+section{margin-top:26px}.deep p+p,.deep p+table,.deep table+p{margin-top:10px}
+#e3 td:first-child{white-space:nowrap;padding-right:16px}.keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:0 0 12px;max-width:none}.k{display:inline-block;width:15px;height:15px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:2px solid transparent}.k.u{background:var(--deep)}.k.x{border:2px dashed var(--mute)}.k.o{background:var(--hot)}.k.t{border-color:var(--ink)}#again h4+p{margin-top:0}#gap h4,#phase h4{margin:0 0 8px;font-size:16px}.steps{margin:0;padding-left:22px}.steps li{margin-bottom:10px}.steps li::marker{font-weight:800;color:var(--hot)}
+.toq{font-size:14px;font-weight:700;display:inline-block;padding:4px 0}
+.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.flow li{counter-increment:f;background:var(--card);border-radius:8px;padding:10px 12px;font-size:14.5px;line-height:1.5;border:2px solid transparent}.flow li b{display:block;font-size:16px}.flow li b::before{content:counter(f) ". ";color:var(--hot)}.flow .on{border-color:var(--hot)}#attn h4{margin:0 0 8px;font-size:16px}#attn .steps{max-width:46em}@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr);gap:6px}}#attn table{border-collapse:collapse;width:100%;max-width:700px;font-size:15px}#crash h4{margin:0 0 8px;font-size:16px}#crash h3+p,#crash .steps{max-width:46em}#crash ul{list-style:disc}#crash .mx{max-width:720px}#crash .mx table{width:100%}#crash .mx th{white-space:normal;line-height:1.35;padding:2px}#crash .mx th:first-child{text-align:left}#crash .mx th b{font-size:15px;color:var(--ink)}#crash .mx .n{background:none;outline:none;font-weight:700}#crash .mx .h{background:var(--ph);color:#fff}@media(max-width:600px){#crash .mx{padding:8px 6px}#crash .mx table{border-spacing:2px;font-size:14px}#crash .mx th{font-size:12px}#crash .mx th b{font-size:13px}#crash .mx td{min-width:24px;padding:0 2px}}#usq p,#diff .steps,#diff h3+p{max-width:46em}#usq table{max-width:760px}#spread table{max-width:760px}#conf h4{margin:0 0 4px;font-size:16px}#conf>p,#conf .steps{max-width:46em}#conf ul{list-style:disc}#conf table{max-width:820px}#conf td:first-child{white-space:normal}#spread h4{margin:0 0 4px;font-size:16px}#spread>p,#spread .steps{max-width:46em}#qkv h4{margin:0 0 8px;font-size:16px}#qkv h3+p{max-width:46em}.mr{display:flex;flex-wrap:wrap;gap:16px 14px;align-items:center}.mr+.mr{margin-top:22px}.mx{background:var(--card);border-radius:8px;padding:10px 12px}.mx b{display:block;font-size:16px}.mx small{display:block;font-size:13.5px;color:var(--mute);margin-bottom:6px}.mx table{border-collapse:separate;border-spacing:3px;font-size:15px}.mx th{font-weight:500;font-size:13.5px;color:var(--mute);padding:0 6px 0 0;text-align:center;white-space:nowrap}.mx td{min-width:30px;height:30px;padding:0 5px;text-align:center;border-radius:4px;background:var(--wash);white-space:nowrap}.mx .q td{background:var(--pd);color:#fff;font-weight:700}.mx .a td{background:var(--ph);color:#fff;font-weight:700}.mx .v td{background:var(--pk);color:#fff;font-weight:700}.mx .w td{outline:2px solid var(--gray);outline-offset:-2px}.op{font-size:22px;font-weight:700}#o6{margin-top:18px}#o6 .steps{max-width:none}.qt{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}.qt td,.qt th{border-top:1px solid var(--line);padding:7px 8px 7px 0;text-align:left;vertical-align:top}.qt td:first-child{white-space:nowrap}#attn td:nth-child(n+2){white-space:nowrap}#attn td,#attn th{border-top:1px solid var(--line);padding:7px 8px 7px 0;text-align:left;vertical-align:top}#icdef table{border-collapse:collapse;width:100%;font-size:15px}#icdef td,#icdef th{border-top:1px solid var(--line);padding:7px 8px 7px 0;text-align:left}.deep table{border-collapse:collapse;width:100%;font-size:15px}.deep td,.deep th{border-top:1px solid var(--line);padding:7px 8px 7px 0;text-align:left;vertical-align:top}
+.les{border-top:4px solid var(--ink);padding-top:22px;margin-top:64px}
+.les>header{display:grid;grid-template-columns:72px minmax(0,1fr)}
+.les>header .n{font:700 52px/1 Outfit,sans-serif;color:var(--hot)}
+.les h2+p{margin-top:8px;font-size:17px}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 40px;margin-top:22px;align-items:start}
+.fig{background:var(--wash);border-radius:12px;padding:16px}
+.fig svg{display:block;width:100%;overflow:visible}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.ctl label{font-size:15px;font-weight:500;display:flex;gap:10px;align-items:center;min-height:44px;flex:1 1 220px}
+.ctl label span{white-space:nowrap}
+input[type=range]{accent-color:var(--hot);flex:1;height:32px}
+.out{font-size:15.5px;margin-top:10px;min-height:3.3em}.out b{font-weight:800}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.look h3{margin:0 0 4px}.look p+h3{margin-top:18px}
+.say{background:var(--sky);color:var(--skyink);border-radius:12px;padding:16px 20px;margin-top:20px;font-size:17px;max-width:none}
+.say b{display:block;font-size:14.5px}
+.go{display:inline-block;margin:14px 18px 0 0;font-weight:700;padding:8px 0}
+.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.sm h4{margin:0 0 6px;font-size:15px}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin:22px 0 0}
+.words div{border-top:1px solid var(--line);padding:12px 0}.words dt{font-weight:800}.words dd{margin:0;font-size:15px;color:var(--mute)}
+.opt>div{scroll-margin-top:84px}.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px;margin-top:24px}
+.opt svg{width:100%;height:auto;background:var(--wash);border-radius:10px;display:block;margin-bottom:10px}.opt p{font-size:15px}
+.ladder{display:grid;gap:6px;margin-top:10px}.ladder div{background:var(--wash);border-radius:6px;padding:9px 14px;font-size:15px}
+.ladder b{margin-right:8px}
+text{fill:var(--ink);font:500 13.5px 'Noto Sans KR',sans-serif}.t2{fill:var(--mute)}.tb{font-weight:800}
+@media(max-width:860px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.st:last-child{grid-column:1/-1}.st:last-child svg{max-width:220px}.know,.two,.tiers,.sm,.deep{grid-template-columns:minmax(0,1fr)}.tiers{gap:20px}.words,.opt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#prog{order:-1;margin:0;padding:0 8px 0 0}.words,.opt{grid-template-columns:minmax(0,1fr)}.les>header{grid-template-columns:50px minmax(0,1fr)}.les>header .n{font-size:38px}.q h3{grid-template-columns:42px minmax(0,1fr)}.q .row,.q details{margin-left:0}.q .ref{margin-left:0!important}.fig{padding:12px}.know li{grid-template-columns:38px minmax(0,1fr)}.know a{grid-column:2;padding-left:0}.st{padding:10px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head><body>
+
+<section class="band sky" id="top"><div class="in">
+<p style="margin-bottom:18px;font-size:15px;font-weight:500"><a href="../../../../sessions/2026-12-12-ml4t-ch13/">13장 회차 페이지</a> · <a href="report.html">상세 리포트</a> · <a href="./">발표 슬라이드</a></p>
+<h1>딥러닝은 단순한 기준선을 이겨야 쓸 이유가 생깁니다</h1>
+<p class="lead">13장 전체가 이 한 문장을 확인하는 과정입니다. 공부는 번호 순서대로 하면 됩니다. 아래 다섯 칸은 각 번호가 전체에서 어떤 역할인지 보여 줍니다.</p>
+<div class="map" id="map"></div>
+</div></section>
+
+<nav aria-label="목차"><div class="in"><a href="#know">알아야 할 것</a><a href="#see">그림으로 이해하기</a><a href="#later">알면 좋은 것</a><a href="#ask">확인 질문</a><span id="prog"></span></div></nav>
+
+<section class="band" id="know"><div class="in">
+<h2>설명하려면 이 10가지는 알아야 합니다</h2>
+<p class="lead"><span class="lab" style="margin:0">실습 1</span> 같은 표시는 <a href="assets/lab/ch13_lab.ipynb">실습 노트북</a>의 번호이고, 교재 파일 번호와 같습니다. 시간이 모자라면 아래 목록의 1, 5, 8, 9번부터 보세요. 순서는 13장의 절을 따르고, 13.2절, 13.5절, 13.6절은 그림 뒤의 <a href="#later">알면 좋은 것</a>에 모았습니다.</p>
+<ol class="know" id="klist"></ol>
+<div class="tiers">
+<div><h3>알면 좋은 것</h3><p>N-BEATS, PatchTST, iTransformer, TFT, TCN과 Mamba, 기초 모델. 이름이 나왔을 때 한 문장으로 답할 정도면 됩니다. <a href="#later">그림 여섯 장</a>으로 정리했습니다.</p></div>
+<div><h3>나중에 봐도 되는 것</h3><p>가격을 이미지로 바꾸는 GAF, 미세조정(PEFT, LoRA)의 세부, 다중 해상도 Mamba, 그룹별 컨포멀, 예측 라이브러리 비교표. 몰라도 핵심 메시지를 설명하는 데 지장이 없습니다.</p></div>
+</div></div></section>
+
+<section class="band" id="see"><div class="in">
+<h2>그림으로 이해하기</h2>
+<p class="lead">그림마다 세 가지를 차례로 보세요. 먼저 그림을 움직여 보고, <b>그림 읽는 법</b>을 따라 다시 본 다음, 자세한 설명을 읽습니다. 이해했는지는 맨 끝의 <a href="#ask">확인 질문</a>에서 한꺼번에 점검하거나, 설명마다 달린 링크로 바로 답해 봅니다. 시작하기 전에 여섯 단어만 알아 두면 됩니다. 13.1절부터 설명 없이 쓰는 말입니다.</p>
+<dl class="words">
+<div><dt>파라미터</dt><dd>모델 안에 있는 조절 손잡이. LSTM은 5만 개쯤입니다.</dd></div>
+<div><dt>손실과 학습</dt><dd>틀린 정도가 손실, 손잡이를 돌려 손실을 줄이는 일이 학습입니다.</dd></div>
+<div><dt>에폭</dt><dd>학습 데이터를 처음부터 끝까지 한 번 본 횟수입니다.</dd></div>
+<div><dt>과적합</dt><dd>기출문제의 답을 외워 새 문제를 못 푸는 상태입니다.</dd></div>
+<div><dt>룩백</dt><dd>예측할 때 돌아보는 과거의 길이. 실습 1은 60일입니다.</dd></div>
+<div><dt>기준선</dt><dd>새 모델이 반드시 이겨야 하는 단순한 방법입니다.</dd></div>
+</dl>
+
+<article class="les" id="l1"><header><span class="n">1</span><div><h2>네 모델은 같은 60일을 다르게 읽습니다 <span class="lab">실습 1</span></h2><p>네 모델 모두 최근 60일의 수익률을 보고 다음 날의 수익률을 하나 내놓습니다. 달라지는 것은 읽는 순서와 기억하는 방법입니다. 이런 문제와 정답을 만드는 법은 <a href="#l3">3번</a>에서 봅니다.</p><p class="ref"><b>교재 13.1절</b>교재 파일 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/01_core_architectures.ipynb">01_core_architectures.ipynb</a>의 MLPForecaster, CNNForecaster, LSTMForecaster, GRUForecaster. 실습 노트북 1-5</p></div></header>
+<div class="two"><div class="fig"><div class="ctl"><span class="seg" id="s3"></span><button class="btn" id="b3">다음 걸음</button></div><div id="f3"></div><p class="out" id="o3" aria-live="polite"></p><p class="cap">12일로 줄인 그림입니다. 색이 진한 칸이 지금까지 읽은 날입니다.</p></div>
+<div class="look"><h3>비유</h3><p>MLP는 사진을 한눈에 봅니다. CNN은 세 칸짜리 돋보기를 모든 곳에 동시에 댑니다. LSTM은 책을 앞에서부터 읽으며 메모를 고쳐 씁니다. GRU는 메모장을 하나로 줄인 LSTM입니다.</p><h3>실습에서는</h3><p>파라미터는 MLP 8,129개, CNN 6,401개, LSTM 50,497개, GRU 37,889개입니다. GRU는 LSTM보다 약 4분의 1 적습니다.</p><h3>자주 하는 오해</h3><p>MLP도 순서를 전혀 모르는 것은 아닙니다. 칸마다 손잡이가 달라 "어제 칸"과 "60일 전 칸"을 구별합니다.</p></div></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>아래 네모 칸 12개가 입력입니다.</b> 왼쪽이 12일 전, 오른쪽이 어제입니다. 칸 안의 작은 막대는 그날의 수익률입니다.</li><li><b>파란 칸은 이미 읽은 날, 주황 칸은 지금 읽는 날입니다.</b> 흰 칸(어두운 화면에서는 검은 칸)은 아직 읽지 않은 날입니다.</li><li><b>LSTM에서 "다음 걸음"을 여러 번 누르세요.</b> 위의 동그라미가 한 칸씩 이어집니다. 이어진 선이 메모를 다음 날로 넘기는 모습이고, 상자가 그 메모입니다.</li><li><b>MLP로 바꿔 누르세요.</b> 모든 칸이 한 번에 파랗게 됩니다. 앞 칸을 기다리지 않는다는 뜻입니다.</li><li><b>CNN은 두 걸음입니다.</b> 먼저 지붕 모양의 필터가 이웃한 세 칸씩 동시에 읽고, 그다음 모든 결과를 평균 냅니다.</li><li><b>그래서</b> 걸음 수가 비용입니다. 창이 60일에서 240일로 늘면 LSTM은 차례로 가야 할 걸음도 네 배가 됩니다.</li></ol></div><div><section id="e1"><h3>네 모델을 한 문장씩 말하려면</h3><table><tr><th>모델</th><th>읽는 법</th><th>순서를 아는 방법</th></tr><tr><td>MLP</td><td>60칸을 한 줄로 펼쳐 한꺼번에 계산</td><td>칸마다 가중치가 따로 있음</td></tr><tr><td>CNN</td><td>세 칸짜리 필터 하나를 모든 위치에 똑같이 댐</td><td>이웃한 날의 모양을 봄. 마지막에 평균을 내서 언제였는지는 흐려짐</td></tr><tr><td>LSTM</td><td>하루씩 읽으며 메모를 고침</td><td>읽는 차례가 곧 순서</td></tr><tr><td>GRU</td><td>LSTM처럼 하루씩 읽음</td><td>LSTM과 같음</td></tr></table><p>LSTM은 메모를 두 종류로 들고 갑니다. 오래 간직하는 <b>기억(셀 상태)</b>과 지금 꺼내 쓰는 <b>은닉 상태</b>입니다. GRU는 이 둘을 하나로 합치고, 지우는 게이트와 쓰는 게이트도 하나로 묶었습니다. 게이트는 기억을 얼마나 남기고 쓸지 정하는 문이고, <a href="#l2">다음 항목</a>에서 자세히 봅니다. 그래서 파라미터가 50,497개에서 37,889개로 약 4분의 1 줄어듭니다.</p><p>GRU가 가벼워도 하루씩 읽는다는 점은 그대로입니다. 어제의 메모가 나와야 오늘을 계산할 수 있어, 날짜 방향으로는 여러 계산을 동시에 할 수 없습니다.</p><a class="toq" href="#q1">이 설명으로 질문 1에 답하기</a></section></div></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"LSTM은 어제까지의 메모가 있어야 오늘을 읽을 수 있습니다. 그래서 60일이면 60걸음을 차례로 가야 하고, GPU가 아무리 많아도 이 줄은 한꺼번에 처리할 수 없습니다."</p></article>
+
+<article class="les" id="l2"><header><span class="n">2</span><div><h2>LSTM은 메모를 지우고, 쓰고, 꺼냅니다 <span class="lab">실습 1</span></h2><p>5일째에 큰 사건이 하나 있었습니다. 세 게이트를 움직여 그 기억이 60일째까지 얼마나 남는지 보세요.</p><p class="ref"><b>교재 13.1절</b>교재 그림 13.2(LSTM 셀). 교재 파일 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/01_core_architectures.ipynb">01_core_architectures.ipynb</a>의 LSTMForecaster. 창 길이를 바꾸는 실험은 실습 노트북 1-11</p></div></header>
+<div class="two"><div class="fig"><div class="ctl"><label><span>망각 게이트</span><input type="range" id="g1" min="70" max="100" value="92"></label><label><span>입력 게이트</span><input type="range" id="g2" min="0" max="100" value="90"></label><label><span>출력 게이트</span><input type="range" id="g3" min="0" max="100" value="60"></label></div><div id="f4"></div><p class="out" id="o4" aria-live="polite"></p><p class="cap">실제 게이트 값은 모델이 날마다 새로 정합니다. 여기서는 원리를 보려고 고정했습니다.</p></div>
+<div class="look"><h3>비유</h3><p>기억은 컨베이어 벨트 위의 짐입니다. 망각 게이트는 얼마나 남길지, 입력 게이트는 새 짐을 얼마나 올릴지, 출력 게이트는 지금 얼마나 꺼내 쓸지 정합니다.</p><h3>해 볼 것</h3><p>망각 게이트를 0.99에서 0.90으로 내려 보세요. 조금 내렸을 뿐인데 먼 과거가 거의 사라집니다. 매일 곱해지기 때문입니다.</p><h3>자주 하는 오해</h3><p>망각 게이트가 1이면 "모두 잊는다"가 아니라 "모두 남긴다"입니다. 그리고 창을 길게 준다고 기억이 길어지지는 않습니다.</p></div></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>가로축은 날짜, 세로축은 기억의 크기입니다.</b> 왼쪽 끝이 1일, 오른쪽 끝이 60일입니다.</li><li><b>세로 점선은 5일째 사건입니다.</b> 이날만 새 정보가 들어옵니다. 그 뒤로는 아무 일도 없다고 가정했습니다.</li><li><b>파란 선은 벨트 위에 남은 기억입니다.</b> 사건 직후 가장 높고 날마다 줄어듭니다. 25일째와 60일째의 파란 점이 얼마나 낮은지 보세요.</li><li><b>주황 선은 그날 꺼내 쓴 값입니다.</b> 기억이 남아 있어도 출력 게이트가 작으면 적게 꺼냅니다.</li><li><b>막대를 하나씩 움직여 보세요.</b> <b>망각</b>은 줄어드는 속도를, <b>입력</b>은 처음 높이를, <b>출력</b>은 주황 선만 바꿉니다. 세 게이트의 역할이 다르다는 것을 여기서 확인합니다.</li><li><b>그래서</b> 먼 과거를 쓰려면 망각 게이트가 1에 아주 가깝게 유지되어야 합니다.</li></ol></div><div><section id="e2"><h3>긴 창이 긴 기억을 뜻하지 않는 이유</h3><p>LSTM이 하루에 하는 일은 한 줄입니다. <b>오늘 기억 = 어제 기억 × 망각 게이트 + 새 정보 × 입력 게이트.</b> 게이트는 0과 1 사이의 비율이고, 모델이 그날의 입력과 어제의 은닉 상태를 보고 스스로 정합니다.</p><p>비율은 날마다 곱해집니다. 0.99를 유지하면 55일 뒤에 58%가 남지만, 0.90이면 0.3%만 남습니다. </p><p>학습할 때도 같은 일이 생깁니다. 60일째 예측이 틀리면 모델은 과거로 거슬러 올라가며 "어느 날을 잘못 다뤘나"를 찾아 고칩니다. 이 고치라는 신호도 하루를 거슬러 갈 때마다 비율이 곱해져 작아집니다. 5일째에 닿을 때쯤 거의 0이면 그날을 다루는 법은 배우지 못합니다. 이것을 기울기 소실이라고 합니다. LSTM은 이 문제를 줄였지만 없애지는 못했습니다.</p><p>교재 파일에는 창을 30, 60, 120, 240일로 늘려 본 실험이 있습니다. 학습에 쓰지 않은 기간을 예측하게 하고 틀린 정도를 쟀더니(검증 오차), LSTM은 네 경우 모두 0.00024로 거의 같았습니다. 과거를 더 보여 줘도 얻은 것이 없었다는 뜻입니다. 신호가 약하면 늘어난 과거는 대부분 잡음입니다.</p><a class="toq" href="#q2">이 설명으로 질문 2에 답하기</a></section></div></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"매일 0.9배씩 남기면 한 달(약 21거래일) 뒤에는 10분의 1쯤만 남습니다. LSTM은 이 비율을 스스로 배우지만, 신호가 약한 수익률에서는 먼 과거를 제대로 쓴다는 보장이 없습니다."</p></article>
+
+<article class="les" id="l3"><header><span class="n">3</span><div><h2>과거 창과 미래 정답을 나눕니다 <span class="lab">실습 1</span></h2><p>이제 앞의 네 모델을 가르칠 문제지를 만듭니다. 창을 하루씩 밀면 문제가 하나씩 생깁니다. 파란 칸이 문제, 주황 칸이 정답입니다.</p><p class="ref"><b>교재 13.1절, 13.3절</b>누출은 13.3절 내용이지만 문제를 만들 때 생기는 실수라 여기서 먼저 봅니다. 창을 만드는 코드는 교재 파일 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/01_core_architectures.ipynb">01_core_architectures.ipynb</a>. 실습 노트북 1-3과 10-3</p></div></header>
+<div class="fig" id="phase" style="margin-top:22px"><h3>먼저 알아 둘 것: 배우는 때와 맞히는 때가 다릅니다</h3>
+<p style="margin:6px 0 14px">미래를 맞히는 것은 <b>이미 학습이 끝난 모델</b>입니다. 시험을 보는 동안에는 더 배우지 않습니다.</p>
+<div class="tiers" style="margin-top:0;gap:20px 32px"><div><h4>1단계, 학습: 문제와 정답을 함께 봅니다</h4><div id="fp1"></div><p>예측이 정답과 다르면 모델 안의 숫자를 조금 고칩니다. 여러 번 되풀이한 뒤 그 숫자를 고정합니다.</p></div>
+<div><h4>2단계, 시험: 문제만 봅니다</h4><div id="fp2"></div><p>고정된 모델이 예측을 먼저 냅니다. 실제 정답은 그 뒤에 채점할 때만 씁니다. 틀려도 모델을 고치지 않습니다.</p></div></div>
+<p style="margin-top:12px"><b>그래서</b> 시험이 공정하려면 1단계에서 본 정답에 시험 기간의 주가가 들어 있으면 안 됩니다. 아래에서 문제를 만드는 법을 보고, 그다음 <a href="#gap">경계를 비우는 그림</a>으로 이어집니다.</p></div>
+<div class="two"><div class="fig"><div class="ctl"><label><span>예측하는 날</span><input type="range" id="w1" min="10" max="24" value="15"></label><span class="seg" id="s1"></span></div><div id="f1"></div><p class="out" id="o1" aria-live="polite"></p><p class="cap">설명용으로 만든 수익률입니다. 실습은 10칸이 아니라 60일을 봅니다.</p></div>
+<div class="look"><h3>비유</h3><p>모의고사를 푸는데 문제지 끝에 정답이 인쇄되어 있으면 점수는 의미가 없습니다. 이것이 누출입니다.</p><h3>실습에서는</h3><p>ETF 8개를 각각 60일 창으로 자르고 다음 날 수익률을 맞힙니다. 앞 65%로 배우고, 다음 15%로 중간 점검을 하고, 마지막 20%로 시험을 봅니다. 기간이 바뀌기 바로 앞의 문제 몇 개는 버리는데, 이유는 <a href="#gap">아래 날짜 예</a>에서 봅니다.</p><h3>자주 하는 오해</h3><p>창만 나누면 안전하다고 생각하기 쉽습니다. 평균과 표준편차를 전체 기간으로 구해도 미래가 섞입니다.</p></div></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>막대 하나가 하루입니다.</b> 가운데 선 위로 솟으면 오른 날, 아래로 내려가면 내린 날입니다. 왼쪽이 과거, 오른쪽이 미래입니다.</li><li><b>파란 막대와 옅은 상자를 먼저 보세요.</b> 모델에게 보여 주는 입력입니다. 상자 밖의 회색 막대는 모델이 볼 수 없습니다.</li><li><b>주황 막대가 정답입니다.</b> 주황 세로선은 "여기부터 미래"라는 경계입니다. 올바른 창에서는 상자가 이 선을 넘지 않습니다.</li><li><b>"예측하는 날"을 오른쪽으로 밀어 보세요.</b> 상자와 정답이 한 칸씩 함께 움직입니다. 한 번 움직일 때마다 문제 하나가 만들어집니다.</li><li><b>"하루 밀린 창"을 누르세요.</b> 상자가 주황 막대를 삼킵니다. 정답이 입력에 들어간 상태이고, 눈으로는 겨우 한 칸 차이입니다.</li><li><b>그래서</b> 실수는 작아 보여도 결과는 완전히 무효가 됩니다. 점수가 이상하게 좋으면 모델을 칭찬하기 전에 이 경계부터 확인합니다.</li></ol></div><div><section id="e3"><h3>문제지는 이렇게 만들어지고, 누출은 세 곳에서 생깁니다</h3><p>1일부터 60일까지의 수익률을 입력으로, 61일의 수익률을 정답으로 묶으면 문제 하나입니다. 창을 하루 밀면 2일부터 61일까지가 입력, 62일이 정답이 됩니다. ETF 8개에서 이렇게 모은 학습 문제가 실습 1에서는 13,888개입니다.</p><table><tr><th>어디서</th><th>왜 문제인가</th></tr><tr><td>창의 경계</td><td>정답 날짜가 입력에 들어가면 모델이 답을 베낍니다.</td></tr><tr><td>정규화</td><td>정규화는 평균을 빼고 표준편차로 나눠 값의 크기를 맞추는 일입니다. 10년 전체의 평균을 쓰면 첫해의 입력에도 나중 9년의 정보가 들어갑니다. 공부하는 기간의 값으로만 계산해야 합니다.</td></tr><tr><td>학습과 평가의 경계</td><td>무작위로 나누면 미래로 배워 과거를 맞히게 됩니다. 시간 순서로 나눠야 합니다.</td></tr></table><p>시간 순서로 나눠도 한 가지가 남습니다. 시험 바로 앞의 문제는 정답이 시험 기간에 걸칠 수 있습니다. <a href="#gap">바로 아래 그림</a>에서 날짜로 확인합니다.</p><a class="toq" href="#q3">이 설명으로 질문 3에 답하기</a></section></div></div>
+<div class="fig" id="gap" style="margin-top:30px;scroll-margin-top:84px"><h3>시험 바로 앞의 문제는 왜 버리나요?</h3>
+<p style="margin:6px 0 12px">시험이 <b>100일째</b>에 시작한다고 해 봅시다. 공부할 때는 시험 기간에 벌어진 일을 하나도 알면 안 됩니다. 그런데 공부하는 기간에 낸 문제라도 <b>정답</b>은 시험 기간까지 이어질 수 있습니다.</p><h4>그림 읽는 법</h4><ol class="steps"><li><b>한 줄이 문제 하나입니다.</b> 동그라미가 문제의 날짜, 네모가 그 문제의 정답에 들어가는 날짜입니다. 맨 위와 맨 아래 숫자가 며칠째인지 알려 줍니다.</li><li><b>줄마다 붙은 글자를 보세요.</b> "씀"은 학습에 쓰는 문제, "버림"은 학습에 쓰지 않는 문제, "시험"은 시험에 나오는 문제입니다.</li><li><b>주황 네모가 버리는 이유입니다.</b> 정답이 시험 기간에 들어간 날입니다.</li></ol>
+<p class="keys"><span><i class="k u"></i>학습에 씀</span><span><i class="k x"></i>버림</span><span><i class="k o"></i>버리는 이유: 시험 기간과 겹친 날</span><span><i class="k t"></i>시험 문제</span></p>
+<div class="ctl"><span class="seg" id="sg"></span></div><div id="fg"></div><p class="out" id="og" aria-live="polite"></p>
+<p style="margin-top:10px"><b>외울 것은 하나입니다.</b> 며칠 뒤까지를 맞히느냐만큼 경계 앞을 비웁니다. 5일을 맞히면 5일, 21일을 맞히면 21일입니다. 학습과 중간 점검 사이, 중간 점검과 시험 사이에 똑같이 적용합니다.</p>
+<div id="again" style="border-top:1px solid var(--gray);margin-top:18px;padding-top:16px;scroll-margin-top:84px"><h3>94일째까지 배운 모델에 95~99일째만 따로 주면 안 되나요?</h3>
+<p style="margin-top:6px"><b>정답까지 주면 안 됩니다. 문제만 주는 것은 괜찮지만, 그것으로는 모델이 배우지 않습니다.</b></p>
+<p style="margin:10px 0 16px">여기서 쓰는 말은 셋입니다. <b>데이터</b>는 그날그날의 주가와 수익률입니다. <b>문제</b>는 모델에게 보여 주는 최근 60일의 데이터입니다. <b>정답</b>은 그 뒤 5일의 수익률입니다.</p>
+<div class="tiers" style="margin-top:0;gap:24px 32px"><div><h4>문제와 정답을 함께 주면: 안 됩니다</h4><div id="fa1"></div><p>모델은 자기 예측을 정답과 비교해 안의 숫자를 고칩니다. 그 정답에 100일째 수익률이 들어 있으니, 시험 기간의 일이 모델에 남습니다. 99일째 문제까지 주면 100~104일째가 모두 남습니다. 따로 나눠 가르쳐도 같은 모델이라 결과는 같습니다.</p></div>
+<div><h4>문제만 주면: 괜찮지만 배우지 않습니다</h4><div id="fa2"></div><p>모델은 예측만 내놓습니다. 비교할 정답이 없으니 고칠 것도 없습니다. 모델은 94일째까지 배운 그대로입니다. 그래서 100일째 시험 결과도 주기 전과 똑같습니다.</p></div></div>
+<h4 style="margin-top:22px">그럼 교재는 95~99일째를 어떻게 하나요?</h4>
+<p>95~99일째 <b>문제</b>는 학습에도 시험에도 넣지 않습니다. 하지만 그 날들의 <b>데이터</b>는 버리지 않습니다. 100일째 문제를 낼 때 최근 60일인 41~100일째 데이터를 보여 주는데, 그 안에 95~99일째가 들어 있습니다.</p>
+<div id="fa3" style="margin:12px 0"></div>
+<p>이것은 누출이 아닙니다. 100일째에 예측하는 사람도 95~99일째 주가는 이미 알고 있기 때문입니다. 누출은 <b>그때 알 수 없던 것</b>, 곧 시험 기간의 정답을 미리 배우는 일입니다.</p>
+<p style="margin-top:14px"><b>정답까지 가르칠 수 있는 때도 옵니다.</b> 104일째가 지나면 95~99일째 문제의 정답은 모두 지나간 일입니다. 그때는 더 가르쳐도 됩니다. 대신 시험은 105일째 문제부터 새로 봅니다. 이렇게 배우고 시험 보기를 반복하며 앞으로 나아가는 방식이 워크포워드입니다.</p></div>
+<p class="cap" style="margin-top:14px">100일째와 5일은 설명하려고 정한 숫자입니다. 실습 1과 10이 비우는 날 수와 입력 60일은 교재 파일 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/01_core_architectures.ipynb">01_core_architectures.ipynb</a>와 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/10_uncertainty.ipynb">10_uncertainty.ipynb</a>의 코드에서 확인했습니다.</p></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"창 안은 과거, 창 밖은 미래입니다. 이 선을 넘는 숫자가 하나라도 있으면 뒤의 결과는 볼 필요가 없습니다."</p></article>
+
+<article class="les" id="l4"><header><span class="n">4</span><div><h2>IC는 순위를 맞혔는지 봅니다 <span class="lab">실습 1</span></h2><p>왼쪽은 모델이 매긴 순위, 오른쪽은 실제 순위입니다. 선이 나란할수록 IC가 1에 가깝고, 엇갈릴수록 0이나 음수가 됩니다.</p><p class="ref"><b>교재 13.1절, 13.9절</b>IC를 구하는 코드는 교재 파일 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/01_core_architectures.ipynb">01_core_architectures.ipynb</a>, IC로 모델을 비교하는 방법은 13.9절. 실습 노트북 1-4</p></div></header>
+<div class="fig" id="icdef" style="margin-top:22px"><h3>IC는 무엇의 줄임말이고, 어떤 순위를 비교하나요?</h3>
+<p style="margin:6px 0 12px">IC는 <b>Information Coefficient</b>, 우리말로 정보계수입니다. 같은 날 여러 종목을 놓고 <b>모델이 예상한 수익률의 순위</b>와 <b>실제 수익률의 순위</b>가 얼마나 닮았는지를 숫자 하나로 나타냅니다.</p>
+<div class="tiers" style="margin-top:0;gap:16px 32px"><div><table><tr><th>종목</th><th>예상</th><th>예상 순위</th><th>실제</th><th>실제 순위</th></tr><tr><td>A</td><td>+3%</td><td>1</td><td>+2%</td><td>1</td></tr><tr><td>B</td><td>+1%</td><td><b>2</b></td><td>−1%</td><td><b>3</b></td></tr><tr><td>C</td><td>0%</td><td><b>3</b></td><td>+0.5%</td><td><b>2</b></td></tr><tr><td>D</td><td>−2%</td><td>4</td><td>−3%</td><td>4</td></tr></table></div>
+<div><p>B와 C의 순위만 서로 바뀌었습니다. 이날의 IC는 <b>+0.8</b>입니다. 네 순위가 모두 같으면 +1, 완전히 거꾸로면 −1, 아무 관계가 없으면 0 근처입니다.</p><p style="margin-top:10px"><b>왜 순위인가요?</b> 종목을 골라 투자할 때는 "몇 % 오를까"보다 "어느 종목이 더 오를까"가 중요합니다. 위쪽 순위를 사고 아래쪽 순위를 피하기 때문입니다. 그래서 수익률의 크기가 틀려도 순서가 맞으면 쓸모가 있습니다.</p></div></div></div>
+<div class="two"><div class="fig"><div class="ctl"><label><span>모델의 실력 <b id="v2" style="display:inline-block;width:2.6em;text-align:right">0</b></span><input type="range" id="w2" min="0" max="18" value="0"></label><button class="btn" id="b2">하루 더 보기</button><button class="btn" id="b2b">100일 더 보기</button></div><div id="f2"></div><p class="out" id="o2" aria-live="polite"></p><p class="cap"><b>실력 숫자의 뜻:</b> 모델의 예측과 실제 수익률이 함께 움직이는 정도(상관)입니다. 0은 동전 던지기, 1은 완벽한 예측입니다. IC와 비슷하지만 똑같지는 않습니다. IC는 수익률의 크기를 버리고 순위만 보기 때문에, 이 8종목에서 오래 모은 평균 IC는 실력 숫자의 85% 정도로 조금 작게 나옵니다. 실제 금융에서 만나는 0.01~0.10 구간은 막대를 촘촘하게 나눴습니다. 종목은 무작위로 만든 가상의 8종목입니다.</p></div>
+<div class="look"><h3>해 볼 것</h3><p>실력을 0에 두고 하루씩 눌러 보세요. 실력이 없어도 어떤 날은 IC가 0.5를 넘습니다. 그래서 하루가 아니라 수백 일의 평균을 봅니다.</p><h3>IC와 MSE의 차이</h3><p>MSE는 값이 얼마나 빗나갔는지, IC는 순서를 맞혔는지 봅니다. 종목을 골라 사고파는 전략에는 순서가 중요해서 이 책은 IC를 주로 씁니다.</p><h3>크기 감각</h3><p>8종목을 553일 동안 본 평균 IC는 실력이 없어도 대략 ±0.03까지 나올 수 있습니다. 날마다 독립이라고 보고 직접 계산한 어림값입니다.</p></div></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>위쪽 그림은 하루치 시험입니다.</b> 왼쪽 번호는 모델이 예상한 순위, 오른쪽 번호는 실제 수익률 순위입니다. 선 하나가 종목 하나입니다.</li><li><b>선이 얼마나 기울었는지 보세요.</b> 수평이면 순위를 정확히 맞힌 종목입니다. 주황 선은 네 계단 넘게 틀린 종목입니다.</li><li><b>아래쪽 회색 막대는 지금까지의 성적표입니다.</b> 가로축은 −1부터 +1까지의 IC이고, 막대가 높을수록 그 IC가 나온 날이 많았다는 뜻입니다.</li><li><b>주황 세로선이 평균입니다.</b> 날마다의 IC는 넓게 퍼지지만, "100일 더 보기"를 누를수록 평균은 0 근처에 자리를 잡습니다.</li><li><b>실력을 0.05로 올려 보세요.</b> 실제 금융에서는 좋은 편인데도 막대의 모양은 0일 때와 거의 같습니다. "100일 더 보기"를 여러 번 눌러야 평균이 우연의 범위를 벗어납니다. 0.50으로 올리면 막대 전체가 오른쪽으로 옮겨 가지만, 실제로는 만나기 어려운 실력입니다.</li><li><b>그래서</b> 좋은 날 하루의 IC는 증거가 아닙니다. 평균이 우연의 범위를 벗어났는지가 증거입니다.</li></ol></div><div><section id="e4"><h3>0.01이나 0.03이 왜 "거의 0"인가</h3><p>IC는 예측 순위와 실제 순위가 닮은 정도입니다. 완전히 같으면 1, 아무 관계가 없으면 0, 정반대면 −1입니다.</p><p>8종목뿐이면 아무렇게나 찍어도 하루 IC가 보통 ±0.38쯤 흔들립니다. 열흘에 하루꼴로 0.5를 넘기도 합니다. </p><p>여러 날을 평균 내면 좋은 날과 나쁜 날이 서로 지워져 흔들림이 줄어듭니다. 줄어드는 정도는 날 수의 제곱근입니다. 553의 제곱근은 약 23.5이므로 0.38을 23.5로 나눈 ±0.016이 평균의 보통 흔들림입니다. 운이 꽤 좋은 경우까지 넣으려고 두 배를 잡으면 <b>±0.03</b>입니다. 이것이 "실력이 없어도 나올 수 있는 범위"입니다.</p><p>범위 끝에 살짝 걸친 점수도 조심해야 합니다. 모델 네 개를 시험해 가장 높은 것을 고르면, 모두 실력이 없어도 하나쯤은 높게 나오기 쉽습니다. 동전을 네 사람이 던지면 한 명은 운이 좋아 보이는 것과 같습니다. 그래서 시작값(시드)과 기간을 바꿔 다시 확인합니다.</p><p>실제 금융에서 쓰는 기준은 <a href="#icgood">바로 아래</a>에 있습니다.</p><a class="toq" href="#q4">이 설명으로 질문 4에 답하기</a></section><section id="icgood"><h3>실제 금융에서는 IC가 얼마면 의미 있게 보나요?</h3>
+<p><b>꾸준히 0.03~0.05면 쓸 만한 신호, 0.05~0.10이면 좋은 편으로 봅니다.</b> 시험 점수로 생각하면 아주 낮아 보이지만, 수익률은 대부분 잡음이라 이 정도도 드뭅니다.</p>
+<table><tr><th>자료</th><th>기준</th></tr><tr><td><a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/case_studies/cme_futures/12_model_analysis.py">교재 공식 코드</a>(CME 선물 사례)</td><td>한 달 뒤를 맞히는 주식·선물 IC는 0.03~0.05면 실제로 쓸 수 있는 신호. 0.10이 꾸준하면 놀라운 수준</td></tr><tr><td>Grinold와 Kahn의 책 <i>Active Portfolio Management</i>(<a href="https://people.brandeis.edu/~yanzp/Study%20Notes/Active%20Portfolio%20Management.pdf">요약 노트</a>로 확인)</td><td>0.05 좋음, 0.10 아주 좋음, 0.15 세계적 수준. 0.20을 넘으면 백테스트 오류부터 의심</td></tr><tr><td><a href="https://www.fe.training/free-resources/portfolio-management/information-coefficient-ic/">Financial Edge 교육 자료</a></td><td>실제 IC는 보통 0.02~0.10</td></tr></table>
+<p>합격선은 아닙니다. 같은 0.03이라도 네 가지에 따라 뜻이 달라집니다. <b>종목 수</b>, <b>날 수</b>, <b>꾸준함</b>, <b>거래 비용</b>입니다.</p>
+<p><b>그럼 왜 실습 1에서는 0.03도 우연일 수 있나요?</b> 종목이 8개뿐이라 하루 IC가 크게 흔들리기 때문입니다. 실력이 전혀 없는 모델이 553일 동안 받을 수 있는 평균 IC를 견주면 이렇습니다.</p>
+<table><tr><th>종목 수</th><th>하루 IC의 흔들림</th><th>553일 평균의 우연 범위</th><th>평균 IC 0.03이면</th></tr><tr><td>8개(실습 1)</td><td>±0.38</td><td>±0.032</td><td>우연일 수 있음</td></tr><tr><td>500개</td><td>±0.045</td><td>±0.004</td><td>우연으로 보기 어려움</td></tr></table>
+<p>위의 기준은 많은 종목을 오래 지켜본 경우의 이야기입니다. 그래서 두 설명은 어긋나지 않습니다. 이 표는 종목과 날짜가 서로 영향을 주지 않는다고 보고 직접 계산한 값입니다. 실제로는 종목들이 함께 움직여 범위가 더 넓습니다.</p>
+<p><b>꾸준함은 ICIR로 봅니다.</b> 평균 IC를 하루 IC의 흔들림(표준편차)으로 나눈 값입니다. 평균이 똑같이 0.03이어도 흔들림이 0.38이면 0.08, 0.10이면 0.30입니다. 뒤의 모델이 훨씬 믿을 만합니다.</p>
+<p><b>마지막으로 비용을 뺍니다.</b> 순위가 날마다 크게 바뀌면 사고파는 횟수가 늘어, IC가 좋아도 손해를 볼 수 있습니다.</p></section></div></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"IC 0.01은 여기서는 거의 0입니다. 숫자가 양수인지보다, 우연히 나올 수 있는 범위를 벗어났는지를 먼저 봅니다."</p></article>
+
+<article class="les" id="l5"><header><span class="n">5</span><div><h2>읽는 법은 달라도 점수는 모두 0 근처였습니다 <span class="lab">실습 1</span></h2><p>교재와 실습 노트북에 저장된 결과입니다. 내일 수익률 순위를 꾸준히 맞힌 모델은 없고, 계산 비용만 분명히 달랐습니다.</p><p class="ref"><b>교재 13.1절</b>교재 파일 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/01_core_architectures.ipynb">01_core_architectures.ipynb</a>의 결과표. 실습 노트북 1-7부터 1-10</p></div></header>
+<div class="fig" style="margin-top:22px"><div class="sm"><div><h4>평균 IC</h4><div id="f5a"></div></div><div><h4>한 걸음 학습 시간(ms)</h4><div id="f5b"></div></div><div><h4>학습 곡선(MSE, 만분의 1)</h4><div id="f5c"></div></div></div><p class="cap">옅은 띠는 8종목 553일에서 우연히 나올 만한 범위(약 ±0.03)를 직접 어림한 것입니다. 시간은 교재의 GPU 기준이며 기기에 따라 달라집니다.</p></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>평균 IC: 가로축은 IC, 점은 모델의 점수입니다.</b> 꽉 찬 점은 교재에 저장된 값, 빈 점은 실습 노트북을 CPU에서 짧게 학습한 값입니다. 먼저 점이 옅은 띠 안에 있는지 보세요. 띠는 실력이 없어도 나올 수 있는 범위입니다.</li><li><b>같은 모델의 두 점을 비교하세요.</b> 교재에서는 CNN이 가장 높지만 직접 실행한 결과에서는 LSTM이 가장 높습니다. 실행 조건이 바뀌면 순위가 뒤집힙니다.</li><li><b>학습 시간: 막대가 길수록 비쌉니다.</b> 모델을 한 번 고치는 데 걸린 시간입니다. 하루씩 읽는 두 모델만 주황색입니다.</li><li><b>학습 곡선: 가로축은 에폭, 세로축은 오차입니다.</b> 실선은 공부한 문제의 오차, 점선은 처음 보는 문제의 오차입니다. 주황은 MLP, 파랑은 LSTM입니다.</li><li><b>주황 실선과 점선이 벌어지는 모양을 보세요.</b> MLP의 실선은 계속 내려가는데 점선은 올라갑니다. 벌어진 틈이 외운 양입니다. 파란 두 선은 거의 평평합니다. LSTM은 외우지도, 새로 찾아내지도 못했습니다.</li></ol></div><div><section id="e5"><h3>결과표를 읽는 순서: 점수, 우연, 비용</h3><p>첫째, IC가 우연의 범위 안인지 봅니다. 교재의 값은 MLP +0.003, CNN +0.035, LSTM +0.001, GRU +0.011입니다. CNN만 띠의 끝에 살짝 걸칩니다. 하지만 네 개 중 가장 높은 것을 고른 데다, 실습 노트북에서는 CNN이 −0.005였습니다. CNN이 이겼다고 말할 근거가 되지 못합니다.</p><p>둘째, 비용을 봅니다. LSTM은 CNN보다 파라미터가 약 8배 많고 한 걸음이 MLP의 12배 걸립니다. 그런데 평가 오차는 CNN, LSTM, GRU가 0.000148에서 0.000149로 사실상 같습니다.</p><p>셋째, 왜 이런지 말합니다. 다음 날 수익률은 대부분 잡음입니다. 읽을 신호가 거의 없으면 정교하게 읽는 모델도 평균 근처를 답하는 것이 최선입니다. 그래서 이 결과는 "LSTM이 나쁘다"가 아니라 "이 문제에는 비싼 구조가 값을 못 한다"로 읽습니다.</p><a class="toq" href="#q5">이 설명으로 질문 5에 답하기</a></section><section id="e6"><h3>과적합은 두 오차가 벌어지는 모양으로 알아봅니다</h3><p>데이터를 셋으로 나눕니다. <b>학습</b>은 문제집, <b>검증</b>은 중간 모의고사, <b>평가</b>는 마지막에 한 번 보는 본시험입니다.</p><p>MLP의 학습 오차는 0.000211에서 0.000083으로 크게 줄었습니다. 같은 동안 검증 오차는 0.000232에서 0.000352로 늘었습니다. 평가 오차도 0.000215로 넷 중 가장 나빴습니다. 과거의 우연한 무늬를 외웠고, 그 무늬는 다시 나타나지 않은 것입니다.</p><p>막는 방법 하나는 검증 오차가 더 줄지 않을 때 학습을 멈추고 가장 좋았던 상태로 돌아가는 것입니다. <b>조기 종료</b>라고 하며 실습 3과 10이 씁니다. 백테스트도 같습니다. 학습 기간의 성과만 좋은 전략은 외운 전략입니다.</p><a class="toq" href="#q6">이 설명으로 질문 6에 답하기</a></section></div></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"이 실습은 승자를 뽑는 대회가 아닙니다. 순서를 읽는 비싼 구조를 붙여도, 데이터에 신호가 없으면 나아지지 않는다는 것을 보여 줍니다."</p>
+<p class="cap">책 본문은 전체 학습 시간(LSTM 32초, MLP 17초)으로 약 2배라고 적었고, 노트북은 한 걸음의 시간을 잽니다. 재는 대상이 달라 배수가 다릅니다.</p>
+</article>
+
+<article class="les" id="l6"><header><span class="n">6</span><div><h2>어텐션은 모든 날을 한 번에 견줍니다 <span class="lab">실습 3</span></h2><p>어텐션은 Transformer의 핵심 부품입니다. 무슨 일을 하는 부품인지 먼저 보고, 그다음 아래 그림을 직접 움직여 봅니다.</p><p class="ref"><b>교재 13.3절, 13.4절</b>교재 그림 13.5(어텐션). 위치 정보를 더하는 코드는 교재 파일 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/03_great_debate.ipynb">03_great_debate.ipynb</a>의 SimpleTransformer, 실습 노트북 3-5</p></div></header>
+<div class="fig" id="attn" style="margin-top:22px"><h3>Transformer와 어텐션은 어떤 사이인가요?</h3>
+<p style="margin:6px 0 12px"><b>Transformer는 모델의 이름이고, 어텐션은 그 안의 핵심 부품입니다.</b> Transformer는 원래 번역처럼 글을 다루려고 나온 모델이고, ChatGPT도 이 계열입니다. 여기서는 단어 대신 날짜를 넣습니다. 안에서는 다음 일이 차례로 일어납니다.</p>
+<ol class="flow"><li><b>날마다 숫자로</b>하루 수익률을 숫자 묶음으로 바꿉니다.</li><li><b>위치 정보</b>"몇 번째 날"인지를 더합니다.</li><li class="on"><b>어텐션</b>날짜끼리 정보를 주고받습니다.</li><li><b>다듬기</b>받은 정보를 날마다 따로 계산합니다.</li><li><b>예측</b>모든 날의 결과를 모아 미래를 답합니다.</li></ol>
+<p class="cap">3번과 4번은 여러 번 되풀이합니다. 날짜끼리 정보를 주고받는 곳은 3번 어텐션뿐입니다.</p>
+
+<h3 style="margin-top:28px">왜 날짜끼리 정보를 주고받아야 하나요?</h3>
+<p style="margin-top:6px">오늘 +2%라는 숫자 하나로는 뜻을 알 수 없습니다. 계속 오르던 중의 +2%인지, 크게 떨어진 뒤 되돌아온 +2%인지는 <b>다른 날을 함께 봐야</b> 압니다. LSTM과 어텐션은 이 일을 하는 방법이 다릅니다.</p>
+<div class="tiers" style="margin-top:16px;gap:20px 32px"><div><h4>LSTM: 차례로 넘겨받습니다</h4><div id="ft1"></div><p>1일의 내용이 6일에 닿으려면 메모에 적혀 다섯 번 넘어가야 합니다. 2번에서 본 것처럼 넘길 때마다 조금씩 줄어듭니다.</p></div>
+<div><h4>어텐션: 필요한 날을 직접 봅니다</h4><div id="ft2"></div><p>6일이 1일부터 5일까지를 한 번에 봅니다. 아무리 먼 날도 한 번이면 닿습니다. 6일뿐 아니라 모든 날이 이렇게 합니다.</p></div></div>
+
+<h3 style="margin-top:28px">어텐션이 하는 일: 숫자 세 개로 따라 해 보기</h3>
+<p style="margin:6px 0 10px">1일이 세 날을 보고 자기 값을 다시 계산한다고 해 봅시다.</p>
+<table><tr><th>날</th><th>수익률</th><th>① 관련도</th><th>② 비중</th><th>③ 비중×수익률</th></tr><tr><td>1일(자기 자신)</td><td>+2%</td><td>4점</td><td>67%</td><td>+1.33%</td></tr><tr><td>2일</td><td>−3%</td><td>0점</td><td>9%</td><td>−0.27%</td></tr><tr><td>3일</td><td>+1%</td><td>2점</td><td>24%</td><td>+0.24%</td></tr><tr><td><b>합</b></td><td></td><td></td><td>100%</td><td><b>+1.3%</b></td></tr></table>
+<ol class="steps" style="margin-top:14px"><li><b>관련도를 매깁니다.</b> 1일에게 각 날이 얼마나 관련 있는지 점수를 줍니다. 어떤 날을 관련 있다고 볼지는 학습으로 배웁니다.</li><li><b>비중으로 바꿉니다.</b> 점수가 높은 날일수록 큰 비중을 주고, 모두 더해 100%가 되게 합니다. 0점인 2일도 조금은 받습니다.</li><li><b>비중대로 섞습니다.</b> 관련 있는 날의 값은 많이, 아닌 날의 값은 조금 더합니다. 1일의 +2%가 세 날을 참고한 +1.3%로 바뀝니다.</li></ol>
+<p>2일과 3일도 각자 같은 계산을 합니다. 이 세 단계가 어텐션의 핵심입니다.</p>
+
+<h3 style="margin-top:28px">그런데 왜 위치 정보가 따로 필요한가요?</h3>
+<p style="margin-top:6px">위 표에서 <b>2일 줄과 3일 줄을 서로 바꿔 보세요. 합은 똑같이 +1.3%입니다.</b> 더하는 차례가 바뀌어도 합은 같기 때문입니다. 어텐션은 어느 날이 먼저였는지 모릅니다. LSTM은 차례로 읽으니 순서를 저절로 알지만, 어텐션에는 "몇 번째 날"이라는 숫자를 따로 더해 줘야 합니다.</p>
+<p class="cap">숫자는 설명하려고 정했습니다. 점수를 비중으로 바꾸는 계산의 이름은 소프트맥스(softmax)입니다. 점수가 어디서 나오는지는 바로 아래 그림에서 봅니다.</p></div>
+<div class="fig" id="crash" style="margin-top:22px"><h3>Q와 K의 숫자는 무슨 뜻인가요? 급락한 날의 예</h3>
+<p style="margin:6px 0 12px"><b>Q는 찾는 조건, K는 갖춘 조건입니다.</b> 오늘 시장이 급락했다고 해 봅시다. 오늘은 "과거에 비슷하게 급락한 날"을 찾고 싶습니다. 그래서 급락에 2, 거래량과 변동성에 1, 실적 발표에 0을 적습니다.</p>
+<div class="mx"><table><tr><th></th><th>급락</th><th>거래량 급증</th><th>높은 변동성</th><th>실적 발표</th><th>점수</th><th>비중</th></tr>
+<tr class="q"><th><b>오늘의 Q</b>찾는 조건</th><td>2</td><td>1</td><td>1</td><td>0</td></tr>
+<tr class="w"><th><b>10일 전의 K</b>급락한 날</th><td>1</td><td>1</td><td>1</td><td>0</td><td class="n">4</td><td class="n h">67%</td></tr>
+<tr class="w"><th><b>어제의 K</b>불안했던 날</th><td>0</td><td>1</td><td>1</td><td>0</td><td class="n">2</td><td class="n h">24%</td></tr>
+<tr class="w"><th><b>5일 전의 K</b>조용한 실적 발표일</th><td>0</td><td>0</td><td>0</td><td>1</td><td class="n">0</td><td class="n h">9%</td></tr></table></div>
+<ol class="steps" style="margin-top:14px"><li><b>10일 전은 찾는 조건을 모두 갖췄습니다.</b> 같은 칸끼리 곱해 더하면 2×1 + 1×1 + 1×1 + 0×0 = 4점입니다. 그래서 67%나 참고합니다.</li><li><b>5일 전은 실적 발표일이지만 0점입니다.</b> 오늘의 Q가 그 조건을 찾지 않기 때문입니다.</li><li><b>V는 그날에서 가져올 내용입니다.</b> 그날의 수익률, 변동성, 거래량 같은 정보입니다. 비중대로 섞으면 "급락했던 날의 정보를 많이 담은 오늘의 요약"이 되고, 모델은 이것으로 앞날을 예측합니다.</li></ol>
+<h4 style="margin-top:20px">실제 모델은 이렇게 다릅니다</h4>
+<ul class="steps"><li><b>이해를 도우려고 만든 가상의 예입니다.</b> 실제 조건은 사람이 정하지 않습니다. 모델이 학습하면서 스스로 만들고, "급락" 같은 이름도 없습니다. 또 오늘 자신도 견주는 날에 들어가지만, 위 표에서는 뺐습니다.</li><li><b>넣어 준 데이터에서 나오는 조건만 만들 수 있습니다.</b> 실습 3은 SPY 수익률만 넣으므로 거래량이나 실적 발표는 알 수 없습니다.</li><li><b>정말 비슷한 날을 찾는다는 보장은 없습니다.</b> 실습 3의 Transformer는 "수익률은 0"이라고만 답하는 예측보다 오차가 컸습니다.</li></ul></div>
+<div class="fig" id="qkv" style="margin-top:22px"><h3>세 날의 예를 Q, K, V 행렬로 보기</h3>
+<p style="margin:6px 0 14px"><b>행렬의 한 줄이 하루입니다.</b> 하루마다 Q, K, V를 한 줄씩 만들고, 세 날의 줄을 쌓은 것이 행렬입니다. 날짜를 누르면 그날이 쓰는 줄이 아래에서 함께 표시됩니다.</p><p style="margin:0 0 14px;max-width:46em">여기서는 맨 위 표의 1일, 2일, 3일로 돌아갑니다. 급락일 예와는 Q와 K의 숫자가 다르고 칸에 이름도 없지만, 읽는 법은 같습니다. Q의 네 칸은 찾는 조건 네 가지, K의 네 칸은 갖춘 조건 네 가지입니다. 1일의 점수와 비중에 급락일 예와 같은 값(4점 67%, 2점 24%, 0점 9%)이 나오는 것은 견주기 쉽게 일부러 맞춘 것입니다.</p>
+<div class="ctl"><span class="seg" id="s6"></span><button class="btn" id="b6">날짜 순서 섞기</button></div>
+<div id="f6"></div>
+<h4 style="margin-top:22px">위 그림을 행렬로 쓰면</h4><div id="m6"></div>
+<div id="o6" aria-live="polite"></div>
+<p class="cap">Q와 K의 숫자는 설명하려고 정했습니다. 실제로는 학습으로 정해지고, V도 수익률 하나가 아니라 숫자 여러 개입니다.</p></div>
+<div class="look tiers" style="margin-top:26px"><div><h3>Q, K, V는 무엇인가요?</h3><table class="qt"><tr><th>행렬</th><th>한 줄의 뜻</th><th>쓰는 때</th></tr><tr><td><b>Q</b> 질의</td><td>그날이 찾는 조건</td><td>점수를 낼 때, 묻는 쪽</td></tr><tr><td><b>K</b> 키</td><td>그날이 갖춘 조건</td><td>점수를 낼 때, 견줘지는 쪽</td></tr><tr><td><b>V</b> 값</td><td>그날이 전해 줄 내용</td><td>마지막에 섞을 때</td></tr></table><p>셋 다 같은 날의 데이터로 만듭니다. 학습된 가중치 W_Q, W_K, W_V를 각각 곱하면 세 가지가 됩니다. 그래서 한 날이 묻는 쪽도 되고, 견줘지는 쪽도 됩니다.</p></div>
+<div><h3>책의 그림 13.5와 맞춰 보기</h3><p>가운데의 네모난 표가 비중표 <b>A</b>입니다. 가로 한 줄이 묻는 날, 세로줄이 보는 날입니다. 빨간 테두리로 묶은 줄이 여기서는 주황 줄입니다. 그 줄의 비중대로 V를 섞은 것이 오른쪽의 출력이고, 모든 날의 출력을 모은 것이 <b>A·V</b>입니다. 책의 화살표는 출력2 옆에 닿아 있지만, 빨간 줄은 위에서 세 번째라서 3번째 날의 출력으로 읽으면 됩니다.</p><h3>해 볼 것</h3><p>"위치 정보 없음"에서 순서를 섞어 보세요. 줄의 자리만 바뀌고 날짜마다 비중은 그대로입니다. "위치 정보 있음"에서는 Q와 K의 숫자가 바뀌어 비중도 달라집니다.</p></div></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>맨 아래 파란 상자가 묻는 날의 Q입니다.</b> 처음에는 1일입니다. 행렬 Q의 파란 줄과 같은 숫자입니다.</li><li><b>카드 세 장은 견줘지는 날들입니다.</b> 카드마다 K와 V가 한 줄씩 있습니다. 카드 세 장의 K를 쌓으면 행렬 K, V를 쌓으면 행렬 V입니다.</li><li><b>Q와 K를 내적하면 점수입니다.</b> 같은 자리끼리 곱해서 더합니다. 1일의 Q(2, 0, 1, 1)와 3일의 K(1, 1, 0, 0)는 2+0+0+0으로 2점입니다.</li><li><b>점수를 2로 나누고 비중으로 바꿉니다.</b> 2는 K의 숫자 개수인 4의 제곱근(√4)입니다. 점수가 너무 커져 한 날에만 쏠리는 것을 막습니다.</li><li><b>주황 막대 세 개가 A의 주황 줄입니다.</b> 67%, 9%, 24%를 더하면 100%입니다.</li><li><b>비중대로 V를 섞으면 A·V의 한 줄입니다.</b> 1일의 결과는 +1.3%입니다. 2일과 3일을 눌러 나머지 두 줄도 확인해 보세요.</li></ol></div><div><section id="e7"><h3>LSTM과 다른 점, 그리고 그 대가</h3><p>정리하면 1일의 Q를 모든 날의 K와 맞춰 비중을 정하고, 그 비중대로 V를 더합니다. 위 그림의 1일은 자기 자신 67%, 2일 9%, 3일 24%를 섞어 약 +1.3%라는 새 값이 됩니다.</p><p>LSTM에서는 60일 창의 첫날 정보가 59번 넘겨져야 마지막 날에 닿습니다. 어텐션은 한 번에 닿습니다. 앞날의 계산을 기다리지 않고 모든 날을 동시에 계산할 수 있어 GPU에도 잘 맞습니다.</p><p>대가는 두 가지입니다. 먼저 <b>순서를 모릅니다.</b> 그래서 날짜마다 "몇 번째"라는 숫자 묶음(위치 정보)을 더해 줍니다. 위치 정보가 있으면 순서를 배울 수 있지만, 실제로 쓰는지는 따로 확인해야 합니다. 다음은 <b>비교할 짝이 많습니다.</b> 비중표 A는 세 날이면 3×3, 60일이면 60×60으로 3,600쌍, 120일이면 14,400쌍입니다. 길이가 두 배면 일은 네 배입니다.</p><a class="toq" href="#q7">이 설명으로 질문 7에 답하기</a></section></div></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"어텐션은 멀리 있는 날도 바로 볼 수 있지만, 순서는 따로 알려 줘야 합니다. 시계열은 순서가 핵심인데 그 순서를 덧붙여야 한다는 점이 논쟁의 출발입니다."</p></article>
+
+<article class="les" id="l7"><header><span class="n">7</span><div><h2>무엇을 맞힐지가 모델보다 먼저입니다</h2><p>같은 과거를 보고도 질문은 여러 가지입니다. 질문이 달라지면 오차가 쌓이는 방식도 달라집니다.</p><p class="ref"><b>교재 13.3절, 13.7절</b>교재 그림 13.4(세 가지 예측 방식). 비교 실험은 13.9절 표 13.5, 교재 파일 case_studies/us_equities_panel/12_dl_weekly. 실습 노트북에는 없습니다</p></div></header>
+<div class="two"><div class="fig"><div class="ctl"><span class="seg" id="s8"></span></div><div id="f8"></div><p class="out" id="o8" aria-live="polite"></p><p class="cap">선과 부채꼴은 설명용 그림입니다.</p></div>
+<div class="look"><h3>비유</h3><p>서울에서 부산까지 얼마나 걸리는지 궁금할 때, 정류장마다 도착 시각을 이어서 추측하면 오차가 쌓입니다. 필요한 것이 총 시간뿐이라면 그것만 바로 예측하는 편이 낫습니다.</p><h3>책의 비교 실험</h3><div id="f8b"></div><p class="cap">미국 주식 주간 수익률, 평균 IC(4개 구간)</p><h3>네 번째 방식</h3><p>비중을 모델이 바로 정하게 할 수도 있습니다. 17장에서 다룹니다.</p></div></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>파란 선은 이미 아는 과거입니다.</b> 세로 점선이 오늘이고, 오른쪽은 아직 모르는 미래입니다. 주황은 모두 예측입니다.</li><li><b>재귀 예측: 징검다리를 보세요.</b> 점에서 점으로 건너갑니다. 각 점은 바로 앞 예측을 딛고 나왔습니다. 옅은 부채꼴은 틀릴 수 있는 범위이고, 멀수록 넓어집니다.</li><li><b>경로 예측: 회색 선을 보세요.</b> 모든 점이 오늘에서 바로 나옵니다. 앞 예측을 딛지 않지만 점은 여전히 일곱 개입니다.</li><li><b>목표 시점만: 선이 하나입니다.</b> 굵은 점 하나만 맞힙니다. 중간에 어떻게 움직이는지는 묻지 않습니다.</li><li><b>오른쪽 막대그래프</b> 가로는 평균 IC입니다. 기준선 왼쪽의 주황 막대는 순위를 거꾸로 맞힌 쪽입니다. 바로 예측한 두 모델이 한 걸음 예측을 쓴 N-BEATS보다 높습니다.</li></ol></div><div><section id="e8"><h3>오차가 쌓이고, 공부한 것과 시험이 달라집니다</h3><p>재귀 예측은 내일의 예측을 모레의 입력으로 씁니다. 내일이 틀리면 모레는 <b>틀린 입력</b>에서 출발합니다. 21번 되풀이하면 작은 실수가 계속 이어집니다.</p><p>더 중요한 것은 목표가 어긋난다는 점입니다. 시험은 "21일 뒤 어느 종목이 더 올랐나"인데, 모델은 21일 동안의 하루하루를 맞히는 공부를 합니다. 중간 날의 오차를 줄이느라 순위에 필요한 것을 놓칠 수 있습니다.</p><p>오차가 쌓이는 것만이 이유인지 확인하려고, 교재는 미국 주식을 주간 수익률로 바꿔 한 걸음만 예측하게 했습니다. NLinear는 과거 값에 가중치를 곱해 더하는 아주 단순한 모델로, <a href="#l8">다음 항목</a>에서 다룹니다. N-BEATS는 미래의 경로를 예측하는 신경망으로, <a href="#later">알면 좋은 것</a>에 있습니다. 쌓일 오차가 없는데도 NLinear로 바로 예측한 쪽의 평균 IC는 +0.018, N-BEATS는 −0.013이었습니다. 목표를 바로 맞히는 편이 나았습니다.</p><p>경로가 쓸모없다는 말은 아닙니다. 한 달 뒤 수익이 같아도 중간에 20% 떨어졌다면 버티지 못할 수 있습니다. 손실 한도나 위험을 관리할 때는 경로가 필요합니다.</p><a class="toq" href="#q8">이 설명으로 질문 8에 답하기</a></section></div></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"우리가 원하는 것이 21일 뒤 순위라면 21일 뒤만 물어보면 됩니다. 중간 경로를 묻는 순간 필요 없는 문제까지 풀게 됩니다."</p></article>
+
+<article class="les" id="l8"><header><span class="n">8</span><div><h2>한 줄짜리 선형 모델이 Transformer를 이겼습니다 <span class="lab">실습 3</span></h2><p>그리고 순서를 섞어 보면 모델이 정말 순서를 썼는지 알 수 있습니다. 논문과 SPY 실습의 결과가 다르니 둘 다 보세요.</p><p class="ref"><b>교재 13.4절</b>교재 그림 13.6(섞기 실험). 교재 파일 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/03_great_debate.ipynb">03_great_debate.ipynb</a>, 실습 노트북 3-4부터 3-8</p></div></header>
+<div class="two"><div class="fig"><div class="ctl"><span class="seg" id="s7"></span><span class="seg" id="s7b"></span></div><div id="f7"></div><p class="out" id="o7" aria-live="polite"></p><p class="cap">위쪽 파형은 데이터의 성격을 보여 주는 설명용 그림이고, 막대는 책과 공식 실습의 결과입니다. 실습 노트북에서는 Transformer가 2.66배, 예측이 바뀐 정도는 0.08로 나왔습니다. 결론은 같습니다.</p></div>
+<div class="look"><h3>세 선형 모델</h3><p>Linear는 과거 칸마다 가중치를 곱해 더합니다. <span style="white-space:nowrap">D-Linear</span>는 추세와 나머지를 나눠 각각 더합니다. <span style="white-space:nowrap">N-Linear</span>는 마지막 값을 빼고 계산한 뒤 다시 더합니다.</p><h3>섞기 결과를 읽는 법</h3><p>섞어서 오차가 커지면 순서가 도움이 되고 있었던 것입니다. 오차가 그대로라면 예측까지 봐야 합니다. 예측도 그대로면 순서를 안 쓴 것이고, 예측만 바뀌었다면 썼지만 도움이 안 된 것입니다.</p><h3>자주 하는 오해</h3><p>"선형이 이겼으니 선형으로 수익률을 맞힐 수 있다"는 틀립니다. SPY에서는 그냥 0이라고 한 예측이 가장 정확했습니다.</p></div></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>맨 위 파형은 데이터의 성격입니다.</b> SPY는 들쭉날쭉하고, 논문 쪽은 물결처럼 반복됩니다. 섞으면 주황색이 됩니다. 물결은 무너지지만 SPY는 섞기 전과 비슷해 보입니다.</li><li><b>막대는 오차이므로 짧을수록 좋습니다.</b> SPY에서는 "0이라고 답한 예측"의 오차를 1로 두었습니다. 점선을 넘으면 아무 말도 안 한 것보다 못합니다.</li><li><b>SPY, 원래 순서를 보세요.</b> 선형 셋은 1.1배, Transformer는 2.81배입니다. 점선 안쪽에 들어온 모델이 없습니다.</li><li><b>"순서 섞기"를 누르세요.</b> 검은 세로 표시가 섞기 전의 오차입니다. SPY에서는 막대가 거의 안 움직입니다. 바로 아래에 <b>예측이 바뀐 정도</b>가 나타나는데, 0이면 섞어도 같은 답을 냈다는 뜻입니다.</li><li><b>두 그림을 함께 읽으세요.</b> 선형 모델은 오차는 그대로인데 예측은 크게 바뀌었습니다. Transformer는 둘 다 거의 그대로입니다.</li><li><b>"논문 벤치마크"로 바꿔 섞으세요.</b> D-Linear의 막대가 네 배로 길어집니다. 무늬가 있는 데이터에서는 순서가 정말 도움이 됐다는 뜻입니다.</li></ol></div><div><section id="e9"><h3>섞기 실험은 세 가지 경우로 읽습니다</h3><p>모델은 그대로 두고 입력의 날짜만 뒤섞어 다시 예측하게 합니다. 오차와 예측을 둘 다 봐야 합니다.</p><table><tr><th>섞은 뒤 예측</th><th>섞은 뒤 오차</th><th>뜻</th></tr><tr><td>거의 그대로</td><td>그대로</td><td>모델이 순서를 거의 쓰지 않음. SPY의 Transformer(예측 변화 0.09)</td></tr><tr><td>크게 바뀜</td><td>거의 그대로</td><td>순서를 쓰지만 도움이 안 됨. SPY의 선형 모델(예측 변화 약 1.3)</td></tr><tr><td>크게 바뀜</td><td>크게 나빠짐</td><td>순서를 쓰고 도움도 됨. 논문 데이터의 D-Linear(0.345에서 1.406)</td></tr></table><p>예측 변화는 "원래 예측의 크기에 견줘 얼마나 달라졌나"입니다. 예를 들어 원래 예측이 보통 0.10% 크기였는데 섞은 뒤 보통 0.13%씩 달라졌다면 1.3입니다. 0.009%만 달라졌다면 0.09입니다.</p><p> 오차만 보면 첫째와 둘째를 구별할 수 없습니다. 수익률은 대부분 잡음이라, 예측이 바뀌어도 틀리는 정도는 비슷하기 때문입니다.</p><p>논문에서 Transformer의 오차는 0.379에서 0.391로 거의 그대로였습니다. 순서가 분명히 도움이 되는 데이터인데도 그랬으므로, 순서를 제대로 쓰지 않는다는 비판이 나왔습니다. SPY 결과는 한 종목, 한 기간을 본 것이라 "수익률에는 순서 신호가 없다"는 증명은 아닙니다.</p><a class="toq" href="#q9">이 설명으로 질문 9에 답하기</a></section><section id="e10"><h3>왜 "0이라고 답하기"가 그렇게 강한가</h3><p>하루 수익률은 평균이 거의 0이고 위아래로 1% 남짓 흔들립니다. 방향을 모를 때 0이라고 답하면 틀려도 그날 움직인 만큼만 틀립니다. 모델이 +1%라고 답했는데 −1%가 나오면 2%를 틀립니다. 확신 없는 예측은 오차를 더합니다.</p><p>이 기준을 넣지 않았다면 "선형이 Transformer를 이겼다"로 끝났을 것입니다. 넣고 보니 둘 다 졌습니다. 복잡한 쪽이 더 크게 졌을 뿐입니다. Transformer는 102,296개, Linear는 2,328개의 파라미터를 썼습니다.</p><p>기준선은 문제에 맞게 고릅니다. "마지막 값 반복"은 가격을 맞힐 때는 강하지만, 수익률에서는 2.01배로 약합니다. 어제 1% 올랐다고 24일 내내 1%씩 오르지는 않기 때문입니다. 약한 기준선만 이겨 놓고 좋다고 말하는 것이 이 논쟁이 지적한 문제입니다.</p><a class="toq" href="#q10">이 설명으로 질문 10에 답하기</a></section></div></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"Transformer는 파라미터가 44배 많은데 오차는 2.5배 컸습니다. 하지만 선형 모델도 '내일 수익률은 0'이라는 예측을 못 이겼습니다. 배울 점은 선형이 좋다가 아니라, 기준선 없이 비교하면 속는다는 것입니다."</p></article>
+
+<article class="les" id="l9"><header><span class="n">9</span><div><h2>여러 번 물어보고, 과거 오차로 폭을 고칩니다 <span class="lab">실습 10</span></h2><p>예측이 같은 +2%라도 얼마나 믿을지에 따라 비중이 달라져야 합니다. 세 단계로 나눠 보세요.</p><p class="ref"><b>교재 13.8절</b>교재 파일 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/10_uncertainty.ipynb">10_uncertainty.ipynb</a>, 실습 노트북 10-5부터 10-12. 컨포멀의 자세한 설명은 교재 11장</p></div></header>
+<div class="two"><div class="fig"><h3>여러 답을 만들어 흩어진 정도를 봅니다</h3><div class="ctl" style="margin-top:8px"><span class="seg" id="s9"></span><button class="btn" id="b9">한 번 더 예측</button></div><div id="f9"></div><p class="out" id="o9" aria-live="polite"></p><p class="cap">예측값은 설명용으로 만들었습니다.</p></div>
+<div class="look"><h3>MC 드롭아웃</h3><p>한 사람이 매번 기억 일부를 가린 채 50번 답합니다. 학습은 한 번이면 됩니다.</p><h3>딥 앙상블</h3><p>따로 공부한 다섯 사람이 한 번씩 답합니다. 학습을 다섯 번 해야 하지만 의견이 더 다양합니다.</p><h3>공통점</h3><p>평균은 예측값으로, 흩어진 정도는 불확실성으로 씁니다.</p></div></div>
+<div class="fig" id="spread" style="margin-top:22px"><h3>"흩어진 정도"와 "실제 오차"는 무엇이 다른가요?</h3>
+<p style="margin:6px 0 12px"><b>흩어진 정도는 모델끼리의 차이이고, 실제 오차는 예측과 실제 결과의 차이입니다.</b> 어떤 ETF의 21일 뒤 수익률을 모델 다섯 개에게 물었다고 해 봅시다.</p>
+<div id="f9s"></div>
+<table class="qt"><tr><th></th><th>무엇과 무엇의 차이인가</th><th>이 예에서</th></tr><tr><td><b>흩어진 정도</b></td><td>모델의 답과 모델의 답</td><td>다섯 답이 평균 +2.0%에서 보통 0.6%쯤 떨어짐</td></tr><tr><td><b>실제 오차</b></td><td>예측과 실제 수익률</td><td>+2.0%라고 했는데 −2.0%가 되어 4.0% 틀림</td></tr></table>
+<p>다섯 모델은 서로 거의 같은 답을 했습니다. 그런데 <b>다섯이 함께 틀렸습니다.</b> 흩어진 정도는 예측하는 날 바로 계산할 수 있지만, 실제 오차는 21일이 지나야 알 수 있습니다.</p>
+<h4 style="margin-top:22px">왜 이런 일이 생기나요?</h4>
+<p>다섯 모델은 같은 과거 데이터로 배웠습니다. 그래서 답도 비슷합니다. 하지만 앞으로 21일 동안 나올 뉴스나 금리 결정은 그 데이터에 없으므로 어느 모델도 모릅니다. 이렇게 <b>시장이 흔들려서 생기는 오차는 모델끼리 답을 비교해도 보이지 않습니다.</b></p>
+<h4 style="margin-top:22px">왜 문제인가요?</h4>
+<p>흩어진 정도를 그대로 믿으면 "95%는 이 안에 들어온다"는 구간을 너무 좁게 그리게 됩니다.</p>
+<div id="f9t" style="margin-top:10px"></div>
+<ol class="steps" style="margin-top:14px"><li><b>보정 전에는 ±1.1%입니다.</b> 흩어진 정도 0.57%에 1.96을 곱한 폭입니다. 구간이 +0.9%에서 +3.1%라서 "나빠도 이익"처럼 보입니다. 이 말을 믿고 1,000만 원을 샀다면 적어도 9만 원은 번다고 생각했을 텐데, 실제로는 20만 원을 잃었습니다.</li><li><b>보정 후에는 ±13.2%입니다.</b> 모델끼리의 차이 대신, 과거에 실제로 틀린 크기로 폭을 정한 것입니다. 구간이 −11.2%에서 +15.2%로 넓어져 실제 결과 −2.0%가 안에 들어옵니다. 손실 가능성도 드러나므로 금액을 줄일 수 있습니다.</li></ol>
+<p class="cap">다섯 모델의 답과 실제 수익률은 설명용으로 만들었습니다. 흩어진 정도와 오차의 크기는 아래 교재 평균(0.56%, 4.0%)과 비슷하게 맞췄고, ±13.2%는 교재의 MC 드롭아웃 보정 폭입니다. 앙상블은 ±13.9%로 비슷합니다.</p></div>
+<div class="two"><div class="fig"><h3>흩어진 정도는 실제 오차보다 훨씬 작습니다</h3><p style="margin:4px 0 0">위의 예와 같은 비교를 교재의 모든 예측에서 하고 평균을 낸 결과입니다. 21일 수익률 기준입니다.</p><div id="f9b" style="margin-top:10px"></div><p class="out">앙상블은 모델끼리 0.56%쯤 다르게 답했지만 실제로는 평균 4.0% 틀렸습니다. <b>약 7배</b>입니다. MC 드롭아웃은 0.03%로 거의 같은 답만 되풀이했습니다. 답이 서로 비슷하다는 것은 <b>모델의 의견이 같다</b>는 뜻일 뿐, 맞았다는 뜻이 아닙니다.</p></div>
+<div class="look"><h3>그래도 쓸모는 있습니다</h3><div id="f9d" style="margin-top:8px"></div><p>의견이 많이 갈린 4분위에서 평균 오차도 가장 컸습니다. 크기는 못 믿어도 "어느 쪽이 더 불안한가"라는 순서에는 정보가 있습니다.</p></div></div>
+<div class="fig" id="conf" style="margin-top:22px"><h3>컨포멀 보정이 무엇인가요?</h3>
+<p style="margin:6px 0 0"><b>과거에 실제로 틀린 크기를 보고, 예측에 붙일 범위의 폭을 정하는 방법입니다.</b> 모델이 얼마나 자신 있어 하는지는 묻지 않습니다.</p>
+<h4 style="margin-top:20px">내비게이션으로 생각해 보기</h4>
+<p>내비게이션이 "30분 걸립니다"라고 합니다. 이 말을 얼마나 믿을지 알고 싶어서 지난 100번의 기록을 꺼내 봅니다. 예상과 실제가 95번은 10분 안쪽으로 차이 났습니다. 그래서 이제는 "30분, 앞뒤로 10분"이라고 생각하고 약속을 잡습니다.</p>
+<div id="f9v" style="margin-top:14px"></div>
+<table class="qt" style="margin-top:14px"><tr><th>하는 일</th><th>내비게이션</th><th>수익률 예측</th></tr><tr><td>① 예측 하나</td><td>30분 걸림</td><td>21일 뒤 +2%</td></tr><tr><td>② 지난 기록 보기</td><td>지난 100번의 예상과 실제 시간</td><td>학습에 쓰지 않은 기간의 예측과 실제 수익률</td></tr><tr><td>③ 틀린 크기를 줄 세워 95%를 덮는 값 고르기</td><td>10분</td><td>13.2% (교재 결과)</td></tr><tr><td>④ 예측에 그 폭 붙이기</td><td>30분 ± 10분, 곧 20분에서 40분</td><td>+2% ± 13.2%, 곧 −11.2%에서 +15.2%</td></tr></table>
+<h4 style="margin-top:20px">비유에서 함께 기억할 세 가지</h4>
+<ul class="steps"><li><b>예측이 더 정확해지지는 않습니다.</b> 예상 시간은 그대로 30분이고, 약속을 잡을 때 쓸 여유만 알게 됩니다. 수익률 예측도 +2% 그대로입니다.</li><li><b>모든 길에 똑같이 10분을 붙입니다.</b> 한산한 길과 막히는 길을 구별하지 못합니다. 모든 종목에 ±13.2%를 붙이면 어느 종목이 더 위험한지 알 수 없는 것과 같습니다.</li><li><b>앞으로도 과거와 비슷하게 틀린다고 가정합니다.</b> 갑자기 도로 공사가 시작되면 10분으로는 모자랍니다. 시장이 급변할 때도 마찬가지입니다.</li></ul>
+<p class="cap">내비게이션의 숫자는 설명용입니다. 바로 아래 그림에서 ③을 직접 해 볼 수 있습니다. 목표를 바꾸면 고르는 폭이 달라집니다.</p></div>
+<div class="two"><div class="fig"><h3>과거에 틀린 크기로 폭을 정합니다(컨포멀 보정)</h3><div class="ctl" style="margin-top:8px"><label><span>목표 <b id="v9">80%</b></span><input type="range" id="w9" min="50" max="95" step="5" value="80"></label></div><div id="f9c"></div><p class="out" id="o9c" aria-live="polite"></p><p class="cap">오차 20개는 설명용입니다.</p></div>
+<div class="look"><h3>교재 결과: 95%를 목표로 했을 때</h3><div id="f9e" style="margin-top:8px"></div><p class="cap">구간 안에 실제 값이 들어온 비율. 학습을 줄인 실습 노트북에서는 보정 전 17.3%(MC)와 2.9%(앙상블), 보정 후 둘 다 98.2%입니다. 실습은 학습을 멈출 때 쓴 검증 구간을 보정에도 다시 쓰므로, 실제로는 보정용 기간을 따로 두는 편이 안전합니다.</p><h3>대가</h3><p>보정한 95% 구간은 MC 드롭아웃에서 평균 ±13%포인트쯤입니다. 구간은 정직해졌지만 넓습니다. 보정은 예측을 더 똑똑하게 만들지 않습니다.</p></div></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>첫째 그림: 신경망과 아래 점</b> 위는 모델, 아래 점 하나는 예측 한 번입니다. 가로축은 예측 수익률입니다. 주황 세로선은 평균, 옅은 주황 상자는 흩어진 정도입니다.</li><li><b>"한 번 더 예측"을 누르세요.</b> 점선 동그라미(꺼진 뉴런)의 자리가 바뀌고 점이 하나 늘어납니다. 딥 앙상블로 바꾸면 모델이 다섯 개 나오고, 점이 더 넓게 퍼집니다.</li><li><b>둘째 그림: 같은 자로 잰 세 막대</b> 위 둘은 모델이 말한 불확실성, 주황은 실제로 틀린 크기입니다. MC 드롭아웃의 막대는 너무 작아 거의 보이지 않습니다. 모델은 자신 있어 보이지만 실제로는 크게 틀린다는 뜻입니다. <a href="#spread">예측 하나로 따라가 보기</a></li><li><b>오른쪽 네 막대: 의견이 갈린 정도별 오차</b> 앙상블의 예측을 의견이 모인 순서대로 네 묶음으로 나눴습니다. 막대는 실제로 틀린 크기입니다. 맨 아래 주황이 가장 깁니다.</li><li><b>셋째 그림: 줄 세운 오차</b> <a href="#conf">컨포멀 보정</a>의 ③에 해당합니다. 막대 하나가 과거의 한 번이고, 높이가 틀린 크기입니다. 주황 선이 고른 폭이며, 선 아래에 드는 막대가 파란색입니다. 목표를 80%에서 95%로 올리면 가장 크게 틀린 날까지 덮어야 해서 폭이 급히 넓어집니다.</li><li><b>오른쪽 보정 전후 막대</b> 길이는 실제 값이 구간에 들어온 비율입니다. 목표인 95%에 가까울수록 정직한 구간입니다.</li></ol></div><div><section id="e11"><h3>두 방법은 "여러 의견"을 만드는 방식이 다릅니다</h3><p><b>드롭아웃</b>은 원래 학습할 때 뉴런 일부를 무작위로 끄는 기술입니다. 특정 뉴런에만 기대지 못하게 해서 외우는 것을 막습니다. 보통은 예측할 때 모두 켭니다. MC 드롭아웃은 예측할 때도 계속 끕니다. 그래서 같은 입력에도 답이 매번 조금씩 다릅니다. 실습은 20%를 끄고, 교재는 50번 예측합니다.</p><p><b>딥 앙상블</b>은 시작값을 달리한 모델 다섯 개를 처음부터 따로 학습합니다. 서로 다른 길로 배워 다른 결론에 이를 수 있으므로 의견이 대체로 더 다양합니다. 대신 학습 비용이 다섯 배입니다.</p><table><tr><th></th><th>MC 드롭아웃</th><th>딥 앙상블</th></tr><tr><td>학습</td><td>1번</td><td>5번</td></tr><tr><td>예측</td><td>50번</td><td>모델마다 1번</td></tr><tr><td>흩어진 정도(교재)</td><td>평균 0.03%</td><td>평균 0.56%</td></tr><tr><td>실제 오차와의 상관</td><td>+0.086</td><td>+0.144</td></tr></table><p>상관이 양수면 의견이 갈린 예측일수록 더 많이 틀렸다는 뜻입니다. 앙상블이 조금 낫지만 둘 다 약합니다. 학습을 줄인 실습 노트북에서는 −0.002와 +0.078로 더 약했고, 흩어진 정도도 MC 드롭아웃이 더 컸습니다. "앙상블이 늘 낫다"가 아니라 "대체로 낫다고 알려져 있고, 직접 확인해야 한다"로 말하는 편이 안전합니다.</p><a class="toq" href="#q11">이 설명으로 질문 11에 답하기</a></section><section id="e12"><h3>95% 구간이 1%가 되는 까닭과 고치는 법</h3><p>흩어진 정도가 0.03%라면 95% 구간은 그 1.96배인 ±0.07%쯤입니다. 그런데 21일 수익률 예측은 평균 4%씩 틀렸습니다. ±0.07%짜리 그물로 4%씩 튀는 공을 잡으려 한 셈이라, 실제 값은 1.0%만 들어왔습니다. 앙상블은 그물이 조금 커서 21.1%였습니다.</p><p>불확실성에는 두 종류가 있습니다. 하나는 <b>모델을 덜 배워서</b> 생기는 것이고, 다른 하나는 <b>시장이 원래 흔들려서</b> 생기는 것입니다. 두 방법은 앞의 것만 잽니다. 그래서 MC 드롭아웃을 50번에서 500번으로 늘려도 해결되지 않습니다.</p><p>컨포멀 보정은 모델의 말 대신 과거의 실수를 봅니다. 학습에 쓰지 않은 기간의 예측 100개가 있다고 해 봅시다. 틀린 크기를 작은 것부터 줄 세우고 95번째쯤의 값을 고릅니다. 그 값이 13.2%라면 과거 예측의 95%는 13.2% 안쪽으로 틀린 것입니다.</p><p>그래서 앞으로의 예측에도 위아래로 13.2%를 붙입니다. 예측이 +2%라면 구간은 −11.2%에서 +15.2%입니다. 교재에서 실제로 ±13.2%가 나왔고, 들어온 비율은 96.7%가 됐습니다.</p><p>예측값은 그대로 두고 폭만 바꾸므로 <b>순위와 IC는 전혀 달라지지 않습니다.</b> 모든 종목에 ±13.2%를 똑같이 붙이면 어느 종목이 더 위험한지도 알 수 없습니다.</p><p>종목마다 비중을 달리하려면 폭도 종목마다 달라야 합니다. 모델의 의견이 많이 갈린 종목은 넓게, 모인 종목은 좁게 잡는 방식이 있습니다. 다만 의견이 갈린 종목에서 정말 더 많이 틀리는지 먼저 확인해야 합니다. 또 시장의 성격이 바뀌면 과거의 오차로 정한 폭도 맞지 않게 됩니다.</p><a class="toq" href="#q12">이 설명으로 질문 12에 답하기</a></section></div></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"교재에서 보정 전 95% 구간에는 실제 값이 1%만 들어왔습니다. 그대로 비중을 정하면 확신이 지나친 모델에 돈을 거는 셈입니다. 따로 떼어 둔 기간의 오차로 폭을 고친 다음에 써야 합니다."</p></article>
+
+<article class="les" id="l10"><header><span class="n">10</span><div><h2>기준선을 분명히 이긴 것은 8개 중 1개입니다 <span class="lab">실습 12</span></h2><p>"0보다 나은가"와 "기준선보다 나은가"는 다른 질문입니다. 버튼을 눌러 통과한 곳이 어떻게 바뀌는지 보세요.</p><p class="ref"><b>교재 13.7절, 13.9절</b>13.7절의 실무 기준은 결론인 13.9절과 함께 보려고 맨 뒤에 두었습니다. 결과는 교재 표 13.4와 그림 13.7, 사다리와 표본 수는 13.7절. 실습 노트북 12-4와 12-7이 같은 비교를 합니다</p></div></header>
+<div class="two"><div class="fig"><div class="ctl"><span class="seg" id="s10"></span></div><div id="f10"></div><p class="out" id="o10" aria-live="polite"></p><p class="cap">표 형식 기준선은 사람이 만든 특성을 쓰는 Ridge, GBM, TabM 중 가장 좋은 것입니다. 판정은 95% 신뢰구간이 0을 벗어났는지로 합니다.</p></div>
+<div class="look"><h3>내 전략에 쓸 때의 순서</h3><div class="ladder"><div><b>1</b>0 예측, 직전 값 반복</div><div style="margin-left:14px"><b>2</b>Ridge, LightGBM</div><div style="margin-left:28px"><b>3</b>N-Linear, D-Linear</div><div style="margin-left:42px"><b>4</b>LSTM, PatchTST</div></div><p class="cap">책의 기준선 사다리를 수익률 예측에 맞게 줄였습니다. 앞 단계를 이기지 못하면 다음 단계로 가지 않습니다.</p><h3>데이터가 얼마나 있나</h3><p>표본 5,000개 미만이면 Ridge나 LightGBM을 씁니다. 2만 개까지는 대개 LightGBM이 유리합니다. 2만 개가 넘으면 딥러닝을 <b>비교해 볼</b> 수 있습니다. 바꾸라는 뜻은 아닙니다.</p><h3>자주 하는 오해</h3><p>"금융에 딥러닝은 안 된다"도 아닙니다. 이 책이 푼 방식, 즉 정해진 기간의 수익률 순위를 맞히는 문제에서 그랬다는 뜻입니다.</p></div></div>
+<div class="fig" id="usq" style="margin-top:22px"><h3>미국 주식 줄이 말하는 교훈</h3>
+<p style="margin:6px 0 12px"><b>"0보다 낫다"는 말만 듣고 모델을 고르면 안 됩니다. 지금 쓸 수 있는 단순한 방법과 비교해야 합니다.</b> 미국 주식의 LSTM은 같은 점수로 두 질문에 정반대의 답을 받습니다.</p>
+<table class="qt"><tr><th>질문</th><th>비교</th><th>답</th></tr><tr><td>0보다 나은가</td><td>LSTM 0.007과 0</td><td><b>예.</b> 작지만 여러 날 꾸준해서 우연으로 보기 어렵습니다.</td></tr><tr><td>기준선보다 나은가</td><td>LSTM 0.007과 GBM 0.032</td><td><b>아니요.</b> 0.025만큼 뒤집니다. GBM의 점수가 네 배 넘게 높습니다.</td></tr></table>
+<p>누군가 "LSTM이 통계적으로 유의한 신호를 찾았습니다"라고 보고했다고 해 봅시다. 거짓말은 아닙니다. 하지만 이 말만 믿고 GBM을 LSTM으로 바꾸면 IC가 0.032에서 0.007로 떨어집니다. 그래서 새 모델을 보면 <b>"0보다 나은가요?"에서 멈추지 말고 "지금 쓰는 방법보다 나은가요?"까지 물어야 합니다.</b></p></div>
+<div class="fig" id="diff" style="margin-top:22px"><h3>ETF의 +0.009는 어디서 나온 숫자인가요?</h3>
+<p style="margin:6px 0 12px"><b>딥러닝 점수에서 기준선 점수를 뺀 값입니다.</b> ETF는 딥러닝이 0.062, 기준선(Ridge)이 0.054입니다. 아래 그림은 이 뺄셈을 8곳에서 하고, 그 차이가 우연으로 얼마나 흔들릴 수 있는지를 가로선으로 그린 것입니다.</p>
+<div id="f10b"></div>
+<ol class="steps" style="margin-top:16px"><li><b>점이 차이입니다.</b> 0보다 오른쪽이면 딥러닝이, 왼쪽이면 기준선이 높았습니다. ETF의 점은 +0.009입니다.</li><li><b>가로선이 우연의 범위입니다.</b> 차이는 날마다 들쭉날쭉합니다. ETF는 2,016일의 차이를 평균해 +0.009를 얻었지만, 날이 조금 달랐다면 다른 값이 나왔을 것입니다. 그럴 법한 값의 범위(95% 신뢰구간)가 약 −0.004에서 +0.021입니다.</li><li><b>ETF의 가로선은 0을 지나갑니다.</b> 진짜 차이가 0이거나 기준선이 조금 더 나을 가능성도 남아 있다는 뜻입니다. 그래서 점수가 높아도 "이겼다"고 말하지 않습니다. 둘이 똑같다는 증명도 아닙니다. 이 자료로는 가릴 수 없다는 뜻입니다.</li><li><b>암호화폐와 견주어 보세요.</b> 가로선이 약 +0.002에서 +0.035로 모두 0의 오른쪽에 있습니다. 그래서 "분명히 이겼다"고 말합니다. 미국 주식은 약 −0.029에서 −0.021로 모두 왼쪽에 있어 분명히 뒤진 것입니다.</li></ol>
+<p class="cap">0.062에서 0.054를 빼면 0.008인데 교재 표 13.4에는 +0.009로 적혀 있습니다. 점수를 반올림해서 적었기 때문으로 보입니다. 교재 그림 13.7에서 ETF의 점은 약 0.0086에 있어 반올림하면 0.009가 됩니다. 가로선의 양 끝은 교재에 숫자가 없어 같은 그림에서 눈금으로 읽은 어림값입니다.</p></div>
+<div class="deep"><div><h3>그림 읽는 법</h3><ol class="steps"><li><b>한 줄이 사례 연구 하나입니다.</b> 가로축은 IC이고 오른쪽일수록 순위를 잘 맞혔습니다. 세로선이 0입니다.</li><li><b>"0보다 나은가"를 먼저 누르세요.</b> 딥러닝 점수만 나옵니다. 주황 점과 밝은 줄이 통과입니다. 외환(+0.011)은 통과하지 못했는데 나스닥 100(+0.005)은 통과했습니다. 점수의 크기만이 아니라 얼마나 꾸준했는지도 보기 때문입니다.</li><li><b>"기준선보다 나은가"로 바꾸세요.</b> 회색 점이 기준선입니다. 두 점 사이의 선이 차이이고, 이제는 오른쪽에 있는 점이 누구인지가 중요합니다.</li><li><b>미국 주식 줄을 보세요.</b> 앞에서는 통과했지만 이번에는 회색 점이 훨씬 오른쪽입니다. 딥러닝은 0.007, 기준선은 0.032입니다. <b>"0보다 낫다"와 "쓸 만하다"는 다르다</b>는 이 장의 교훈이 이 줄에 그대로 보입니다. <a href="#usq">교훈 자세히 보기</a></li><li><b>흐린 줄은 무승부입니다.</b> ETF는 딥러닝 0.062, 기준선 0.054로 딥러닝이 높습니다. 맨 오른쪽 "차이" 칸의 +0.009가 이 둘의 차이입니다. 하지만 우연만으로도 생길 수 있는 크기라서 이겼다고 말하지 않습니다. <a href="#diff">+0.009 자세히 보기</a></li></ol></div><div><section><h3>실습 12를 열면 이긴 시장이 다릅니다</h3><p>위 그림은 <b>책 본문</b>의 표입니다. 실습 12는 저자가 나중에 다시 계산해 공개한 숫자를 씁니다. 둘이 다르다고 당황하지 않도록 미리 알아 두세요.</p>
+<table><tr><th></th><th>책 본문</th><th>실습 12</th></tr><tr><td>딥러닝이 앞선 곳</td><td>암호화폐 한 곳이 분명히 앞섬</td><td>CME 선물, S&amp;P500 옵션, 외환 세 곳의 점수가 높음</td></tr><tr><td>암호화폐</td><td>앞섬</td><td>−0.015 차이로 뒤짐</td></tr><tr><td>미국 주식</td><td>−0.025 차이로 뒤짐</td><td>−0.021 차이로 뒤짐</td></tr><tr><td>우연인지 검사했나</td><td>같은 날끼리 검사함</td><td>검사하지 않음</td></tr></table>
+<p>다시 계산했더니 이긴 시장이 바뀌었습니다. 그만큼 차이가 작고 불안정하다는 뜻입니다. "어느 시장에서 이긴다"를 외우지 말고, <b>딥러닝이 기준선을 꾸준히 이기지는 못했다</b>는 결론만 가져가세요. 이 결론은 두 결과에서 같습니다.</p></section>
+<section id="e13"><h3>유의하다는 말과 쓸 만하다는 말은 다릅니다</h3><p>"통계적으로 유의하다"는 <b>0은 아닌 것 같다</b>는 뜻입니다. LSTM의 +0.007은 작지만 많은 날 동안 꾸준해서 이 시험을 통과했습니다. 그러나 이미 쓰고 있는 방법이 있다면 물어야 할 것은 0과의 차이가 아닙니다.</p><p>기준선과 비교할 때는 <b>같은 날끼리 짝을 지어</b> 뺍니다. 예를 들어 쉬운 월요일에는 LSTM이 +0.10, GBM이 +0.12이고, 어려운 화요일에는 −0.05와 −0.02라고 해 봅시다. 점수 자체는 날마다 크게 오르내리지만 차이는 −0.02와 −0.03으로 꾸준합니다. 날짜의 영향이 빠지고 실력 차이만 남은 것입니다.</p><p>이 차이를 모든 날에 구해 평균을 내고, 우연을 감안한 범위(신뢰구간)가 0을 포함하는지 봅니다. 포함하면 무승부입니다. 미국 주식에서는 평균 −0.025이고 구간 전체가 0보다 아래였습니다. 분명히 뒤졌다는 뜻입니다.</p><p>거기서도 끝이 아닙니다. IC가 높아도 순위가 날마다 크게 바뀌면 매매가 잦아져 비용이 커집니다. 그래서 다음 질문은 "비용을 빼고도 남는가"입니다.</p><a class="toq" href="#q13">이 설명으로 질문 13에 답하기</a></section><section id="e14"><h3>새 모델을 제안받았을 때의 확인 순서</h3><table><tr><th>순서</th><th>물을 것</th><th>이유</th></tr><tr><td>1</td><td>무엇을 맞히나</td><td>21일 뒤 순위인지, 경로인지에 따라 맞는 모델이 달라짐</td></tr><tr><td>2</td><td>0 예측, Ridge, LightGBM은 몇 점인가</td><td>넘어야 할 높이를 먼저 정함</td></tr><tr><td>3</td><td>날짜를 섞으면 예측과 오차가 변하나</td><td>순서가 쓸모 있는 데이터인지 확인</td></tr><tr><td>4</td><td>N-Linear 같은 선형 시계열 모델은 이기나</td><td>싼 모델로 충분하면 거기서 멈춤</td></tr><tr><td>5</td><td>여러 기간과 시드에서 꾸준히 이기나</td><td>한 번의 승리는 운일 수 있음</td></tr></table><p>5번의 기간은 <b>워크포워드</b>로 나눕니다. 2015년부터 2018년으로 배워 2019년을 시험하고, 2019년까지로 배워 2020년을 시험하는 식으로 앞으로 나아갑니다. 실제로 투자할 때와 같은 조건입니다.</p><p>교재의 ETF 실험(13.5절)에서도 PatchTST와 iTransformer의 순위가 같은 코드를 다시 실행할 때마다 바뀌었습니다. 책 본문의 8개 사례 중 유일하게 분명히 이긴 암호화폐의 모델도 한 층짜리 NLinear였습니다. 실습 12에서도 딥러닝 가운데 1등은 8곳 중 6곳이 NLinear입니다. 복잡한 모델이 이긴 것이 아닙니다.</p><a class="toq" href="#q14">이 설명으로 질문 14에 답하기</a></section></div></div>
+<p class="say"><b>이렇게 설명하면 됩니다</b>"미국 주식에서 LSTM은 0보다는 분명히 나았습니다. 하지만 GBM이 네 배 넘게 높았습니다. 유의하다는 말만 들으면 놓치는 부분입니다."</p></article>
+</div></section>
+
+<section class="band" id="later" style="background:var(--wash)"><div class="in">
+<h2>이름이 나오면 한 문장으로 답할 것들</h2><p class="lead">카드마다 이어지는 실습 번호를 적었습니다. TFT만 실습이 없습니다. 굵은 첫 문장만 기억해도 되고, 그림과 설명은 궁금할 때 보면 됩니다.</p>
+<div class="opt" id="opt"></div>
+</div></section>
+
+<section class="band sky" id="ask"><div class="in">
+<h2>이 질문에 답할 수 있으면 공부한 것입니다</h2>
+<p class="lead">앞의 내용을 다 보았다면 이제 확인할 차례입니다. 답을 열기 전에 먼저 소리 내어 말해 보세요. <b>필수 14개를 화면을 보지 않고 두세 문장으로 답하고, 통과 기준의 내용이 모두 들어갔다면</b> 13장을 공부했다고 말해도 됩니다. 막히면 질문마다 달린 <b>설명 읽기</b>를 누르세요. 답에 필요한 내용을 모아 둔 곳으로 바로 갑니다.</p>
+<div class="ctl" style="margin:18px 0 6px"><span class="seg" id="qf"></span></div>
+<div id="qs"></div>
+<p class="cap" style="color:inherit">적은 답과 표시는 지금 쓰는 브라우저에만 저장됩니다.</p>
+</div></section>
+
+<section class="band" style="padding-top:32px;padding-bottom:40px"><div class="in">
+<h3>출처와 주의</h3>
+<p class="cap">수치는 <i>Machine Learning for Trading</i> 3판 13장 본문과 <a href="https://github.com/stefan-jansen/machine-learning-for-trading/tree/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series">공식 실습 노트북</a>(01, 03, 10번)에 저장된 결과입니다. 실습 노트북과 같은 버전을 썼습니다. 직접 실행하면 데이터 기간, 기기, 학습 횟수에 따라 숫자가 달라질 수 있습니다. 외울 것은 숫자가 아니라 "0 근처", "기준선을 못 이김", "보정 전에는 너무 좁음"이라는 방향입니다.</p>
+</div></section>
+
+<script>{
+const $=i=>document.getElementById(i),R=Math.round,E=Math.exp;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('ch13')||'{}')}catch(e){}
+store.r??={};store.a??={};
+const save=()=>{try{localStorage.setItem('ch13',JSON.stringify(store))}catch(e){}};
+/* svg helpers */
+const figs={};
+const fig=(id,h,draw)=>{figs[id]=()=>{const w=$(id).clientWidth;if(!w)return;const H=typeof h=='function'?h(w):h;$(id).innerHTML=`<svg role="img" width="${w}" height="${H}" viewBox="0 0 ${w} ${H}">${draw(w,H)}</svg>`};new ResizeObserver(()=>figs[id]()).observe($(id))};
+const V=n=>`var(--${n})`;
+const rect=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${V(f)}" ${o}/>`;
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
+const L=(a,b,c,d,s='line',w=1,o='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${V(s)}" stroke-width="${w}" ${o}/>`;
+const C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${V(f)}" ${o}/>`;
+const P=(pts,s,w=2,o='')=>`<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join()).join(' ')}" fill="none" stroke="${V(s)}" stroke-width="${w}" stroke-linejoin="round" ${o}/>`;
+const mid='text-anchor="middle"',end='text-anchor="end"';
+const seg=(id,opts,cb,v=0)=>{const el=$(id);el.innerHTML=opts.map((o,i)=>`<button type="button" aria-pressed="${i==v}">${o}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>{[...el.children].forEach((c,j)=>c.setAttribute('aria-pressed',i==j));cb(i)})};
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647,gs=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.2832*rnd());
+const sg=(v,d=3)=>(v>=0?'+':'−')+Math.abs(v).toFixed(d);
+
+const FN={1:'01_core_architectures',2:'02_nbeats_interpretable',3:'03_great_debate',4:'04_transformers',5:'05_tcn',7:'07_mamba_ssm',9:'09_foundation_models',10:'10_uncertainty',12:'12_case_study_insights'};
+const FL=n=>`<a href="https://github.com/stefan-jansen/machine-learning-for-trading/blob/b3e064ab2d8bbd830fe438340201740c8919b2d4/13_dl_time_series/${FN[n]}.ipynb">${FN[n]}.ipynb</a>`;
+/* map */
+const ic=[
+ `${[8,-5,12,7,-9,4,-12,9,6].map((v,i)=>rect(8+i*14,v>0?40-v*1.8:40,10,Math.abs(v)*1.8,'deep','rx="1.5"')).join('')}${rect(140,16,12,24,'hot','rx="1.5"')}${L(4,40,156,40,'ink',1.5)}`,
+ [18,40,62].map(a=>[14,40,66].map(b=>L(34,a,80,b,'gray',1.5)).join('')).join('')+[14,40,66].map(b=>L(80,b,126,40,'gray',1.5)+C(80,b,8,'deep')).join('')+[18,40,62].map(a=>C(34,a,8,'deep')).join('')+C(126,40,9,'hot'),
+ [[14,14],[32,50],[50,32],[68,68]].map(p=>L(40,p[0],120,p[1],'deep',3)+C(40,p[0],6,'deep')+C(120,p[1],6,'hot')).join(''),
+ L(6,70,154,70,'ink',1.5)+rect(74,26,8,44,'hot')+rect(112,26,8,44,'hot')+rect(68,20,58,10,'hot','rx="2"')+`<path d="M12 66Q40 20 58 50" fill="none" stroke="${V('deep')}" stroke-width="4" stroke-linecap="round"/>`+C(61,54,7,'deep'),
+ `<path d="M10 44Q60 30 150 8V74Q60 56 10 50Z" fill="${V('deep')}" opacity=".25"/>`+P([[10,47],[60,44],[150,40]],'deep',3)+L(124,18,124,66,'hot',4)+C(124,41,7,'hot')];
+const K=[['MLP, CNN, LSTM, GRU','같은 60일을 읽는 네 가지 방법',1,'13.1절'],
+['LSTM의 세 게이트','무엇을 남기고, 쓰고, 꺼내는지',1,'13.1절'],
+['과거 창과 미래 정답','입력과 정답을 나누는 법, 누출이 생기는 곳',1,'13.1절, 13.3절'],
+['IC와 MSE','순위 점수와 오차 점수, 우연의 크기',1,'13.1절, 13.9절'],
+['모델 비교 결과 읽기','점수는 모두 0 근처, 비용만 다르다',1,'13.1절'],
+['어텐션과 위치 정보','모든 날을 한 번에 보지만 순서는 모른다',3,'13.3절, 13.4절'],
+['무엇을 맞힐 것인가','재귀, 경로, 목표 시점만 예측',0,'13.3절, 13.7절'],
+['선형 대 Transformer','왜 단순한 모델이 이겼고, 섞으면 무엇을 아는지',3,'13.4절'],
+['불확실성과 보정','MC 드롭아웃, 딥 앙상블, 컨포멀',10,'13.8절'],
+['언제 딥러닝을 쓰나','사례 8개의 결과와 기준선 사다리',12,'13.7절, 13.9절']];
+$('map').innerHTML=[['읽는 기계','순서를 읽는 방법을 고른다',[1,2,6]],['문제 만들기','과거와 정답을 나눈다',[3,7]],['채점','순위를 맞혔는지 본다',[4,5]],['기준선 넘기','단순한 방법과 겨룬다',[8,10]],['얼마나 믿을까','불확실하면 비중을 줄인다',[9]]].map((s,i)=>`<div class="st"><svg viewBox="0 0 160 82" aria-hidden="true">${ic[[1,0,2,3,4][i]]}</svg><b>${s[0]}</b><span>${s[1]}</span>${s[2].map(n=>`<a href="#l${n}"><i>${n}</i>${K[n-1][0]}</a>`).join('')}</div>`).join('');
+$('klist').innerHTML=K.map((k,i)=>`<li><span class="n">${i+1}</span><div><b>${k[0]}${k[2]?`<span class="lab">실습 ${k[2]}</span>`:''}</b><small>${k[1]}</small><small class="ref" style="margin-top:4px!important"><b>교재 ${k[3]}</b>${[1,1,1,1,1,3,0,3,10,12][i]?FL([1,1,1,1,1,3,0,3,10,12][i]):''}</small></div><a href="#l${i+1}">그림 보기</a></li>`).join('');
+
+/* questions: q, lesson, lab, answer, criteria, trap */
+const Q=[['MLP, CNN, LSTM이 같은 60일을 읽는 방식을 한 문장씩 설명해 보세요. GRU는 LSTM과 무엇이 다른가요?','l1',1,'MLP는 60칸을 한꺼번에 펼쳐 봅니다. CNN은 3칸짜리 필터를 모든 위치에 대고 그 결과를 평균 냅니다. LSTM은 하루씩 읽으며 기억을 고칩니다. GRU는 게이트를 합치고 별도의 기억 통로를 없애 파라미터를 약 4분의 1 줄인 모델입니다.',['한꺼번에, 작은 필터로, 하루씩이라는 차이가 드러났다','LSTM은 앞의 계산이 끝나야 다음을 할 수 있다고 말했다','GRU도 하루씩 읽는다는 점은 같다고 말했다'],'GRU가 병렬로 처리되어 빠르다고 답하면 틀립니다.'],
+['LSTM의 세 게이트는 각각 무엇을 정하나요? 창을 240일로 늘리면 240일 전을 기억하게 될까요?','l2',0,'망각 게이트는 이전 기억을 얼마나 남길지, 입력 게이트는 새 정보를 얼마나 더할지, 출력 게이트는 기억을 얼마나 꺼내 쓸지 정합니다. 창을 늘려도 먼 기억은 매일 곱해지며 줄어들 수 있고, 신호가 약하면 잡음만 늘기도 합니다. 긴 창이 긴 기억을 보장하지 않습니다.',['남기기, 쓰기, 꺼내기를 구분했다','매일 곱해져 줄어든다는 점을 말했다','입력 길이와 실제로 쓰는 기억은 다르다고 말했다'],'망각 게이트 값이 크면 많이 잊는다고 답하면 반대입니다.'],
+['60일 수익률로 다음 날을 예측하는 학습 데이터를 어떻게 만드나요? 누출이 생기는 예도 하나 들어 보세요.','l3',0,'60일짜리 창을 하루씩 밀면서, 창 안의 값을 입력으로 쓰고 창 바로 다음 날의 수익률을 정답으로 붙입니다. 창에 정답 날짜가 들어가거나, 전체 기간의 평균으로 정규화하면 미래가 섞여 누출이 됩니다.',['입력은 과거, 정답은 창 밖의 미래라고 구분했다','날짜가 겹치거나 전체 기간 통계를 쓰는 등 누출 예를 하나 들었다','학습과 평가를 시간 순서로 나누고, 정답이 시험 기간에 걸치는 문제는 버린다고 말했다'],'무작위로 섞어서 학습과 평가를 나눈다고 답하면 다시 봐야 합니다.'],
+['네 모델을 비교했더니 CNN의 평균 IC가 +0.035로 가장 높고 LSTM은 +0.001입니다. CNN이 더 좋다고 말해도 되나요?','l4',0,'아직 안 됩니다. 8종목을 553일 본 정도라면 실력이 없어도 평균 IC가 ±0.03쯤은 우연히 나옵니다. CNN은 그 끝에 걸쳐 있고, 네 개 중 가장 높은 것을 고른 값이라 더 조심해야 합니다. 실제로 실습 노트북에서는 CNN이 −0.005였습니다.',['IC가 예측 순위와 실제 순위의 일치 정도라고 말했다','우연히 나올 수 있는 범위와 비교하고, 여러 개 중 최고를 골랐다는 점을 말했다','기간이나 구간을 늘려 다시 확인해야 한다고 말했다'],'양수니까 돈을 번다고 답하면 안 됩니다. 비용도 아직 빠져 있습니다.'],
+['실습 1의 결과표를 보고 "그래서 어떤 모델이 이겼나요?"라고 물으면 어떻게 답하겠습니까?','l5',1,'승자가 없습니다. IC는 우연의 범위 안이거나 끝에 걸친 정도이고, 다시 실행하면 순위가 바뀝니다. 분명하게 달랐던 것은 비용입니다. LSTM과 GRU는 파라미터가 많고 한 걸음에 걸리는 시간도 길었지만 순위 예측이 나아지지 않았습니다.',['IC 차이가 우연과 구별되지 않는다고 말했다','계산 비용의 차이를 말했다','구조가 나빠서가 아니라 다음 날 수익률의 신호가 약하기 때문이라고 말했다'],'CNN의 IC가 가장 높으니 CNN이 이겼다고 답하면 안 됩니다.'],
+['MLP의 학습 오차는 계속 줄어드는데 검증 오차는 늘어나고, 평가 오차는 넷 중 가장 높습니다. 무슨 일이 일어난 것인가요?','l5',1,'과적합입니다. 학습 데이터의 우연한 무늬까지 외워서 학습 오차는 계속 줄었지만, 새 데이터에는 그 무늬가 없어 도움이 되지 않았습니다. 그래서 실습 3과 10은 검증 오차가 더 줄지 않으면 학습을 멈춥니다.',['공부한 데이터의 오차와 처음 보는 데이터의 오차를 구분했다','외웠다는 뜻으로 과적합을 설명했다','검증 데이터로 학습을 일찍 멈추는 방법을 말했다'],'학습 오차가 낮을수록 좋은 모델이라고 답하면 안 됩니다.'],
+['어텐션은 LSTM과 무엇이 다른가요? 시계열에 쓸 때 위치 정보를 왜 더해야 하나요?','l6',0,'LSTM은 정보를 하루씩 넘기지만 어텐션은 모든 날짜 쌍을 한 번에 연결합니다. 대신 어텐션 자체는 날짜의 순서를 모릅니다. 순서를 섞어도 같은 날짜끼리의 점수가 같습니다. 그래서 몇 번째 날인지를 따로 더해 줍니다.',['멀리 떨어진 날도 바로 연결된다고 말했다','순서를 따로 알려 줘야 한다고 말했다','길이가 두 배면 비교할 쌍은 네 배가 된다는 비용을 말했다'],'Transformer는 순서를 절대 배울 수 없다고 답하면 지나칩니다. 위치 정보를 넣으면 배울 수 있습니다.'],
+['21일 뒤 수익률 순위가 필요합니다. 매일의 수익률을 21번 예측해 이어 붙이는 방법은 왜 불리할 수 있나요?','l7',0,'하루 예측의 오차가 21번 쌓이고, 모델은 필요 없는 중간 경로까지 맞히느라 힘을 씁니다. 채점은 21일 뒤 순위로 하므로 그 값만 바로 예측하면 목표와 채점이 일치합니다. 책의 실험에서도 바로 예측한 쪽의 IC가 더 높았습니다.',['오차가 쌓인다고 말했다','학습 목표와 채점 기준이 어긋난다고 말했다','경로 자체가 필요한 위험 관리에서는 다를 수 있다고 말했다'],'예측 간격만 맞추면 해결된다고 답하면 부족합니다. 주간으로 맞춘 실험에서도 바로 예측한 쪽이 나았습니다.'],
+['입력의 날짜 순서를 섞었는데 오차가 거의 그대로였습니다. 여기서 어떤 결론을 낼 수 있나요?','l8',1,'오차만으로는 알 수 없고 예측이 바뀌었는지도 봐야 합니다. 예측까지 그대로면 모델이 순서를 쓰지 않은 것이고, 예측은 바뀌었는데 오차만 그대로면 순서를 썼지만 도움이 안 된 것입니다. SPY에서 Transformer는 앞의 경우, 선형 모델은 뒤의 경우입니다. 논문 데이터에서는 D-Linear의 오차가 0.345에서 1.406으로 뛰어, 순서가 정말 도움이 됐습니다.',['오차와 예측을 둘 다 봐야 한다고 말했다','안 쓴 것과 썼지만 도움이 안 된 것을 구분했다','논문과 SPY 실습의 결과가 다르다고 말했다'],'SPY 결과만으로 수익률에 순서 신호가 전혀 없다고 단정하면 안 됩니다.'],
+['"선형 모델이 Transformer를 이겼으니 선형 모델로 수익률을 예측하면 되겠네요"라는 말에 어떻게 답하겠습니까?','l8',1,'SPY 실습에서는 "수익률은 0"이라는 예측이 가장 정확했습니다. 선형 모델의 오차는 그보다 약 10% 컸고 Transformer는 약 2.8배였습니다. 이 결과는 선형 모델의 예측력이 아니라, 복잡한 구조를 더한 값을 하지 못했다는 뜻입니다.',['0 예측이라는 기준선을 언급했다','모든 학습 모델이 그 기준선에 졌다고 말했다','비교 대상이 약하면 어떤 모델도 좋아 보인다고 말했다'],'이긴 모델이 곧 쓸 만한 모델이라고 답하면 안 됩니다.'],
+['MC 드롭아웃과 딥 앙상블은 불확실성을 어떻게 구하나요? 둘의 장단점은 무엇인가요?','l9',1,'둘 다 예측을 여러 개 만들어 평균을 예측값으로, 흩어진 정도를 불확실성으로 씁니다. MC 드롭아웃은 모델 하나에서 일부 뉴런을 무작위로 끄며 여러 번 예측해 저렴합니다. 딥 앙상블은 모델을 여러 개 따로 학습해 비싸지만, 교재 결과에서는 흩어진 정도가 실제 오차를 조금 더 잘 따라갔습니다. 다만 둘 다 상관은 약합니다.',['평균과 흩어진 정도를 쓴다고 말했다','하나의 모델을 여러 번, 여러 모델을 한 번씩이라고 구분했다','비용과 품질을 비교했다'],'예측할 때 드롭아웃을 끄면 매번 같은 답이 나옵니다. 켜 두는 것이 핵심입니다.'],
+['MC 드롭아웃으로 95% 구간을 만들었는데 실제 값은 1%만 들어왔습니다. 왜 그런가요? 어떻게 고치나요?','l9',1,'흩어진 정도가 모델의 의견 차이만 재고 시장의 흔들림은 재지 않기 때문입니다. 교재에서 흩어진 정도는 평균 0.03%인데 실제 오차는 평균 4%였습니다. 따로 떼어 둔 기간에서 실제로 틀린 크기를 모아 95% 지점의 값을 폭으로 쓰는 컨포멀 보정을 하면 96.7%가 됩니다.',['모델 불확실성과 시장의 잡음을 구분했다','과거 오차의 크기로 폭을 정한다고 말했다','보정해도 IC가 좋아지지는 않는다고 말했다'],'드롭아웃을 더 여러 번 돌리면 해결된다고 답하면 틀립니다. 시장 잡음이 빠진 것은 그대로입니다.'],
+['"미국 주식에서 LSTM의 IC가 +0.007로 통계적으로 유의했다"는 보고를 받았습니다. 무엇을 더 물어봐야 하나요?','l10',0,'같은 데이터에서 기준선은 얼마였는지 물어야 합니다. GBM은 +0.032였고, 두 모델의 차이를 날짜별로 비교하면 LSTM이 분명히 뒤집니다. 0보다 낫다는 것과 기존 방법보다 낫다는 것은 다릅니다. 그다음은 비용을 뺀 수익입니다.',['0과의 비교와 기준선과의 비교를 구분했다','같은 날짜에서 짝지어 비교한다고 말했다','IC가 곧 수익은 아니라고 말했다'],'유의하니 채택하자고 답하면 안 됩니다.'],
+['동료가 "우리도 Transformer를 쓰자"고 합니다. 어떤 순서로 확인하자고 하겠습니까?','l10',0,'먼저 무엇을 맞힐지 정합니다. 그다음 0 예측, Ridge, LightGBM의 점수를 같은 기간에서 구합니다. 순서를 섞어 시간 정보가 쓸모 있는지 보고, 선형 시계열 모델을 시험합니다. 여러 구간과 시드에서 꾸준히 이길 때만 더 복잡한 모델로 갑니다.',['문제 정의를 모델보다 먼저 말했다','구체적인 기준선을 들었다','한 구간이 아니라 여러 구간에서 확인한다고 말했다'],'최신 모델이니 일단 써 보자고 답하면 이 장의 결론과 반대입니다.'],
+['N-BEATS의 블록이 여러 개 이어진 이유는 무엇인가요?','later',0,'앞 블록이 설명한 부분을 입력에서 빼고, 남은 부분만 다음 블록에 넘기기 위해서입니다. 각 블록은 앞에서 놓친 것에 집중하고, 블록마다 낸 예측을 모두 더해 최종 예측을 만듭니다.',['설명한 부분을 빼고 나머지를 넘긴다고 말했다'],'',1],
+['PatchTST와 iTransformer는 무엇을 한 조각(토큰)으로 삼나요?','later',0,'PatchTST는 한 종목의 며칠 묶음을, iTransformer는 한 종목의 과거 전체를 한 조각으로 삼습니다. 그래서 앞은 시간 묶음끼리, 뒤는 종목끼리 관계를 봅니다.',['시간 묶음과 종목 전체를 구분했다'],'',1],
+['시계열 기초 모델이 날씨나 전력 수요에는 잘 맞는데 수익률에는 왜 약한가요?','later',0,'미리 배운 데이터에는 계절성과 추세가 뚜렷하지만 수익률에는 거의 없기 때문입니다. 교재 본문의 ETF 결과에서 바로 쓴 Chronos의 IC는 −0.015로 Ridge의 +0.022보다 낮았습니다. 변동성처럼 구조가 뚜렷한 대상에서는 추가 학습을 거쳐 쓸 만하다는 근거가 있습니다.',['배운 데이터와 수익률의 성격이 다르다고 말했다','변동성 예측은 사정이 다르다고 말했다'],'',1]];
+const QS=[['13.1절',1],
+['13.1절',1],
+['13.1절, 13.3절',1],
+['13.1절, 13.9절',1],
+['13.1절',1],
+['13.1절',1],
+['13.3절, 13.4절',3],
+['13.3절, 13.7절, 13.9절',0],
+['13.4절',3],
+['13.4절',3],
+['13.8절',10],
+['13.8절',10],
+['13.9절',12],
+['13.7절, 13.9절',12],
+['13.2절',2],
+['13.5절',4],
+['13.6절',9]];
+/* storage key of each question: its original number, so saved answers survive reordering */
+const QK=[3, 4, 1, 2, 5, 6, 7, 10, 8, 9, 11, 12, 13, 14, 17, 15, 16];
+const RT=['아직','애매함','설명할 수 있음'];
+$('qs').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i+1}" data-o="${q[6]?1:0}" data-l="${q[2]}"><h3><span>Q${i+1}</span><span>${q[0]}${QS[i][1]?`<span class="lab">실습 ${QS[i][1]}</span>`:''}${q[6]?'<span class="lab">선택</span>':''}</span></h3>
+<p class="ref"><b>교재 ${QS[i][0]}</b>${QS[i][1]?'교재 파일 '+FL(QS[i][1]):''}</p><details><summary>내 답을 적어 보기</summary><textarea id="a${i+1}" aria-label="질문 ${i+1}의 내 답"></textarea></details>
+<details><summary>모범 답과 통과 기준 보기</summary><div class="ans"><p>${q[3]}</p><h4>이 내용이 들어갔다면 통과</h4><ul>${q[4].map(c=>`<li>${c}</li>`).join('')}</ul>${q[5]?`<h4>이렇게 답했다면 다시</h4><p>${q[5]}</p>`:''}</div></details>
+<div class="row"><span class="seg" id="r${i+1}"></span><a href="#e${i+1}"><b>설명 읽기</b></a>${q[1]=='later'?'':`<a href="#${q[1]}">그림 ${q[1].slice(1)} 보기</a>`}</div></div>`).join('');
+const prog=()=>{let n=0;for(let i=1;i<=14;i++)if(store.r[QK[i-1]]==2)n++;$('prog').textContent=n==14?'필수 14개 모두 설명 가능':`필수 질문 ${n}/14`};
+let qmode=0;const filt=()=>Q.forEach((q,i)=>{const r=store.r[QK[i]];$('q'+(i+1)).hidden=!(qmode==0||(qmode==1&&!q[6])||(qmode==2&&r!=2&&!q[6]))});
+Q.forEach((q,i)=>{const k=i+1,o=QK[i],t=$('a'+k);t.value=store.a[o]||'';if(t.value)t.closest('details').open=true;t.oninput=()=>{store.a[o]=t.value;save()};seg('r'+k,RT,v=>{store.r[o]=v;save();prog()},store.r[o]??-1)});
+seg('qf',['전체 17개','필수만','아직 통과 못 한 것'],i=>{qmode=i;filt()});prog();
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#q"]');if(a&&$(a.hash.slice(1))?.hidden)$('qf').children[0].click()});
+
+/* 1a two phases */
+const pbx=(x,y,w,t,f,u)=>rect(x,y,w,u?50:38,f,'rx="7"')+`<text x="${x+w/2}" y="${y+(u?21:24)}" ${mid} class="tb" style="fill:#fff">${t}</text>`+(u?`<text x="${x+w/2}" y="${y+40}" ${mid} style="fill:#fff">${u}</text>`:'');
+const parr=(a,b,c,d,s='mute')=>{const t=Math.atan2(d-b,c-a),q=k=>`${c-9*Math.cos(t+k)},${d-9*Math.sin(t+k)}`;return L(a,b,c,d,s,2)+`<polygon points="${c},${d} ${q(.45)} ${q(-.45)}" fill="${V(s)}"/>`};
+fig('fp1',150,w=>{const b=Math.min(118,w*.3),m=w-b-4;return pbx(0,8,b,'문제','pd','과거 60일')+pbx(0,84,b,'정답','ph','그 뒤 수익률')+parr(b+6,33,m-6,64)+parr(b+6,109,m-6,80)+pbx(m,47,b,'모델','pd','숫자를 고침')+T(m+b/2,122,'끝나면 고정','class="tb" '+mid)});
+fig('fp2',150,w=>{const b=Math.min(118,w*.28),m=(w-b)/2,e=w-b;return pbx(0,8,b,'문제','pd','과거 60일')+parr(b+4,33,m-4,33)+pbx(m,8,b,'모델','pk','고정됨')+parr(m+b+4,33,e-4,33)+pbx(e,8,b,'예측','pd','+1.2%')+pbx(e,92,b,'실제 정답','ph','+0.8%')+L(e+b/2,62,e+b/2,88,'mute',2,'stroke-dasharray="4 4"')+T(e+b/2-10,80,'비교: 0.4%p 틀림','class="tb" '+end)});
+
+/* 1c question only vs question+answer */
+fig('fa1',158,w=>{const b=Math.min(126,w*.36),m=w-b-4;return pbx(0,8,b,'95일째 문제','pd','36~95일째')+pbx(0,84,b,'정답','ph','96~100일째')+parr(b+6,33,m-6,64)+parr(b+6,109,m-6,80)+pbx(m,47,b,'모델','ph','숫자가 바뀜')+T(w-4,122,'100일째를 봄','class="tb" '+end)});
+fig('fa2',158,w=>{const b=Math.min(118,w*.29),m=(w-b)/2,e=w-b;return pbx(0,8,b,'95일째 문제','pd','36~95일째')+parr(b+3,33,m-3,33)+pbx(m,8,b,'모델','pk','그대로')+parr(m+b+3,33,e-3,33)+pbx(e,8,b,'예측','pd','내고 끝')+`<rect x="${e+1}" y="92" width="${b-2}" height="50" rx="7" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 4"/>`+T(e+b/2,122,'정답 없음','class="t2" '+mid)+T(e-10,122,'비교하지 못함','class="tb" '+end)});
+fig('fa3',112,w=>{const ax=[41,42,'…',94,95,96,97,98,99,100,101,'…',105],g=w/ax.length,k=Math.min(g-4,34),c=i=>i*g+g/2;
+ return rect(4*g,0,5*g,82,'ink','opacity=".08" rx="6"')+T(6.5*g,17,'95~99일째','class="tb" '+mid)+ax.map((v,i)=>v=='…'?T(c(i),47,v,mid)+T(c(i),74,v,mid):(i<10?rect(c(i)-k/2,30,k,24,'pk','rx="3"'):`<rect x="${c(i)-k/2}" y="31" width="${k}" height="22" rx="3" fill="none" stroke="var(--ink)" stroke-width="2"/>`)+T(c(i),74,v,`style="font-size:${w>640?12.5:11}px" `+mid)).join('')+T(0,98,w>640?'100일째 문제: 41~100일째 데이터':'문제: 41~100일째','class="tb"')+T(w,98,w>640?'정답: 101~105일째':'정답','class="tb" '+end)});
+
+/* 1 window */
+const ret=[6,-4,9,3,-7,5,-3,11,-8,4,7,-5,2,-10,8,6,-6,12,-4,3,-9,7,5,-2,10,-7,4,-5,8,-3];let m1=0;
+fig('f1',210,(w,h)=>{const t=+$('w1').value,lk=m1==1,hz=m1==2?5:1,g=w/30,y=96;let s='';
+ const a=t-10+(lk?1:0),b=t+(lk?1:0);
+ s+=rect(a*g,22,10*g-1,148,'deep','opacity=".14" rx="6"');
+ ret.forEach((v,i)=>{const inn=i>=a&&i<b,tg=i>=t&&i<t+hz;s+=rect(i*g+g*.14,v>0?y-v*5:y,g*.72,Math.abs(v)*5,tg?'hot':inn?'deep':'gray','rx="2"')});
+ s+=L(0,y,w,y,'mute',1)+T(Math.max(50,(a+5)*g),16,'입력 10일','class="tb" '+mid);
+ const tx=Math.min(w-4,(t+hz)*g+4);s+=L(t*g,22,t*g,178,'hot',2)+T(Math.min(w-60,t*g+4),196,m1==2?'정답: 5일 합계':'정답','class="tb"');return s});
+const o1=()=>{$('o1').innerHTML=m1==1?'<b>누출입니다.</b> 창을 하루 잘못 밀어 정답 날짜가 입력에 들어갔습니다. 모델은 예측하지 않고 답을 베끼면 됩니다.':m1==2?'<b>정답을 5일 수익률로 바꿨습니다.</b> 정답 하나가 5일에 걸쳐 있습니다. 그래서 시험 직전의 문제는 정답이 시험 기간까지 이어집니다. 이런 문제를 어떻게 하는지는 <a href="#gap">아래 날짜 예</a>에서 봅니다.':`<b>안전합니다.</b> 입력은 정답 전날에서 끝납니다. 오른쪽으로 밀 때마다 문제가 하나씩 생깁니다.`;figs.f1()};
+$('w1').oninput=o1;seg('s1',['올바른 창','하루 밀린 창','5일 뒤까지'],i=>{m1=i;o1()});o1();
+
+/* 1b boundary gap */
+let mg=0;const rg=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const GP=[{h:5,ax:rg(93,105),rows:[93,94,95,96,97,98,99,100],use:94,test:100},
+{h:21,ax:[78,79,80,81,'…',98,99,100,101,'…',119,120,121],rows:[78,79,80,'81~97일째 문제도 모두 버림',98,99,100],use:78,test:100},
+{h:1,ax:rg(96,102),rows:[96,97,98,99,100],use:97,test:99}];
+const gh=w=>{const d=GP[mg];return 50+d.rows.length*(w>640?38:58)+26};
+fig('fg',gh,(w,H)=>{const d=GP[mg],wide=w>640,lw=wide?268:0,g=(w-lw)/d.ax.length,rh=wide?38:58,x=i=>lw+i*g,k=Math.min(g-4,30),c0=d.ax.indexOf(100),bt=50+d.rows.length*rh;
+ const nums=y=>d.ax.map((v,i)=>T(x(i)+g/2,y,v,`style="font-size:${wide?12.5:11}px" `+mid)).join('');
+ let s=rect(x(c0),0,w-x(c0),H,'ink','opacity=".07"')+(wide?L(x(c0),0,x(c0),H,'ink',2):L(x(c0),0,x(c0),48,'ink',2)+d.rows.map((q,r)=>L(x(c0),76+r*rh,x(c0),106+r*rh,'ink',2)).join('')+L(x(c0),bt,x(c0),H,'ink',2))+T(x(c0)-8,15,'공부하는 기간','class="tb" '+end)+T(x(c0)+8,15,'시험 기간','class="tb"')+nums(38)+nums(bt+18);
+ d.rows.forEach((q,r)=>{const y=50+r*rh;s+=L(0,y,w,y,'line');const ty=wide?y+24:y+19,cy=wide?y+19:y+40;
+  if(typeof q=='string'){s+=T(0,ty,'버림','class="tb t2"')+T(46,ty,q,'class="t2"')+(wide?'':T(w/2,cy+5,'…','class="t2" '+mid));return}
+  const st=q<=d.use?0:q>=d.test?2:1,a=q+1,b=q+d.h;
+  const sty=['fill="var(--deep)"','fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 3"','fill="none" stroke="var(--ink)" stroke-width="2"'];
+  s+=T(0,ty,['씀','버림','시험'][st],'class="tb'+(st==1?' t2':'')+'"')+T(46,ty,`${q}일째 문제, 정답 ${a==b?a:a+'~'+b}일째`,st==1?'class="t2"':'');
+  d.ax.forEach((v,i)=>{const X=x(i)+g/2;if(v=='…'){const p=d.ax[i-1],n=d.ax[i+1];if(p>=a&&n<=b||p>=a&&p<b||n>a&&n<=b)s+=T(X,cy+4,'…',mid+(st==1?' class="t2"':''));return}
+   if(v==q)s+=`<circle cx="${X}" cy="${cy}" r="7" ${sty[st]}/>`;
+   else if(v>=a&&v<=b)s+=`<rect x="${X-k/2}" y="${cy-10}" width="${k}" height="20" rx="3" ${st==1&&v>=100?'fill="var(--hot)"':sty[st]}/>`})});
+ return s+L(0,bt,w,bt,'line')});
+const og=()=>{$('og').innerHTML=['<b>94일째 문제까지만 학습에 씁니다.</b> 94일째 문제는 정답이 99일째에 끝나므로 괜찮습니다. 95일째 문제는 정답이 100일째까지 이어져 시험 첫날이 들어갑니다. 99일째 문제까지 모두 그렇습니다. 그래서 95~99일째 문제 5개를 버립니다.','<b>78일째 문제까지만 학습에 씁니다.</b> 79일째 문제는 정답이 80~100일째라 시험 첫날이 들어갑니다. 99일째 문제까지 모두 그렇습니다. 그래서 79~99일째 문제 21일치를 버립니다. 가로축의 "…"는 같은 모양이 이어지는 날짜를 줄인 것입니다.','<b>97일째 문제까지만 학습에 씁니다.</b> 98일째 문제는 정답이 99일째라 시험 기간과 겹치지 않습니다. 그래서 주황 네모가 없습니다. 그래도 교재는 공부한 마지막 날과 시험 첫날이 바로 맞닿지 않게 여유로 하나를 버립니다. 99일째 문제는 정답이 시험 첫날인 100일째라서 시험 문제가 됩니다.'][mg];figs.fg()};
+seg('sg',['5일을 맞힐 때','21일을 맞힐 때 (실습 10)','다음 날을 맞힐 때 (실습 1)'],i=>{mg=i;og()});og();
+
+const SK=[0,.01,.02,.03,.04,.05,.06,.08,.1,.15,.2,.3,.4,.5,.6,.7,.8,.9,1],skill=()=>SK[+$('w2').value];
+/* 2 IC */
+const N2=8;let ics=[],pr,ar;const rk=a=>a.map(v=>a.filter(u=>u>v).length);
+const day=()=>{const r=skill(),p=[],a=[];for(let i=0;i<N2;i++){const z=gs();p.push(z);a.push(r*z+Math.sqrt(1-r*r)*gs())}pr=rk(p);ar=rk(a);const d=pr.reduce((s,v,i)=>s+(v-ar[i])**2,0);ics.push(1-6*d/(N2*(N2*N2-1)))};
+fig('f2',300,(w,h)=>{const a=w*.1+40,b=w*.9-40,y=i=>34+i*20;let s=T(a,16,'모델 순위','class="tb" '+mid)+T(b,16,'실제 순위','class="tb" '+mid);
+ pr.forEach((p,i)=>{const d=Math.abs(p-ar[i]);s+=L(a,y(p),b,y(ar[i]),d>3?'hot':'deep',2.5)+C(a,y(p),6,'ink')+C(b,y(ar[i]),6,'ink')+T(a-14,y(p)+5,p+1,end)+T(b+14,y(ar[i])+5,ar[i]+1)});
+ const x=v=>20+(v+1)/2*(w-40),Y=262;s+=L(20,Y,w-20,Y,'mute')+[-1,0,1].map(v=>T(x(v),Y+22,v==0?'0':v>0?'+1':'−1',mid)).join('');
+ const hst={};ics.forEach((v,i)=>{const k=R(v*12);hst[k]=(hst[k]||0)+1});const mx=Math.max(8,...Object.values(hst));for(const k in hst)s+=rect(x(k/12)-5,Y-hst[k]/mx*44,10,hst[k]/mx*44,'gray','rx="2"');
+ const m=ics.reduce((p,c)=>p+c,0)/ics.length;s+=L(x(m),Y-52,x(m),Y+4,'hot',3);return s});
+const o2=()=>{const n=ics.length,m=ics.reduce((p,c)=>p+c,0)/n,q=skill(),lim=.756/Math.sqrt(n),ex=6/(Math.PI*(N2+1))*(Math.asin(q)+(N2-2)*Math.asin(q/2));
+ $('v2').textContent=q?q.toFixed(2):'0';$('w2').setAttribute('aria-valuetext',q.toFixed(2));
+ $('o2').innerHTML=`실력 <b>${q?q.toFixed(2):'0'}</b>${q?`, 아주 오래 모으면 평균 IC는 <b>${sg(ex,3)}</b>`:', 동전 던지기'}입니다. 지금까지 ${n}일 평균은 <b>${sg(m,3)}</b>, 오늘 하루는 ${sg(ics[n-1],2)}입니다.<br>실력이 없어도 ${n}일 평균은 대략 ±${lim.toFixed(3)}까지 나옵니다. 지금 평균은 그 범위 <b>${Math.abs(m)>lim?'밖':'안'}</b>입니다.`;figs.f2()};
+$('b2').onclick=()=>{day();o2()};$('b2b').onclick=()=>{for(let i=0;i<100;i++)day();o2()};$('w2').oninput=()=>{ics=[];for(let i=0;i<20;i++)day();o2()};for(let i=0;i<20;i++)day();o2();
+
+/* 3 readers */
+let m3=2,k3=4;const nm=['MLP','CNN','LSTM','GRU'],mx3=[1,2,12,12];
+fig('f3',250,(w,h)=>{const g=w/12,y=150;let s='';for(let i=0;i<12;i++){const v=ret[i+3]*3.2,on=m3>1?i<k3:k3>0,now=m3>1&&i==k3-1;s+=rect(i*g+2,y,g-4,56,now?'hot':on?'deep':'card','rx="5"')+`<line x1="${i*g+g/2}" x2="${i*g+g/2}" y1="${y+28}" y2="${y+28-v*.65}" stroke="${on?'var(--card)':'var(--gray)'}" stroke-width="${g*.3}"/>`}
+ s+=T(0,y+78,'12일 전','class="t2"')+T(w,y+78,'어제','class="t2" '+end);const cx=w/2;
+ if(m3==0){for(let i=0;i<12;i++)s+=L(i*g+g/2,y-2,cx,62,k3?'deep':'gray',k3?2:1);s+=C(cx,50,24,k3?'hot':'gray')+T(cx+34,55,k3?'예측':'대기','class="tb"')}
+ if(m3==1){for(let i=0;i<10;i++){const x=(i+1.5)*g;s+=`<path d="M${x-g*1.4} ${y-4}L${x} ${y-36}L${x+g*1.4} ${y-4}" fill="none" stroke="${V(k3?'deep':'gray')}" stroke-width="1.5"/>`+C(x,y-40,6,k3?'deep':'gray')+L(x,y-46,cx,52,k3>1?'deep':'gray',k3>1?1.5:.7)}s+=C(cx,44,20,k3>1?'hot':'gray')+T(cx+30,49,k3>1?'평균 내서 예측':'대기','class="tb"')}
+ if(m3>1){const x=Math.max(.5,k3-.5)*g;for(let i=1;i<k3;i++)s+=`<path d="M${(i-.5)*g} 110Q${i*g} 84 ${(i+.5)*g} 110" fill="none" stroke="${V('deep')}" stroke-width="3"/>`;
+  for(let i=0;i<12;i++)s+=C((i+.5)*g,118,Math.min(9,g*.3),i==k3-1?'hot':i<k3?'deep':'gray');
+  const bx=Math.min(Math.max(x,92),w-92);s+=rect(bx-90,8,180,58,'card','rx="8"')+T(bx,32,m3==2?'기억 + 꺼낸 값':'기억 하나','class="tb" '+mid)+T(bx,53,k3==12?'이 메모로 내일을 예측':`${k3}일까지 반영`,'class="t2" '+mid)+L(x,66,x,106,'hot',2)}
+ return s});
+const o3=()=>{const a=['모든 날을 한꺼번에 읽습니다. 기다릴 필요가 없습니다.','세 칸 필터를 모든 위치에 동시에 댑니다. 마지막에 평균을 내므로 무늬가 언제 나왔는지는 흐려집니다.','앞날의 메모를 받아야 다음 날을 읽습니다. 기억과 꺼낸 값을 따로 들고 갑니다.','LSTM처럼 한 칸씩 갑니다. 메모장이 하나라 가볍지만 기다리는 것은 같습니다.'][m3];$('o3').innerHTML=`<b>${nm[m3]}, ${k3}/${mx3[m3]}걸음.</b> ${a}`;$('b3').textContent=k3>=mx3[m3]?'처음부터':'다음 걸음';figs.f3()};
+seg('s3',nm,i=>{m3=i;k3=i>1?1:0;o3()},2);$('b3').onclick=()=>{k3=k3>=mx3[m3]?(m3>1?1:0):k3+1;o3()};o3();
+
+/* 4 gates */
+const f4v=()=>[$('g1').value/100,$('g2').value/100,$('g3').value/100];
+fig('f4',230,(w,h)=>{const [f,i,o]=f4v();let c=0;const A=[],B=[],x=t=>34+(t-1)/59*(w-44),y=v=>190-v*150;for(let t=1;t<=60;t++){c=f*c+(t==5?i*.96:0);A.push([x(t),y(c)]);B.push([x(t),y(o*Math.tanh(c))])}
+ let s=L(34,190,w-10,190,'mute')+T(28,195,'0',end)+T(28,45,'1',end)+L(34,40,w-10,40,'line');s+=`<polygon points="${A.map(p=>p.join()).join(' ')} ${x(60)},190 ${x(1)},190" fill="${V('deep')}" opacity=".18"/>`+P(A,'deep',4)+P(B,'hot',2.5);
+ const q=A[11],r=B[7];s+=L(x(5),20,x(5),190,'ink',1.5,'stroke-dasharray="5 4"')+T(x(5)+6,18,'5일째 사건')+T(q[0]+8,Math.min(q[1],182)-10,'기억','class="tb"')+T(x(60),212,'60일째',end)+T(x(25),212,'25일째',mid)+C(A[24][0],A[24][1],5,'deep')+C(A[59][0],A[59][1],5,'deep');
+ s+=rect(w-116,52,14,4,'hot')+T(w-96,60,'꺼낸 값')+rect(w-116,76,14,4,'deep')+T(w-96,84,'기억');return s.replace(T(q[0]+8,Math.min(q[1],182)-10,'기억','class="tb"'),'')});
+const o4=()=>{const [f,i,o]=f4v();const pc=v=>v<.01&&v>0?'1% 미만':R(v*100)+'%';$('o4').innerHTML=`망각 ${f.toFixed(2)}, 입력 ${i.toFixed(2)}, 출력 ${o.toFixed(2)}. 처음 적은 기억 가운데 20일 뒤에는 <b>${pc(f**20)}</b>, 55일 뒤에는 <b>${pc(f**55)}</b>가 남습니다.`;figs.f4()};
+['g1','g2','g3'].forEach(g=>$(g).oninput=o4);o4();
+
+/* 5 results */
+const M5=[['MLP',.0030,.113,-.0061],['CNN',.0345,.314,-.0051],['LSTM',.0012,1.356,.0251],['GRU',.0105,1.361,.0189]];
+fig('f5a',222,w=>{const x=v=>52+(v+.05)/.1*(w-62);return rect(x(-.032),8,x(.032)-x(-.032),150,'deep','opacity=".16" rx="4"')+L(x(0),4,x(0),160,'mute',1.5)+M5.map((m,i)=>{const y=27+i*36;return T(0,y+5,m[0])+L(x(m[1]),y,x(m[3]),y,'gray',2)+`<circle cx="${x(m[3])}" cy="${y}" r="6" fill="var(--card)" stroke="var(--deep)" stroke-width="3"/>`+C(x(m[1]),y,7,'deep')}).join('')+[-.05,0,.05].map(v=>T(Math.min(x(v),w-16),180,v?sg(v,2):'0','class="t2" '+mid)).join('')+C(58,205,6,'deep')+T(69,210,'교재')+`<circle cx="118" cy="205" r="5" fill="var(--card)" stroke="var(--deep)" stroke-width="3"/>`+T(129,210,'실습 노트북')});
+fig('f5b',222,w=>{const k=(w-106)/1.361;return M5.map((m,i)=>T(0,32+i*36,m[0])+rect(52,18+i*36,m[2]*k,18,i>1?'hot':'deep','rx="3"')+T(58+m[2]*k,32+i*36,(R(m[2]*100)/100).toFixed(2))).join('')+L(52,8,52,160,'mute')+T(52,182,'짧을수록 가볍다','class="t2"')});
+const LC=[['hot',[2.11,1.47,1.18,1.02,.92,.83],[2.32,2.55,2.87,3.28,3.27,3.52]],['deep',[2.86,2.08,2.07,2.06,2.05,2.04],[2.30,2.29,2.31,2.31,2.35,2.29]]];
+fig('f5c',222,w=>{const ep=[1,10,20,30,40,50],x=v=>26+(v-1)/49*(w-92),y=v=>168-v/3.8*156;return [0,1,2,3].map(v=>L(26,y(v),w-66,y(v),v?'line':'mute')+T(18,y(v)+5,v,'class="t2" '+end)).join('')+LC.map(c=>P(c[1].map((v,i)=>[x(ep[i]),y(v)]),c[0],3)+P(c[2].map((v,i)=>[x(ep[i]),y(v)]),c[0],2.5,'stroke-dasharray="6 4"')).join('')+T(x(50)+6,y(3.52)+5,'MLP 검증')+T(x(50)+6,y(.83)+5,'MLP 학습')+T(x(50)+6,y(2.17)+5,'LSTM')+T(x(1),188,'1','class="t2" '+mid)+T(x(50),188,'50에폭','class="t2" '+mid)+L(26,206,52,206,'ink',3)+T(58,211,'학습')+L(104,206,130,206,'ink',2.5,'stroke-dasharray="6 4"')+T(136,211,'검증')});
+
+/* 6a chain vs direct */
+const six=(w,f)=>{const g=w/6,x=i=>(i+.5)*g;return f(x)+[0,1,2,3,4,5].map(i=>C(x(i),92,17,i==5?'ph':'pd')+`<text x="${x(i)}" y="97" ${mid} class="tb" style="fill:#fff">${i+1}일</text>`).join('')};
+fig('ft1',124,w=>six(w,x=>[0,1,2,3,4].map(i=>parr(x(i)+19,92,x(i+1)-19,92)+T((x(i)+x(i+1))/2,66,i+1+'번',mid+' class="t2"')).join('')));
+fig('ft2',124,w=>six(w,x=>[0,1,2,3,4].map(i=>{const a=x(i),b=x(5),h=70-(5-i)*13;return `<path d="M${a} 73C${a} ${h} ${b} ${h} ${b} 73" fill="none" stroke="var(--mute)" stroke-width="2"/>`}).join('')+`<polygon points="${x(5)},75 ${x(5)-5},64 ${x(5)+5},64" fill="var(--mute)"/>`));
+
+/* 6 attention */
+const val=[2,-3,1],Q0=[[2,0,1,1],[-1,1,1,1],[1,2,0,0]],K0=[[1,0,1,1],[-1,1,1,1],[1,1,0,0]];let ord=[0,1,2],sel=0,pos=0;
+const mi=v=>String(v).replace('-','−'),pc=(v,n=0)=>(v>0?'+':'')+mi(v.toFixed(n))+'%';
+const at6=()=>{const ad=M=>ord.map((d,j)=>M[d].map((v,c)=>v+(pos&&c==j?1:0))),q=ad(Q0),k=ad(K0),sc=q.map(a=>k.map(b=>a.reduce((t,v,c)=>t+v*b[c],0))),A=sc.map(x=>{const e=x.map(v=>E(v/2)),t=e.reduce((a,b)=>a+b);return e.map(v=>v/t)});return{q,k,sc,A,o:A.map(x=>x.reduce((t,v,j)=>t+v*val[ord[j]],0))}};
+fig('f6',340,(w,h)=>{const m=at6(),i=ord.indexOf(sel),g=w/3,cw=Math.min(g-10,210),qw=Math.min(w,270);let s=T(0,14,`막대: ${sel+1}일이 각 날을 보는 비중 (A의 한 줄)`,'class="t2"');ord.forEach((d,j)=>{const x=(j+.5)*g,H=m.A[i][j]*84,on=d==sel;
+s+=rect(x-26,136-H,52,H,'hot','rx="4"')+T(x,130-H,R(m.A[i][j]*100)+'%','class="tb" '+mid)+`<path d="M${w/2+(j-1)*qw*.3} 296L${x} 246" fill="none" stroke="${V('hot')}" stroke-width="${1.5+m.A[i][j]*10}" opacity=".8"/><g class="dy" data-d="${d}" tabindex="0" role="button" aria-label="${d+1}일" aria-pressed="${on}" style="cursor:pointer">${rect(x-cw/2,146,cw,98,'card',`rx="7" stroke="${V(on?'deep':'line')}" stroke-width="${on?3:1}"`)}<text x="${x}" y="169" ${mid} class="tb">${d+1}일</text><text x="${x}" y="197" ${mid}>K ${m.k[j].map(mi).join(' ')}</text><text x="${x}" y="225" ${mid}>V ${pc(val[d])}</text></g>`});
+return s+L(0,136,w,136,'mute')+rect(w/2-qw/2,296,qw,40,'pd','rx="7"')+`<text x="${w/2}" y="321" ${mid} class="tb" style="fill:#fff">묻는 날 ${sel+1}일의 Q: ${m.q[i].map(mi).join(' ')}</text>`});
+const o6=()=>{const m=at6(),i=ord.indexOf(sel),n=sel+1,j=ord.findIndex(d=>d==(sel==2?0:2)),
+mx=(t,sub,M,c,hd)=>`<div class="mx"><b>${t}</b><small>${sub}</small><table>${hd?'<tr><th></th>'+ord.map(d=>`<th>${d+1}일</th>`).join('')+'</tr>':''}${M.map((row,y)=>`<tr class="${c=='w'||y==i?c:''}"><th>${ord[y]+1}일</th>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</table></div>`,op=x=>`<span class="op">${x}</span>`,F=M=>M.map(x=>x.map(mi));
+$('m6').innerHTML=`<div class="mr">${mx('Q 질의','줄마다 그날이 찾는 조건',F(m.q),'q')+op('×')+mx('K 키','줄마다 그날이 갖춘 조건',F(m.k),'w')+op('=')+mx('점수 QKᵀ','가로줄은 묻는 날, 세로줄은 보는 날',F(m.sc),'a',1)}</div><div class="mr">${mx('A 비중표','점수÷2를 소프트맥스로 바꾼 것',m.A.map(x=>x.map(v=>R(v*100)+'%')),'a',1)+op('×')+mx('V 값','그날이 전해 줄 내용',ord.map(d=>[pc(val[d])]),'w')+op('=')+mx('A·V 출력','날마다 새로 얻은 값',m.o.map(v=>[pc(v,1)]),'v')}</div>`;
+const sg=v=>v<0?`(${mi(v)})`:v;
+$('o6').innerHTML=`<h4>${n}일의 줄을 따라가면</h4><ol class="steps"><li><b>Q와 K를 내적합니다.</b> ${n}일의 Q와 ${ord[j]+1}일의 K는 ${m.q[i].map((v,c)=>sg(v)+'×'+sg(m.k[j][c])).join(' + ')} = <b>${mi(m.sc[i][j])}점</b>입니다. 다른 날도 같은 방법으로 냅니다. QKᵀ의 ᵀ는 이렇게 Q의 줄과 K의 줄을 짝지으려고 K를 눕힌다는 표시입니다.</li><li><b>비중으로 바꿉니다.</b> ${ord.map((d,y)=>`${d+1}일 ${mi(m.sc[i][y])}점은 ${R(m.A[i][y]*100)}%`).join(', ')}가 됩니다.</li><li><b>비중대로 V를 섞습니다.</b> ${ord.map((d,y)=>`${R(m.A[i][y]*100)}%×(${pc(val[d])})`).join(' + ')} = <b>${pc(m.o[i],1)}</b>입니다.</li></ol><p style="margin-top:10px">${pos?'<b>위치 정보를 더했습니다.</b> 몇 번째 자리인지에 따라 Q와 K의 숫자가 달라집니다. 그래서 순서를 섞으면 비중도 달라집니다.':ord.some((d,y)=>d!=y)?'<b>순서를 섞었지만 날짜마다 비중은 그대로입니다.</b> Q와 K에 몇 번째 날인지가 들어 있지 않기 때문입니다.':''}</p>`;figs.f6()};
+const pick6=e=>{const g=e.target.closest('.dy');if(g&&(e.type=='click'||e.key=='Enter'||e.key==' ')){e.preventDefault();sel=+g.dataset.d;o6();$('f6').querySelector(`[data-d="${sel}"]`).focus({preventScroll:true})}};$('f6').onclick=pick6;$('f6').onkeydown=pick6;
+seg('s6',['위치 정보 없음','위치 정보 있음'],i=>{pos=i;o6()});$('b6').onclick=()=>{const o=ord.join();do{ord=ord.map(v=>[rnd(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1])}while(ord.join()==o);o6()};o6();
+
+/* 7 linear vs transformer */
+let d7=0,sh7=0;const perm=[...Array(48).keys()].map(v=>[rnd(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]),spy=[...Array(48)].map(gs);
+const B7=[[['0 예측',1,1],['Linear',1.1045,1.1045*.963],['D-Linear',1.1040,1.1040*.964],['N-Linear',1.1137,1.1137*.965],['Transformer',2.8089,2.8089*.999]],[['D-Linear',.345,1.406],['Transformer',.379,.391]]];
+fig('f7',()=>d7?206:sh7?474:300,w=>{const n=48,src=i=>d7?Math.sin(i/3.2)*22+i*.3-7:spy[i]*11,y0=40;let s=P([...Array(n)].map((_,i)=>[i*(w-4)/(n-1)+2,y0-src(sh7?perm[i]:i)*.9]),sh7?'hot':'deep',2);
+ const b=B7[d7],k=(w-160)/(d7?1.45:2.9),t=96;b.forEach((r,i)=>{const y=t+i*36,v=r[1+sh7];s+=T(0,y+14,r[0])+rect(92,y,v*k,20,r[0]=='Transformer'?'hot':r[0]=='0 예측'?'ink':'deep','rx="3"')+(sh7&&i+d7>0?L(92+r[1]*k,y-4,92+r[1]*k,y+24,'ink',2):'')+T(98+Math.max(v,sh7?r[1]:0)*k,y+15,d7?v.toFixed(3):v.toFixed(2)+'배','class="tb"')});
+ if(!d7)s+=L(92+k,t-8,92+k,t+172,'mute',1.5,'stroke-dasharray="6 4"');
+ if(!d7&&sh7){const k2=(w-150)/1.4;s+=T(0,328,'섞은 뒤 예측이 바뀐 정도','class="tb"')+[['Linear',1.33],['D-Linear',1.315],['N-Linear',1.273],['Transformer',.09]].map((q,i)=>{const y=340+i*30;return T(0,y+15,q[0])+rect(92,y,q[1]*k2,20,i==3?'hot':'deep','rx="3"')+T(98+q[1]*k2,y+15,q[1].toFixed(2),'class="tb"')}).join('')+L(92,336,92,458,'mute')+T(92,473,'0이면 섞어도 같은 답','class="t2"')}
+ return s+L(92,t-8,92,t+b.length*36-6,'mute')+T(92,t+b.length*36+14,d7?'평가 오차(MSE), 짧을수록 좋다':'오차, 0 예측을 1로 둔 비율','class="t2"')});
+const o7=()=>{$('o7').innerHTML=[['<b>점선을 넘은 모델은 모두 0 예측보다 나쁩니다.</b> 선형 셋이 Transformer보다 낫지만, 누구도 기준선을 이기지 못했습니다.','<b>오차는 거의 그대로인데 예측은 다릅니다.</b> 선형 모델은 예측이 크게 바뀌었으니 순서를 쓰고 있었지만, 도움은 되지 않았습니다. Transformer는 예측도 거의 그대로라 순서를 쓰지 않았다고 읽습니다.'],['<b>무늬가 뚜렷한 데이터에서도 D-Linear의 오차가 조금 더 작습니다.</b> 이제 순서를 섞어 보세요.','<b>D-Linear의 오차가 네 배로 뛰었습니다.</b> 순서를 쓰고 있었고 도움도 됐다는 증거입니다. Transformer는 거의 그대로여서, 순서를 제대로 쓰지 않았다는 비판을 받았습니다.']][d7][sh7];figs.f7()};
+seg('s7',['SPY 실습','논문 벤치마크'],i=>{d7=i;o7()});seg('s7b',['원래 순서','순서 섞기'],i=>{sh7=i;o7()});o7();
+
+/* 8 formulation */
+let m8=0;fig('f8',240,(w,h)=>{const n=w*.5,g=(w-n-24)/7,y=130,hist=[0,8,-4,10,4,16,8,20,14],fu=[10,18,14,26,22,34,30];let s=P(hist.map((v,i)=>[6+i*(n-6)/8,y-v]),'deep',3)+L(n,24,n,196,'mute',1.5,'stroke-dasharray="6 4"')+T(n-8,20,'과거',end)+T(n+8,20,'미래');const X=i=>n+(i+1)*g,lx=X(6);
+ if(m8==0){const u=fu.map((v,i)=>[X(i),y-v-8-(i+1)*7]),d=fu.map((v,i)=>[X(i),y-v+8+(i+1)*7]);s+=`<polygon points="${n},${y-14} ${u.map(p=>p.join()).join(' ')} ${d.reverse().map(p=>p.join()).join(' ')}" fill="${V('hot')}" opacity=".22"/>`;let p=[n,y-14];fu.forEach((v,i)=>{const q=[X(i),y-v];s+=`<path d="M${p}Q${(p[0]+q[0])/2} ${Math.min(p[1],q[1])-18} ${q}" fill="none" stroke="${V('hot')}" stroke-width="2"/>`+C(q[0],q[1],5,'hot');p=q})}
+ if(m8==1){fu.forEach((v,i)=>{s+=L(n,y-14,X(i),y-v,'gray',1)+L(X(i),y-v-16,X(i),y-v+16,'hot',3)+C(X(i),y-v,5,'hot')});s+=P(fu.map((v,i)=>[X(i),y-v]),'hot',1.5)}
+ if(m8==2){s+=`<path d="M${n} ${y-14}Q${(n+lx)/2} ${y-96} ${lx} ${y-30}" fill="none" stroke="${V('hot')}" stroke-width="3"/>`+L(lx,y-50,lx,y-10,'hot',3)+C(lx,y-30,9,'hot')}
+ return s+T(lx,214,'목표 시점','class="tb" '+mid)+L(lx,178,lx,198,'ink',2)});
+const o8=()=>{$('o8').innerHTML=['<b>재귀 예측:</b> 내일을 맞히고, 그 답을 입력에 넣어 모레를 맞힙니다. 내 오답 위에 다음 답을 쌓으므로 부채꼴이 점점 벌어집니다.','<b>경로 예측:</b> 앞으로의 날들을 한 번에 맞힙니다. 오답을 다시 입력하지는 않지만, 필요 없는 중간 날까지 배워야 합니다.','<b>목표 시점만 예측:</b> 필요한 값 하나만 맞힙니다. 종목 순위가 목표라면 채점 기준과 가장 잘 맞습니다. 책의 사례 연구가 쓰는 방식입니다.'][m8];figs.f8()};
+seg('s8',['재귀 예측','경로 예측','목표 시점만'],i=>{m8=i;o8()});o8();
+const hb=(id,rows,x0,mxv,fmt,H=34)=>fig(id,rows.length*H+4,w=>{const neg=Math.max(0,...rows.map(r=>-r[1])),k=(w-x0-62-(neg?0:0))/(mxv+neg),z=x0+neg*k;return rows.map((r,i)=>{const y=6+i*H,v=r[1]*k;return T(0,y+15,r[0])+rect(v<0?z+v:z,y,Math.abs(v),20,r[2],'rx="3"')+T((v<0?z:z+v)+6,y+15,fmt(r[1]),'class="tb"')}).join('')+L(z,0,z,rows.length*H,'mute')});
+hb('f8b',[['NLinear, 바로',.018,'deep'],['LSTM, 바로',.006,'deep'],['N-BEATS, 경로',-.013,'hot']],104,.018,v=>sg(v,3));
+
+/* 9 uncertainty */
+let m9=0,pd=[[],[]],off=[];const samp=()=>{const a=pd[m9];if(m9&&a.length>=5)return;a.push(m9?[3.1,1.2,2.6,.6,2.3][a.length]:2+gs()*.3);off=[...Array(10)].map(()=>rnd()<.28)};
+const net=(x,y,s,o,c)=>{let r='';const a=[0,1,2],b=[0,1,2,3,4];const p=(l,i,n)=>[x+l*s*1.7,y+(i-(n-1)/2)*s];const nd=(l,i)=>o&&o[l*5+i];for(const j of b)for(const i of a){if(!nd(0,j))r+=L(...p(0,i,3),...p(1,j,5),'gray',1)}for(const j of b)for(const k of b)if(!nd(0,j)&&!nd(1,k))r+=L(...p(1,j,5),...p(2,k,5),'gray',.7);for(const k of b)if(!nd(1,k))r+=L(...p(2,k,5),...p(3,0,1),'gray',1);
+ const R0=s*.3;for(const i of a)r+=C(...p(0,i,3),R0,c);for(const l of [1,2])for(const j of b){const q=p(l,j,5);r+=nd(l-1,j)?`<circle cx="${q[0]}" cy="${q[1]}" r="${R0}" fill="none" stroke="${V('gray')}" stroke-width="1.5" stroke-dasharray="3 2"/>`:C(...q,R0,c)}return r+C(...p(3,0,1),R0*1.2,'hot')};
+fig('f9',258,(w,h)=>{const a=pd[m9];let s='';if(!m9)s+=net(w/2-66,76,26,off,'deep');else for(let i=0;i<5;i++){const g=w/5;s+=`<g opacity="${i<a.length?1:.25}">${net(i*g+g*.17,76,g*.13,0,'deep')}</g>`+T(i*g+g/2,140,`모델 ${i+1}`,mid+' class="t2"')}
+ const x=v=>16+(v+.5)/5*(w-32),Y=216,m=a.reduce((p,c)=>p+c,0)/a.length,sd=Math.sqrt(a.reduce((p,c)=>p+(c-m)**2,0)/a.length);s+=rect(x(m-sd),Y-38,x(m+sd)-x(m-sd),44,'hot','opacity=".25" rx="4"')+L(16,Y+6,w-16,Y+6,'mute')+a.map((v,i)=>C(x(v),Y-4-(m9?0:(i*7)%27),m9?8:5,'deep','opacity=".85" stroke="var(--wash)" stroke-width="1.5"')).join('')+L(x(m),Y-46,x(m),Y+6,'hot',3)+[0,1,2,3,4].map(v=>T(x(v),Y+26,`${v?'+':''}${v}%`,'class="t2" '+mid)).join('');return s});
+const o9=()=>{const a=pd[m9],m=a.reduce((p,c)=>p+c,0)/a.length,s=Math.sqrt(a.reduce((p,c)=>p+(c-m)**2,0)/a.length);$('o9').innerHTML=`${m9?'모델':'예측'} ${a.length}개의 평균 <b>+${m.toFixed(1)}%</b>, 흩어진 정도 <b>${s.toFixed(1)}%</b>. ${m9?(a.length<5?'따로 학습한 모델이라 의견이 꽤 다릅니다.':'교재는 모델 다섯 개, 실습 노트북은 세 개를 씁니다.'):'점선 동그라미가 이번에 꺼진 뉴런입니다. 꺼진 곳이 달라 답도 조금씩 다릅니다.'}`;figs.f9()};
+for(let i=0;i<8;i++)samp();m9=1;samp();samp();samp();m9=0;off=off.map((v,i)=>[1,7,8].includes(i));seg('s9',['MC 드롭아웃','딥 앙상블'],i=>{m9=i;o9()});$('b9').onclick=()=>{samp();o9()};o9();
+hb('f9b',[['MC 드롭아웃의 흩어짐',.03,'deep'],['앙상블의 흩어짐',.56,'deep'],['실제로 틀린 크기(평균)',4.0,'hot']],158,4,v=>v.toFixed(v<1?2:1)+'%');
+hb('f9d',[['의견 일치',3.9,'deep'],['2분위',3.1,'deep'],['3분위',3.6,'deep'],['의견 갈림',5.8,'hot']],76,5.8,v=>v.toFixed(1)+'%',30);
+hb('f9e',[['MC, 보정 전',1.0,'hot'],['앙상블, 보정 전',21.1,'hot'],['MC, 보정 후',96.7,'deep'],['앙상블, 보정 후',97.1,'deep']],112,97.1,v=>v.toFixed(1)+'%',30);
+const er=[.2,.4,.6,.9,1.1,1.4,1.7,2,2.3,2.7,3.1,3.5,4,4.6,5.3,6.1,7.2,8.6,10.8,13.9];
+const q9=()=>er[Math.min(19,Math.ceil($('w9').value/100*21)-1)];
+fig('f9c',210,(w,h)=>{const g=w/20,q=q9(),k=150/14;let s=er.map((v,i)=>rect(i*g+2,176-v*k,g-4,v*k,v<=q?'deep':'gray','rx="2"')).join('');const y=176-q*k,l=`폭 ±${q}%`;return s+L(0,y,w,y,'hot',2.5)+T(0,y-8,l,'class="tb"')+L(0,176,w,176,'mute')+T(0,198,'작게 틀린 날','class="t2"')+T(w,198,'크게 틀린 날','class="t2" '+end)});
+const o9c=()=>{const v=+$('w9').value;$('v9').textContent=v+'%';$('o9c').innerHTML=`과거의 오차 20개를 크기순으로 세우고 ${v}%쯤을 덮는 높이를 고릅니다. 앞으로의 예측에는 모두 <b>±${q9()}%</b>를 붙입니다.`;figs.f9c()};$('w9').oninput=o9c;o9c();
+
+const P5=[1.2,1.6,2,2.4,2.8];
+fig('f9s',232,(w,h)=>{const x=v=>24+(v+3)/7*(w-48),Y=112,br=(a,b,y,c)=>L(x(a),y,x(b),y,c,3)+L(x(a),y-6,x(a),y+6,c,3)+L(x(b),y-6,x(b),y+6,c,3);
+return T(x(2),20,'모델 다섯 개의 답','class="tb" '+mid)+br(2-.566,2+.566,44,'deep')+T(x(2),68,'흩어진 정도 약 ±0.6%','class="t2" '+mid)+L(16,Y,w-16,Y,'mute')+P5.map(v=>C(x(v),Y-14,w<500?6:8,'deep','stroke="var(--wash)" stroke-width="1.5"')).join('')+L(x(2),Y-28,x(2),Y+6,'ink',2.5)+C(x(-2),Y-14,w<500?8:10,'hot')+T(x(-2),Y-34,'실제 결과 −2.0%','class="tb" '+mid)+[-3,-2,-1,0,1,2,3,4].map(v=>T(x(v),Y+24,(v>0?'+':v<0?'−':'')+Math.abs(v)+'%','class="t2" '+mid)).join('')+br(-2,2,176,'hot')+T(x(0),204,'실제 오차 4.0%','class="tb" '+mid)+T(x(0),224,'평균 예측 +2.0%에서 실제 −2.0%까지','class="t2" '+mid)});
+fig('f9t',196,(w,h)=>{const x=v=>16+(v+13)/30*(w-32),b=(y,t,a,c,col)=>T(0,y-8,t,'class="tb"')+rect(x(a),y,x(c)-x(a),24,col,'rx="4"');
+return b(30,'보정 전 95% 구간: 실제 결과가 밖에 있음',.9,3.1,'gray')+b(98,'보정 후 95% 구간: 실제 결과가 안에 있음',-11.2,15.2,'deep')+C(x(-2),42,8,'hot')+C(x(-2),110,8,'hot','stroke="var(--wash)" stroke-width="2"')+L(16,140,w-16,140,'mute')+[-10,-5,0,5,10,15].map(v=>T(x(v),160,(v>0?'+':v<0?'−':'')+Math.abs(v)+'%','class="t2" '+mid)).join('')+C(8,184,6,'hot')+T(20,189,'실제 결과 −2.0%','class="t2"')});
+
+fig('f9v',212,(w,h)=>{const row=(y,t,lo,mi,hi,wd,half)=>{const c=w/2;return T(0,y,t,'class="tb"')+rect(c-half,y+34,half*2,22,'deep','rx="4"')+L(c,y+28,c,y+62,'hot',4)+T(c,y+22,mi,'class="tb" '+mid)+T(c-half,y+76,lo,'class="t2" '+mid)+T(c+half,y+76,hi,'class="t2" '+mid)+T(c,y+76,wd,'class="t2" '+mid)};
+const H=Math.min(w/2-34,300);return row(14,'내비게이션','20분','30분','40분','±10분',H)+row(120,'수익률 예측','−11.2%','+2%','+15.2%','±13.2%',H)});
+
+/* 10 cases */
+const Z=[['ETF',.062,.054,1,0],['암호화폐',.029,.011,1,1],['S&P500 옵션',.013,.018,0,0],['외환',.011,.007,0,0],['S&P500 주식+옵션',.011,.011,0,0],['미국 주식',.007,.032,1,-1],['나스닥 100',.005,.006,1,0],['CME 선물',-.001,.032,0,-1]];let m10=1;const D10=[['+0.009',.0086,-.0039,.0212],['+0.018',.0183,.0019,.0348],['−0.005',-.0047,-.0135,.0039],['+0.004',.0039,-.0167,.0244],['≈0',-.0005,-.015,.0139],['−0.025',-.0252,-.0291,-.0213],['−0.001',-.0015,-.0032,.0004],['−0.033',-.033,-.049,-.0168]];
+fig('f10',356,w=>{const x0=124,x=v=>x0+(v+.004)/.07*(w-x0-14-(m10?56:0));let s=(m10?T(w,17,'차이','text-anchor="end" class="t2"'):'')+L(x(0),26,x(0),322,'mute',1.5);Z.forEach((z,i)=>{const y=46+i*36,ok=m10?z[4]==1:z[3],bad=m10&&z[4]==-1;s+=(ok?rect(-6,y-16,w+12,32,'card','rx="6"'):'')+`<g opacity="${ok||bad||!m10&&z[3]?1:.55}">`+T(0,y+5,z[0],ok||bad?'class="tb"':'')+(m10?L(x(z[1]),y,x(z[2]),y,'gray',3):'')+(m10?C(x(z[2]),y,7,'mute'):'')+C(x(z[1]),y,8,ok?'hot':'deep')+(m10?T(w,y+5,D10[i][0],'text-anchor="end" class="tb"'):'')+'</g>'});
+ s+=[0,.02,.04,.06].map(v=>T(x(v),342,v?v.toFixed(2):'0','class="t2" '+mid)).join('');const l0=w<420?4:x0;return s+C(l0+4,12,6,'deep')+T(l0+15,17,'딥러닝')+(m10?C(l0+74,12,6,'mute')+T(l0+85,17,'기준선'):'')+C(l0+(m10?142:74),12,6,'hot')+T(l0+(m10?153:85),17,'통과')});
+fig('f10b',w=>w>640?420:560,(w,h)=>{const big=w>640,g=big?46:62,dy=big?0:20,x0=big?166:6,x1=w-(big?180:6),x=v=>x0+(v+.051)/.088*(x1-x0),m=v=>(v<0?'−':'+')+Math.abs(v).toFixed(3);let s=T(x(0)-6,14,'기준선이 높음','text-anchor="end" class="t2"')+T(x(0)+6,14,'딥러닝이 높음','class="t2"')+(big?L(x(0),22,x(0),394,'mute',1.5):'');
+Z.forEach((z,i)=>{const y=46+i*g,Y=y+dy,d=D10[i],c=z[4]>0?'hot':z[4]<0?'ink':'gray',n=v=>(v<0?'−':'')+Math.abs(v).toFixed(3),q=`${n(z[1])} − ${n(z[2])} ${d[0]=='≈0'?'':'= '}${d[0]}`;s+=(i?'':rect(-6,y-22,w+12,g-2,'card','rx="6"'))+(big&&i?'':L(x(0),Y-(big?22:13),x(0),Y+(big?22:13),'mute',1.5))+T(0,big?y-3:y,z[0],'class="tb"')+(big?T(0,y+15,q,'class="t2"'):T(w-52,y,q,'text-anchor="end" class="t2"'))+L(x(d[2]),Y,x(d[3]),Y,c,4)+C(x(d[1]),Y,7,c)+(big?T(w-118,y+5,`약 ${m(d[2])} ~ ${m(d[3])}`,'text-anchor="middle" class="t2"'):'')+T(w,big?y+5:y,z[4]>0?'앞섬':z[4]<0?'뒤짐':'무승부','text-anchor="end" class="tb"')});
+return s+[-.04,-.02,0,.02].map(v=>T(x(v),h-8,v?m(v).slice(0,5):'0','class="t2" '+mid)).join('')});
+const o10=()=>{$('o10').innerHTML=m10?'<b>1개만 통과합니다.</b> 암호화폐에서만 딥러닝이 분명히 앞섰습니다. 미국 주식과 CME 선물에서는 분명히 뒤졌고, 나머지 5개는 구별되지 않습니다. ETF는 점수가 높아도 기준선과의 차이가 우연의 범위 안입니다.':'<b>4개가 통과합니다.</b> ETF, 암호화폐, 미국 주식, 나스닥 100입니다. 이것만 보고하면 딥러닝이 꽤 성공한 것처럼 들립니다.';figs.f10()};
+seg('s10',['0보다 나은가','기준선보다 나은가'],i=>{m10=i;o10()},1);o10();
+
+/* optional */
+const box=(x,y,w,h,f)=>rect(x,y,w,h,f,'rx="4"');const wave=(x,y,w,a,f,c='deep')=>P([...Array(25)].map((_,i)=>[x+i*w/24,y-Math.sin(i*f)*a]),c,2);
+const O=[
+['N-BEATS: 설명한 만큼 빼고 넘깁니다','앞 블록이 추세를 설명하면 그만큼 빼고, 남은 것을 다음 블록이 설명합니다. 예측은 모두 더합니다. (13.2절)',P([...Array(25)].map((_,i)=>[14+i*3,92-i*1.6-Math.sin(i*.8)*10]),'ink')+T(112,80,'=')+P([[132,92],[200,56]],'deep',3)+T(212,80,'+')+wave(232,74,66,10,.8,'hot')+T(14,126,'원래')+T(140,126,'추세')+T(236,126,'나머지')],
+['PatchTST: 며칠씩 묶어 읽습니다','하루가 아니라 며칠 묶음을 한 단어처럼 다룹니다. 비교할 짝이 크게 줄고 묶음 안의 순서가 남습니다. (13.5절)',[0,1,2,3].map(i=>box(14+i*74,36,68,58,i==3?'hot':'card')+P([...Array(7)].map((_,j)=>[20+i*74+j*9.3,65-Math.sin((i*7+j)*.7)*16]),i==3?'card':'deep',2.5)).join('')+T(14,126,'묶음 하나가 토큰 하나')],
+['iTransformer: 종목끼리 견줍니다','종목 하나의 과거 전체를 한 조각으로 만듭니다. 시간이 아니라 종목 사이의 관계를 봅니다. (13.5절)',[0,1,2].map(i=>box(14,16+i*36,150,30,'card')+wave(22,31+i*36,134,7,.5+i*.25)+C(240,31+i*36,9,'hot')+L(168,31+i*36,228,31+i*36,'gray',2)).join('')+`<path d="M252 31Q292 49 252 67M252 67Q292 85 252 103M254 31Q322 67 254 103" fill="none" stroke="var(--hot)" stroke-width="2"/>`+T(14,136,'종목 하나가 토큰 하나')],
+['TFT: 이미 아는 미래도 씁니다','업종 같은 고정 정보, 과거에 관측한 값, 실적 발표일처럼 미리 아는 일정을 함께 받고 예측 구간까지 냅니다. (13.5절)',L(160,16,160,112,'mute',1.5,'stroke-dasharray="5 4"')+box(14,20,292,22,'gray')+wave(14,66,140,9,.6)+[30,80,126,190,236,286].map(x=>box(x-7,92,14,16,x>160?'hot':'deep')).join('')+T(20,36,'고정 정보')+T(14,130,'과거')+T(306,130,'미리 아는 일정',end)],
+['TCN과 Mamba: 긴 데이터를 가볍게','TCN은 과거만 보는 필터의 간격을 넓혀 가며 멀리 봅니다. Mamba는 입력에 따라 기억을 고르며, 1만 단계가 넘는 긴 데이터에 유리합니다. (13.6절)',[0,1,2,3].map(l=>[...Array(8)].map((_,i)=>{const x=24+i*39,y=116-l*32,on=l==0||(l==1&&i%2)||(l==2&&i%4==3)||(l==3&&i==7);let r='';if(l&&on){const d=2**(l-1);r+=L(x,y,x,y+32,'deep',2)+L(x,y,x-d*39,y+32,'deep',2)}return r+C(x,y,5,l==3&&i==7?'hot':on?'deep':'gray')}).join('')).join('')],
+['기초 모델: 미리 많이 배운 모델','날씨와 전력처럼 무늬가 뚜렷한 데이터로 배워 수익률에는 약합니다. 추가 학습 없이 쓴 ETF 결과입니다. (13.6절)',[['Ridge',.022,'deep'],['LSTM',.025,'deep'],['Chronos',-.015,'hot'],['TTM',-.017,'hot']].map((r,i)=>{const z=160,k=3000,y=14+i*32,v=r[1]*k;return T(14,y+15,r[0])+rect(v<0?z+v:z,y,Math.abs(v),20,r[2],'rx="3"')+T(v<0?z+6:z+v+6,y+15,sg(r[1],3),'class="tb"')}).join('')+L(160,8,160,136,'mute')]];
+const OX=[["13.2절", 0, 15, "왼쪽 들쭉날쭉한 선이 원래 데이터입니다. 파란 직선이 첫 블록이 설명한 추세, 주황 물결이 빼고 남은 부분입니다.", "신경망 블록 하나가 두 가지를 냅니다. 미래의 예측, 그리고 \"과거 중 내가 설명한 부분\"입니다. 설명한 부분은 입력에서 빼고 나머지만 다음 블록에 넘깁니다. 그래서 뒤의 블록은 앞에서 놓친 것에만 집중하고, 최종 예측은 모든 블록의 예측을 더한 값입니다. 그레이디언트 부스팅과 닮은 생각입니다. 추세와 계절을 따로 그려 볼 수 있어 설명하기 좋지만, 추세와 계절이 뚜렷하지 않은 금융 데이터에서는 나눈 결과가 맞지 않을 수 있습니다."], ["13.5절", 0, 16, "네모 하나가 며칠치 묶음입니다. 어텐션은 네모끼리 견주고, 주황은 그중 지금 질문하는 묶음입니다.", "하루를 한 조각으로 쓰면 512일은 512개 조각입니다. 16일씩 묶으면 32개로 줄고, 견줄 짝은 약 26만 쌍에서 약 1천 쌍이 됩니다. 하루의 수익률은 글자 하나처럼 뜻이 적지만, 16일의 모양은 단어처럼 뜻을 가집니다. 묶음 안의 날짜 순서도 그대로 남습니다. 종목은 하나씩 따로 다루므로 종목 사이의 우연한 관계를 외우지 않습니다. 반대로 <b>iTransformer</b>는 종목 하나의 과거 전체를 한 조각으로 만들어 종목끼리 견줍니다."], ["13.5절", 0, 0, "가로줄 하나가 종목 하나의 과거 전체입니다. 줄마다 동그라미 하나로 요약되고, 주황 곡선은 종목끼리 견주는 모습입니다.", "종목에는 정해진 순서가 없으므로 어텐션이 순서를 모른다는 약점이 덜 문제가 됩니다. 시간의 흐름은 종목 하나를 요약하는 단계에서 다룹니다. 기술주끼리 함께 움직이는 것처럼 종목 사이의 관계가 중요한 포트폴리오에 어울립니다."], ["13.5절", 0, 0, "점선이 오늘입니다. 회색 띠는 늘 같은 정보, 파란 물결과 점은 과거에 관측한 값, 주황 점은 미래지만 날짜를 이미 아는 일정입니다.", "실적 발표일이나 옵션 만기일은 미래의 일이지만 미리 알 수 있어 써도 누출이 아닙니다. 어떤 입력이 중요했는지 비중으로 보여 주고, 예측값 하나가 아니라 범위를 냅니다. 이런 추가 정보가 없다면 더 단순한 모델이 비슷하거나 낫습니다."], ["13.6절", 0, 0, "맨 아래가 과거 8일, 오른쪽 위 주황이 오늘의 결과입니다. 파란 선을 따라가면 세 층만에 8일이 모두 연결됩니다.", "TCN은 층마다 건너뛰는 간격을 1, 2, 4일로 넓힙니다. 선이 오른쪽에서 왼쪽으로만 이어져 미래를 보지 않습니다. Mamba는 LSTM처럼 기억을 이어 가지만, 입력에 따라 무엇을 남길지 바꾸면서도 병렬로 계산할 수 있게 만든 모델입니다. 1만 단계가 넘는 틱이나 분봉처럼 어텐션의 짝이 너무 많아질 때 고려합니다."], ["13.6절", 0, 17, "막대는 IC입니다. 오른쪽 파랑은 이 데이터로 직접 학습한 작은 모델, 왼쪽 주황은 추가 학습 없이 쓴 큰 모델입니다.", "기초 모델은 날씨, 전력, 교통처럼 반복과 추세가 뚜렷한 수많은 데이터로 미리 배웁니다. 수익률에는 그런 무늬가 거의 없어 배운 것을 쓸 데가 없습니다. 파라미터가 수천만 개인 Chronos가 60개쯤인 Ridge에 졌습니다. 반면 <b>변동성</b>은 한번 커지면 한동안 큰 상태가 이어지는 무늬가 있습니다. 그래서 변동성이나 손실 위험을 예측할 때는 금융 데이터로 추가 학습한 모델이 좋은 성적을 냈다는 연구가 있습니다. 미리 배운 데이터에 시험 기간이 섞였는지도 확인해야 합니다."]],OF=[[2], [4], [4], [], [5, 7], [9]];
+$('opt').innerHTML=O.map((o,i)=>{const x=OX[i];return `<div${x[2]?` id="e${x[2]}"`:''}><svg viewBox="0 0 320 146" aria-hidden="true">${o[2]}</svg><h3>${o[0]}</h3><p class="ref"><b>교재 ${x[0]}</b>${OF[i].map(n=>FL(n)+` (실습 ${n})`).join(', ')}</p><p style="margin-top:8px"><b>${o[1].replace(/ \(13\.\d절\)/,'')}</b></p><p style="margin-top:8px"><b>그림 읽는 법</b><br>${x[3]}</p><p style="margin-top:8px"><b>자세히</b><br>${x[4]}</p>${x[2]?`<a class="toq" href="#q${x[2]}">이 설명으로 질문 ${x[2]}에 답하기</a>`:''}</div>`}).join('');
+}</script></body></html>

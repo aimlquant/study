@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ko" class="theme-light" data-report-template="study-report-v1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="트레이딩을 위한 머신러닝 3판 Chapter 13 상세 스터디 리포트">
+  <title>시계열을 위한 딥러닝 · 상세 리포트</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/report.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <style>.continuous-mode .report-section .katex svg{max-width:none!important;height:inherit!important;margin:0!important;border-radius:0;box-shadow:none;background:none}</style>
+</head>
+<body>
+  <a class="skip-link" href="#summary">리포트 본문으로 건너뛰기</a>
+  <button id="tocToggle" class="report-nav-toggle" type="button" aria-label="목차 열기" aria-controls="tocDrawer" aria-expanded="false" title="목차"><span aria-hidden="true">☰</span></button>
+  <div class="report-settings" aria-label="설정">
+    <button id="settingsToggle" class="report-settings-toggle" type="button" aria-label="설정 열기" aria-controls="settingsPanel" aria-expanded="false" title="설정">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.04 2.34 2.34 0 0 0 0 3.82 2.34 2.34 0 0 1-2.33 4.04 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.04 2.34 2.34 0 0 0 0-3.82 2.34 2.34 0 0 1 2.33-4.04 2.34 2.34 0 0 0 3.32-1.91"/></svg>
+    </button>
+    <div id="settingsPanel" class="report-settings-panel" aria-hidden="true">
+      <div class="report-settings-panel__group"><span class="report-settings-panel__label">화면</span><button id="themeToggle" type="button" onclick="cycleTheme()" aria-label="나이트 모드 전환">☀</button></div>
+      <div class="report-settings-panel__group"><span class="report-settings-panel__label">출력</span><button class="report-settings-action" type="button" onclick="window.print()">Print / PDF</button></div>
+      <div class="report-settings-panel__group"><span class="report-settings-panel__label">이동</span><nav class="report-quick-links" aria-label="회차 링크"><a href="../../">Index</a><a href="report.html">Report</a><a href="./">Slides</a></nav></div>
+    </div>
+  </div>
+  <div id="tocBackdrop" class="report-toc-backdrop" hidden></div>
+  <nav id="tocDrawer" class="report-toc-drawer" aria-label="문서 목차" aria-hidden="true">
+    <div class="report-toc-drawer__head"><span>목차</span><button id="tocClose" type="button" aria-label="목차 닫기">×</button></div>
+    <ol id="tocDrawerList" class="report-toc-drawer__list"></ol>
+  </nav>
+
+  <article class="report continuous-mode">
+    <section class="report-cover">
+      <div class="report-cover__wordmark"><span class="report-cover__wordmark-name">AIML Quant</span><span class="report-cover__wordmark-sub">트레이딩을 위한 머신러닝 3판</span></div>
+      <span class="report-cover__kicker">Study Report · Chapter 13</span>
+      <h1 class="report-cover__title">시계열을 위한 딥러닝</h1>
+      <p class="report-cover__subtitle">순서를 읽는 모델은 언제 단순한 기준선을 이기는가</p>
+      <dl class="report-cover__meta">
+        <div><dt>발표자</dt><dd>정세훈</dd></div>
+        <div><dt>범위</dt><dd>Chapter 13</dd></div>
+        <div><dt>발행</dt><dd>2027-01-02</dd></div>
+      </dl>
+    </section>
+
+<section class="report-section s0 page-break" id="summary">
+<div class="report-section__kicker">Section 00 · Executive Summary</div>
+<h1>0. 핵심 요약</h1>
+<div class="callout--hero"><span class="callout__kicker">One Sentence</span><span class="callout__body">Transformer 같은 복잡한 모델을 고르기 전에 <strong>무엇을 맞힐지</strong>부터 정하고, 수익률의 <strong>순서</strong>가 단순한 기준선보다 나은 정보를 주는지 같은 데이터에서 확인해야 합니다.</span></div>
+<p>두 종목의 최근 5일 수익률 합계가 똑같이 5%라고 해 봅시다. A는 초반에 내리다가 후반에 올랐고, B는 초반에 올랐다가 후반에 꺾였습니다. 5일 합계만 입력으로 쓰는 모델은 두 종목을 구별하지 못합니다. 하루하루의 값을 순서대로 읽는 모델은 둘을 구별할 수 있습니다. 이 장의 질문은 그 구별이 실제 예측에 도움이 되는가입니다.</p>
+<figure class="report-figure" id="fig-order"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 1</span><span class="asset-caption__title">5일 합계는 같지만 순서가 다른 두 종목</span></figcaption><img alt="종목 A는 마이너스 2, 마이너스 1, 0, 3, 5퍼센트로 오르고 종목 B는 같은 값이 반대 순서로 내려가며 둘의 합은 모두 5퍼센트인 막대그림" src="assets/figs/fig-order.svg"/><small class="asset-note">막대 하나가 하루 수익률이다. 수익률을 단순히 더한 이해용 예이며 실제 종목이 아니다. AIML Quant 도해</small></figure>
+<p>여기서 한 가지를 먼저 분명히 해 두겠습니다. 순서를 구별한다고 곧 딥러닝이 필요한 것은 아닙니다. 선형 회귀도 어제 수익률, 그제 수익률을 각각 다른 칸에 넣으면 칸마다 다른 계수를 주어 순서를 읽습니다. "변동성이 높은 날에는 최근 상승이 반대로 작용한다"처럼 조건이 얽힌 관계는 12장의 GBM도 찾습니다. 다만 GBM에는 최근 추세나 변동성 같은 요약값을 사람이 만들어 주는 편이 유리합니다. 딥러닝의 몫은 하루하루의 원자료에서 그런 요약까지 스스로 만들어 내는 데 있습니다. 이것은 일반적인 기대이며 이 장의 실습이 증명한 것은 아닙니다. 그 몫이 실제로 있는지는 Ridge와 LightGBM 같은 강한 기준선과 비교해야 드러납니다.</p>
+<p>교재는 이 경쟁을 <strong>귀납 편향(inductive bias)</strong>의 차이로 설명합니다. 귀납 편향은 모델이 데이터를 보기 전부터 품고 있는 가정입니다. LSTM은 "전날까지의 기억을 다음 날로 넘긴다", N-BEATS는 "추세와 계절성으로 나뉜다", 어텐션은 "멀리 떨어진 두 시점도 바로 비교할 수 있다"고 가정합니다. 가정이 데이터와 맞으면 적은 데이터로도 배우고, 맞지 않으면 복잡할수록 잡음을 외웁니다.</p>
+<figure class="report-figure" id="src-13-1" data-deck-use="required" data-source-kind="figure" data-source-ref="13.1"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 2</span><span class="asset-caption__title">그림 13.1 · 시계열 구조 진화의 연표</span></figcaption><img alt="1997년 LSTM, 2017년 Transformer, 2020년 N-BEATS, 2023년 대논쟁, 그 뒤 PatchTST와 iTransformer, Mamba로 이어지는 연표" src="assets/figs/src-13-1.svg"/><small class="asset-note">왼쪽에서 오른쪽으로 읽는다. 점선 상자는 새 모델이 아니라 단순 선형 모델이 던진 반론이다. 연도는 교재 그림의 표기이며 본문 인용 연도는 N-BEATS 2019년, 대논쟁 2022년이다. 구조를 다시 그렸다.</small></figure>
+<p>연표는 새 모델이 옛 모델을 차례로 대체한 역사가 아닙니다. 1997년 LSTM의 속도와 기억 한계가 2017년 Transformer와 2020년 N-BEATS의 동기가 되었고, 2023년으로 표시된 대논쟁에서는 한 층짜리 선형 모델이 복잡한 Transformer와 맞먹거나 앞섰습니다. 그 뒤의 PatchTST와 iTransformer는 이 비판에 대한 답으로 나왔습니다. 연표 전체를 관통하는 긴장은 시간 구조를 얼마나 미리 가정할지와 모델을 얼마나 복잡하게 만들지 사이에 있습니다.</p>
+<p><strong>퀀트 실무로 옮기면 순서는 네 단계입니다.</strong> 첫째, 거래 결정에 쓰는 값이 미래의 하루하루 경로인지 5일 뒤 수익률 하나인지 정합니다. 둘째, Ridge와 LightGBM 같은 기준선을 먼저 만듭니다. 셋째, 시퀀스 모델이 같은 날짜와 같은 레이블에서 기준선을 안정적으로 넘는지 확인합니다. 넷째, 예측과 함께 나온 불확실성이 실제로 맞는지 점검한 뒤 포지션 크기를 정합니다. 교재의 여덟 사례에서는 사례마다 대표로 정한 수익률 레이블(예: ETF는 21일 수익률)로 비교했을 때, 시퀀스 모델의 우위가 통계적으로 분명한 곳이 암호화폐 한 곳뿐이었습니다. 그곳의 1위도 한 층짜리 선형 모델인 N-Linear였습니다.</p>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><ul><li><strong>정보</strong> — 수익률의 순서는 합계나 평균이 이미 알려 준 것 이상을 알려 주는가?</li><li><strong>구조</strong> — LSTM, N-BEATS, Transformer, 선형 모델은 시간에 대해 각각 무엇을 가정하는가?</li><li><strong>판단</strong> — 시퀀스 모델의 복잡성이 정당한지를 어떤 기준선과 진단으로 확인하는가?</li></ul></div></div>
+<table class="cmp-table" id="table-overview"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 1</span><span class="asset-caption__title">13장의 전체 논리</span></div></caption><thead><tr><th>절</th><th>질문</th><th>핵심 주장</th><th>퀀트 판단</th></tr></thead><tbody><tr><td>13.1</td><td>LSTM은 기억을 어떻게 다루는가?</td><td>게이트가 기억을 고르지만 계산은 하루씩만 나아간다</td><td>긴 입력 창이 긴 기억을 뜻하지는 않는다</td></tr><tr><td>13.2</td><td>추세와 계절성을 모델에 미리 심으면?</td><td>N-BEATS는 앞 블록이 남긴 부분만 다음 블록이 설명한다</td><td>분해가 데이터에 맞는지 일반형과 비교한다</td></tr><tr><td>13.3</td><td>모든 시점을 한 번에 비교하면?</td><td>어텐션은 거리 제약을 없애지만 순서를 따로 넣어야 한다</td><td>구조보다 예측 목표의 정의를 먼저 정한다</td></tr><tr><td>13.4</td><td>단순 선형 모델이 이긴 이유는?</td><td>순서를 섞어도 예측이 그대로인 모델은 순서를 쓰지 않았다</td><td>선형 기준선과 뒤섞기 진단을 필수로 둔다</td></tr><tr><td>13.5</td><td>Transformer는 어떻게 응답했는가?</td><td>하루 대신 패치나 변수를 토큰으로 삼았다</td><td>기간, 변수 관계, 공변량 중 필요한 것으로 고른다</td></tr><tr><td>13.6</td><td>합성곱, 상태 공간, 사전학습은?</td><td>저마다 다른 비용으로 긴 기억과 전이를 얻는다</td><td>금융 데이터에서의 전이는 따로 확인한다</td></tr><tr><td>13.7</td><td>실무에서는 무엇부터 하는가?</td><td>네 단계 기준선을 모두 비교한 뒤 딥러닝을 정당화한다</td><td>데이터 조건별 선택표로 후보를 줄인다</td></tr><tr><td>13.8</td><td>예측을 얼마나 믿을 수 있는가?</td><td>여러 번 예측한 퍼짐은 보정을 거쳐야 쓸 수 있다</td><td>점수와 구간을 따로 점검한다</td></tr><tr><td>13.9</td><td>실제 사례에서는 어땠는가?</td><td>0보다 큰 점수와 기준선보다 나은 점수는 다르다</td><td>같은 날짜끼리 짝지은 차이로 판단한다</td></tr><tr><td>13.10</td><td>무엇을 가져갈 것인가?</td><td>목표 정의가 구조 선택보다 먼저다</td><td>기준선, 이득 확인, 불확실성 순으로 진행한다</td></tr></tbody></table>
+<p>이 리포트는 교재의 절 순서를 그대로 따릅니다. 교재에 있는 그림과 표는 제목에 교재 번호를 함께 적었고, 이해를 돕기 위해 더한 그림과 설명에는 <strong>AIML Quant</strong> 표시를 붙였습니다. 작은 숫자 예는 계산을 보여 주기 위한 것이며 실측값이 아닙니다. 본문의 <strong>IC</strong>는 예측 순위와 실제 수익률 순위가 얼마나 비슷한지를 −1에서 1로 나타낸 순위 상관입니다. 0이면 순위를 맞히지 못한 것이고, 금융에서는 0.05도 작지 않은 값입니다.</p>
+</section>
+
+<section class="report-section s131 page-break" id="s131" data-source-kind="section" data-source-ref="13.1">
+<div class="report-section__kicker">교재 §13.1</div>
+<h1>13.1 순환 네트워크와 그 한계 — 컨베이어 벨트는 있지만 한 칸씩만 움직입니다</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>60일 전의 충격을 오늘까지 기억하려면 모델은 무엇을 해야 할까요? 그리고 그 기억 장치가 있는데도 왜 다른 구조가 필요해졌을까요?</p></div></div>
+<p><strong>순환 신경망(RNN)</strong>은 하루치 값을 읽을 때마다 <strong>은닉 상태</strong>라는 숫자 묶음을 고쳐 씁니다. 은닉 상태는 지금까지 읽은 내용을 요약한 메모입니다. 오늘의 메모는 어제의 메모와 오늘 값으로 만들어지고, 내일은 다시 그 메모에서 출발합니다. 이 방식 덕분에 RNN은 2010년대 중반까지 시계열 예측의 기본 구조였습니다.</p>
+<p>문제는 메모를 여러 번 고쳐 쓰는 동안 오래된 내용이 사라진다는 점입니다. 신경망은 예측 오차를 뒤에서 앞으로 되돌려 보내며 각 숫자를 얼마나 고칠지 계산하는데, 이 신호를 <strong>기울기</strong>라고 부릅니다. 기울기가 여러 날을 거슬러 올라가며 계속 작아지면 먼 과거와 관련된 부분은 거의 고쳐지지 않습니다. 이것이 <strong>기울기 소실</strong>입니다. <strong>LSTM</strong>(Hochreiter와 Schmidhuber, 1997)은 이 문제를 줄이려고 오래 유지할 기억을 <strong>셀 상태</strong>라는 별도의 통로에 둡니다. 통로 위의 값은 매번 새로 쓰이지 않고, 필요한 만큼만 지워지거나 더해집니다.</p>
+<h3 id="s131-unit-1">LSTM 게이팅 메커니즘 — 무엇을 버리고, 저장하고, 내보낼지</h3>
+<p>통로를 관리하는 장치가 <strong>게이트</strong>입니다. 게이트는 0과 1 사이의 숫자를 내는 작은 신경망입니다. 0이면 완전히 막고, 1이면 그대로 통과시키고, 0.9이면 90%만 통과시킵니다. LSTM에는 게이트가 세 개 있습니다. 망각 게이트는 어제까지의 기억을 얼마나 남길지, 입력 게이트는 오늘 새 내용을 얼마나 적을지, 출력 게이트는 그 기억 가운데 얼마를 지금 내보낼지 정합니다. 셀 상태는 앞의 두 결정으로 갱신됩니다.</p>
+<p id="eq-lstm-cell">\[C_{t}=f_{t}\odot C_{t-1}+i_{t}\odot\tanh\left(W_{C}\cdot[h_{t-1},x_{t}]+b_{C}\right)\]</p>
+<p id="eq-lstm-cell-note">\(C_{t-1}\)은 어제까지의 셀 상태, \(f_t\)는 망각 게이트, \(i_t\)는 입력 게이트입니다. \(h_{t-1}\)은 어제 내보낸 은닉 상태이고 \(x_t\)는 오늘 입력이며, \(W_C\)와 \(b_C\)는 학습으로 정하는 가중치와 상수입니다. \(\tanh\) 부분은 −1과 1 사이로 눌러 담은 오늘의 새 후보 기억이고, 기호 \(\odot\)는 같은 자리끼리 곱한다는 뜻입니다. 이해용 예로 어제 기억이 0.8, 망각 게이트가 0.9, 새 후보가 0.4, 입력 게이트가 0.5라면 오늘 기억은 \(0.9\times0.8+0.5\times0.4=0.92\)입니다. 옛 기억의 90%를 남기고 새 내용의 절반을 더한 결과입니다.</p>
+<p>게이트 값 자체도 어제의 은닉 상태와 오늘 입력에서 계산합니다. 세 게이트는 같은 모양의 식에 서로 다른 가중치를 씁니다.</p>
+<p id="eq-lstm-gates">\[f_{t}=\sigma\left(W_{f}\cdot[h_{t-1},x_{t}]+b_{f}\right),\qquad o_{t}=\sigma\left(W_{o}\cdot[h_{t-1},x_{t}]+b_{o}\right),\qquad h_{t}=o_{t}\odot\tanh(C_{t})\]</p>
+<p id="eq-lstm-gates-note">\(\sigma\)는 어떤 수든 0과 1 사이로 바꾸는 시그모이드 함수이고, \(o_t\)는 출력 게이트, \(h_t\)는 오늘 내보내는 은닉 상태입니다. 괄호 안의 계산이 2.2라면 \(\sigma(2.2)\approx0.90\)이므로 90%를 통과시킵니다. 앞의 예에서 오늘 기억이 0.92이고 출력 게이트가 0.5라면 \(h_t=0.5\times\tanh(0.92)\approx0.36\)입니다. 기억은 0.92로 보관하면서 오늘의 예측에는 그 일부만 쓰는 셈입니다.</p>
+<figure class="report-figure" id="src-13-2" data-deck-use="required" data-source-kind="figure" data-source-ref="13.2"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 3</span><span class="asset-caption__title">그림 13.2 · 망각·입력·출력 게이트를 가진 LSTM 셀</span></figcaption><img alt="위쪽 굵은 셀 상태 선에 망각 게이트가 곱해지고 입력 게이트 결과가 더해지며, 오른쪽에서 출력 게이트를 거친 은닉 상태가 나가는 LSTM 셀" src="assets/figs/src-13-2.svg"/><small class="asset-note">위쪽 굵은 선이 셀 상태이고 아래에서 어제의 은닉 상태와 오늘 입력이 세 게이트로 들어간다. 입력 게이트와 새 후보는 따로 계산한 뒤 곱하며, 계산 순서는 위의 식을 따른다. 구조를 다시 그렸다.</small></figure>
+<p><a class="asset-ref" href="#src-13-2">그림 3</a>에서 굵은 선을 왼쪽부터 따라가 보겠습니다. 어제의 셀 상태는 먼저 망각 게이트와 곱해지고, 그다음 입력 게이트가 고른 새 내용이 더해져 오늘의 셀 상태가 됩니다. 오른쪽에서는 셀 상태가 tanh를 지나 출력 게이트와 곱해져 은닉 상태로 나갑니다. 통로 위에서 일어나는 일이 곱하기 한 번과 더하기 한 번뿐이므로, 망각 게이트가 1에 가까우면 기억도 기울기도 큰 손상 없이 여러 날을 건너갈 수 있습니다. 이론적으로는 수백 단계에 걸친 관계도 배울 수 있어 변동성 예측, 수익률 예측, 호가창 모델링에 쓰였습니다(Zhang, Zohren, Roberts, 2019).</p>
+<h3 id="s131-unit-2">두 가지 한계 — 순차 계산과 기울기 흐름</h3>
+<p>첫째 한계는 <strong>순차 계산</strong>입니다. 오늘의 은닉 상태를 구하려면 어제의 은닉 상태가 먼저 끝나 있어야 합니다. 입력이 60일이면 60번을 차례로 계산해야 하고, GPU를 여러 대 써도 이 순서는 없앨 수 없습니다. 수만 개의 관측치가 쌓이는 고빈도 데이터에서는 이 대기 시간이 감당하기 어려워집니다.</p>
+<p>둘째 한계는 <strong>기울기 흐름</strong>입니다. LSTM은 기울기 소실을 줄였지만 없애지는 못했습니다. 이유를 이해하려면 기울기가 곱셈으로 이어진다는 점을 알아야 합니다. 은닉 유닛이 하나뿐인 작은 신경망에서 직접 계산해 보겠습니다.</p>
+<p id="eq-backprop">\[L=\tfrac{1}{2}(\hat{y}-y)^{2},\qquad \frac{\partial L}{\partial v}=(\hat{y}-y)\,h,\qquad \frac{\partial L}{\partial w}=(\hat{y}-y)\,v\,\mathbf{1}\{z>0\}\,x\]</p>
+<p id="eq-backprop-note">이 신경망은 \(z=wx+b\), \(h=\max(0,z)\), \(\hat{y}=vh\) 순서로 계산합니다. 여기의 \(h\)는 은닉 유닛 하나의 값이며 앞에서 본 날짜별 은닉 상태 \(h_t\)와는 다릅니다. \(\mathbf{1}\{z>0\}\)은 \(z\)가 양수면 1, 아니면 0입니다. \(L\)은 예측 \(\hat{y}\)와 정답 \(y\)의 차이로 만든 손실이고, 뒤의 두 식은 가중치 \(v\)와 \(w\)를 조금 바꿨을 때 손실이 얼마나 변하는지를 나타냅니다. 교재의 공식 보충 자료(Primer)는 \(x=2\), \(w=1.5\), \(b=-1\), \(v=0.8\), \(y=1\)을 넣습니다. 그러면 \(z=2\), \(h=2\), \(\hat{y}=1.6\), \(L=0.18\)이고, \(v\)의 기울기는 \(0.6\times2=1.2\), 앞쪽 가중치 \(w\)의 기울기는 \(0.6\times0.8\times1\times2=0.96\)입니다. 앞쪽으로 갈수록 뒤쪽 값들이 차례로 곱해지고, \(z\)가 음수였다면 중간의 0 때문에 \(w\)는 전혀 배우지 못합니다.</p>
+<p>시간을 거슬러 가는 학습은 이 곱셈을 날짜 수만큼 잇는 일입니다. 하루를 지날 때마다 신호가 0.9배가 되면 60일 뒤에는 \(0.9^{60}\approx0.002\)만 남습니다. 0.99배라면 약 0.55가 남습니다. 게이트는 이 배율을 1에 가깝게 붙들어 두려는 장치이지만 항상 성공하지는 않습니다. 그래서 입력 창을 250일로 늘렸다고 모델이 250일 전 정보를 실제로 쓴다고 볼 수는 없습니다. 오히려 잡음이 늘고 학습이 불안정해지는 일이 많습니다.</p>
+<figure class="report-figure" id="fig-two-limits"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 4</span><span class="asset-caption__title">LSTM의 두 한계: 기다려야 하는 계산과 줄어드는 기울기</span></figcaption><img alt="왼쪽은 날짜별 상태가 한 줄로 이어져 차례로 계산되는 모습, 오른쪽은 단계마다 0.99배, 0.9배, 0.8배가 될 때 남는 기울기가 줄어드는 세 곡선" src="assets/figs/fig-two-limits.svg"/><small class="asset-note">오른쪽 곡선은 단계마다 같은 배율이 곱해진다고 단순화한 계산이다. 실제 LSTM에서는 게이트 값에 따라 배율이 날마다 달라진다. AIML Quant 도해</small></figure>
+<p>교재의 <code>01_core_architectures</code> 실험은 이 비용을 일부러 단순한 과제에서 보여 줍니다. ETF 수익률 60일을 읽고 같은 ETF의 다음 날 수익률을 예측하게 했더니, LSTM의 학습에는 32초, 일반 신경망(MLP)에는 17초가 걸렸습니다. 시간은 두 배 가까이 들었지만 다음 날 수익률 순위를 더 잘 맞히지는 못했습니다. 두 모델 모두 횡단면 IC가 0에 가까웠습니다. <strong>횡단면 IC</strong>는 같은 날짜에 여러 자산을 줄 세운 예측 순위와 실제 순위의 상관입니다.</p>
+<p><strong>GRU</strong>는 망각 게이트와 입력 게이트를 하나로 합치고 별도의 셀 상태를 없앤 간단한 변형입니다. 이 실험의 구현에서는 파라미터가 약 4분의 1 줄었고, 작은 데이터에서 일반화가 나아지는 경우도 있습니다. 그러나 하루씩 계산해야 하고 긴 입력에서 기울기가 약해지는 두 한계는 그대로 물려받습니다. IC도 0에 가까웠습니다. 모델을 가볍게 만드는 것으로는 신호가 약하다는 문제를 풀 수 없습니다.</p>
+<p>이제 교재의 공식 코드를 직접 실행해, 순서를 읽는 모델이 비용만큼의 값을 하는지 확인해 보겠습니다.</p>
+<article class="notebook-example" id="nb-architectures">
+<h4 style="text-transform:none">실습 1 · 네 가지 신경망을 같은 조건에서 비교한다</h4>
+<p>SPY, QQQ, IWM, EFA, EEM, TLT, GLD, USO 여덟 ETF의 최근 60일 수익률로 다음 날 수익률을 예측합니다. MLP는 60일을 한꺼번에 보고, CNN은 3일짜리 창으로 훑고, LSTM과 GRU는 하루씩 읽습니다. 입력과 학습 방법이 모두 같으므로 구조를 비교하기 쉽습니다.</p>
+<p>먼저 볼 것은 모델이 아니라 날짜를 나누는 코드입니다.</p>
+<pre data-code-language="Python"><code>target_pos = np.arange(earliest, n_days)      # 예제마다 정답이 놓인 날짜
+selectors = {
+    "train": (target_pos &gt;= max(earliest, first_target_pos or earliest))
+    &amp; (target_pos &lt; val_start - horizon),     # 경계 앞을 예측 기간만큼 비운다
+    "val": (target_pos &gt;= val_start) &amp; (target_pos &lt; test_start - horizon),
+    "test": target_pos &gt;= test_start,
+}
+
+class LSTMForecaster(nn.Module):
+    def __init__(self, hidden_size: int, num_layers: int = 2):
+        super().__init__()
+        self.lstm = nn.LSTM(1, hidden_size, num_layers, batch_first=True)
+        self.fc = nn.Linear(hidden_size, 1)
+
+    def forward(self, x):
+        lstm_out, _ = self.lstm(x)
+        return self.fc(lstm_out[:, -1, :])    # 마지막 날의 기억으로 예측</code></pre>
+<p>예제를 무작위로 섞지 않고 <strong>정답이 놓인 날짜</strong>로 나눕니다. 학습은 검증이 시작되기 하루 전에 멈춥니다. 이 간격이 없으면 학습에 쓴 정답과 채점할 날이 맞닿습니다.</p>
+<table class="cmp-table" id="table-lab1-setup"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 2</span><span class="asset-caption__title">실습 1을 교재와 우리가 각각 돌린 조건</span></div></caption>
+<thead><tr><th>조건</th><th>교재</th><th>직접 실행</th></tr></thead><tbody><tr><td>종목</td><td>SPY, QQQ, IWM, EFA, EEM, TLT, GLD, USO (8개)</td><td>같음</td></tr><tr><td>데이터 기간</td><td>2015-01-05~2025-12-31</td><td>같음</td></tr><tr><td>채점 기간</td><td>2023-10-18~2025-12-31</td><td>같음</td></tr><tr><td>맞히는 값</td><td>최근 60일로 다음 날 수익률</td><td>같음</td></tr><tr><td>학습 횟수</td><td>50에포크</td><td><strong>10에포크</strong></td></tr><tr><td>한 번에 보는 표본</td><td>32개</td><td><strong>128개</strong></td></tr><tr><td>장치</td><td>GPU</td><td><strong>CPU</strong></td></tr></tbody></table>
+<p>"교재"는 저자가 공식 노트북에 저장해 둔 출력이고, "직접 실행"은 AIML Quant가 같은 코드를 다시 돌려 얻은 값입니다. 실습 노트북에서 점수표는 <a href="assets/lab/ch13_lab.ipynb" data-cell="ch13-027">실습 1의 1-8</a>, 첫 에포크와 마지막 에포크의 오차는 <a href="assets/lab/ch13_lab.ipynb" data-cell="ch13-025">1-7</a>의 출력에 있습니다.</p>
+<table class="cmp-table" id="table-lab-arch"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 3</span><span class="asset-caption__title">네 모델의 비용과 점수</span></div></caption>
+<thead><tr><th>모델</th><th>파라미터</th><th>교재 계산 비용</th><th>교재 MSE</th><th>교재 IC</th><th>직접 실행 MSE</th><th>직접 실행 IC</th></tr></thead><tbody><tr><td>MLP</td><td>8,129</td><td>0.113ms</td><td>0.000215</td><td>0.003</td><td>0.000160</td><td>−0.006</td></tr><tr><td>CNN</td><td>6,401</td><td>0.314ms</td><td>0.000148</td><td>0.035</td><td>0.000154</td><td>−0.005</td></tr><tr><td>LSTM</td><td>50,497</td><td>1.356ms</td><td>0.000149</td><td>0.001</td><td>0.000149</td><td>0.025</td></tr><tr><td>GRU</td><td>37,889</td><td>1.361ms</td><td>0.000148</td><td>0.011</td><td>0.000151</td><td>0.019</td></tr></tbody></table>
+<p>계산 비용은 학습을 한 단계 진행하는 데 걸린 시간입니다. 교재의 GPU에서 LSTM은 MLP의 약 12배였습니다. 앞에서 본 두 배는 전체 학습 시간을 잰 것이라 배율이 다릅니다. 비용의 차이는 이렇게 뚜렷하지만 점수의 차이는 그렇지 않습니다.</p>
+<p>더 중요한 것은 두 실행의 IC 순위가 뒤집혔다는 점입니다. 교재에서는 CNN이 가장 높고 LSTM이 가장 낮았습니다. 직접 실행에서는 LSTM이 가장 높고 CNN은 0보다 낮았습니다. 데이터는 같습니다. 학습을 50에포크(에포크는 학습 데이터를 처음부터 끝까지 한 번 보는 것)에서 10에포크로, 한 번에 보는 표본을 32개에서 128개로, 계산 장치를 GPU에서 CPU로 바꾸었을 뿐입니다. <strong>한 번 실행한 IC로 모델의 순위를 정하면 안 된다</strong>는 것을 보여 줍니다.</p>
+<table class="cmp-table" id="table-lab-curve"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 4</span><span class="asset-caption__title">학습 첫 에포크와 마지막 에포크의 오차 (직접 실행)</span></div></caption>
+<thead><tr><th>모델</th><th>학습 오차</th><th>검증 오차</th><th>읽는 법</th></tr></thead><tbody><tr><td>MLP</td><td>0.000207 → 0.000157</td><td>0.000232 → 0.000248</td><td>공부한 날만 더 잘 맞힌다</td></tr><tr><td>CNN</td><td>0.000246 → 0.000210</td><td>0.000229 → 0.000231</td><td>검증 오차가 그대로다</td></tr><tr><td>LSTM</td><td>0.000511 → 0.000206</td><td>0.000229 → 0.000229</td><td>검증 오차가 그대로다</td></tr><tr><td>GRU</td><td>0.000253 → 0.000211</td><td>0.000229 → 0.000229</td><td>검증 오차가 그대로다</td></tr></tbody></table>
+<p>MLP의 학습 오차는 줄었는데 검증 오차는 늘었습니다. 새로운 날에 통하는 규칙을 배운 것이 아니라 공부한 날을 외운 것입니다. 교재의 50에포크 실행에서는 이 차이가 더 벌어져 학습 오차는 0.000083까지 줄고 검증 오차는 0.000352까지 늘었습니다. 학습 오차만 기록했다면 MLP를 가장 좋은 모델로 골랐을 것입니다.</p>
+<small class="asset-note"><a href="assets/lab/ch13_lab.ipynb">실습 노트북</a>의 실습 1. <code>01_core_architectures</code>, 교재 공식 코드(MIT 라이선스, © 2024-2026 Stefan Jansen)에서 가져왔다. "교재"는 저자가 공식 노트북에 저장한 출력이고 "직접 실행"은 AIML Quant가 CPU에서 한 번 실행한 결과다.</small>
+</article>
+<p>그렇다면 순서에 신호가 있는지는 어떻게 먼저 짐작할 수 있을까요? 가장 간단한 도구는 <strong>자기상관(ACF)</strong>입니다. 오늘 수익률과 k일 전 수익률의 상관을 k마다 그린 것입니다. <strong>부분 자기상관(PACF)</strong>은 더 가까운 날짜의 영향을 먼저 뺀 뒤 k일 전이 직접 더하는 몫을 봅니다. 아무 구조가 없는 잡음에서도 상관은 정확히 0이 되지 않으므로, 우연의 범위를 함께 그립니다.</p>
+<p id="eq-acf-band">\[\hat{\rho}(k)\;\text{의 우연 범위(95퍼센트)}=\pm\frac{1.96}{\sqrt{T}}\]</p>
+<p id="eq-acf-band-note">\(\hat{\rho}(k)\)는 k일 간격의 표본 자기상관이고 \(T\)는 관측 일수입니다. 1년치 252일이면 범위는 \(\pm1.96/\sqrt{252}\approx\pm0.123\)입니다. 어떤 시차의 막대가 0.08이라면 우연과 구별되지 않습니다. 이 범위는 시차 하나만 볼 때의 어림값이므로, 20개 시차를 함께 보면 잡음에서도 한 개 정도는 범위를 벗어날 수 있습니다.</p>
+<p>여러 시차를 한꺼번에 검정할 때는 <strong>Ljung-Box 통계량</strong>을 씁니다. 각 시차의 상관을 제곱해 더한 값이 잡음에서 기대되는 크기보다 큰지를 봅니다.</p>
+<p id="eq-ljung">\[Q(K)=T(T+2)\sum_{k=1}^{K}\frac{\hat{\rho}(k)^{2}}{T-k}\]</p>
+<p id="eq-ljung-note">\(K\)는 함께 볼 시차의 수입니다. 이해용 예로 \(T=100\), \(K=1\), \(\hat{\rho}(1)=0.2\)라면 \(Q=100\times102\times0.04/99\approx4.12\)입니다. 시차가 하나일 때의 5% 기준값 3.84보다 크므로 잡음만으로 보기는 어렵습니다. 다만 통계적으로 눈에 띄는 것과 비용을 내고도 돈이 되는 것은 다른 문제입니다.</p>
+<p>유동성이 큰 자산의 하루 수익률에는 자기상관이 거의 없는 경우가 많습니다. 그래도 수익률을 제곱하거나 절댓값을 취하면 양의 자기상관이 오래 남습니다. 오르고 내리는 방향은 기억하지 못해도, 크게 흔들린 날 다음에 또 크게 흔들리는 변동성의 기억은 있는 것입니다. 9장의 ARCH와 GARCH가 이 성질에서 나왔습니다. ACF는 직선 관계만 보는 진단이므로, 평평하게 나왔다고 비선형 관계나 종목 사이의 관계까지 없다고 결론 내릴 수는 없습니다.</p>
+<aside class="callout--insight" id="s131-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>수익률 방향보다 변동성부터</strong></p><p>LSTM을 처음 시험한다면 다음 날 수익률 방향보다 변동성처럼 기억이 오래 남는 대상을 먼저 골라 보는 편이 낫습니다. 수익률과 제곱 수익률의 ACF를 나란히 그려 어느 쪽에 기억이 있는지 확인한 뒤, 기억이 있는 쪽에 시퀀스 모델을 씁니다. 수익률에 쓰려면 같은 날짜와 같은 레이블에서 Ridge보다 나은지를 먼저 보입니다.</p></aside>
+<p>변동성 군집, 지속적인 주문 흐름, 달력 효과처럼 여러 날에 걸친 의존은 금융에도 있습니다. 그러나 신호가 약하고 시장 상태가 계속 바뀌면 LSTM이 그 관계를 안정적으로 배우기 어렵습니다. 이 한계에서 두 갈래의 대안이 나왔습니다. 하나는 추세와 계절성이라는 고전적인 분해를 신경망에 심는 길이고, 다른 하나는 언어 모델의 어텐션을 가져오는 길입니다.</p>
+<aside class="verification-note" id="s131-verification" aria-label="13.1 검증 메모"><p><strong>13.1 검증 메모</strong></p><p>셀 상태 식과 망각·출력 게이트 식은 교재 본문과 교재 그림 13.2의 표기를 대조했다. 은닉 상태 식은 그림의 화살표를 식으로 옮긴 것이다. 0.8, 0.9, 0.4, 0.5와 2.2를 쓴 계산, 252일과 100일의 예는 이해용이며 교재의 실측값이 아니다.</p><p>32초와 17초, GRU의 파라미터 약 4분의 1 감소는 <code>01_core_architectures</code>의 한 실행과 구현에 대한 교재의 보고이며 하드웨어와 설정에 따라 달라진다. 역전파 숫자 예와 ACF, Ljung-Box 설명은 교재의 공식 Primer를 따랐고, 가중치별 기울기 값은 다시 계산해 확인했다.</p><p>본문의 32초와 17초는 교재 글이 보고한 전체 학습 시간이고, 실습 표의 1.356ms와 0.113ms는 공식 노트북에 저장된 한 단계의 계산 시간이다. 재는 대상과 실행이 달라 배율도 다르다. 직접 실행은 50에포크를 10에포크로, 배치 32를 128로 바꾸었다.</p></aside>
+</section>
+
+<section class="report-section s132 page-break" id="s132" data-source-kind="section" data-source-ref="13.2">
+<div class="report-section__kicker">교재 §13.2</div>
+<h1>13.2 N-BEATS와 명시적 분해 — 추세와 계절성을 명시적으로 나누는 신경망</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>한 계열에 천천히 오르는 추세와 반복되는 파동이 섞여 있다면, 모델이 둘을 스스로 알아내도록 두는 편이 나을까요, 처음부터 나누어 배우게 하는 편이 나을까요?</p></div></div>
+<p><strong>N-BEATS</strong>(Oreshkin 등, 2019)는 나누어 배우게 하는 쪽을 택합니다. 시계열은 추세와 계절성처럼 해석할 수 있는 성분의 합이고, 신경망이 그 분해를 드러나게 수행해야 한다는 가정입니다. 하루씩 기억을 넘기는 순환 구조는 쓰지 않습니다. 과거 창 전체를 한꺼번에 입력받는 평범한 완전 연결 신경망을 블록처럼 쌓습니다.</p>
+<h3 id="s132-unit-1">블록, 스택, 그리고 이중 잔차 학습 — 앞 블록이 놓친 것만 다음 블록이 설명합니다</h3>
+<p><strong>블록</strong>은 과거 창을 받아 두 가지를 냅니다. 하나는 미래에 대한 <strong>예측</strong>이고, 다른 하나는 방금 본 과거를 자기 방식으로 다시 그린 <strong>백캐스트(backcast)</strong>입니다. 백캐스트는 그 블록이 과거에서 이해한 부분입니다. 원래 과거에서 백캐스트를 빼면 이해하지 못한 부분이 남고, 다음 블록은 남은 부분만 받습니다.</p>
+<p id="eq-nbeats-residual">\[r_{1}=\mathbf{x},\qquad r_{b+1}=r_{b}-\hat{\mathbf{x}}_{b}\]</p>
+<p id="eq-nbeats-residual-note">\(\mathbf{x}\)는 과거 창, \(r_b\)는 b번째 블록이 받는 입력, \(\hat{\mathbf{x}}_b\)는 그 블록의 백캐스트입니다. 이해용 예로 어느 날의 값이 10이고 첫 블록이 7을 재구성했다면 둘째 블록은 남은 3을 받습니다. 둘째 블록이 2를 더 설명하면 셋째 블록의 입력은 \(3-2=1\)입니다. 셋째 블록부터는 원래 값 10이 아니라 바로 앞의 잔차에서 뺀다는 점이 중요합니다.</p>
+<p>미래 예측은 반대로 더해 갑니다. 각 블록이 자기가 설명한 부분에 대한 미래를 내고, 그 합이 최종 예측입니다.</p>
+<p id="eq-nbeats-stack">\[\hat{y}_{\text{stack}}=\hat{y}_{1}+\hat{y}_{2}+\hat{y}_{3}\]</p>
+<p id="eq-nbeats-stack-note">\(\hat{y}_1\), \(\hat{y}_2\), \(\hat{y}_3\)는 한 스택 안에 있는 세 블록의 예측입니다. 첫 블록이 +1.0%, 둘째 블록이 +0.4%, 셋째 블록이 −0.1%를 냈다면 스택의 예측은 \(1.0+0.4-0.1=1.3\)%입니다. 뒤로 갈수록 앞 블록이 놓친 작은 부분을 고치므로 대개 조정 폭이 작아집니다.</p>
+<p>이 원리는 12장의 부스팅과 닮았습니다. 부스팅에서 다음 트리가 앞 트리들의 잔차를 배우듯, N-BEATS에서는 다음 블록이 앞 블록의 잔차를 배웁니다. 블록을 여러 개 묶은 것이 <strong>스택</strong>이고, 같은 원리를 스택 사이에도 한 번 더 적용합니다. 과거는 빼고 미래는 더하는 두 흐름이 블록과 스택 두 층에서 일어나므로 <strong>이중 잔차 구조</strong>라고 부릅니다. 앞부분은 지배적인 흐름을, 뒷부분은 세부를 맡습니다.</p>
+<figure class="report-figure" id="src-13-3" data-deck-use="required" data-source-kind="figure" data-source-ref="13.3"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 5</span><span class="asset-caption__title">그림 13.3 · N-BEATS 블록–스택 이중 잔차 구조</span></figcaption><img alt="왼쪽은 네 개의 완전 연결층이 백캐스트와 예측으로 갈라지는 블록, 가운데는 세 블록이 잔차를 이어받는 스택, 오른쪽은 추세 스택과 계절 스택의 합으로 된 전체 모델" src="assets/figs/src-13-3.svg"/><small class="asset-note">왼쪽부터 블록 하나, 블록 세 개를 이은 스택, 스택 두 개를 이은 전체 모델이다. 점선은 잔차가 넘어가는 길이고 실선이 모이는 곳에서 예측을 더한다. 구조를 다시 그렸다.</small></figure>
+<h3 id="s132-unit-2">기저 확장 — 값을 직접 내지 않고 기저의 계수를 냅니다</h3>
+<p>블록의 마지막 층은 미래 값을 바로 내지 않습니다. 미리 정한 모양들을 얼마나 섞을지, 곧 <strong>계수</strong>를 냅니다. 섞는 재료가 되는 모양을 <strong>기저(basis)</strong>라고 합니다. 평평한 선 하나와 비스듬한 직선 하나를 재료로 주면, 모델은 두 숫자만 정해 여러 기울기의 직선을 만들 수 있습니다.</p>
+<p id="eq-basis">\[\hat{y}=\sum_{i=1}^{|\theta_{f}|}\theta_{f,i}\cdot g_{f,i}\]</p>
+<p id="eq-basis-note">\(g_{f,i}\)는 i번째 기저 모양, \(\theta_{f,i}\)는 블록이 낸 계수, \(|\theta_f|\)는 계수의 수입니다. 기저가 평평한 선 1과 직선 t이고 계수가 1.0과 0.5라면 예측은 \(1.0\times1+0.5\times t\)입니다. 이틀 뒤, 곧 \(t=2\)에서는 2.0이 됩니다. 모델이 학습하는 것은 모양이 아니라 두 계수입니다.</p>
+<figure class="report-figure" id="fig-basis"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 6</span><span class="asset-caption__title">기저 확장: 정해진 모양을 계수만큼 섞어 예측을 만든다</span></figcaption><img alt="평평한 선에 계수 1.0을 곱한 것과 직선에 계수 0.5를 곱한 것을 더해 완만하게 오르는 예측선이 되는 그림" src="assets/figs/fig-basis.svg"/><small class="asset-note">왼쪽 두 모양은 미리 정해져 있고 모델은 계수만 낸다. 본문 숫자 예를 그린 것이다. AIML Quant 도해</small></figure>
+<p>이렇게 보면 고전적인 추세 적합은 다항식 기저의 계수를 찾는 일이고, 계절성 적합은 사인과 코사인 기저의 계수를 찾는 일입니다. N-BEATS의 일반형(N-BEATS-G)은 기저 모양까지 데이터에서 배우고, 해석 가능한 구성은 사람이 정한 기저만 씁니다.</p>
+<h3 id="s132-unit-3">N-BEATS를 해석 가능하게 만들기 — 추세 스택과 계절성 스택</h3>
+<p>해석 가능한 구성인 <strong>N-BEATS-I</strong>는 스택마다 역할을 못 박습니다. 추세 스택에는 시간의 거듭제곱만 재료로 줍니다.</p>
+<p id="eq-trend">\[\hat{y}_{trend}(t)=\sum_{i=0}^{p}\theta_{trend,i}\cdot t^{i}\]</p>
+<p id="eq-trend-note">\(p\)는 다항식의 차수이고 \(\theta_{trend,i}\)는 \(t^i\)에 곱할 계수입니다. \(p=2\)이고 계수가 1, 0.5, −0.1이라면 \(t=2\)에서 \(1+0.5\times2-0.1\times4=1.6\)입니다. 마지막 계수가 음수이므로 오르는 속도가 줄다가 결국 내려가는 추세를 나타냅니다. 차수가 낮으면 급하게 꺾이는 모양은 표현할 수 없습니다.</p>
+<p>계절성 스택에는 사인과 코사인 파동만 재료로 줍니다. 두 스택의 결과를 더하면 최종 예측이 됩니다.</p>
+<p id="eq-nbeats-additive">\[\hat{y}=\hat{y}_{trend}+\hat{y}_{seasonality}\]</p>
+<p id="eq-nbeats-additive-note">\(\hat{y}_{trend}\)는 추세 스택의 예측이고 \(\hat{y}_{seasonality}\)는 계절성 스택의 예측입니다. 추세가 +1.6, 계절성이 −0.3이면 예측은 \(1.6-0.3=1.3\)입니다. 두 성분을 따로 그려 보면 이번 예측이 추세 때문인지 반복되는 파동 때문인지 바로 확인할 수 있습니다.</p>
+<figure class="report-figure" id="fig-trend-season"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 7</span><span class="asset-caption__title">N-BEATS-I의 예측은 추세와 계절성 두 그림으로 나누어 볼 수 있다</span></figcaption><img alt="완만하게 오르는 추세 곡선과 반복되는 파동 곡선을 더해 물결치며 오르는 최종 예측 곡선이 되는 그림" src="assets/figs/fig-trend-season.svg"/><small class="asset-note">세 곡선은 가산 분해를 설명하기 위해 만든 모양이며 실제 예측 결과가 아니다. AIML Quant 도해</small></figure>
+<p>이런 투명성은 딥러닝 모델에서 드뭅니다. 예측을 운용 담당자나 위험 관리 담당자에게 설명해야 할 때 특히 쓸모가 있습니다.</p>
+<p>사인과 코사인만으로 반복 패턴을 표현할 수 있는 이유는 <strong>이산 푸리에 변환(DFT)</strong>에서 볼 수 있습니다. 길이가 N인 수열은 N개의 파동을 섞은 것으로 빠짐없이 다시 쓸 수 있습니다.</p>
+<p id="eq-dft">\[X_{k}=\sum_{n=0}^{N-1}x_{n}e^{-i2\pi kn/N},\qquad x_{n}=\frac{1}{N}\sum_{k=0}^{N-1}X_{k}e^{i2\pi kn/N}\]</p>
+<p id="eq-dft-note">\(i\)는 제곱하면 −1이 되는 허수 단위이고 \(e^{i\theta}=\cos\theta+i\sin\theta\)입니다. 식에 있는 지수가 곧 코사인과 사인 파동의 묶음이라는 뜻입니다. \(x_n\)은 n번째 날의 값이고 \(X_k\)는 전체 기간에 k번 반복하는 파동이 얼마나 들어 있는지를 나타내는 복소수입니다. 네 날의 값이 1, 0, −1, 0이면 \(X_0=0\), \(X_1=2\), \(X_2=0\), \(X_3=2\)입니다. 평균은 0이고 나흘에 한 번 도는 파동만 있다는 뜻입니다. 오른쪽 식으로 되돌리면 첫날 값은 \((2+2)/4=1\)로 정확히 복원됩니다. 숨은 원인을 찾아낸 것이 아니라 같은 숫자를 다른 좌표로 쓴 것입니다.</p>
+<p>실수로 된 데이터에서는 뒤쪽 계수가 앞쪽과 짝을 이루므로 절반 정도만 저장하면 됩니다. 수치 라이브러리의 <code>rfft</code>가 그 절반만 돌려줍니다.</p>
+<p id="eq-rfft">\[\text{rfft 계수의 수}=\lfloor N/2\rfloor+1\]</p>
+<p id="eq-rfft-note">\(\lfloor\cdot\rfloor\)는 소수점을 버린다는 뜻입니다. 256일이면 \(256/2+1=129\)개이고, 5일이면 2.5에서 소수점을 버린 2에 1을 더해 3개입니다. 짝수일 때만 \(N/2+1\)로 줄여 쓸 수 있습니다.</p>
+<p>하루에 한 번 기록한 데이터로는 너무 빠른 파동을 알아낼 수 없습니다. 그 한계를 <strong>나이퀴스트 주파수</strong>라고 합니다.</p>
+<p id="eq-nyquist">\[f_{N}=\frac{1}{2\Delta t}\]</p>
+<p id="eq-nyquist-note">\(\Delta t\)는 관측 간격입니다. 하루 간격이면 \(f_N=1/(2\times1)=0.5\), 곧 이틀에 한 번 도는 파동이 한계입니다. 하루 안에서 오르내리는 패턴은 일별 종가에 더 느린 가짜 파동으로 섞여 보일 수 있습니다.</p>
+<p>푸리에 표현에는 두 가지 주의점이 더 있습니다. 기간 안에 파동이 정수 번 들어맞지 않으면 한 주기의 힘이 이웃 주기로 번집니다. 또 전체 기간을 하나의 상태로 보기 때문에 시장 국면마다 주기가 달라지면 여러 국면의 평균만 보입니다. 금융 데이터에서 N-BEATS-I를 조심해야 하는 이유가 여기에 있습니다.</p>
+<h3 id="s132-unit-4">확장 - N-BEATSx와 N-HiTS</h3>
+<p>N-BEATS는 여러 분야의 계열을 모은 M4 예측 대회의 우승 모델과 맞먹는 정확도를 보이며 알려졌습니다. 이후 두 확장이 나왔습니다. <strong>N-BEATSx</strong>는 외부 변수를 받습니다. 금융이라면 거시지표 발표, 달력, 다른 자산의 신호를 예측 조건에 넣을 수 있습니다.</p>
+<p><strong>N-HiTS</strong>(Challu 등, 2022)는 블록마다 다른 시간 간격으로 입력을 봅니다. 장기 흐름을 맡은 블록은 며칠씩 묶어 가장 큰 값만 남긴 입력을 받고(MaxPool), 단기 변동을 맡은 블록은 원래의 하루 단위 입력을 받습니다. 긴 기간을 적은 계산으로 보면서 가까운 날의 세부도 지키는 방법입니다.</p>
+<figure class="report-figure" id="fig-nhits"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 8</span><span class="asset-caption__title">N-HiTS: 블록마다 다른 시간 간격으로 같은 과거를 본다</span></figcaption><img alt="같은 48일 입력을 하루 단위, 4일 묶음, 12일 묶음 막대로 줄여 각각 단기, 중기, 장기 블록에 넣는 그림" src="assets/figs/fig-nhits.svg"/><small class="asset-note">묶음마다 가장 큰 값을 남긴다. 48일과 4일, 12일 간격은 이해용 예이며 모델의 기본 설정이 아니다. AIML Quant 도해</small></figure>
+<h3 id="s132-unit-5">실제적 유의 사항 — 룩백 대 기간 비율, 그리고 깨끗이 분해되지 않는 금융 데이터</h3>
+<p>N-BEATS는 <strong>룩백</strong>과 <strong>예측 기간</strong>의 비율에 민감합니다. 룩백은 입력으로 보는 과거의 길이입니다. 룩백이 너무 짧으면 추세와 파동을 나눌 재료가 모자라고, 예측 기간이 너무 길면 학습이 불안정해질 수 있습니다. 5일 뒤를 예측하려고 과거 5일만 준다면 한 주짜리 반복 패턴은 한 번밖에 보이지 않습니다.</p>
+<figure class="report-figure" id="fig-lookback"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 9</span><span class="asset-caption__title">입력하는 과거와 예측할 미래의 길이를 함께 정한다</span></figcaption><img alt="과거가 짧은 경우, 과거가 충분한 경우, 예측할 미래가 아주 긴 경우를 세 줄의 막대로 비교한 그림" src="assets/figs/fig-lookback.svg"/><small class="asset-note">세로 점선이 예측 시점이다. 적정 비율은 데이터마다 다르므로 그림에 수치를 두지 않았다. AIML Quant 도해</small></figure>
+<p>더 근본적인 문제는 가정 자체입니다. 금융 데이터의 추세는 매끄러운 다항식이 아닐 때가 많고, 계절성도 국면이 바뀌면 사라집니다. 이런 데이터에서는 N-BEATS-I가 일반형보다 못할 수 있습니다. 해석이 편하다는 이유로 바로 확정하지 말고 N-BEATS-G와 같은 분할에서 비교해야 합니다. 교재의 <code>02_nbeats_interpretable</code>은 이 블록과 스택을 PyTorch로 처음부터 만들고 SPY 데이터에서 두 구성을 모두 평가합니다.</p>
+<aside class="callout--insight" id="s132-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>반복이 있는 곳에 먼저 쓴다</strong></p><p>N-BEATS의 가정은 수익률보다 거래량, 장중 변동성, 전력 가격처럼 달력에 따라 반복되는 계열에 더 가깝습니다. 이런 계열에서 N-BEATS-I가 낸 추세와 계절 성분을 그려 보고, 국면이 바뀐 구간에서도 모양이 유지되는지 확인합니다. 유지되지 않으면 분해 그림은 설명이 아니라 모델의 가정을 보여 줄 뿐입니다.</p></aside>
+<p>분해는 하루씩 계산하는 구조에서 벗어나는 한 길이었습니다. 다음 절의 어텐션은 먼 시점을 연결하는 방식 자체를 바꿉니다.</p>
+<aside class="verification-note" id="s132-verification" aria-label="13.2 검증 메모"><p><strong>13.2 검증 메모</strong></p><p>잔차 점화식은 교재 그림 13.3의 스택 칸에 표시된 누적 잔차를 식으로 옮긴 것이다. 교재 본문의 "원래 입력에서 앞 블록의 백캐스트를 뺀다"는 문장은 둘째 블록에만 그대로 맞고, 셋째 블록부터는 직전 잔차에서 뺀다. 10, 7, 2와 세 블록의 수익률 예는 이해용이다.</p><p>푸리에 변환, 나이퀴스트 주파수와 누출 설명은 공식 Primer를 따랐다. Primer의 <code>rfft</code> 계수 수는 짝수 길이에서만 맞으므로 홀수에도 맞는 식을 적었다. 네 날짜의 변환은 정의대로 다시 계산했다.</p></aside>
+</section>
+
+<section class="report-section s133 page-break" id="s133" data-source-kind="section" data-source-ref="13.3">
+<div class="report-section__kicker">교재 §13.3</div>
+<h1>13.3 시계열을 위한 어텐션 — 모든 쌍을 한 번에 잇는 대신 무엇을 잃는가</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>LSTM은 60일 전의 정보를 60번 전달해야 합니다. 60일 전과 오늘을 한 번에 비교할 수 있다면 무엇이 좋아지고, 대신 무엇을 따로 챙겨야 할까요?</p></div></div>
+<p><strong>Transformer</strong>(Vaswani 등, 2017)는 하루씩 기억을 넘기는 방식을 버리고, 입력의 모든 위치를 서로 직접 비교하는 <strong>셀프 어텐션</strong>을 씁니다. 원래는 문장을 다루기 위해 만든 구조입니다. N-BEATS가 추세와 계절성이라는 가정을 미리 심었다면, Transformer는 그런 가정 없이도 데이터가 충분하면 시간 구조를 배울 수 있다는 쪽에 겁니다.</p>
+<h3 id="s133-unit-1">시간 데이터에 맞춘 Transformer의 조정 — 토큰화, 위치, 인코더-디코더</h3>
+<p>언어 모델은 단어나 글자 조각을 하나의 <strong>토큰</strong>으로 읽습니다. 토큰은 모델이 한 번에 비교하는 입력 단위입니다. 주가에는 단어 같은 자연스러운 단위가 없으므로 무엇을 토큰으로 삼을지부터 정해야 합니다. 하루를 토큰 하나로 삼으면 비교할 쌍이 너무 많아집니다. 그래서 며칠을 묶은 <strong>패치(patch)</strong>를 토큰으로 삼습니다. 512일을 16일씩 자르면 토큰은 32개입니다. 16일 안의 모양은 패치 안에 그대로 남고, 비교할 쌍은 크게 줄어듭니다.</p>
+<figure class="report-figure" id="fig-patching"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 10</span><span class="asset-caption__title">패칭: 512일을 16일씩 묶으면 비교할 쌍이 256분의 1로 줄어든다</span></figcaption><img alt="512일의 막대가 16일씩 묶여 패치 32개가 되고, 비교 쌍이 262,144개에서 1,024개로 줄어드는 그림" src="assets/figs/fig-patching.svg"/><small class="asset-note">막대 128개로 512일을 줄여 그렸다. 겹치지 않는 패치를 가정한 계산이다. AIML Quant 도해</small></figure>
+<h3 id="s133-unit-2">주의: 패칭에서의 데이터 누출</h3>
+<p>패치를 모델에 넣기 전에는 보통 평균을 빼고 표준편차로 나눕니다. 이때 평균을 어느 범위에서 구했는지가 중요합니다. 이미 관측한 입력 창의 평균은 예측 시점에 알 수 있으므로 써도 됩니다. 예측할 미래나 평가 기간까지 포함해 평균을 구하면 정답의 일부가 입력에 섞입니다. 이것이 <strong>누출(leakage)</strong>입니다.</p>
+<figure class="report-figure" id="fig-leak"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 11</span><span class="asset-caption__title">정규화에 쓰는 평균은 예측 시점까지의 값만으로 구한다</span></figcaption><img alt="위는 입력 창 안에서만 평균과 표준편차를 구하는 안전한 정규화, 아래는 예측할 미래까지 범위가 넓어진 누출되는 정규화" src="assets/figs/fig-leak.svg"/><small class="asset-note">세로 점선이 예측 시점이다. 과거 입력 창 전체의 통계는 누출이 아니고, 점선을 넘는 통계가 누출이다. AIML Quant 도해</small></figure>
+<p>평가할 때도 같은 원칙을 지킵니다. 시간을 앞으로 밀며 학습과 평가를 반복하는 <strong>워크포워드</strong> 방식에서는 학습 구간이 평가 구간보다 먼저 끝나야 합니다.</p>
+<p id="eq-walkforward">\[\text{학습}_{k}=\{a_{k},\ldots,b_{k}\},\qquad \text{평가}_{k}=\{c_{k},\ldots,d_{k}\},\qquad b_{k}\lt c_{k}\]</p>
+<p id="eq-walkforward-note">\(k\)는 몇 번째 반복인지, \(a_k\)와 \(b_k\)는 학습의 첫날과 마지막 날, \(c_k\)와 \(d_k\)는 평가의 첫날과 마지막 날입니다. 1일부터 120일까지 학습했다면 평가는 121일 이후에만 시작할 수 있습니다. 이것은 필요한 조건이지만 충분한 조건은 아닙니다.</p>
+<p>왜 충분하지 않을까요? 레이블이 며칠에 걸치기 때문입니다. 119일에 만든 5일 뒤 수익률 레이블은 124일의 가격을 알아야 정해집니다. 학습 구간은 120일에 끝났어도 레이블은 평가 구간을 들여다본 셈입니다. 그래서 겹치는 행을 학습에서 빼고(퍼지), 필요하면 여유를 더 둡니다(엠바고).</p>
+<p id="eq-purge">\[e_{i}+d\geq s_{j}\;\Rightarrow\;\text{학습에서 제외}\]</p>
+<p id="eq-purge-note">\(e_i\)는 학습 레이블 i가 확정되는 날, \(s_j\)는 가장 이른 평가 레이블이 시작되는 날, \(d\)는 추가로 비워 둘 일수입니다. 어떤 레이블이 121일에 확정되고 평가가 125일에 시작하며 여유를 5일 둔다면 \(121+5=126\geq125\)이므로 그 행은 학습에서 뺍니다. 여유를 며칠 둘지는 레이블과 특성이 며칠을 보는지에 따라 정합니다.</p>
+<p>분할 방식은 점수뿐 아니라 점수의 흔들림도 바꿉니다. 공식 Primer의 국면 전환 모의실험에서는 날짜를 무작위로 섞어 나눈 교차 검증과 워크포워드의 결과가 다음처럼 달랐습니다.</p>
+<p id="eq-regime-r2">\[R^{2}_{\text{무작위}}\approx0.19\;(\text{표준편차 }0.07),\qquad R^{2}_{\text{워크포워드}}\approx0.12\;(\text{표준편차 }0.19)\]</p>
+<p id="eq-regime-r2-note">\(R^2\)는 모델이 설명한 변동의 비율이고 괄호는 폴드마다 그 값이 얼마나 흔들렸는지를 나타냅니다. 무작위 분할은 점수가 \(0.19-0.12=0.07\) 높고 흔들림도 작아 보입니다. 미래와 과거를 섞어 국면 변화가 가려졌기 때문입니다. 워크포워드의 큰 표준편차는 결함이 아니라 시장 상태에 따라 성과가 달라진다는 정보입니다.</p>
+<h3 id="s133-unit-3">위치 정보와 예측 목표 — 순서를 알려 주고, 정답을 따로 정합니다</h3>
+<p>두 번째 조정은 <strong>위치 인코딩</strong>입니다. 어텐션은 토큰의 값끼리 비교할 뿐, 어느 토큰이 먼저 왔는지는 알지 못합니다. 입력의 자리를 바꾸면 출력의 자리도 똑같이 바뀔 뿐 각 출력의 값은 그대로입니다.</p>
+<p id="eq-equivariance">\[\mathrm{SA}(PX)=P\,\mathrm{SA}(X)\]</p>
+<p id="eq-equivariance-note">\(X\)는 토큰을 줄줄이 쌓은 입력, \(P\)는 그 순서를 바꾸는 연산, \(\mathrm{SA}\)는 위치 정보도 없고, 특정 토큰을 보지 못하게 가리는 마스크도 없는 셀프 어텐션입니다. 셀프 어텐션은 입력 안의 토큰끼리 서로 비교해 값을 섞는 계산이며, 구체적인 식은 바로 다음 소절에서 봅니다. 월, 화, 수의 입력을 수, 월, 화로 바꾸면 출력도 수, 월, 화 순으로 나올 뿐 월요일 토큰의 출력값은 변하지 않습니다. 이 성질을 순열 등변성이라고 합니다. 그래서 토큰마다 "몇 번째 위치인지"를 나타내는 숫자 묶음을 더해 순서를 알려 줍니다.</p>
+<figure class="report-figure" id="fig-position"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 12</span><span class="asset-caption__title">위치 정보가 없으면 오르는 사흘과 꺾이는 사흘을 구별하지 못한다</span></figcaption><img alt="수익률 −2%, +1%, +3%인 사흘과 거꾸로 +3%, +1%, −2%인 사흘. 위치 정보가 없으면 둘 다 같은 값 세 개이고, 1번부터 3번까지 번호를 더하면 서로 다른 순서로 보이는 그림" src="assets/figs/fig-position.svg"/><small class="asset-note">번호는 이해를 돕는 표시다. 실제로는 토큰을 나타내는 숫자 묶음에 위치마다 다른 숫자 묶음을 더한다. AIML Quant 도해</small></figure>
+<p>세 번째는 <strong>인코더와 디코더</strong>입니다. 인코더는 과거 창을 읽어 요약하고 디코더는 그 요약으로 미래를 차례로 만듭니다. 시계열에서는 인코더만 쓰고 마지막에 여러 날의 예측을 한 번에 내는 구조도 많이 씁니다.</p>
+<figure class="report-figure" id="fig-encdec"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 13</span><span class="asset-caption__title">인코더는 과거를 읽고 디코더는 미래를 낸다</span></figcaption><img alt="위는 과거 패치 32개를 인코더가 읽고 디코더가 여러 날의 예측을 차례로 내는 기본형, 아래는 인코더만 쓰고 출력층이 5일 뒤 수익률 하나를 바로 내는 형태" src="assets/figs/fig-encdec.svg"/><small class="asset-note">출력층은 읽은 결과를 필요한 개수의 숫자로 바꾸는 마지막 계산이다. 값 하나 대신 여러 날의 값을 한 번에 낼 수도 있다. +2%는 이해용 예다. AIML Quant 도해</small></figure>
+<p><strong>여기서 구조와 별개로 정해야 할 것이 있습니다. 무엇을 정답으로 둘 것인가입니다.</strong> 교재는 세 가지를 구분하며, 이 구분이 장 전체의 결론까지 이어집니다.</p>
+<p id="eq-horizons">\[\underbrace{\hat{y}_{t+1}\rightarrow\hat{y}_{t+2}\rightarrow\cdots\rightarrow\hat{y}_{t+H}}_{\text{재귀적 1단계}},\qquad \underbrace{(\hat{y}_{t+1},\ldots,\hat{y}_{t+H})=f(X)}_{\text{직접 경로}},\qquad \underbrace{\hat{y}_{t}^{(H)}=f(X)}_{\text{직접 기간 레이블}}\]</p>
+<p id="eq-horizons-note">\(H\)는 예측 기간, \(X\)는 오늘까지의 입력, \(f\)는 모델입니다. \(H=5\)라면 재귀적 방식은 내일을 예측하고 그 예측을 다시 입력에 붙이는 일을 다섯 번 합니다. 직접 경로 방식은 닷새의 수익률 다섯 개를 한 번에 냅니다. 직접 기간 레이블 방식은 \(\hat{y}_t^{(5)}=0.02\)처럼 5일 누적 수익률 숫자 하나만 냅니다.</p>
+<figure class="report-figure" id="src-13-4" data-deck-use="required" data-source-kind="figure" data-source-ref="13.4"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 14</span><span class="asset-caption__title">그림 13.4 · 금융 시계열을 위한 세 가지 예측 정식화</span></figcaption><img alt="A는 1단계 모델을 반복해 경로를 만들고, B는 여러 기간의 경로를 한 번에 내며, C는 경로 없이 21일 수익률이나 순위 같은 최종 레이블만 내는 세 줄 그림" src="assets/figs/src-13-4.svg"/><small class="asset-note">위에서 아래로 갈수록 미래의 세부 경로를 덜 모델링한다. 점선은 경로를 만들지 않는다는 표시다. 구조를 다시 그렸다.</small></figure>
+<table class="cmp-table" id="table-formulations"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 5</span><span class="asset-caption__title">세 정식화의 차이 (AIML Quant 보충)</span></div></caption><thead><tr><th>정식화</th><th>모델이 내는 것</th><th>좋은 점</th><th>조심할 점</th></tr></thead><tbody><tr><td>재귀적 1단계</td><td>내일 값 하나를 반복해서 낸다</td><td>단순하고 기간을 자유롭게 늘린다</td><td>앞의 예측 오차가 다음 입력에 들어가 쌓인다</td></tr><tr><td>직접 경로</td><td>미래의 모든 날을 한 번에 낸다</td><td>오차를 다시 입력하지 않는다</td><td>거래에 쓰지 않는 중간 날까지 맞혀야 한다</td></tr><tr><td>직접 기간 레이블</td><td>5일 수익률이나 순위 하나를 낸다</td><td>투자 결정에 쓰는 값과 학습 목표가 같다</td><td>중간 경로와 손절 시점은 알 수 없다</td></tr></tbody></table>
+<p>퀀트 과제는 대개 셋째에 가깝습니다. 5일마다 종목을 줄 세워 포트폴리오를 바꾼다면 필요한 값은 5일 누적 수익률의 순위이지 화요일과 수요일의 수익률이 아닙니다. 11장부터 14장까지의 지배적인 정식화도 이것입니다. 모델의 입력이 과거 60일의 순서여도 정답은 숫자 하나일 수 있습니다.</p>
+<h3 id="s133-unit-4">자기어텐션 메커니즘(self-attention mechanism) — 거리와 무관한 직접 연결</h3>
+<p>어텐션은 검색과 비슷하게 움직입니다. 각 토큰은 세 가지 숫자 묶음을 만듭니다. <strong>질의(Query)</strong>는 내가 찾는 것, <strong>키(Key)</strong>는 내가 가진 것의 이름표, <strong>값(Value)</strong>은 실제로 건네줄 내용입니다. 내 질의와 상대의 키가 비슷할수록 상대의 값을 더 많이 가져옵니다.</p>
+<p id="eq-attention">\[\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\left(\frac{QK^{T}}{\sqrt{d_{k}}}\right)V\]</p>
+<p id="eq-attention-note">\(Q\), \(K\), \(V\)는 모든 토큰의 질의, 키, 값을 쌓은 행렬이고 \(K^T\)는 키 행렬의 행과 열을 맞바꾼 것(전치)입니다. 질의와 키의 점수는 같은 자리의 숫자끼리 곱해 모두 더한 값입니다. \(d_k\)는 키 하나에 들어 있는 숫자의 개수입니다. softmax는 여러 점수를 합이 1인 비율로 바꿉니다. 이해용 예로 \(d_k=2\)이고 오늘의 질의가 [1, 0], 어제 키가 [1, 0], 그제 키가 [0, 1]이라고 합시다. 점수는 어제가 \(1\times1+0\times0=1\), 그제가 \(1\times0+0\times1=0\)입니다. \(\sqrt{2}\)로 나누면 0.707과 0이고, softmax를 거치면 비율은 약 0.67과 0.33입니다. 어제의 값이 10, 그제의 값이 2라면 오늘의 출력은 \(0.67\times10+0.33\times2\approx7.4\)입니다. \(\sqrt{d_k}\)로 나누지 않으면 차원이 클수록 점수 차이가 벌어져 한 토큰에만 쏠립니다.</p>
+<figure class="report-figure" id="src-13-5" data-deck-use="required" data-source-kind="figure" data-source-ref="13.5"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 15</span><span class="asset-caption__title">그림 13.5 · 질의·키·값 투영을 통한 셀프 어텐션</span></figcaption><img alt="입력이 질의, 키, 값으로 나뉘고 모든 위치 쌍의 점수 행렬을 만든 뒤 한 행의 비율로 값을 섞어 출력을 내는 세 단계 그림" src="assets/figs/src-13-5.svg"/><small class="asset-note">가운데 행렬에서 붉은 테두리 한 줄이 한 위치가 다른 모든 위치를 얼마나 보는지다. 칸의 진하기는 모양을 보여 주는 예시이며 측정값이 아니다. 구조를 다시 그렸다.</small></figure>
+<p>어제와 그제 대신 60일 전이 있어도 계산 방식은 같습니다. 거리가 멀다고 전달 횟수가 늘지 않습니다. 또 질의, 키, 값을 여러 벌 만들어 나란히 계산하는 <strong>다중 헤드</strong>를 쓰면, 한 벌은 최근 추세를 보고 다른 벌은 비슷한 과거 국면을 보도록 배울 여지가 생깁니다. 실제로 그렇게 나뉘는지는 학습 결과를 확인해야 압니다.</p>
+<p>대가는 계산량입니다. 토큰이 L개면 비교할 쌍은 \(L^2\)개입니다. Informer, Autoformer, FEDformer, Pyraformer는 일부 쌍만 보거나 주파수로 바꾸어 이 비용을 줄이려 했습니다. 그러나 모두 "시간 위치를 토큰으로 삼고 그 관계를 어텐션으로 계산한다"는 전제는 공유했습니다.</p>
+<p>어텐션이 미래를 보지 못하게 막는 장치도 확인해야 합니다. 과거만 보게 하는 <strong>인과 마스크</strong>는 미래 토큰의 비율을 0으로 만듭니다. 그러나 모델에 마스크가 있어도 그 앞의 정규화가 미래를 썼다면 누출은 남습니다. 그래서 모델과 전처리를 한 묶음으로 검사해야 합니다.</p>
+<p>검사는 두 가지입니다. 하나는 <strong>미래 바꿔 보기</strong>입니다. 어느 날 이후의 값만 바꾼 뒤 그날까지의 입력과 예측이 그대로인지 봅니다. 달라졌다면 어딘가에서 미래의 평균이나 표준편차를 쓴 것입니다. 다른 하나는 <strong>날짜 맞춰 보기</strong>입니다. 입력의 마지막 날이 레이블이 시작되는 날보다 앞서는지 확인합니다. 창을 하루 잘못 밀어 정답 날짜가 입력에 들어간 실수는 첫째 검사로 잡히지 않으므로 둘 다 해야 합니다. 실습 1의 <code>create_sequences</code>는 입력을 60일째에서 끊고 정답을 그다음 날에서 가져와 이 조건을 지킵니다. 실습 1에서 구간 경계를 비운 것은 학습 정답과 평가 구간을 떼어 놓는 별도의 장치입니다.</p>
+<aside class="callout--insight" id="s133-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>모델보다 입력표를 먼저 점검한다</strong></p><p>새 시퀀스 모델을 들여올 때 첫 과제는 성능이 아니라 날짜표입니다. 행마다 입력의 첫날과 마지막 날, 레이블이 확정되는 날을 적고, 학습 레이블이 평가 구간에 닿는 행을 뺍니다. 그다음 미래 값만 바꿔 과거 예측이 그대로인지 봅니다. 이 두 검사를 통과하지 못한 IC는 볼 필요가 없습니다.</p></aside>
+<p>어텐션은 거리 제약을 없앴지만, 그것이 정말 시간의 패턴을 배웠는지는 아직 확인되지 않았습니다. 다음 절의 비판이 바로 이 지점을 시험합니다.</p>
+<aside class="verification-note" id="s133-verification" aria-label="13.3 검증 메모"><p><strong>13.3 검증 메모</strong></p><p>교재는 셀프 어텐션을 순열 불변이라고 적지만 위치별 출력은 자리와 함께 움직이므로 순열 등변이 정확하다. 교재의 패치 정규화 경고도 이미 관측한 입력 창의 통계까지 누출로 읽힐 수 있어, 예측 시점을 넘는 통계만 누출로 구분했다.</p><p>세 정식화의 수식과 비교표는 교재 본문의 서술을 정리한 보충이다. 교재 그림 13.5의 점수 행렬은 진하기의 위치까지 재현하지 않고 구조만 옮겼다. 워크포워드 부등식, 퍼지 조건, 모의실험의 R²는 공식 Primer의 내용이다.</p><p>교재의 가이드 노트북에도 같은 원리의 검사가 저장되어 있다. 인과 마스크를 쓴 어텐션과 인과 합성곱의 변화는 0이었고, 전체 구간으로 정규화한 뒤 인과 어텐션을 쓴 경우에는 0.570이 변했다. 이 값은 저장된 출력이며 다시 실행하지 않았다.</p></aside>
+</section>
+
+<section class="report-section s134 page-break" id="s134" data-source-kind="section" data-source-ref="13.4">
+<div class="report-section__kicker">교재 §13.4</div>
+<h1>13.4 선형 기준선 대 Transformer — 대논쟁</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>날짜를 무작위로 뒤섞었는데도 모델의 오차가 그대로라면, 그 모델은 시간에서 무엇을 배웠다고 할 수 있을까요?</p></div></div>
+<p>Zeng 등(2022)은 한 층짜리 선형 모델이 표준 장기 예측 문제에서 여러 Transformer를 앞설 수 있음을 보였습니다. 이 결과는 어텐션이 시계열에 쓸모없다는 증명이 아닙니다. 널리 쓰던 시험 문제에서는 구조를 더 복잡하게 만들어도 정확도가 나아지지 않는 일이 많았다는 뜻입니다. 그래도 연구의 기준은 분명히 바뀌었습니다. 새 구조는 강한 선형 모델을 이겨야 진지하게 받아들여집니다.</p>
+<h3 id="s134-unit-1">순열 불변성과 시간적 순서 — 도구와 문제의 불일치(원서 제목, 정확히는 순열 등변성)</h3>
+<p>앞 절에서 본 것처럼 위치 정보가 없는 어텐션은 토큰의 순서를 모릅니다. 값끼리의 점수는 어느 자리에 놓여 있든 똑같이 계산되고, 자리를 바꾸면 점수표의 행과 열이 함께 움직일 뿐입니다. 위치 인코딩을 더하면 순서를 표현할 수 있습니다. Zeng 등의 주장은 순서를 표현할 수 없다는 것이 아니라, 덧붙인 순서 정보를 모델이 충분히 쓰지 않을 수 있다는 것입니다.</p>
+<figure class="report-figure" id="fig-permute"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 16</span><span class="asset-caption__title">위치 정보가 없으면 순서를 바꿔도 출력의 자리만 바뀐다</span></figcaption><img alt="월, 화, 수의 입력을 수, 월, 화로 섞으면 출력도 같은 값이 수, 월, 화 자리로 옮겨 가는 그림" src="assets/figs/fig-permute.svg"/><small class="asset-note">점선은 같은 값이 옮겨 간 자리를 잇는다. 위치 인코딩과 마스크가 없는 경우다. AIML Quant 도해</small></figure>
+<p>이 성질이 언어에서는 큰 약점이 아니었습니다. "왕"과 "여왕"은 문장 어디에 있든 의미로 이어지기 때문입니다. 시계열은 다릅니다. 오늘 값은 어제와 그제의 값에 이어져 있고, 먼저 오르고 나중에 내린 것과 그 반대는 다른 정보입니다. 순서가 가장 중요한 문제에, 순서를 따로 넣어 주어야 하는 도구를 쓴 셈입니다.</p>
+<h3 id="s134-unit-2">LTSF-Linear 벤치마크 — 한 층짜리 세 모델</h3>
+<p>Zeng 등은 비판을 시험하려고 일부러 단순한 모델 셋을 내놓았습니다. <strong>LTSF</strong>는 다음 날 하나가 아니라 여러 단계를 한꺼번에 예측하는 장기 시계열 예측을 뜻합니다.</p>
+<p><strong>Linear</strong>는 과거 창의 각 날짜에 계수를 곱해 미래의 각 날짜를 만듭니다. 은닉층도 비선형 함수도 없습니다. <strong>D-Linear</strong>는 먼저 이동평균으로 추세를 구하고, 추세와 나머지에 선형층을 하나씩 따로 적용한 뒤 더합니다. N-BEATS의 분해 아이디어를 가장 싸게 쓴 것입니다. <strong>N-Linear</strong>는 선형층에 넣기 전에 모든 입력에서 마지막 날의 값을 빼고, 나온 결과에 그 값을 다시 더합니다. 과거 평균이 100이던 계열이 지금 130으로 올라와 있어도 "지금 값에서 얼마나 움직일까"만 배우면 되므로 수준이 바뀌었을 때 덜 흔들립니다.</p>
+<figure class="report-figure" id="fig-ltsf"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 17</span><span class="asset-caption__title">세 선형 모델의 차이는 선형층 앞뒤의 손질에 있다</span></figcaption><img alt="Linear는 선형층 하나, D-Linear는 추세와 나머지에 선형층을 따로 쓴 뒤 더하기, N-Linear는 마지막 값을 뺐다가 다시 더하는 세 줄 그림" src="assets/figs/fig-ltsf.svg"/><small class="asset-note">세 모델 모두 학습하는 층은 선형층뿐이다. AIML Quant 도해</small></figure>
+<p>세 모델은 일반 컴퓨터에서 몇 초면 학습되고 파라미터 수는 Transformer보다 몇 자릿수 적습니다. 교재의 <code>03_great_debate</code>는 셋을 모두 구현해 기본 Transformer 인코더와 비교합니다.</p>
+<h3 id="s134-unit-3">결과 및 진단 증거 — 뒤섞어도 멀쩡하다면 시간을 배운 것이 아닙니다</h3>
+<p>Zeng 등의 실험에서 선형 모델은 아홉 개 데이터셋 모두에서 비교 대상 Transformer를 앞섰고, Informer, Autoformer, FEDformer보다 오차를 20~50% 줄였습니다. 그동안의 발전 가운데 상당 부분은 약한 기준선과 비교해 생긴 착시였다는 해석이 나왔습니다. 입력하는 과거를 길게 늘렸을 때 대부분의 Transformer에서 오차가 오히려 커진 것도 같은 방향의 증거입니다. 늘어난 과거에서 신호보다 잡음을 더 많이 주운 것입니다.</p>
+<p>가장 인상적인 진단은 <strong>뒤섞기 실험</strong>입니다. 입력 창의 날짜 순서를 무작위로 섞으면 시간 구조가 사라집니다. 순서를 쓰던 모델이라면 성능이 크게 나빠져야 합니다. 이때 정답과 모델은 그대로 두고 입력의 순서만 바꾼다는 점이 중요합니다. 섞은 입력으로 다시 학습하면 모델이 새 자리에 맞추어 계수를 다시 배울 수 있어 다른 실험이 됩니다.</p>
+<figure class="report-figure" id="src-13-6" data-deck-use="required" data-source-kind="figure" data-source-ref="13.6"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 18</span><span class="asset-caption__title">그림 13.6 · 뒤섞기 실험 — 뒤섞인 입력에서의 D-Linear 대 Transformer</span></figcaption><img alt="원래 순서에서 D-Linear MSE 0.345와 Transformer 0.379, 뒤섞은 뒤 D-Linear 1.406과 Transformer 0.391을 나란히 적은 그림" src="assets/figs/src-13-6.svg"/><small class="asset-note">MSE는 예측 오차를 제곱해 평균한 값으로 작을수록 좋다. 파형은 순서가 깨졌음을 보이는 모양이다. 교재 그림의 수치와 구조를 옮겨 다시 그렸다.</small></figure>
+<table class="cmp-table" id="table-shuffle"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 6</span><span class="asset-caption__title">뒤섞기 전후의 오차 (교재 그림 13.6의 수치)</span></div></caption><thead><tr><th>모델</th><th>원래 순서 MSE</th><th>뒤섞은 뒤 MSE</th><th>변화</th><th>해석</th></tr></thead><tbody><tr><td>D-Linear</td><td>0.345</td><td>1.406</td><td>약 4.1배</td><td>순서를 쓰고 있었으므로 크게 나빠졌다</td></tr><tr><td>Transformer</td><td>0.379</td><td>0.391</td><td>약 3% 증가</td><td>순서를 거의 쓰지 않았으므로 그대로다</td></tr></tbody></table>
+<p>D-Linear는 순서가 사라지자 네 배 넘게 나빠졌고 Transformer는 거의 그대로였습니다. 이 시험 문제에서 Transformer의 성능은 시간 패턴이 아니라 변수들 사이의 상관처럼 순서와 무관한 정보에서 나왔다고 볼 수 있습니다. 여기서 "변하지 않았다"를 강건하다는 칭찬으로 읽으면 안 됩니다. 순서를 지워도 잃을 것이 없었다는 뜻이기 때문입니다.</p>
+<p>교재의 비교를 수익률로 옮기면 어떻게 될까요? 공식 코드를 SPY의 일별 수익률로 실행해 보겠습니다.</p>
+<article class="notebook-example" id="nb-debate">
+<h4 style="text-transform:none">실습 3 · 선형 모델과 Transformer를 "항상 0"과 비교한다</h4>
+<p>SPY의 최근 96일 수익률로 앞으로 24일의 수익률을 한꺼번에 예측합니다. 선형 모델 셋과 기본 Transformer 옆에 파라미터가 하나도 없는 예측 둘을 둡니다. 하나는 모든 날을 0이라고 말하고, 하나는 마지막 수익률을 되풀이합니다.</p>
+<pre data-code-language="Python"><code>class Linear(nn.Module):
+    def __init__(self, lookback, horizon):
+        super().__init__()
+        self.linear = nn.Linear(lookback, horizon)   # 96일 -&gt; 24일, 이것이 전부다
+
+    def forward(self, x):
+        return self.linear(x)
+
+zero_pred = np.zeros_like(y_test)                    # 앞으로 24일이 모두 0
+repeat_pred = np.repeat(X_test[:, -1:], HORIZON, axis=1)   # 마지막 수익률을 반복
+
+# 뒤섞기 진단: 모델은 그대로 두고 입력의 날짜만 섞는다
+rng = np.random.default_rng(SEED)
+X_shuffled = X_test.copy()
+for i in range(len(X_shuffled)):
+    rng.shuffle(X_shuffled[i])</code></pre>
+<table class="cmp-table" id="table-lab3-setup"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 7</span><span class="asset-caption__title">실습 3을 교재와 우리가 각각 돌린 조건</span></div></caption>
+<thead><tr><th>조건</th><th>교재</th><th>직접 실행</th></tr></thead><tbody><tr><td>종목</td><td>SPY만 예측. QQQ, IWM, TLT, GLD는 거래일을 맞추는 데만 사용</td><td>같음</td></tr><tr><td>데이터 기간</td><td>2015-01-05~2025-12-31</td><td>같음</td></tr><tr><td>채점 기간</td><td>2024-04-30~2025-12-31</td><td>같음</td></tr><tr><td>맞히는 값</td><td>최근 96일로 앞으로 24일 수익률</td><td>같음</td></tr><tr><td>학습 횟수</td><td>최대 30에포크, 5번 나아지지 않으면 멈춤</td><td>같음</td></tr><tr><td>한 번에 보는 표본</td><td>32개</td><td>같음</td></tr><tr><td>장치</td><td>GPU</td><td><strong>CPU</strong></td></tr></tbody></table>
+<p>"교재"는 저자가 공식 노트북에 저장해 둔 출력이고, "직접 실행"은 AIML Quant가 같은 코드를 다시 돌려 얻은 값입니다. 실습 노트북에서 점수표는 <a href="assets/lab/ch13_lab.ipynb" data-cell="ch13-081">실습 3의 3-7</a>, 날짜 섞기는 <a href="assets/lab/ch13_lab.ipynb" data-cell="ch13-085">3-8</a>에 있습니다.</p>
+<table class="cmp-table" id="table-lab-debate"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 8</span><span class="asset-caption__title">"항상 0" 예측의 오차를 1로 놓았을 때의 오차</span></div></caption>
+<thead><tr><th>예측</th><th>파라미터</th><th>교재</th><th>직접 실행</th></tr></thead><tbody><tr><td>항상 0</td><td>0</td><td>1.000</td><td>1.000</td></tr><tr><td>마지막 수익률 반복</td><td>0</td><td>2.013</td><td>2.013</td></tr><tr><td>Linear</td><td>2,328</td><td>1.105</td><td>1.105</td></tr><tr><td>D-Linear</td><td>4,656</td><td>1.104</td><td>1.104</td></tr><tr><td>N-Linear</td><td>2,328</td><td>1.114</td><td>1.114</td></tr><tr><td>Transformer</td><td>102,296</td><td>2.809</td><td>2.655</td></tr></tbody></table>
+<p>1보다 크면 0이라고 말하는 편이 나았다는 뜻입니다. <strong>학습한 네 모델이 모두 1보다 큽니다.</strong> 파라미터가 44배 많은 Transformer는 오차가 두 배를 넘었습니다. 표에 "항상 0"이 없었다면 "선형 모델이 Transformer를 이겼다"로 끝났을 것입니다. 기준선을 넣고 보니 이 설정에서는 어느 쪽도 쓸 수 없었습니다.</p>
+<p>마지막 값을 되풀이하는 예측은 가격에서는 강한 기준이지만 수익률에서는 0보다 훨씬 나빴습니다. 기준선도 맞히려는 대상에 맞게 골라야 합니다.</p>
+<table class="cmp-table" id="table-lab-shuffle"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 9</span><span class="asset-caption__title">입력의 날짜를 섞었을 때 달라진 것</span></div></caption>
+<thead><tr><th>모델</th><th>오차의 변화 (교재)</th><th>오차의 변화 (직접)</th><th>예측의 변화 (교재)</th><th>예측의 변화 (직접)</th></tr></thead><tbody><tr><td>Linear</td><td>−3.7%</td><td>−3.7%</td><td>1.330</td><td>1.330</td></tr><tr><td>D-Linear</td><td>−3.6%</td><td>−3.6%</td><td>1.315</td><td>1.315</td></tr><tr><td>N-Linear</td><td>−3.5%</td><td>−3.5%</td><td>1.273</td><td>1.273</td></tr><tr><td>Transformer</td><td>−0.1%</td><td>−0.3%</td><td>0.090</td><td>0.084</td></tr></tbody></table>
+<p>예측의 변화는 섞기 전과 뒤의 예측이 얼마나 다른지를 원래 예측의 크기로 나눈 값입니다. 0이면 날짜를 섞어도 같은 답을 낸 것입니다. 선형 모델은 답이 크게 바뀌었고 Transformer는 거의 그대로였습니다. 가장 복잡한 모델이 순서를 거의 쓰지 않았습니다.</p>
+<p>오차만 봤다면 이 사실을 놓쳤을 것입니다. 선형 모델은 순서를 썼지만 섞은 뒤의 오차가 오히려 조금 작았습니다. 읽은 순서가 도움이 되지 않았다는 뜻입니다. 다만 24일짜리 정답이 서로 많이 겹치고 섞은 횟수도 한 번뿐이라, 3%대의 차이가 진짜인지는 알 수 없습니다.</p>
+<small class="asset-note"><a href="assets/lab/ch13_lab.ipynb">실습 노트북</a>의 실습 3. <code>03_great_debate</code>, 교재 공식 코드(MIT 라이선스, © 2024-2026 Stefan Jansen)에서 가져왔다. "교재"는 저자가 공식 노트북에 저장한 출력이고 "직접 실행"은 AIML Quant가 CPU에서 한 번 실행한 결과다.</small>
+</article>
+<figure class="report-figure" id="fig-lab-debate"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 19</span><span class="asset-caption__title">학습한 모델 가운데 "항상 0"을 이긴 것이 없다</span></figcaption><img alt="직접 실행에서 항상 0은 1.00, 마지막 값 반복은 2.01, 세 선형 모델은 1.10에서 1.11, Transformer는 2.66인 막대그림" src="assets/figs/fig-lab-debate.svg"/><small class="asset-note">붉은 선이 "항상 0"의 오차다. 막대가 선보다 높으면 아무 말도 하지 않은 것보다 못하다. SPY 일별 수익률을 직접 실행한 결과다. AIML Quant 도해</small></figure>
+<h3 id="s134-unit-4">반론과 유의점 — 마지막 말이 아니라 재설정</h3>
+<p>이 결론에는 세 가지 단서가 붙습니다. 첫째, 여러 변수가 얽힌 문제에서는 변수 사이를 보는 어텐션이 더 나을 수 있습니다. 둘째, 세심하게 조정하면 같은 데이터 일부에서 Transformer가 선형 모델과 맞먹거나 앞서기도 합니다. 셋째, 시험 데이터가 언어 모델의 기준으로는 매우 작습니다. 수백만 개의 계열로 미리 학습한 모델이라면 다를 수 있지만, 금융에서의 증거는 아직 엇갈립니다.</p>
+<figure class="report-figure" id="fig-caveats"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 20</span><span class="asset-caption__title">선형 모델의 승리를 읽을 때 붙는 세 가지 단서</span></figcaption><img alt="변수 수, 튜닝, 데이터 규모라는 세 조건이 각각 결론을 바꿀 수 있고 그래도 강한 선형 기준선과 비교해야 한다는 그림" src="assets/figs/fig-caveats.svg"/><small class="asset-note">세 단서는 비교를 생략할 이유가 아니라 비교 조건을 적어야 할 이유다. AIML Quant 도해</small></figure>
+<p>"더 조정하면 이긴다"는 둘째 단서에는 함정이 있습니다. 설정을 많이 시험할수록 검증 기간에 우연히 잘 맞는 설정을 고르게 됩니다. 그래서 검증 창 하나가 아니라 여러 창의 평균으로 설정을 고릅니다.</p>
+<p id="eq-hpo-mean">\[J(\lambda)=\frac{1}{K}\sum_{k=1}^{K}J_{k}(\lambda)\]</p>
+<p id="eq-hpo-mean-note">\(\lambda\)는 시험할 설정, \(K\)는 검증 창의 수, \(J_k(\lambda)\)는 k번째 창에서 얻은 점수입니다. 설정 A의 IC가 세 창에서 0.04, 0.05, 0.03이면 평균은 \(0.12/3=0.04\)입니다. 설정 B가 0.09, 0.06, −0.03이면 평균은 똑같이 0.04입니다. 평균만으로는 두 설정을 구별할 수 없습니다.</p>
+<p>여기에 창마다 얼마나 흔들렸는지를 벌점으로 빼면 차이가 드러납니다.</p>
+<p id="eq-hpo-robust">\[J_{\text{robust}}(\lambda)=\bar{J}(\lambda)-\alpha\cdot\mathrm{sd}(J_{1},\ldots,J_{K})\]</p>
+<p id="eq-hpo-robust-note">\(\bar{J}\)는 평균 점수, \(\mathrm{sd}\)는 창 사이의 표준편차, \(\alpha\)는 흔들림을 얼마나 싫어하는지 정하는 숫자입니다. \(\alpha=0.5\)라면 A는 표준편차가 0.01이므로 \(0.04-0.005=0.035\)이고, B는 약 0.062이므로 \(0.04-0.031=0.009\)입니다. 평균은 같아도 A를 고르게 됩니다. 다만 창이 다섯 개보다 적으면 표준편차 자체가 부정확하므로 최악의 창 점수를 함께 봅니다.</p>
+<table class="cmp-table" id="table-hpo"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 10</span><span class="asset-caption__title">안정성과 비용을 함께 본 설정 비교 (공식 Primer의 예)</span></div></caption><thead><tr><th>시행</th><th>IC</th><th>회전율</th><th>폴드 표준편차</th><th>읽는 법</th></tr></thead><tbody><tr><td>A</td><td>0.040</td><td>15%</td><td>0.010</td><td>세 값이 고르게 좋다</td></tr><tr><td>B</td><td>0.045</td><td>28%</td><td>0.028</td><td>IC는 가장 높지만 자주 사고팔고 흔들린다</td></tr><tr><td>C</td><td>0.038</td><td>11%</td><td>0.009</td><td>IC는 조금 낮고 가장 안정적이다</td></tr></tbody></table>
+<p>앞의 식에 표준편차를 넣고 \(\alpha=0.5\)로 계산하면 A는 0.035, B는 0.031, C는 약 0.034입니다. IC가 가장 높은 B 대신 A를 고르게 되고, 거래 비용이 크다면 회전율이 낮은 C도 후보가 됩니다.</p>
+<p>교재가 정리한 이후의 대규모 평가들도 비슷한 이야기를 합니다. 튜닝에 쓴 시간, 학습과 평가를 나눈 날짜, 점수의 종류를 조금만 바꿔도 모델 순위가 뒤집힐 수 있습니다. 통계 모델과 선형 모델은 개별 데이터에서 최신 딥 모델과 자주 맞먹거나 앞섭니다. 일부 Transformer가 성공한 이유를 뜯어보면 어텐션보다 무엇을 토큰으로 삼고 어떻게 정규화했는지가 더 중요했습니다. 그래서 실무의 질문은 "Transformer 대 선형"이 아니라 "강한 선형 기준선 대 시계열에 맞게 잘 만든 입력"입니다.</p>
+<aside class="callout--insight" id="s134-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>뒤섞기 검사를 표준 절차로 둔다</strong></p><p>시퀀스 모델이 좋은 점수를 냈다면 평가용 입력의 날짜 순서만 섞어 점수와 예측값을 함께 비교합니다. 예측이 거의 그대로라면 그 모델은 평균이나 변동성 수준처럼 순서와 무관한 정보를 쓰고 있으므로, 그 정보를 특성으로 만든 Ridge나 LightGBM으로 바꿀 수 있습니다. 예측은 바뀌었는데 점수가 그대로라면 순서를 썼지만 도움이 되지 않은 것입니다. 점수까지 크게 떨어지면 순서가 도움이 되고 있다는 단서입니다. 그 순서가 실제 신호인지는 다른 기간에서 다시 확인합니다.</p></aside>
+<p>이 논쟁은 Transformer를 끝내지 않고 비교 기준을 다시 세웠습니다. 목표는 더 큰 모델이 아니라 시간에 더 잘 맞는 모델로 옮겨 갔습니다.</p>
+<aside class="verification-note" id="s134-verification" aria-label="13.4 검증 메모"><p><strong>13.4 검증 메모</strong></p><p>Transformer의 증가율은 교재 그림에 +3.3%로 적혀 있으나 표시된 세 자리 값으로 계산하면 약 3.2%다. 반올림 전 값이 없어 그림의 계산이 틀렸다고 볼 수는 없으므로 표에는 약 3%로 적었다. D-Linear는 1.406/0.345로 약 4.08배다.</p><p>교재는 원래 연구가 단변량 예측에 집중했다고 설명하지만, 동반 가이드 노트북은 해당 논문의 세 번째 판이 다변량 결과를 주 실험으로 실었다고 지적한다. 본문에는 여러 변수의 관계를 쓸 여지가 있다는 취지만 남겼다. 강건 목적 함수와 A, B, C 표는 공식 Primer의 내용이고, 세 창의 점수 예는 이해용이다.</p><p>실습 3는 교재의 설정을 바꾸지 않고 실행했다. 선형 모델의 값은 교재 출력과 표시한 자리까지 같고, Transformer는 GPU와 CPU의 계산 차이로 조금 다르다. 한 종목과 한 번의 기간 나누기에서 나온 결과다.</p></aside>
+</section>
+
+<section class="report-section s135 page-break" id="s135" data-source-kind="section" data-source-ref="13.5">
+<div class="report-section__kicker">교재 §13.5</div>
+<h1>13.5 현대 Transformer 변형 — 더 크게가 아니라 더 똑똑하게</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>어텐션이 순서를 잘 모른다면 어텐션을 버려야 할까요, 아니면 순서를 몰라도 괜찮은 자리에 어텐션을 옮겨 놓을 수 있을까요?</p></div></div>
+<p>선형 모델의 비판 이후 나온 대표 모델은 셋입니다. PatchTST는 며칠을 묶어 토큰으로 삼고, iTransformer는 변수 하나를 통째로 토큰으로 삼고, TFT는 성격이 다른 입력을 나누어 받습니다. 세 모델 모두 크기를 키우는 대신 입력을 넣는 방식을 바꿨습니다.</p>
+<h3 id="s135-unit-1">PatchTST를 통한 귀납 편향으로서의 패칭 — 순열 등변성과 싸우지 말고 입력을 맞추기</h3>
+<p><strong>PatchTST</strong>(Nie 등, 2023)는 과거 창을 길이 P의 조각으로 자르고 조각 하나를 토큰 하나로 삼습니다. 하루짜리 토큰은 숫자 하나뿐이라 그 자체로는 의미가 적습니다. 16일짜리 토큰에는 오르다 꺾인 모양이 들어 있습니다. 글자 하나보다 단어 하나가 의미를 더 담는 것과 같습니다. 조각 안의 순서는 토큰 안에 그대로 보존되므로 어텐션이 순서를 몰라 생기는 손해도 줄어듭니다.</p>
+<p id="eq-patches">\[N_{patches}\approx\frac{L}{P},\qquad O(L^{2})\rightarrow O(N_{patches}^{2})\]</p>
+<p id="eq-patches-note">\(L\)은 입력 일수, \(P\)는 조각 하나의 길이, \(N_{patches}\)는 토큰 수입니다. \(O(\cdot)\)는 계산량이 무엇에 비례해 늘어나는지를 나타냅니다. \(L=512\), \(P=16\)이면 토큰은 \(512/16=32\)개이고, 비교할 쌍은 \(512^2=262{,}144\)개에서 \(32^2=1{,}024\)개로 줄어듭니다. 이 식은 조각이 겹치지 않을 때의 계산입니다. 조각을 겹쳐 자르면 토큰이 더 많아집니다.</p>
+<p>두 번째 선택은 <strong>채널 독립성</strong>입니다. 채널은 여러 계열 가운데 하나, 예를 들어 ETF 하나입니다. PatchTST는 모든 ETF에 같은 가중치를 쓰되 한 ETF를 예측할 때 다른 ETF를 보지 않습니다. 다른 자산의 정보를 버리는 것이 손해처럼 보이지만, 금융에서 자산 사이의 상관은 쉽게 변하고 우연히 생기기도 합니다. 볼 수 없게 막으면 그 우연을 외울 위험이 줄어듭니다. 모든 ETF의 데이터로 가중치 하나를 배우므로 표본도 늘어납니다.</p>
+<p>세 번째는 <strong>RevIN(가역 인스턴스 정규화)</strong>입니다. 입력 창마다 평균을 빼고 표준편차로 나누어 모델에 넣고, 나온 예측에 그 표준편차를 곱하고 평균을 더해 되돌립니다. 변동성이 낮은 해와 높은 해의 입력이 비슷한 크기로 들어가므로 모델은 수준이 아니라 모양을 배웁니다.</p>
+<figure class="report-figure" id="fig-patchtst"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 21</span><span class="asset-caption__title">PatchTST: 계열마다 따로, 같은 가중치로, 정규화했다가 되돌린다</span></figcaption><img alt="ETF 세 개가 각각 정규화와 패치 나누기를 거쳐 가중치를 공유하는 Transformer를 지나 각자의 예측으로 나가고, 평균과 표준편차가 마지막에 되돌려지는 그림" src="assets/figs/fig-patchtst.svg"/><small class="asset-note">세 줄이 서로 만나지 않는 것이 채널 독립성이다. 가운데 상자의 가중치만 함께 쓴다. AIML Quant 도해</small></figure>
+<p>정규화가 왜 중요한지는 <strong>정상성</strong>으로 설명할 수 있습니다. 정상적인 계열은 평균, 흔들림의 크기, 며칠 간격의 관계가 시간이 지나도 그대로입니다. 과거에서 배운 규칙을 미래에 쓰려면 적어도 이런 성질이 어느 정도 유지되어야 합니다.</p>
+<p id="eq-stationary">\[E[x_{t}]=\mu,\qquad \operatorname{Var}(x_{t})=\sigma^{2},\qquad \operatorname{Cov}(x_{t},x_{t-k})=\gamma(k)\]</p>
+<p id="eq-stationary-note">\(\mu\)는 평균, \(\sigma^2\)은 분산, \(\gamma(k)\)는 k일 떨어진 두 값의 공분산입니다. 세 값 모두 날짜 \(t\)에 따라 달라지지 않는다는 것이 조건입니다. 2017년의 하루 변동성이 0.5%이고 2020년 3월이 5%라면 \(\sigma\)가 변했으므로 이 기간 전체는 정상적이라고 보기 어렵습니다.</p>
+<p>가격은 정상적이지 않은 대표 예입니다. 가장 단순한 가격 모형인 랜덤워크는 어제 값에 예측할 수 없는 충격을 더합니다.</p>
+<p id="eq-randomwalk">\[x_{t}=x_{t-1}+\varepsilon_{t}=x_{0}+\sum_{i=1}^{t}\varepsilon_{i}\]</p>
+<p id="eq-randomwalk-note">\(\varepsilon_t\)는 t일의 충격이고 \(x_0\)은 출발값입니다. 100에서 시작해 충격이 +1, −2, +3이었다면 3일째 값은 \(100+1-2+3=102\)입니다. 첫날의 충격 +1은 시간이 지나도 사라지지 않고 계속 값에 남아 있습니다.</p>
+<p>충격이 쌓이기만 하므로 값이 퍼지는 범위도 계속 넓어집니다.</p>
+<p id="eq-randomwalk-var">\[\operatorname{Var}(x_{t})=t\,\sigma_{\varepsilon}^{2}\]</p>
+<p id="eq-randomwalk-var-note">\(\sigma_\varepsilon\)는 하루 충격의 표준편차입니다. 충격이 서로 무관하고 크기가 일정하다는 가정에서, 하루 표준편차가 1%라면 100일 뒤 표준편차는 \(\sqrt{100}\times1\%=10\%\)입니다. 이런 값을 그대로 학습하면 다시 쓸 수 있는 규칙이 아니라 한 번 지나간 경로를 외우게 됩니다. 서로 아무 관계가 없는 랜덤워크 두 개를 회귀해도 \(R^2\)가 크게 나오는 허위 회귀가 생기는 이유입니다.</p>
+<p>어제 값의 일부만 남는 모형과 비교하면 차이가 분명해집니다.</p>
+<p id="eq-ar1">\[x_{t}=\phi x_{t-1}+\varepsilon_{t}\]</p>
+<p id="eq-ar1-note">\(\phi\)는 어제 값이 오늘로 넘어오는 비율입니다. \(\phi=0.5\)라면 크기 8의 충격은 다음 날 4, 그다음 날 2로 줄어듭니다. \(|\phi|\lt1\)이면 충격이 사라지고 \(\phi=1\)이면 랜덤워크가 되어 영원히 남습니다.</p>
+<p>가격을 수익률로 바꾸는 것, 곧 하루 차이를 구하는 것이 가장 흔한 해결책입니다. 다만 차이를 구하면 오래 이어지는 흐름까지 함께 지워집니다. 그래서 차이를 "조금만" 구하는 <strong>분수 차분</strong>도 씁니다.</p>
+<p id="eq-fracdiff">\[(1-B)^{d}x_{t},\qquad 0\lt d\lt 1,\quad d\approx0.4\]</p>
+<p id="eq-fracdiff-note">\(B\)는 하루 전 값을 가리키는 기호이고 \(d\)는 차이를 얼마나 구할지를 정합니다. \(d=0\)이면 원래 가격, \(d=1\)이면 하루 변화입니다. \(d=0.4\)라면 오늘 값에서 어제 값의 40%를 빼고 더 먼 날도 조금씩 뺍니다. Primer의 한 예에서는 \(d\approx0.4\)에서 정상성을 얻으면서 원래 계열과의 상관을 99% 넘게 지켰습니다. 그 예의 결과이며 다른 데이터에서 보장되는 숫자는 아닙니다.</p>
+<p>RevIN과 N-Linear의 마지막 값 빼기도 수준과 크기를 맞추는 장치입니다. 그러나 충격이 사라지지 않는 성질이나 국면마다 달라지는 관계까지 없애 주지는 않습니다. 패칭, 채널 독립성, RevIN을 합친 PatchTST는 LTSF 벤치마크에서 이전 Transformer와 선형 모델을 모두 앞섰습니다.</p>
+<h3 id="s135-unit-2">iTransformer를 통한 차원 반전 — 시간이 아니라 변수에 주목하기</h3>
+<p><strong>iTransformer</strong>(Liu 등, 2024)는 토큰을 뒤집습니다. 금리, 달러, 주가의 5일치 표가 있을 때 보통의 Transformer는 하루에 해당하는 세로줄을 토큰으로 삼습니다. iTransformer는 금리의 5일 전체, 달러의 5일 전체처럼 가로줄을 토큰으로 삼습니다. 어텐션이 비교하는 대상이 날과 날에서 변수와 변수로 바뀝니다.</p>
+<figure class="report-figure" id="fig-itransformer"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 22</span><span class="asset-caption__title">같은 표를 세로로 자르면 날짜가, 가로로 자르면 변수가 토큰이 된다</span></figcaption><img alt="금리, 달러, 주가의 5일 표를 왼쪽은 날짜별 세로 묶음으로, 오른쪽은 변수별 가로 묶음으로 토큰화한 비교 그림" src="assets/figs/fig-itransformer.svg"/><small class="asset-note">굵은 테두리 하나가 토큰 하나다. 데이터는 같고 묶는 방향만 다르다. AIML Quant 도해</small></figure>
+<p>이렇게 하면 순서 문제가 자연스럽게 비켜 갑니다. 날짜의 순서는 가로줄 하나를 숫자 묶음으로 바꾸는 단계에서 처리하고, 어텐션은 변수끼리만 비교합니다. 금리와 달러 사이에는 원래 앞뒤 순서가 없으므로 어텐션이 순서를 모르는 것이 문제가 되지 않습니다. 기술주가 함께 움직이는 관계, 한 시장의 변동성이 다른 시장으로 번지는 관계처럼 자산 사이의 움직임을 다룰 때 잘 맞는 구조입니다. 다만 그런 관계를 실제로 배웠는지, 기간이 바뀌어도 유지되는지는 따로 확인해야 합니다.</p>
+<h3 id="s135-unit-3">공변량이 풍부한 예측과 Temporal Fusion Transformer — 정적·관측·알려진 미래 입력을 한 구조에</h3>
+<p>실무 데이터에는 과거 수익률만 있지 않습니다. 섹터처럼 변하지 않는 정보, 거래량처럼 과거에만 알 수 있는 정보, 옵션 만기일처럼 미래의 값까지 미리 아는 정보가 섞여 있습니다. 예측하려는 값 외에 함께 넣는 이런 입력을 <strong>공변량</strong>이라고 합니다. <strong>TFT</strong>(Temporal Fusion Transformer, Lim 등, 2021)는 세 종류를 서로 다른 입구로 받습니다.</p>
+<figure class="report-figure" id="fig-tft"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 23</span><span class="asset-caption__title">TFT: 세 종류의 입력을 나누어 받고 세 개의 분위수를 낸다</span></figcaption><img alt="정적 정보, 관측된 과거, 알려진 미래가 변수 선택과 시간 처리를 거쳐 90퍼센트, 50퍼센트, 10퍼센트 분위수로 나가는 그림" src="assets/figs/fig-tft.svg"/><small class="asset-note">알려진 미래에는 예측 시점에 이미 정해진 값만 넣는다. 분위수 세 개는 이해용 예다. AIML Quant 도해</small></figure>
+<p>TFT의 특징은 두 가지입니다. 하나는 <strong>변수 선택</strong>입니다. 시점마다 어떤 입력을 더 쓸지 가중치를 매기므로 이번 예측에서 만기일이 중요했는지 거래량이 중요했는지 살펴볼 수 있습니다. 다른 하나는 <strong>분위수 출력</strong>입니다. 10% 분위수가 −3%라면 모델은 실제 값이 −3%보다 낮을 가능성을 10%로 본다는 뜻입니다. 10%와 90% 분위수를 함께 내면 80% 예측 구간이 됩니다.</p>
+<p>교재는 이를 보정된 예측 구간이라고 부르지만, 분위수를 학습했다고 실제로 80%가 그 안에 들어온다는 보장은 없습니다. 맞는지는 따로 세어 보아야 하며 13.8절에서 다룹니다. 입력 종류가 다양하지 않은 순수한 시계열이라면 더 단순한 PatchTST가 보통 TFT와 맞먹거나 앞섭니다. 또 최근에는 예측 문제를 날짜 특성이 붙은 표 형식 회귀로 바꾸면 시계열 전용 구조가 없어도 경쟁력이 있다는 결과가 나오고 있습니다. 11장과 12장의 모델이 여전히 강한 후보인 이유입니다.</p>
+<table class="cmp-table" id="table-transformers" data-deck-use="required" data-source-kind="table" data-source-ref="13.1"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 11</span><span class="asset-caption__title">표 13.1 · Transformer 요약</span></div></caption><thead><tr><th>모델</th><th>핵심 아이디어</th><th>어텐션이 비교하는 것</th><th>잘 맞는 경우</th></tr></thead><tbody><tr><td>Vanilla Transformer</td><td>셀프 어텐션</td><td>시간 단계</td><td>짧은 시퀀스, 단순한 기준선</td></tr><tr><td>TFT</td><td>변수 선택과 공변량</td><td>시간 단계</td><td>공변량이 많고 불확실성까지 필요한 다중 기간 예측</td></tr><tr><td>PatchTST</td><td>패칭과 채널 독립성</td><td>시간 패치</td><td>단변량·다변량 장기 예측</td></tr><tr><td>iTransformer</td><td>변수를 토큰으로 반전</td><td>변수</td><td>자산 사이의 움직임, 포트폴리오 예측</td></tr></tbody></table>
+<p>교재의 <code>04_transformers</code>는 ETF 수익률 예측에서 PatchTST, iTransformer, Ridge를 비교합니다. 시간 순서로 60%, 20%, 20%를 나눈 한 번의 분할에서 Ridge의 IC는 +0.010이었고 다시 실행해도 그대로였습니다. 두 Transformer는 Ridge를 조금 넘었지만 둘 가운데 누가 위인지는 같은 코드와 같은 데이터로 다시 돌릴 때마다 바뀌었습니다. GPU 계산의 미세한 차이가 모델 사이의 점수 차이만큼 컸기 때문입니다. 이런 상황에서 한 번의 실행으로 어느 구조가 낫다고 말할 수 없습니다.</p>
+<aside class="callout--insight" id="s135-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>필요한 관계로 토큰을 고른다</strong></p><p>한 종목의 긴 과거가 중요하다면 PatchTST, 여러 자산이 서로 영향을 주는 관계가 핵심이면 iTransformer, 만기일이나 실적 발표일처럼 미리 아는 일정이 중요하면 TFT를 후보로 둡니다. 어느 쪽이든 난수 시드를 바꿔 여러 번 학습하고, 시드에 따른 점수 차이가 모델 사이의 차이보다 작은지부터 확인합니다.</p></aside>
+<p>벤치마크 순위가 내 데이터에서의 검증을 대신하지는 못합니다. 전력 수요 데이터에서 이긴 모델이 암호화폐 수익률에서도 이긴다는 보장은 없습니다. 다음 절에서는 어텐션 밖의 대안을 살펴봅니다.</p>
+<aside class="verification-note" id="s135-verification" aria-label="13.5 검증 메모"><p><strong>13.5 검증 메모</strong></p><p>교재는 PatchTST의 패치를 겹치지 않는 조각으로 설명한다. 동반 가이드 노트북은 공개된 기본 구현이 보폭을 패치 길이의 절반으로 두어 조각을 겹친다고 지적하며, 이 경우 토큰은 L/P개보다 많다. 본문 식은 교재 설명의 조건에서만 맞다.</p><p>정상성, 랜덤워크, AR(1), 분수 차분은 공식 Primer의 내용이고 분수 차분의 후방 연산자 표기는 표준 정의를 보충한 것이다. 하루 변동성 0.5%와 5%, 충격 +1, −2, +3, 8은 이해용 예다. 세 개의 분위수와 −3% 예도 이해용이며 TFT의 기본 설정이 아니다.</p><p>Ridge의 +0.010과 재실행에 따른 순위 변화는 <code>04_transformers</code>에 대한 교재의 보고다.</p></aside>
+</section>
+
+<section class="report-section s136 page-break" id="s136" data-source-kind="section" data-source-ref="13.6">
+<div class="report-section__kicker">교재 §13.6</div>
+<h1>13.6 대안적 아키텍처와 기초 모델(foundation models) — 합성곱, 상태 공간, 사전학습</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>어텐션을 쓰지 않고도 긴 과거를 볼 수 있을까요? 그리고 전력과 날씨 데이터로 미리 공부한 거대한 모델은 주식 수익률도 잘 예측할까요?</p></div></div>
+<p>이 절은 어텐션 밖의 선택지를 둘러봅니다. 먼저 <strong>TCN(시간 합성곱 신경망)</strong>은 과거 값 몇 개에 계수를 곱해 더하는 작은 창을 시간축을 따라 미끄러뜨립니다. 미래 값은 창에 넣지 않으므로 인과성이 지켜집니다. 층이 올라갈 때마다 창의 간격을 1, 2, 4로 벌리면(팽창) 한 번에 두 값을 보는 창으로도 세 층만에 8일을 볼 수 있습니다. 모든 날짜를 동시에 계산하므로 LSTM보다 빠르고, 시간 순서가 구조에 들어 있으므로 어텐션처럼 위치 정보를 따로 넣지 않아도 됩니다.</p>
+<figure class="report-figure" id="fig-tcn"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 24</span><span class="asset-caption__title">TCN은 간격을 1, 2, 4로 벌려 세 층으로 8일을 본다</span></figcaption><img alt="아래 입력 8일이 간격 1, 2, 4의 세 층을 거쳐 마지막 날의 출력 하나로 모이고 미래 방향의 선은 없는 그림" src="assets/figs/fig-tcn.svg"/><small class="asset-note">색이 있는 원만 마지막 출력에 쓰인다. 창 크기 2를 가정한 이해용 예다. AIML Quant 도해</small></figure>
+<p>나머지 선택지도 저마다 다른 가정을 둡니다. <strong>TSMixer</strong>는 시간 방향으로 섞는 층과 특성 방향으로 섞는 층을 번갈아 놓은 단순한 신경망으로, 표준 벤치마크에서 어텐션과 겨룹니다. <strong>GAF(Gramian Angular Field)</strong>는 가격 창의 두 시점 사이 관계를 행렬로 만들어 그림처럼 바꾸고, 이미지용 합성곱 신경망이 그 무늬를 읽게 합니다. <strong>하이브리드 모델</strong>은 잘 아는 구조는 고전 통계 모델에 맡기고 나머지만 신경망이 배웁니다. M4 대회 우승 모델 ES-RNN은 지수평활이 수준과 계절성을 걷어 낸 뒤 RNN이 남은 부분을 보정합니다. <strong>딥 상태 공간 모델</strong>은 신경망이 상태 공간 모델의 계수를 만들고 9장의 칼만 필터로 추론합니다. 데이터가 적어 순수 신경망이 과적합하기 쉬울 때 이런 고전 구조가 안전장치가 됩니다.</p>
+<h3 id="s136-unit-1">상태공간 모델 — 과거 전체 대신 압축된 상태를 나릅니다</h3>
+<p><strong>상태 공간 모델(SSM)</strong>은 과거를 모두 들고 다니지 않고, 앞으로 필요한 내용만 요약한 상태를 갱신합니다. LSTM처럼 오늘의 상태가 어제의 상태에서 나오지만, 둘 사이에 tanh 같은 비선형 함수가 없습니다. 그래서 여러 날의 곱셈을 미리 묶어 한꺼번에 계산할 수 있고, 하루씩 기다리지 않아도 됩니다.</p>
+<p id="eq-ssm-state">\[h_{t}=Ah_{t-1}+Bx_{t}\]</p>
+<p id="eq-ssm-state-note">\(h_t\)는 오늘의 상태, \(x_t\)는 오늘의 입력입니다. \(A\)는 어제 상태를 얼마나 유지할지, \(B\)는 새 입력을 얼마나 적을지 정합니다. 숫자 하나짜리 상태에서 \(A=0.9\), \(B=0.5\), 어제 상태 1, 오늘 입력 0.4라면 오늘 상태는 \(0.9\times1+0.5\times0.4=1.1\)입니다.</p>
+<p>상태에서 출력을 읽어 내는 식은 따로 있습니다.</p>
+<p id="eq-ssm-out">\[y_{t}=Ch_{t}+Dx_{t}\]</p>
+<p id="eq-ssm-out-note">\(C\)는 상태를 읽는 방법이고 \(D\)는 오늘 입력이 상태를 거치지 않고 출력에 바로 더해지는 몫입니다. \(C=2\), \(D=0.1\)이면 앞의 예에서 \(y_t=2\times1.1+0.1\times0.4=2.24\)입니다. 보통의 SSM은 이 네 계수를 학습한 뒤 모든 날짜에 똑같이 씁니다.</p>
+<figure class="report-figure" id="fig-ssm"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 25</span><span class="asset-caption__title">상태 공간 모델은 유지, 쓰기, 읽기 세 동작으로 기억을 넘긴다</span></figcaption><img alt="상태가 왼쪽에서 오른쪽으로 A를 통해 이어지고, 아래의 입력은 B로 쓰이고, 위의 출력은 C로 읽히는 세 시점의 그림" src="assets/figs/fig-ssm.svg"/><small class="asset-note">입력에서 출력으로 바로 가는 D는 생략했다. AIML Quant 도해</small></figure>
+<p>여기서 \(A\)의 값은 관측 간격에 따라 달라집니다. 이 모델이 원래 시간이 끊김 없이 흐르는 세계의 식에서 나왔기 때문입니다.</p>
+<p id="eq-ssm-cont">\[x'(t)=Ax(t)+Bu(t),\qquad y(t)=Cx(t)+Du(t)\]</p>
+<p id="eq-ssm-cont-note">이 식에서는 기호의 뜻이 조금 다릅니다. \(x(t)\)가 상태이고 \(u(t)\)가 입력이며, \(x'(t)\)는 상태가 순간적으로 변하는 속도입니다. \(A=-0.1\)이고 상태가 1, 입력이 0이면 상태는 단위 시간당 \(-0.1\times1=-0.1\)의 속도로 줄어듭니다. 새 정보가 없으면 기억이 서서히 희미해진다는 뜻입니다.</p>
+<p>실제 데이터는 1분이나 하루마다 끊어져 기록되므로 간격에 맞게 바꿔야 합니다.</p>
+<p id="eq-ssm-disc">\[\bar{A}=e^{\Delta A}\]</p>
+<p id="eq-ssm-disc-note">\(\Delta\)는 관측 간격이고 \(\bar{A}\)는 한 칸을 지날 때 남는 기억의 비율입니다. \(A=-0.1\)이면 간격이 1일 때 \(e^{-0.1}\approx0.905\), 간격이 10일 때 \(e^{-1}\approx0.368\)입니다. 같은 기억이라도 분 단위로 볼 때와 일 단위로 볼 때 한 칸에 잊는 양이 다릅니다. 1분봉에서 배운 계수를 일봉에 그대로 옮길 수 없는 이유입니다.</p>
+<p><strong>Mamba</strong>(Gu와 Dao, 2023)의 핵심은 <strong>선택성</strong>입니다. 계수를 모든 날짜에 똑같이 쓰지 않고 오늘 입력을 보고 바꿉니다. 개념만 단순하게 쓰면 다음과 같습니다.</p>
+<p id="eq-ssm-select">\[h_{t}=\alpha_{t}\odot h_{t-1}+\beta_{t}\odot x_{t}\]</p>
+<p id="eq-ssm-select-note">\(\alpha_t\)는 오늘 유지할 비율, \(\beta_t\)는 오늘 적을 비율이며 둘 다 입력 \(x_t\)에 따라 달라집니다. 어제 상태가 1이고 오늘 입력이 3이라고 합시다. 평소의 호가 튐이라고 보아 \(\alpha=0.95\), \(\beta=0.05\)를 쓰면 상태는 1.10으로 거의 그대로입니다. 중요한 정책 발표라고 보아 \(\alpha=0.2\), \(\beta=0.8\)을 쓰면 2.6으로 크게 바뀝니다. 실제 Mamba의 식은 \(B\), \(C\), \(\Delta\)를 입력에 따라 바꾸며 이보다 복잡합니다.</p>
+<p>무엇이 소음이고 무엇이 중요한 발표인지 모델이 경제적으로 이해한다는 뜻은 아닙니다. 학습 데이터와 손실 함수가 그렇게 구분하도록 이끌었을 때만 가능합니다. 계산량은 입력 길이에 비례해 늘어나므로 길이의 제곱으로 늘어나는 어텐션보다 긴 입력에 유리합니다. 틱이나 분봉처럼 1만 단계를 넘으면 후보로 올릴 만하고, 짧은 입력에서 여러 자산의 관계를 보는 문제라면 변수 간 어텐션이 낫습니다. 계산이 빠르다는 것은 구조의 장점이지 투자 근거가 아닙니다.</p>
+<p>한 가지 시간 간격만 본다는 기본 SSM의 약점은 ms-Mamba(Karadag 등, 2025)가 여러 속도의 블록을 나란히 두어 보완합니다. 어텐션과 SSM을 섞은 구조나 주식 관계 그래프를 더한 FinMamba(Hu 등, 2025)도 있으나 아직 독립적인 재현이 부족합니다.</p>
+<h3 id="s136-unit-2">구현</h3>
+<p>교재는 네 구조를 각각 노트북으로 구현합니다. 모두 같은 ETF 수익률 예측 문제에 적용합니다.</p>
+<figure class="report-figure" id="fig-impl"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 26</span><span class="asset-caption__title">네 구현은 과거를 읽는 방식이 서로 다르다</span></figcaption><img alt="05_tcn, 06_tsmixer, 07_mamba_ssm, 08_cnn_image_encoding 네 노트북을 각각의 계산 방식과 읽는 법에 연결한 표 모양의 그림" src="assets/figs/fig-impl.svg"/><small class="asset-note">노트북 이름은 교재의 공개 코드 저장소에 있는 이름이다. AIML Quant 도해</small></figure>
+<p>결과를 읽는 태도가 중요합니다. 시간 순서로 60%, 20%, 20%를 나눈 한 번의 분할에서 Ridge의 IC는 +0.016이었고 다시 실행해도 같았습니다. 같은 코드를 다시 실행하자 TCN은 +0.051에서 −0.013으로, TSMixer는 +0.013에서 +0.001로 바뀌었습니다.</p>
+<table class="cmp-table" id="table-rerun"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 12</span><span class="asset-caption__title">같은 코드를 다시 실행했을 때의 IC 변화</span></div></caption><thead><tr><th>모델</th><th>처음 IC</th><th>다시 실행한 IC</th><th>MSE</th><th>읽는 법</th></tr></thead><tbody><tr><td>Ridge</td><td>+0.016</td><td>그대로</td><td>0.0035</td><td>비교의 기준이 된다</td></tr><tr><td>TCN</td><td>+0.051</td><td>−0.013</td><td>0.0043</td><td>첫 실행만 보면 Ridge의 세 배로 보인다</td></tr><tr><td>TSMixer</td><td>+0.013</td><td>+0.001</td><td>0.0039</td><td>Ridge와 구별되지 않는다</td></tr></tbody></table>
+<p>첫 실행만 보고한다면 TCN이 압승한 것처럼 보입니다. 두 번 실행하면 부호까지 바뀝니다. 한 번의 분할에서 나온 IC는 코드가 돌아가는지 확인하는 용도이지 모델의 순위가 아닙니다. 이와 별개로, 노트북마다 실험 설정이 달라 Ridge의 점수도 표마다 다릅니다. ETF의 Ridge IC는 13.5절에서 +0.010, 여기서 +0.016, 뒤의 기초 모델 표에서 +0.022, 13.9절에서 +0.054로 나옵니다. 그러므로 <strong>한 표 안에서만 비교하고</strong> 표 사이의 숫자는 비교하지 않습니다.</p>
+<h3 id="s136-unit-3">시계열 기초 모델 — 사전학습 뒤 적응이라는 LLM의 각본</h3>
+<p><strong>시계열 기초 모델(TSFM)</strong>은 언어 모델의 방식을 따릅니다. 여러 분야의 시계열을 대량으로 미리 학습하고, 새 문제에는 조금만 맞추어 씁니다. 1세대인 Chronos(Amazon), TimesFM(Google), Lag-Llama, MoMENT는 주로 한 계열씩 예측했습니다. 여러 자산과 외부 신호를 함께 봐야 하는 퀀트 문제에는 아쉬운 구조였습니다.</p>
+<figure class="report-figure" id="fig-tsfm"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 27</span><span class="asset-caption__title">기초 모델: 넓게 미리 배우고 금융 데이터에 적응한다</span></figcaption><img alt="대규모 말뭉치로 사전학습한 모델이 금융 데이터 적응을 거쳐 예측하는 흐름과, 한 계열씩 보는 1세대와 여러 계열과 공변량을 보는 2세대의 구분" src="assets/figs/fig-tsfm.svg"/><small class="asset-note">위는 사용 순서, 아래는 세대 구분이다. AIML Quant 도해</small></figure>
+<p>2세대인 Chronos-2(Ansari 등, 2025)는 서로 관련된 계열과 공변량을 같은 그룹으로 묶어 함께 봅니다. Moirai-MoE(Liu 등, 2024)는 여러 작은 전문가 가운데 입력에 맞는 것만 골라 씁니다. 그 덕분에 실제로 움직이는 파라미터 1,100만 개로, 이전에는 10억 개가 필요했던 정확도를 냈다고 보고합니다.</p>
+<h3 id="s136-unit-4">적응 모드 — 제로샷, 문맥 내 학습, PEFT, 테스트 시점 앙상블</h3>
+<p>기초 모델은 무엇을 고르느냐만큼 어떻게 쓰느냐가 중요합니다. 교재는 네 가지 방식을 구분합니다.</p>
+<p><strong>제로샷</strong>은 모델을 전혀 고치지 않고 바로 예측하는 방식입니다. 전력 수요나 날씨처럼 미리 배운 데이터와 닮은 문제에는 쓸 만하지만 금융 수익률에서는 믿기 어렵습니다. <strong>문맥 내 학습(ICL)</strong>은 가중치는 그대로 두고 참고할 다른 계열을 입력에 함께 넣습니다. 새로 상장해 과거가 짧은 자산에 유용합니다. <strong>PEFT</strong>는 가중치의 작은 일부만 내 데이터로 다시 학습합니다. LoRA가 대표적입니다. 잡음이 많은 금융 데이터에서는 시작점 근처에 머물러 버릴 수 있어, 학습 중 일부를 무작위로 끄거나 불필요한 가중치를 먼저 잘라 낸 뒤 맞추는 방법이 연구되고 있습니다. <strong>테스트 시점 선택과 앙상블</strong>은 작은 모델 여러 개를 준비해 두고 예측할 때 고르거나 평균합니다.</p>
+<figure class="report-figure" id="fig-adapt"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 28</span><span class="asset-caption__title">네 가지 적응 방식은 무엇을 바꾸는지가 다르다</span></figcaption><img alt="제로샷과 문맥 내 학습은 가중치를 바꾸지 않고, PEFT는 일부 가중치를 학습하며, 선택과 앙상블은 작은 모델을 고르는 네 상자 그림" src="assets/figs/fig-adapt.svg"/><small class="asset-note">오른쪽으로 갈수록 좋은 방법이라는 뜻이 아니다. AIML Quant 도해</small></figure>
+<p>기초 모델은 완성된 답이 아니라 출발점입니다. 계산 예산, 가진 데이터, 운영 환경에 맞추어 적응 방식을 정합니다.</p>
+<h3 id="s136-unit-5">스케일링의 한계 — 파라미터 수가 아니라 정확도-효율 전선</h3>
+<p>언어 모델에서는 크기를 키우면 대체로 성능이 올랐습니다. 시계열에서는 그렇지 않습니다. 28개 데이터셋과 1억 7,700만 개 데이터 포인트로 만든 GIFT-Eval 벤치마크에서는 파라미터 300만 개 미만의 하이브리드 모델이 15억 개짜리 모델과 비슷한 정확도를 냈습니다.</p>
+<figure class="report-figure" id="fig-scaling"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 29</span><span class="asset-caption__title">비슷한 정확도를 낸 모델들의 파라미터 수 차이</span></figcaption><img alt="GIFT-Eval에서 300만 미만의 하이브리드와 15억 조밀 모델, 그리고 Moirai-MoE의 활성 파라미터 1,100만과 이전 구조의 10억을 비교한 막대그림" src="assets/figs/fig-scaling.svg"/><small class="asset-note">위 두 줄과 아래 두 줄은 서로 다른 보고이므로 위아래를 비교하지 않는다. 작은 값은 막대가 거의 보이지 않아 숫자로 읽는다. AIML Quant 도해</small></figure>
+<p>그래서 모델을 비교할 때는 정확도와 함께 실제로 쓰인 파라미터 수, 예측에 걸린 시간, 메모리를 적습니다. 같은 정확도라면 작고 빠른 쪽이 낫습니다.</p>
+<h3 id="s136-unit-6">금융 전이 격차 — 벤치마크 성과와 거래 신호 사이</h3>
+<p>일반 예측 시험에서 잘하는 것과 거래 신호로 쓸 만한 것은 다릅니다. Rahimikia 등(2025)은 94개국, 34년의 일별 초과수익률로 기초 모델을 평가했습니다. 그대로 가져다 쓴 기초 모델은 통계 지표와 경제 지표 모두에서 트리 앙상블보다 못했습니다.</p>
+<figure class="report-figure" id="fig-transfer"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 30</span><span class="asset-caption__title">미국 일별 수익률에서 그대로 쓴 기초 모델은 CatBoost보다 못했다</span></figcaption><img alt="표본 외 R제곱이 Chronos Large 마이너스 1.37퍼센트, TimesFM 500M 마이너스 2.80퍼센트, CatBoost 마이너스 0.03퍼센트인 가로 막대그림" src="assets/figs/fig-transfer.svg"/><small class="asset-note">0%는 기준 예측과 같다는 뜻이고 음수는 더 나쁘다는 뜻이다. 교재는 기준 예측이 무엇인지 따로 적지 않았다. 교재가 인용한 512일 입력 창의 결과다. AIML Quant 도해</small></figure>
+<p>CatBoost도 R²가 음수였고 방향 정확도는 51.16%에 그쳤습니다. Chronos Large는 51%를 조금 넘었고 TimesFM은 50%를 조금 밑돌았습니다. 기초 모델이 특별히 못했다기보다 일별 수익률이 누구에게나 어려운 문제라는 뜻이기도 합니다.</p>
+<p>반면 금융 데이터로 처음부터 사전학습하면 이야기가 달라졌습니다. 이 논문은 512일 창에서 Chronos small이 연환산 수익률 36.84%와 샤프 비율 5.42를, TimesFM 20M이 30.36%와 3.66을 냈다고 보고합니다. 교재는 같은 조건의 CatBoost 성과를 함께 적지 않았으므로 이 숫자만으로 우열을 말할 수는 없습니다. 이 수치는 논문의 실험 조건에서 나온 결과이며, 거래 비용과 회전율을 내 환경에 맞추어 다시 계산하기 전에는 기대 수익으로 읽으면 안 됩니다.</p>
+<p>옮겨 쓰기가 잘 안 되는 까닭은 데이터의 성격이 다르기 때문입니다. 전력, 날씨, 교통 데이터에는 계절성과 추세가 뚜렷합니다. 수익률에는 그런 모양이 거의 없고 극단값이 잦으며 시장 상태가 계속 바뀝니다. 그래서 꼬리가 두꺼운 스튜던트 t 분포나 여러 분포를 섞은 출력을 쓰는 모델을 우선 살펴보라고 교재는 권합니다.</p>
+<p>변동성과 <strong>VaR</strong>(일정 확률로 넘지 않을 손실 한도) 예측에서는 증거가 더 긍정적입니다. 변동성은 몰려다니고 평균으로 돌아오는 성질이 있어 다른 분야에서 배운 지식이 통할 여지가 있습니다. 금융 데이터로 미세조정한 TimesFM이 여러 VaR 수준에서 GARCH 같은 기준선과 비교해 상위권에 들었다는 연구가 있습니다. 이런 비교에는 두 모델의 평균 손실이 같은지를 보는 Diebold-Mariano 검정과, 예측 시점에 아는 정보를 고려해도 차이가 나는지를 보는 Giacomini-White 검정을 씁니다.</p>
+<p>마지막으로 기초 모델에는 새로운 누출 통로가 있습니다. 평가 기간의 데이터가 이미 사전학습 말뭉치에 들어 있을 수 있습니다. 내 학습과 평가를 아무리 잘 나누어도 모델이 이미 답을 본 셈입니다. 사전학습이 끝난 날짜가 평가 기간보다 앞서는지, 그 기간과 강하게 상관된 계열이 들어 있지 않은지 확인해야 합니다. TIME 벤치마크(Zou 등, 2025)는 이를 막으려고 새로 모은 데이터를 씁니다.</p>
+<p>교재의 <code>09_foundation_models</code>도 같은 결론을 작은 규모로 보여 줍니다.</p>
+<table class="cmp-table" id="table-fm"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 13</span><span class="asset-caption__title">ETF 수익률 예측에서의 기초 모델과 작은 모델</span></div></caption><thead><tr><th>모델</th><th>파라미터 수</th><th>IC</th><th>학습 방식</th></tr></thead><tbody><tr><td>Chronos</td><td>약 2,000만</td><td>−0.015</td><td>제로샷</td></tr><tr><td>TTM(소형 기초 모델)</td><td>100만~500만</td><td>−0.017</td><td>제로샷</td></tr><tr><td>LSTM</td><td>약 5만</td><td>+0.025</td><td>ETF 데이터로 학습</td></tr><tr><td>Ridge</td><td>60</td><td>+0.022</td><td>ETF 데이터로 학습</td></tr></tbody></table>
+<p>이 실험에서는 계수 60개짜리 Ridge의 점수가 2,000만 개짜리 기초 모델보다 높았습니다. 앞에서 본 것처럼 작은 실험 하나로 순위를 정할 수는 없습니다. 다만 앞의 대규모 연구와 방향이 같으므로, 수익률을 예측할 때는 내 데이터로 학습한 작은 모델부터 확인하는 순서가 합리적입니다.</p>
+<aside class="callout--insight" id="s136-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>수익률 말고 변동성에서 시험한다</strong></p><p>기초 모델을 써 보고 싶다면 수익률 순위보다 변동성이나 VaR부터 시작합니다. GARCH와 같은 날짜, 같은 손실로 비교하고, 그대로 쓴 결과와 미세조정한 결과를 따로 적습니다. 모델 설명서에서 사전학습 데이터가 끝나는 날짜를 찾을 수 없다면 그 이전 기간의 좋은 점수는 증거로 쓰지 않습니다.</p></aside>
+<p>구조가 이렇게 많아지면 질문은 "어느 모델이 최고인가"에서 "내 문제에 무엇이 맞는가"로 바뀝니다. 다음 절이 그 선택 절차입니다.</p>
+<aside class="verification-note" id="s136-verification" aria-label="13.6 검증 메모"><p><strong>13.6 검증 메모</strong></p><p>상태 공간 모델의 두 이산 식은 교재 본문에 있고, 연속 시간 식과 지수 이산화, 선택성의 개략식은 공식 Primer에서 가져왔다. 연속 식의 x는 상태, 이산 식의 x는 입력이라 기호의 뜻이 다르다. 0.9, 0.5, 0.95, 0.05 등의 계수는 이해용이다.</p><p>교재 본문의 재실행 IC와 MSE는 <code>05_tcn</code>, <code>06_tsmixer</code>에 대한 보고이며 같은 표의 행은 한 번의 시간 분할에서 나왔다. 13.9절의 TSMixer IC +0.029는 다른 학습 방식(Darts의 여러 단계 예측)이므로 이 표와 직접 비교하지 않는다.</p><p>Moirai-MoE, GIFT-Eval, Rahimikia 등, VaR 연구의 수치는 교재가 인용한 값이며 원 논문을 다시 대조하지는 않았다.</p></aside>
+</section>
+
+<section class="report-section s137 page-break" id="s137" data-source-kind="section" data-source-ref="13.7">
+<div class="report-section__kicker">교재 §13.7</div>
+<h1>13.7 실용적 프레임워크 — 기준선, 진단, 선택 행렬</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>모델 후보가 열 개라면 무엇부터 만들어야 할까요? 그리고 딥러닝이 이겼다고 말하려면 누구를 이겨야 할까요?</p></div></div>
+<p>이 절은 앞에서 배운 내용을 실제 순서로 바꿉니다. 기준선을 만들고, 문제의 성격을 진단하고, 후보 구조를 고릅니다.</p>
+<h3 id="s137-unit-1">1단계: 강력한 기준선 설정 — 복잡성이 넘어야 할 사다리</h3>
+<p>교재는 기준선을 네 단으로 쌓습니다. 첫째는 <strong>계절 순진 예측</strong>으로, 지난 주기의 같은 시점 값을 그대로 씁니다. 계절성이 없는 수익률에는 맞지 않습니다. 둘째는 13.4절의 <strong>LTSF-Linear</strong>입니다. 셋째는 ARIMA, ETS, VAR 같은 <strong>통계 모델</strong>입니다. 넷째는 과거 값과 이동 통계, 달력을 특성으로 만든 <strong>그래디언트 부스팅(GBM)</strong>입니다. 네 단을 모두 비교한 뒤에야 딥러닝의 복잡성을 정당화할 수 있습니다. 이 사다리는 일반적인 시계열 예측을 위한 것입니다. 수익률로 종목 순위를 맞히는 문제에 옮기면 첫 단은 "모두 0"이라는 예측으로 바꾸고, 선형 단은 Ridge로, 마지막 단은 LightGBM으로 채우면 됩니다. 종목 순위를 직접 내지 않는 통계 모델은 생략할 수 있습니다.</p>
+<figure class="report-figure" id="fig-ladder"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 31</span><span class="asset-caption__title">기준선 사다리: 네 단을 모두 비교한 뒤 딥러닝을 평가한다</span></figcaption><img alt="계절 순진, LTSF-Linear, 통계 모델, GBM 네 계단 옆에 딥러닝 후보가 서 있는 그림" src="assets/figs/fig-ladder.svg"/><small class="asset-note">높이는 모델의 복잡성 순서이지 성능 순서가 아니다. AIML Quant 도해</small></figure>
+<p>GBM은 특성 사이의 복잡한 관계를 잘 찾지만 학습에서 본 범위 밖으로 값을 늘려 예측하지는 못합니다. 학습 기간에 변동성이 최대 30%였다면 60%인 날에도 30%일 때와 비슷한 예측을 냅니다. 12장의 TabM은 GBM과 시퀀스 모델 사이의 비교 대상으로 씁니다.</p>
+<p>사다리의 첫 단이 왜 중요한지는 13.4절의 실습 3에서 이미 보았습니다. SPY 수익률에서는 학습한 네 모델이 모두 첫 단인 "항상 0"에 졌습니다. 첫 단을 빼고 비교했다면 선형 모델을 좋은 모델로 잘못 골랐을 것입니다. 13.8절의 실습 10에서는 종목 순위를 맞히는 문제에서 Ridge와 LSTM을 비교합니다.</p>
+<p>실제 사례에서는 어땠을까요? 교재의 여덟 사례에서 딥 모델이 가장 강한 표 형식 모델보다 분명히 나은 곳은 암호화폐 하나였고, 미국 주식과 CME 선물에서는 분명히 못했습니다. 나머지 다섯 곳은 구별되지 않았습니다. 자세한 비교는 13.9절에서 봅니다.</p>
+<p>표본 수도 기준이 됩니다. 아래 경계는 이 책의 일별 사례에서 얻은 경험칙이므로 신호의 세기와 특성 수에 맞게 조정해야 합니다. 교재는 표본을 날짜로 세는지 날짜와 종목의 조합으로 세는지 밝히지 않았습니다. 조합으로 세면 500종목 1년치가 12만 개를 넘지만, 같은 날의 종목들은 함께 움직이므로 서로 다른 정보의 양은 그보다 훨씬 적습니다. 종목이 많아도 날짜가 1~2년뿐이라면 표본이 적은 쪽으로 보는 편이 안전합니다.</p>
+<table class="cmp-table" id="table-samples"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 14</span><span class="asset-caption__title">표본 수에 따른 출발점</span></div></caption><thead><tr><th>표본 수</th><th>먼저 쓸 모델</th><th>딥러닝의 위치</th></tr></thead><tbody><tr><td>5,000개 미만</td><td>Ridge, LightGBM</td><td>과적합 위험이 커서 권하지 않는다</td></tr><tr><td>5,000~20,000개</td><td>LightGBM</td><td>맞먹을 수는 있어도 넘는 일은 드물다</td></tr><tr><td>20,000개 초과</td><td>LightGBM과 함께 LSTM 등을 비교</td><td>비교할 가치가 생기지만 우위가 보장되지는 않는다</td></tr></tbody></table>
+<p>기준선을 넘은 뒤 기초 모델까지 쓰려면 제로샷, 문맥 내 학습, PEFT, 처음부터 금융 데이터로 학습하는 순서로 비용을 늘려 갑니다.</p>
+<h3 id="s137-unit-2">2단계: 문제 진단 — 여섯 가지 질문</h3>
+<p>기준선을 세웠으면 여섯 가지를 묻습니다. 변수가 하나뿐이면 N-BEATS와 TCN이 자연스럽습니다. 변수가 여럿이면 그 관계를 이미 아는지를 봅니다. 공급망처럼 관계가 알려져 있으면 23장의 그래프 신경망이 직접 활용합니다. 모르면 iTransformer로 관계를 배우거나, PatchTST로 일부러 관계를 무시해 과적합을 피합니다.</p>
+<p>예측 기간이 몇 주에서 몇 달이면 PatchTST 계열이 후보이고, 몇 분에서 며칠이면 단순한 모델과의 차이가 줄어듭니다. 예측을 설명해야 하면 추세와 계절을 보여 주는 N-BEATS-I, 변수 중요도를 내는 TFT, 특성 중요도를 내는 GBM을 봅니다. 만기일 같은 공변량이 많으면 TFT, 입력이 1만 단계를 넘으면 Mamba가 후보입니다.</p>
+<figure class="report-figure" id="fig-diagnose"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 32</span><span class="asset-caption__title">여섯 가지 질문이 후보 구조를 줄여 준다</span></figcaption><img alt="변수 수, 알려진 관계, 기간, 설명 필요, 공변량, 길이의 여섯 질문을 각각 후보 모델에 연결한 그림" src="assets/figs/fig-diagnose.svg"/><small class="asset-note">후보를 줄이는 질문이지 답을 확정하는 규칙이 아니다. AIML Quant 도해</small></figure>
+<p>설명 도구를 쓸 때 주의할 점이 있습니다. 11장의 SHAP과 LIME은 대개 입력 날짜들이 서로 이어져 있다는 사실을 무시합니다. LSTM이나 Transformer에 그대로 적용한 날짜별 중요도는 믿기 어렵습니다.</p>
+<h3 id="s137-unit-3">3단계: 선택 행렬 적용</h3>
+<p>진단한 성격을 교재의 선택표에 대응시킵니다. 어느 줄을 고르든 맨 오른쪽의 기준선을 같은 조건에서 함께 평가합니다.</p>
+<table class="cmp-table" id="table-matrix" data-deck-use="required" data-source-kind="table" data-source-ref="13.2"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 15</span><span class="asset-caption__title">표 13.2 · 구조 선택 행렬.</span></div></caption><thead><tr><th>상황</th><th>첫 후보</th><th>대안</th><th>기준선</th></tr></thead><tbody><tr><td>단변량, 설명이 필요함</td><td>N-BEATS-I</td><td>Autoformer</td><td>계절 ARIMA</td></tr><tr><td>단변량, 설명이 없어도 됨</td><td>PatchTST</td><td>N-BEATS 일반형</td><td>D-Linear</td></tr><tr><td>다변량, 관계를 이미 앎</td><td>GNN(23장)</td><td>—</td><td>VAR</td></tr><tr><td>다변량, 관계를 모름</td><td>PatchTST</td><td>iTransformer</td><td>D-Linear</td></tr><tr><td>계열이 50개를 넘음</td><td>iTransformer</td><td>PatchTST</td><td>Linear</td></tr><tr><td>장기 예측(LTSF)</td><td>PatchTST</td><td>D-Linear</td><td>마지막 값 반복</td></tr><tr><td>공변량이 많은 다중 기간</td><td>TFT</td><td>PatchTST</td><td>LightGBM</td></tr><tr><td>1만 단계를 넘는 입력</td><td>Mamba</td><td>TCN</td><td>이동 통계와 GBM</td></tr><tr><td>데이터가 적고 강건해야 함</td><td>ARIMA, LightGBM</td><td>N-Linear</td><td>계절 순진</td></tr><tr><td>적응에 쓸 예산이 없음</td><td>D-Linear</td><td>제로샷 TSFM</td><td>계절 순진</td></tr><tr><td>PEFT 정도의 예산이 있음</td><td>PatchTST와 LoRA</td><td>TSFM 앙상블</td><td>LightGBM</td></tr></tbody></table>
+<p>표에서 두 줄에 함께 해당할 수도 있습니다. 관계를 모르는 종목이 500개라면 PatchTST와 iTransformer가 모두 후보이므로 둘을 같은 기준선과 비교해 정합니다. Autoformer는 추세와 계절을 나누는 층을 품고 있어 설명이 필요할 때의 대안입니다. PatchTST와 LoRA 줄은 미리 학습해 둔 PatchTST의 일부만 고쳐 쓴다는 뜻입니다.</p>
+<figure class="report-figure" id="fig-choice"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 33</span><span class="asset-caption__title">퀀트 문제에서 자주 만나는 세 갈래</span></figcaption><img alt="데이터가 적으면 Ridge와 LightGBM, 구조를 설명해야 하면 N-BEATS-I와 TFT, 입력이 길거나 많으면 PatchTST와 iTransformer, Mamba로 가되 모두 기준선과 비교하는 그림" src="assets/figs/fig-choice.svg"/><small class="asset-note">위의 선택표를 세 갈래로 줄인 것이다. AIML Quant 도해</small></figure>
+<p>평가는 6장의 워크포워드 방식으로 하고, IC와 샤프 비율, 최대 낙폭에 신뢰구간을 붙입니다. 비딥러닝 기준선을 빼고 보고하면 딥러닝의 이득이 실제보다 커 보입니다.</p>
+<h3 id="s137-unit-4">예측 경로와 기간 레이블 예측의 차이 — 우리가 푸는 문제는 고전적 예측이 아닙니다</h3>
+<p>이 장의 구조 대부분은 미래의 모든 날을 예측하려고 만들어졌습니다. 이 책의 사례 연구는 다릅니다. 과거의 순서를 입력으로 받지만 정답은 5일 수익률 같은 숫자 하나입니다. 순서가 있는 입력을 쓰는 회귀 문제인 셈입니다.</p>
+<figure class="report-figure" id="fig-path-label"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 34</span><span class="asset-caption__title">5일 수익률을 얻는 두 길: 경로를 거치거나 바로 맞힌다</span></figcaption><img alt="위는 하루 수익률 다섯 개를 예측해 복리로 합치는 경로 예측, 아래는 5일 수익률을 정답으로 바로 학습하는 직접 예측" src="assets/figs/fig-path-label.svg"/><small class="asset-note">경로 예측에서는 날마다의 오차가 최종 값에 함께 들어간다. AIML Quant 도해</small></figure>
+<p>직접 예측에는 두 가지 이점이 있습니다. 모델이 내는 값과 평가하는 레이블이 같고, 하루하루의 예측 오차가 쌓이지 않습니다. 반대로 중간 낙폭이나 손절 시점처럼 경로가 필요한 위험 관리 문제라면 경로 예측을 골라야 합니다.</p>
+<p>레이블을 맞추는 것만으로 모든 불일치가 사라지지는 않습니다. 모델은 손실 함수로 학습하고, IC로 비교되고, 수익으로 평가받습니다. 셋은 서로 다른 것을 잽니다. 손실 함수마다 모델이 맞히려는 값부터 다릅니다.</p>
+<p id="eq-loss-targets">\[\begin{aligned}\text{MSE}&\rightarrow\mathbb{E}[Y\mid X=x],&\text{MAE}&\rightarrow\text{중앙값},\\ \text{핀볼}&\rightarrow\tau\text{ 분위수},&\text{로그손실}&\rightarrow\mathbb{P}(Y=1\mid X=x)\end{aligned}\]</p>
+<p id="eq-loss-targets-note">\(Y\)는 실제 결과, \(X=x\)는 지금 본 입력, \(\tau\)는 알고 싶은 분위수의 위치입니다. 어떤 주식이 90% 확률로 1% 내리고 10% 확률로 12% 오른다고 합시다. 평균은 \(0.9\times(-1)+0.1\times12=0.3\)%로 양수, 중앙값은 −1%로 음수입니다. 오를 확률은 10%뿐이고 95% 분위수는 12%입니다. 같은 주식을 두고 MSE로 배운 모델은 사라고, MAE로 배운 모델은 팔라고 할 수 있습니다.</p>
+<p>또 1,000종목 가운데 위아래 50개씩만 거래한다면 가운데 900종목을 더 잘 맞혀 MSE를 낮춘 모델은 수익에 도움이 되지 않습니다. 무엇을 맞힐지 먼저 정하고, 그것을 겨냥하는 손실을 고르고, 거래 방식에 맞는 지표로 비교하는 순서가 필요합니다.</p>
+<p>교재는 이 차이를 직접 시험했습니다. N-BEATS와 TSMixer를 Darts 라이브러리로 원래 설계대로 일별 경로를 예측하게 한 뒤 복리로 합쳐 레이블을 만들었습니다. ETF 21일과 CME 선물 5일에서 이 방식은 같은 데이터의 직접 회귀보다 상당히 약한 신호를 냈습니다. 구조를 잘 골라도 문제를 세우는 방식이 어긋나면 소용이 없다는 교훈입니다. 17장에서는 예측 대신 포트폴리오 비중을 직접 내고 샤프 비율로 학습하는 네 번째 방식을 다룹니다.</p>
+<h3 id="s137-unit-5">예측 라이브러리 — 라이브러리 선택은 곧 모델링 선택입니다</h3>
+<p>라이브러리는 편의 도구이면서 문제를 세우는 방식까지 정해 줍니다. 경로 예측용 라이브러리를 고르면 경로 예측 문제를 풀게 됩니다.</p>
+<figure class="report-figure" id="fig-library"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 35</span><span class="asset-caption__title">하려는 일에서 라이브러리를 고른다</span></figcaption><img alt="빠른 모델 비교는 Darts, 관련 계열 학습은 NeuralForecast, TFT는 PyTorch Forecasting, 기초 모델은 GluonTS, 백엔드 교체는 sktime, 종목 순위는 PyTorch 직접 구현으로 연결한 그림" src="assets/figs/fig-library.svg"/><small class="asset-note">이 책의 사례 연구는 맨 아래 경우에 해당한다. AIML Quant 도해</small></figure>
+<table class="cmp-table" id="table-libraries" data-deck-use="required" data-source-kind="table" data-source-ref="13.3"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 16</span><span class="asset-caption__title">표 13.3 · 시계열 DL 라이브러리 개요</span></div></caption><thead><tr><th>라이브러리</th><th>강점</th><th>여러 계열 지원</th><th>기초 모델</th></tr></thead><tbody><tr><td>Raw PyTorch</td><td>모든 것을 직접 제어, 맞춤 손실, 횡단면</td><td>직접 구현</td><td>직접 구현</td></tr><tr><td>Darts</td><td>모델 종류가 많고 사용법이 통일됨</td><td>제한적</td><td>TimesFM</td></tr><tr><td>NeuralForecast</td><td>빠르고 여러 계열을 기본 지원</td><td>기본 지원(<code>unique_id</code>)</td><td>없음</td></tr><tr><td>PyTorch Forecasting</td><td>TFT와 풍부한 공변량</td><td>TimeSeriesDataSet으로 지원</td><td>없음</td></tr><tr><td>GluonTS / AutoGluon</td><td>Chronos-2, 확률 예측</td><td>DeepAR, Chronos-2로 지원</td><td>있음</td></tr><tr><td>sktime</td><td>여러 도구를 같은 형식으로 조립</td><td>변환을 거쳐 지원</td><td>래퍼로 지원</td></tr></tbody></table>
+<p>계열마다 미래를 예측하는 일이라면 Darts나 NeuralForecast가 시간을 많이 아껴 줍니다. 여러 종목을 예측 수익률로 줄 세우는 일이라면 PyTorch로 학습 과정을 직접 쓰는 편이 가장 자연스럽습니다. 교재의 <code>11_library_landscape</code>가 같은 과제를 세 방식으로 비교합니다.</p>
+<aside class="callout--insight" id="s137-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>모델 채택 전에 네 줄을 채운다</strong></p><p>딥러닝 모델을 제안할 때는 네 가지를 한 표에 적습니다. 레이블의 정의, 같은 날짜에서 잰 Ridge와 LightGBM의 IC, 시드와 기간을 바꿨을 때의 IC 범위, 학습과 예측에 드는 시간입니다. 딥러닝의 이득이 시드 범위보다 작다면 기준선을 유지합니다. 딥러닝이 이겼다면 변동성이나 추세로 종목을 나누어 예측이 어디서 달라지는지 보고, 찾은 조건을 특성으로 옮겨 기준선에 넣어 봅니다.</p></aside>
+<p>구조와 라이브러리를 골랐다면 다음은 예측을 얼마나 믿을지 정하는 일입니다.</p>
+<aside class="verification-note" id="s137-verification" aria-label="13.7 검증 메모"><p><strong>13.7 검증 메모</strong></p><p>교재 표 13.2의 첫 후보와 대안은 교재의 권고를 옮긴 것이며 모든 데이터에서 검증된 순위가 아니다. 교재는 1만 단계를 넘는 입력에 Mamba가 필요하다고 쓰지만 대안으로 TCN도 적혀 있으므로 후보로 표현했다. 라이브러리 기능은 교재 집필 시점의 정리이므로 사용 전에 각 문서에서 현재 지원 범위를 확인해야 한다.</p><p>손실 함수의 대상과 1,000종목 예는 공식 Primer의 내용이고, −1%와 12% 예는 이해용이다.</p></aside>
+</section>
+
+<section class="report-section s138 page-break" id="s138" data-source-kind="section" data-source-ref="13.8">
+<div class="report-section__kicker">교재 §13.8</div>
+<h1>13.8 예측 불확실성 정량화 — 같은 +2%라도 좁은 띠와 넓은 띠는 다른 결정입니다</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>두 모델이 똑같이 +2%를 예측했습니다. 하나는 +1.5%에서 +2.5% 사이, 다른 하나는 −3%에서 +7% 사이라고 합니다. 두 예측에 같은 금액을 걸어도 될까요?</p></div></div>
+<p>모델이 숫자 하나만 내면 얼마나 확신하는지 알 수 없습니다. 첫째 모델의 구간에는 손실이 들어 있지 않지만 둘째 모델의 구간에는 3% 손실도 들어 있습니다. 예측의 중심이 같아도 포지션 크기와 손실 한도는 달라져야 합니다. 다행히 보통의 딥러닝 모델에서도 이런 구간을 얻는 방법이 있습니다.</p>
+<figure class="report-figure" id="fig-band"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 36</span><span class="asset-caption__title">예측값이 같아도 구간이 다르면 다른 결정이 된다</span></figcaption><img alt="똑같이 2퍼센트를 예측하지만 하나는 1.5에서 2.5퍼센트의 좁은 구간, 다른 하나는 마이너스 3에서 7퍼센트의 넓은 구간인 두 가로선" src="assets/figs/fig-band.svg"/><small class="asset-note">점은 예측값, 선은 예측 구간이다. 이해용 예다. AIML Quant 도해</small></figure>
+<p>정확히 말하면 모델이 알려 주어야 하는 것은 결과의 <strong>분포</strong>이고, 우리가 흔히 쓰는 점 예측은 그 분포의 평균 하나를 꺼낸 것입니다.</p>
+<p id="eq-forecast-mean">\[\hat{y}_{t+h|t}=\mathbb{E}[y_{t+h}\mid\mathcal{F}_{t}]\]</p>
+<p id="eq-forecast-mean-note">\(y_{t+h}\)는 h일 뒤의 실제 값이고 \(\mathcal{F}_t\)는 오늘까지 알려진 모든 정보입니다. 내일 수익률이 절반의 확률로 +3%, 절반의 확률로 +1%라면 점 예측은 \(0.5\times3+0.5\times1=2\)%입니다. 절반은 +12%, 절반은 −8%인 경우에도 점 예측은 똑같이 2%입니다. 평균만 전하면 두 상황이 구별되지 않습니다.</p>
+<p>변동성처럼 양수인 값을 예측할 때는 구간의 폭을 예측 수준과 견주어 봅니다.</p>
+<p id="eq-relwidth">\[\text{상대 폭}=\frac{\text{구간의 폭}}{|\hat{y}_{t+h|t}|+\delta}\]</p>
+<p id="eq-relwidth-note">\(\delta\)는 예측이 0에 가까울 때 나눗셈이 터지지 않게 하는 작은 수입니다. 두 모델이 변동성을 1.8%로 예측하고 구간이 각각 [1.6%, 2.0%]와 [1.0%, 2.6%]라면 상대 폭은 \(0.4/1.8\approx0.22\)와 \(1.6/1.8\approx0.89\)입니다. 여기서는 \(\delta\)를 무시했습니다. 둘째 모델의 구간은 예측값에 맞먹을 만큼 넓습니다.</p>
+<h3 id="s138-unit-1">MC 드롭아웃과 딥 앙상블로 불확실성 추정하기 — 그럴듯한 예측 여럿의 평균과 산포</h3>
+<p>두 방법 모두 생각은 같습니다. 그럴듯한 모델 여러 개에 같은 질문을 하고 답이 얼마나 갈리는지 봅니다. 답이 비슷하면 확신이 크고 제각각이면 조심합니다.</p>
+<p><strong>MC 드롭아웃</strong>(Gal과 Ghahramani, 2016)은 모델 하나로 이 일을 합니다. 드롭아웃은 학습 중에 뉴런 일부를 무작위로 끄는 기법입니다. 보통은 예측할 때 드롭아웃을 멈추지만, 이 방법은 계속 켜 둔 채 50~100번 예측합니다. 매번 꺼지는 뉴런이 다르므로 답도 조금씩 다릅니다. 이미 학습한 모델에 바로 쓸 수 있어 비용이 적습니다.</p>
+<p><strong>딥 앙상블</strong>(Lakshminarayanan 등, 2017)은 시작값을 달리해 모델을 3~10개 따로 학습합니다. 학습과 예측 비용이 모델 수만큼 늘지만 대체로 MC 드롭아웃보다 예측과 불확실성이 모두 낫습니다. 다섯 개 정도가 흔한 절충입니다.</p>
+<figure class="report-figure" id="fig-mc-ens"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 37</span><span class="asset-caption__title">한 모델을 여러 번 흔들거나, 여러 모델을 따로 학습한다</span></figcaption><img alt="왼쪽은 학습된 모델 하나에서 뉴런 일부를 꺼 세 예측을 얻고, 오른쪽은 따로 학습한 세 모델에서 세 예측을 얻어 둘 다 평균 2퍼센트와 표준편차 0.82퍼센트포인트를 내는 그림" src="assets/figs/fig-mc-ens.svg"/><small class="asset-note">예측을 세 개로 줄여 그렸다. 두 방법의 결과가 같다는 뜻이 아니라 집계 방법이 같다는 뜻이다. AIML Quant 도해</small></figure>
+<p>여러 답은 평균과 퍼짐으로 정리합니다.</p>
+<p id="eq-mc-mean">\[\bar{y}_{t}=\frac{1}{M}\sum_{m=1}^{M}\hat{y}_{t}^{(m)}\]</p>
+<p id="eq-mc-mean-note">\(\hat{y}_t^{(m)}\)은 m번째 예측이고 \(M\)은 예측한 횟수입니다. 세 번의 예측이 1%, 2%, 3%라면 평균은 \((1+2+3)/3=2\)%이고, 이것이 최종 점 예측입니다.</p>
+<p id="eq-mc-var">\[\widehat{\operatorname{Var}}_{MC}=\frac{1}{M}\sum_{m=1}^{M}\left(\hat{y}_{t}^{(m)}-\bar{y}_{t}\right)^{2}\]</p>
+<p id="eq-mc-var-note">각 예측이 평균에서 벗어난 정도를 제곱해 평균합니다. 같은 예에서 \(((1-2)^2+(2-2)^2+(3-2)^2)/3\approx0.667\)이고, 제곱근을 취한 표준편차는 약 0.82%포인트입니다. 이 값은 모델이 얼마나 흔들리는지를 나타낼 뿐 실제 수익률이 얼마나 흔들릴지를 모두 담지는 않습니다. 값이 작다고 모델이 옳다는 뜻도 아닙니다.</p>
+<p>실제 결과가 예측에서 벗어나는 이유는 두 가지입니다. 시장이 원래 흔들리기 때문이기도 하고, 모델이 잘 모르기 때문이기도 합니다. 앙상블의 각 모델이 평균과 함께 분산까지 내게 하면 둘을 나누어 볼 수 있습니다.</p>
+<p id="eq-ens-var">\[\operatorname{Var}_{\text{예측}}=\underbrace{\frac{1}{K}\sum_{k=1}^{K}(\sigma_{t}^{2})^{(k)}}_{\text{시장의 흔들림}}+\underbrace{\frac{1}{K}\sum_{k=1}^{K}\left(\mu_{t}^{(k)}-\bar{\mu}_{t}\right)^{2}}_{\text{모델 사이의 불일치}}\]</p>
+<p id="eq-ens-var-note">\(\mu_t^{(k)}\)와 \((\sigma_t^2)^{(k)}\)는 k번째 모델이 낸 평균과 분산이고 \(\bar{\mu}_t\)는 평균들의 평균, \(K\)는 모델 수입니다. 세 모델의 평균이 1, 2, 3이고 모두 분산을 4로 보았다면 전체 분산은 \(4+0.667=4.667\), 표준편차는 약 2.16입니다. 불확실성의 대부분이 시장의 흔들림이므로 모델을 더 학습해도 크게 줄지 않습니다. 데이터를 더 모아 줄일 수 있는 부분은 둘째 항입니다.</p>
+<p>이렇게 얻은 구간은 그대로 믿으면 안 됩니다. 80% 구간이라면 실제 값의 80%가 그 안에 들어와야 합니다. 이 비율을 <strong>커버리지</strong>라고 합니다. 교재의 <code>10_uncertainty</code>에서는 두 방법이 낸 구간을 정규분포로 가정해 95% 구간을 만들었더니, 실제로 들어온 비율은 목표에 크게 못 미쳤습니다. 공식 노트북에 저장된 값은 MC 드롭아웃 1.0%, 앙상블 21.1%입니다. 모델 사이의 흔들림만 재고 시장의 흔들림을 빼놓으면 구간이 터무니없이 좁아질 수 있습니다. 실제 오차에 맞추어 폭을 고친 뒤에는(방법은 아래의 컨포멀 보정) 50%, 80%, 95% 모두 목표와 3%포인트 안팎으로 맞았고, 95% 목표에서는 두 방법 모두 97%가 들어왔습니다.</p>
+<p>점검할 것은 두 가지입니다. 불확실하다고 표시한 예측이 실제로 더 많이 틀렸는지, 그리고 구간이 약속한 비율만큼 실제 값을 담는지입니다. 앞의 것은 순서의 문제이고 뒤의 것은 크기의 문제라 따로 봅니다. 교재의 실험에서는 어느 예측이 더 틀릴지 줄 세우는 능력에서도 앙상블이 MC 드롭아웃보다 나았습니다.</p>
+<h3 id="s138-unit-2">기초 모델 보정 — 꼬리와 스트레스 국면에서 위험을 충분히 덮지 못하는 구간</h3>
+<p>다른 분야의 데이터로 미리 학습한 기초 모델은 평균은 그럭저럭 맞혀도 큰 손실의 가능성을 낮게 볼 수 있습니다. 위험 관리가 가장 필요한 급락장에서 구간이 가장 좁게 나오는 문제입니다. 평소에 잘 맞던 구간도 시장이 거칠어지면 빗나갑니다.</p>
+<figure class="report-figure" id="fig-regime"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 38</span><span class="asset-caption__title">평온한 주에 맞던 80% 구간이 스트레스 주에는 덜 맞는다</span></figcaption><img alt="80퍼센트 목표에 대해 평온한 주에는 MC 드롭아웃 79퍼센트, 딥 앙상블 81퍼센트이지만 스트레스 주에는 61퍼센트와 72퍼센트로 떨어지는 막대그림" src="assets/figs/fig-regime.svg"/><small class="asset-note">붉은 선이 목표 80%다. 공식 Primer가 설명을 위해 제시한 상황이며 교재의 ETF 실험 결과가 아니다. AIML Quant 도해</small></figure>
+<p><strong>컨포멀 보정</strong>은 모델을 다시 학습하지 않고 구간의 폭만 고치는 방법입니다. 학습에 쓰지 않은 기간을 따로 두고, 모델이 그 기간에 얼마나 틀렸는지를 잽니다. 과거에 열 번 중 아홉 번은 오차가 2%포인트 안이었다면 앞으로의 예측에도 위아래로 2%포인트를 붙입니다.</p>
+<p id="eq-conf-score">\[\alpha_{i}=|y_{i}-\hat{y}_{i}|\]</p>
+<p id="eq-conf-score-note">\(y_i\)는 보정 기간의 실제 값, \(\hat{y}_i\)는 예측이고 \(\alpha_i\)는 오차의 크기입니다. 실제가 −1%이고 예측이 2%였다면 \(|-1-2|=3\)%포인트입니다. 위로 틀렸는지 아래로 틀렸는지는 구분하지 않습니다.</p>
+<p id="eq-conf-set">\[C(x)=[\hat{y}(x)-\hat{q}_{1-\alpha},\;\hat{y}(x)+\hat{q}_{1-\alpha}]\]</p>
+<p id="eq-conf-set-note">\(\hat{q}_{1-\alpha}\)는 오차들을 작은 순서로 놓았을 때 위쪽 경계가 되는 값이고, \(\alpha\)는 허용할 실패 비율입니다. 앞 식의 \(\alpha_i\)는 오차이고 여기의 \(\alpha\)는 비율이라 서로 다른 값입니다. 경계 오차가 2%포인트이고 예측이 1%라면 구간은 \([1-2,\,1+2]=[-1\%,\,3\%]\)입니다.</p>
+<p>이 구간에는 수학적인 보장이 붙습니다.</p>
+<p id="eq-conf-cov">\[\Pr\{Y_{n+1}\in C(X_{n+1})\}\geq1-\alpha\]</p>
+<p id="eq-conf-cov-note">실패 비율 \(\alpha\)를 0.1로 두면 새로운 값이 구간에 들어올 확률이 \(1-0.1=0.9\) 이상이라는 뜻입니다. 조건이 하나 있습니다. 보정 기간의 오차와 앞으로의 오차가 서로 순서를 바꿔도 다를 바 없는, 곧 <strong>교환 가능한</strong> 관계여야 합니다. 변동성이 낮던 해에 보정한 구간을 급락장에 쓰면 이 조건이 깨집니다.</p>
+<p>표본이 적을 때는 몇 번째 오차를 경계로 쓸지도 정확히 정해야 합니다.</p>
+<p id="eq-conf-k">\[k=\lceil(n+1)(1-\alpha)\rceil\]</p>
+<p id="eq-conf-k-note">\(n\)은 보정 표본 수, \(\lceil\cdot\rceil\)는 올림입니다. 오차를 작은 순서로 놓고 \(k\)번째 값을 씁니다. \(\alpha=0.1\)이고 표본이 9개면 \(k=\lceil9\rceil=9\), 곧 가장 큰 오차를 씁니다. 표본이 8개면 \(k=\lceil8.1\rceil=9\)인데 아홉 번째 오차가 없으므로 구간은 무한히 넓어져야 합니다. 여덟 번의 경험으로는 90%를 보장할 수 없다는 뜻입니다.</p>
+<p>시장이 변할 때는 보정을 계속 고쳐야 합니다. <strong>적응형 컨포멀(ACI)</strong>은 구간이 빗나갈 때마다 다음 구간을 넓힙니다.</p>
+<p id="eq-aci">\[\alpha_{t+1}=\alpha_{t}+\gamma\left(\alpha-\mathbf{1}\{Y_{t}\notin C_{t}(X_{t})\}\right)\]</p>
+<p id="eq-aci-note">\(\alpha_t\)는 오늘 쓰는 실패 허용 비율, \(\gamma\)는 고치는 속도이고, \(\mathbf{1}\{\cdot\}\)은 빗나갔으면 1, 맞았으면 0입니다. 목표 \(\alpha=0.1\), \(\gamma=0.05\), \(\alpha_t=0.1\)이라고 합시다. 오늘 빗나가면 \(0.1+0.05\times(0.1-1)=0.055\)로 줄어 내일 구간이 넓어집니다. 맞으면 \(0.1+0.05\times0.1=0.105\)로 조금 늘어 구간이 살짝 좁아집니다.</p>
+<p>평균만 보면 속을 수 있습니다. Primer의 예에서 90% 구간은 전체로는 89%를 담았지만, 변동성이 낮은 시기에는 92%, 높은 시기에는 80%였습니다. 또 컨포멀 보정은 폭만 고칩니다. 예측이 늘 1%포인트 높게 치우쳐 있다면 구간이 넓어질 뿐 치우침은 그대로입니다.</p>
+<p>모델이 말하는 불확실성을 얼마나 믿을 수 있는지, 교재의 공식 코드로 직접 세어 보겠습니다.</p>
+<article class="notebook-example" id="nb-uncertainty">
+<h4 style="text-transform:none">실습 10 · 95% 구간에는 정말 95%가 들어오는가</h4>
+<p>ETF 20개의 과거 수익률 여덟 가지(5일에서 252일)를 60일치 읽고 앞으로 21일의 수익률을 예측합니다. 정답이 21일 뒤에 정해지므로 기간의 경계마다 21일을 비웁니다. 기준선인 Ridge를 먼저 만들고, LSTM에 MC 드롭아웃과 딥 앙상블을 적용합니다.</p>
+<pre data-code-language="Python"><code># MC 드롭아웃: 예측할 때도 드롭아웃을 켜 두고 여러 번 묻는다
+mc_model.train()  # Keep dropout active
+for i in range(MC_SAMPLES):
+    batches = [mc_model(X_test_t[j : j + BATCH_SIZE]).cpu().numpy()
+               for j in range(0, len(X_test_t), BATCH_SIZE)]
+    mc_preds[i] = np.concatenate(batches)
+mc_mean, mc_std = mc_preds.mean(axis=0), mc_preds.std(axis=0)
+
+# 컨포멀: 검증 구간에서 실제로 틀린 크기로 폭을 정한다
+def conformal_quantile(residuals: np.ndarray, alpha: float) -&gt; float:
+    n = len(residuals)
+    k = int(np.ceil((1 - alpha) * (n + 1)))
+    k = min(k, n)
+    return float(np.sort(residuals)[k - 1])</code></pre>
+<table class="cmp-table" id="table-lab10-setup"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 17</span><span class="asset-caption__title">실습 10을 교재와 우리가 각각 돌린 조건</span></div></caption>
+<thead><tr><th>조건</th><th>교재</th><th>직접 실행</th></tr></thead><tbody><tr><td>종목</td><td>ETF 99개</td><td><strong>그중 20개</strong></td></tr><tr><td>데이터 기간</td><td>2007-01-04~2025-12-01</td><td>같음</td></tr><tr><td>채점 기간</td><td>2022-03-04~2025-12-01</td><td>같음</td></tr><tr><td>맞히는 값</td><td>과거 수익률 8가지의 60일치로 앞으로 21일 수익률</td><td>같음</td></tr><tr><td>학습 횟수</td><td>최대 30에포크 (실제로는 6~8에서 멈춤)</td><td><strong>최대 5에포크</strong></td></tr><tr><td>한 번에 보는 표본</td><td>128개</td><td><strong>512개</strong></td></tr><tr><td>MC 드롭아웃 반복</td><td>50번</td><td><strong>20번</strong></td></tr><tr><td>앙상블 모델 수</td><td>5개</td><td><strong>3개</strong></td></tr><tr><td>장치</td><td>GPU</td><td><strong>CPU</strong></td></tr></tbody></table>
+<p>"교재"는 저자가 공식 노트북에 저장해 둔 출력이고, "직접 실행"은 AIML Quant가 같은 코드를 다시 돌려 얻은 값입니다. 우리가 쓴 20개는 SPY, QQQ, IWM, EFA, EEM, TLT, GLD, USO, DIA, MDY, XLE, XLF, XLK, XLV, XLU, EWJ, EWZ, IEF, LQD, VNQ입니다. 실습 노트북에서 묶음별 오차는 <a href="assets/lab/ch13_lab.ipynb" data-cell="ch13-248">실습 10의 10-6</a>과 <a href="assets/lab/ch13_lab.ipynb" data-cell="ch13-254">10-7</a>, 세 방법의 IC는 <a href="assets/lab/ch13_lab.ipynb" data-cell="ch13-259">10-9</a>, 95% 구간은 <a href="assets/lab/ch13_lab.ipynb" data-cell="ch13-264">10-11</a>과 <a href="assets/lab/ch13_lab.ipynb" data-cell="ch13-267">10-12</a>에 있습니다.</p>
+<table class="cmp-table" id="table-lab-quartile"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 18</span><span class="asset-caption__title">불확실성이 작은 묶음부터 본 평균 오차 (직접 실행)</span></div></caption>
+<thead><tr><th>방법</th><th>Q1 (자신 있음)</th><th>Q2</th><th>Q3</th><th>Q4 (자신 없음)</th><th>불확실성과 오차의 상관</th></tr></thead><tbody><tr><td>MC 드롭아웃</td><td>0.040</td><td>0.040</td><td>0.040</td><td>0.040</td><td>−0.002</td></tr><tr><td>딥 앙상블</td><td>0.039</td><td>0.036</td><td>0.036</td><td>0.049</td><td>+0.078</td></tr></tbody></table>
+<p>쓸 만한 불확실성이라면 자신 없다고 한 묶음에서 더 크게 틀려야 합니다. MC 드롭아웃은 네 묶음의 오차가 같아 아무것도 알려 주지 못했습니다. 앙상블은 마지막 묶음의 오차가 조금 컸습니다. 교재의 상관은 각각 +0.086과 +0.144로, 약하지만 앙상블이 낫다는 순서는 같습니다.</p>
+<table class="cmp-table" id="table-lab-coverage"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 19</span><span class="asset-caption__title">95%를 약속한 구간에 실제 값이 들어온 비율</span></div></caption>
+<thead><tr><th>구간을 만든 방법</th><th>교재</th><th>직접 실행</th><th>직접 실행의 폭</th></tr></thead><tbody><tr><td>MC 드롭아웃의 퍼짐</td><td>1.0%</td><td>17.3%</td><td>—</td></tr><tr><td>앙상블의 퍼짐</td><td>21.1%</td><td>2.9%</td><td>—</td></tr><tr><td>MC 드롭아웃 + 컨포멀</td><td>96.7%</td><td>98.2%</td><td>0.267</td></tr><tr><td>MC 드롭아웃 + 정규화 컨포멀</td><td>95.8%</td><td>98.0%</td><td>0.286</td></tr><tr><td>앙상블 + 컨포멀</td><td>97.1%</td><td>98.2%</td><td>0.268</td></tr><tr><td>앙상블 + 정규화 컨포멀</td><td>94.4%</td><td>94.3%</td><td>0.351</td></tr></tbody></table>
+<p>모델의 퍼짐만으로 만든 95% 구간에는 실제 값이 3%에서 17%밖에 들어오지 않았습니다. 교재에서도 1%와 21%였습니다. 두 방법은 모델의 의견이 흔들리는 폭만 재고 시장이 흔들리는 폭은 재지 않기 때문입니다. 검증 구간에서 실제로 틀린 크기로 폭을 다시 정하자 94~98%가 되었습니다. 모델은 그대로이고 구간만 바뀌었습니다.</p>
+<p>폭 0.27은 한 달 수익률이 예측에서 위아래로 13%쯤 벗어날 수 있다는 뜻입니다. 정규화 컨포멀은 모델이 자신 없어 하는 예측에 더 넓은 폭을 붙이는 방법입니다. 교재에서는 앙상블의 평균 폭이 0.279에서 0.241로 줄었지만 직접 실행에서는 0.268에서 0.351로 늘었습니다. 교재의 MC 드롭아웃은 0.264에서 0.865로 세 배 넘게 늘었습니다. 모델의 불확실성이 실제 오차와 잘 맞을 때만 이득이 됩니다.</p>
+<p>예측의 순위를 맞히는 힘은 어떨까요? 직접 실행의 IC는 Ridge가 0.000, MC 드롭아웃이 −0.043, 앙상블이 −0.083이었습니다. 교재에서는 +0.016, +0.009, −0.010으로 역시 Ridge가 가장 높았습니다. 가장 불확실한 25%를 버린 앙상블의 IC도 −0.074(940일 가운데 종목이 충분히 남은 795일 기준)로 여전히 0보다 낮았습니다. <strong>구간을 잘 맞춘다고 예측력이 생기지는 않습니다.</strong></p>
+<small class="asset-note"><a href="assets/lab/ch13_lab.ipynb">실습 노트북</a>의 실습 10. <code>10_uncertainty</code>, 교재 공식 코드(MIT 라이선스, © 2024-2026 Stefan Jansen)에서 가져왔다. "교재"는 저자가 공식 노트북에 저장한 출력이고 "직접 실행"은 AIML Quant가 CPU에서 한 번 실행한 결과다.</small>
+</article>
+<aside class="callout--insight" id="s138-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>구간을 포지션 크기로 바꾸기 전에</strong></p><p>먼저 불확실성이 큰 순서로 예측을 다섯 묶음으로 나누고 묶음마다 실제 오차가 커지는지 봅니다. 그다음 변동성이 높은 날만 모아 커버리지를 셉니다. 두 검사를 통과하면 구간이 넓은 종목의 비중을 줄이는 규칙을 시험합니다. 이때 보정에 쓴 기간과 규칙을 평가하는 기간을 겹치지 않게 둡니다.</p></aside>
+<aside class="verification-note" id="s138-verification" aria-label="13.8 검증 메모"><p><strong>13.8 검증 메모</strong></p><p>평균과 분산 식, 앙상블의 분산 분해, 평온한 주와 스트레스 주의 커버리지, 컨포멀과 ACI 식은 공식 Primer를 따랐다. 유한 표본에서 몇 번째 오차를 쓰는지에 대한 규칙과 무한 구간의 경우는 Primer에 없어 보충했다.</p><p>교재 글은 보정 전 커버리지를 정확한 값 없이 명목보다 대략 한 차수(약 10분의 1) 낮다고만 적으므로, 본문과 표의 값은 공식 노트북의 출력에서 가져왔다. "모델 사이의 흔들림만 재면 구간이 좁아질 수 있다"는 분산 분해식에서 나온 설명이며 이 실험의 원인을 따로 검정한 것은 아니다. 1, 2, 3%와 분산 4 등은 이해용 예다.</p><p>실습 10의 직접 실행은 ETF를 99개에서 20개로, 앙상블을 5개에서 3개로, MC 반복을 50번에서 20번으로, 최대 학습을 30에포크에서 5에포크로 줄이고 배치를 128에서 512로 늘렸다. 그래서 교재의 숫자와 직접 비교하지 않고 같은 방향인지만 본다. 교재는 검증 구간을 조기 종료에도 썼고 21일 레이블이 겹치므로 컨포멀의 보장이 엄격히 성립하지 않는다고 밝힌다.</p></aside>
+</section>
+
+<section class="report-section s139 page-break" id="s139" data-source-kind="section" data-source-ref="13.9">
+<div class="report-section__kicker">교재 §13.9</div>
+<h1>13.9 사례 연구의 통찰 — 시퀀스 모델을 동일한 횡단면 시험대에 올리기</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>모델의 점수가 0보다 분명히 크다면 충분할까요, 아니면 더 단순한 모델보다 분명히 커야 할까요?</p></div></div>
+<p>앞 장들은 Ridge, GBM, TabM이 사람이 만든 특성을 종목 순위로 얼마나 잘 바꾸는지 쟀습니다. 이 절은 시퀀스 모델을 같은 시험에 올립니다. 대상은 아홉 사례 가운데 미국 기업 특성 데이터를 뺀 여덟 곳입니다. NLinear는 모든 사례에, LSTM은 S&P500 옵션을 뺀 모든 사례에, TCN, TSMixer, PatchTST는 일부 사례에 적용했습니다.</p>
+<p>점수는 일별 <strong>순위 IC</strong>입니다. 날짜마다 종목을 예측 순위와 실제 수익률 순위로 줄 세우고 두 순위가 얼마나 비슷한지 잽니다.</p>
+<p id="eq-ic">\[\mathrm{IC}_{t}=1-\frac{6\sum_{i=1}^{N}d_{i}^{2}}{N(N^{2}-1)}\]</p>
+<p id="eq-ic-note">\(N\)은 그날의 종목 수이고 \(d_i\)는 종목 i의 예측 순위와 실제 순위의 차이입니다. 동률이 없을 때의 식입니다. 10종목에서 순위 차이를 제곱해 더한 값이 110이라면 \(1-6\times110/(10\times99)=1-660/990\approx0.333\)입니다. 1이면 순위를 모두 맞힌 것이고 0이면 무작위와 같습니다.</p>
+<p>IC 하나로 전략의 성과를 어림하는 근사식도 있습니다.</p>
+<p id="eq-ir">\[\mathrm{IR}\approx\mathrm{IC}\times\sqrt{B}\]</p>
+<p id="eq-ir-note">\(\mathrm{IR}\)은 위험 한 단위당 초과 성과이고 \(B\)는 같은 기간에 서로 독립인 투자 기회의 수입니다. IC가 0.05이고 기회가 100번이면 \(0.05\times\sqrt{100}=0.5\)입니다. 작은 IC도 여러 번 쓰면 의미가 생긴다는 뜻입니다. 다만 \(B\)는 종목 수가 아닙니다. 함께 움직이는 기술주 100개는 독립 기회 100번이 아니며, 비용과 제약도 이 식에 없습니다.</p>
+<p>날마다의 IC는 크게 흔들리므로 평균과 함께 그 평균이 얼마나 확실한지 봅니다.</p>
+<p id="eq-tstat">\[t=\frac{\overline{\mathrm{IC}}}{\mathrm{SE}_{\text{HAC}}}\]</p>
+<p id="eq-tstat-note">\(\overline{\mathrm{IC}}\)는 일별 IC의 평균이고 \(\mathrm{SE}_{\text{HAC}}\)는 이웃한 날의 IC가 서로 닮은 점을 고려한 표준오차입니다. 21일 수익률을 매일 계산하면 어제와 오늘의 레이블이 20일을 공유하므로 이런 보정이 필요합니다. ETF의 평균 IC가 0.062이고 t가 3.0이라면 표준오차는 \(0.062/3.0\approx0.021\)입니다. t의 크기가 대략 2를 넘으면 95% 구간이 0을 포함하지 않습니다.</p>
+<h3 id="s139-unit-1">시퀀스 모델이 순위화 내용을 추가하는 지점 — 0을 넘는 것과 기준선을 넘는 것</h3>
+<p>두 질문을 나누어야 합니다. 딥 모델이 0을 넘는가, 그리고 표 형식 모델을 넘는가입니다. 첫 질문에는 여덟 곳 가운데 ETF, 암호화폐, 미국 주식, NASDAQ-100 네 곳이 통과했습니다. 아래 표는 사례마다 IC가 가장 높은 딥 모델과 가장 강한 표 형식 모델을 나란히 보여 줍니다.</p>
+<p>표를 읽을 때 두 가지를 기억해야 합니다. 첫째, 교재는 시퀀스를 입력받는 모델을 모두 묶어 딥 모델이라고 부르며 여기에는 한 층짜리 선형 모델 NLinear(13.4절의 N-Linear)도 들어 있습니다. 따라서 NLinear가 1위인 줄의 점수를 깊은 비선형 구조의 이득으로 읽으면 안 됩니다. 둘째, 여러 모델 가운데 검증 점수가 가장 높은 것을 고른 값이므로 실제보다 조금 높게 나올 수 있습니다.</p>
+<table class="cmp-table" id="table-case" data-deck-use="required" data-source-kind="table" data-source-ref="13.4"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 20</span><span class="asset-caption__title">표 13.4 · 1차 회귀 레이블에서 사례 연구별 최고 IC 딥 구조와 그 HAC t-통계량, 그리고 11장·12장의 가장 강한 표 형식 기준선(Ridge, GBM, TabM).</span></div></caption><thead><tr><th>사례</th><th>기간</th><th>최고 딥 모델</th><th>딥 IC (t)</th><th>최고 표 형식</th><th>표 형식 IC</th><th>차이</th></tr></thead><tbody><tr><td>ETF</td><td>21일</td><td>NLinear</td><td>+0.062 (3.0)</td><td>Ridge</td><td>+0.054</td><td>+0.009</td></tr><tr><td>암호화폐</td><td>8시간</td><td>NLinear</td><td>+0.029 (4.6)</td><td>GBM</td><td>+0.011</td><td>+0.018</td></tr><tr><td>S&P500 옵션</td><td>만기까지</td><td>PatchTST</td><td>+0.013 (1.8)</td><td>GBM</td><td>+0.018</td><td>−0.005</td></tr><tr><td>FX</td><td>1일</td><td>NLinear</td><td>+0.011 (1.3)</td><td>TabM</td><td>+0.007</td><td>+0.004</td></tr><tr><td>S&P500 주식+옵션</td><td>5일</td><td>PatchTST</td><td>+0.011 (1.1)</td><td>TabM</td><td>+0.011</td><td>≈0</td></tr><tr><td>미국 주식</td><td>1일</td><td>LSTM</td><td>+0.007 (5.4)</td><td>GBM</td><td>+0.032</td><td>−0.025</td></tr><tr><td>NASDAQ-100</td><td>15분</td><td>NLinear</td><td>+0.005 (2.3)</td><td>GBM</td><td>+0.006</td><td>−0.001</td></tr><tr><td>CME 선물</td><td>5일</td><td>LSTM</td><td>−0.001 (−0.1)</td><td>GBM</td><td>+0.032</td><td>−0.033</td></tr></tbody></table>
+<p>미국 주식 줄을 보겠습니다. LSTM의 t는 5.4로 표에서 가장 큽니다. 0보다 크다는 점은 의심하기 어렵습니다. 그러나 IC는 +0.007이고 같은 데이터의 GBM은 +0.032입니다. "유의한 신호를 찾았다"는 보고는 사실이지만, 이미 있는 모델의 4분의 1에도 못 미친다는 사실이 빠져 있습니다.</p>
+<figure class="report-figure" id="fig-two-tests"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 39</span><span class="asset-caption__title">0을 넘는 것과 표 형식 모델을 넘는 것은 다르다</span></figcaption><img alt="여덟 사례마다 딥 모델의 IC를 원, 표 형식 모델의 IC를 네모로 찍어 둘 사이의 거리를 선으로 이은 그림" src="assets/figs/fig-two-tests.svg"/><small class="asset-note">원이 네모의 오른쪽에 있으면 딥 모델의 점 추정이 더 높다. 점 사이의 거리만 보이므로 통계적 구별은 다음 그림에서 확인한다. 위 표의 값을 그렸다. AIML Quant 도해</small></figure>
+<p>두 모델의 점수 차이가 우연인지 확인하려면 각자의 구간을 따로 보지 않고 <strong>같은 날짜끼리 짝지은 차이</strong>를 봅니다. 시장이 쉬운 날에는 두 모델이 함께 잘하고 어려운 날에는 함께 못하므로, 날짜마다 차이를 먼저 구하면 그 공통된 흔들림이 사라집니다. 그 차이의 평균에 95% 구간을 붙여 0이 들어 있는지 봅니다.</p>
+<figure class="report-figure" id="src-13-7" data-deck-use="required" data-source-kind="figure" data-source-ref="13.7"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 40</span><span class="asset-caption__title">그림 13.7 · 사례 연구별 딥 모델 빼기 최고 표 형식의 일별 IC 차이와 공통 날짜 차이에 대한 짝지은 HAC 95% 신뢰구간.</span></figcaption><img alt="암호화폐는 구간 전체가 0의 오른쪽, 미국 주식과 CME 선물은 왼쪽에 있고 나머지 다섯 사례의 구간은 0을 포함하는 가로 구간 그림" src="assets/figs/src-13-7.svg"/><small class="asset-note">원본 판독값으로 점과 구간을 다시 그렸으므로 눈금 수준의 오차가 있다. n은 짝지은 거래 기간 수다. 원본의 회색 점을 붉은색으로 바꾸었다.</small></figure>
+<p>결과는 이렇습니다. 딥 모델은 암호화폐 한 곳에서 표 형식 모델보다 분명히 나았고(+0.018, 이곳의 1위는 NLinear), 미국 주식(−0.025)과 CME 선물(−0.033)에서는 분명히 못했습니다. 나머지 다섯 곳에서는 구간이 0을 포함했습니다. 0을 포함한다는 것은 두 모델이 같다는 증명이 아니라, 이 자료로는 차이가 있다고 말할 수 없다는 뜻입니다. 학습 비용은 딥 모델이 훨씬 더 들었습니다.</p>
+<p>이 절의 수치는 모두 <strong>책 본문</strong>의 값입니다. 동반 실습 노트북의 실습 12는 저자가 나중에 다시 계산해 공개한 표를 쓰므로 결과가 다릅니다. 그 표에서 딥 모델의 점수가 더 높은 곳은 CME 선물, S&P500 옵션, FX 세 곳이고 암호화폐는 반대로 뒤집니다. 다만 그 세 곳은 평균 점수만 비교한 것이라, 본문처럼 차이가 확실한지까지 확인한 결과는 아닙니다. 다시 계산하면 이긴 시장이 바뀐다는 사실 자체가 차이가 작고 불안정하다는 신호입니다.</p>
+<p>NASDAQ-100은 표본이 64,580개로 가장 많고 구간도 가장 좁습니다. 그래도 차이는 0 근처였습니다. 데이터가 많으면 차이를 더 정확히 잴 수 있을 뿐, 없는 차이가 생기지는 않습니다.</p>
+<h3 id="s139-unit-2">어떤 아키텍처가 신호를 담아내는가 — 1위는 단순한 NLinear가 가장 많았습니다</h3>
+<p>딥 모델끼리 비교하면 가장 단순한 NLinear가 네 곳에서 1위였습니다. LSTM과 PatchTST가 두 곳씩이었고 TCN은 한 곳도 없었습니다.</p>
+<figure class="report-figure" id="fig-arch"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 41</span><span class="asset-caption__title">딥 모델 가운데 1위를 한 횟수</span></figcaption><img alt="NLinear 네 곳, LSTM 두 곳, PatchTST 두 곳, TCN 영 곳을 칸 수로 나타내고 해당 사례를 적은 그림" src="assets/figs/fig-arch.svg"/><small class="asset-note">사례마다 시험한 모델의 종류가 다르므로 승률로 읽지 않는다. AIML Quant 도해</small></figure>
+<p>교재는 그 이유를 문제의 형식에서 찾습니다. 이 사례들은 경로가 아니라 숫자 하나를 맞히는 문제입니다. 마지막 값을 빼고 선형으로 옮기는 NLinear와 필요한 기억만 남기는 LSTM은 그 일에 군더더기가 없습니다. N-BEATS, TSMixer, PatchTST, iTransformer는 긴 경로나 변수 사이의 관계를 위해 설계되었고, 그 장점이 종목 순위에서는 잘 쓰이지 않았다는 해석입니다. 이 해석에는 반례도 있습니다. PatchTST는 두 곳에서 1위였고, LSTM이 1위인 두 곳은 모두 GBM에 분명히 뒤진 곳입니다. 어떤 구조가 순위 문제에 맞는지 정해졌다기보다, 단순한 구조부터 시험할 근거 정도로 읽는 편이 안전합니다.</p>
+<p>학습을 얼마나 오래 할지도 사례마다 달랐습니다. NASDAQ-100, S&P500 옵션, 암호화폐처럼 짧은 간격의 자료에서는 IC가 일찍 정점을 찍고 떨어졌습니다. FX, CME 선물, 미국 주식에서는 학습할수록 조금씩 올랐습니다. 학습을 멈추는 시점은 고정된 규칙이 아니라 사례마다 검증 기간에서 정할 설정입니다.</p>
+<h3 id="s139-unit-3">예측 불확실성이 신뢰할 수 있는지 여부 — 순위와 커버리지는 따로 얻습니다</h3>
+<p>순위를 잘 맞힌다고 구간도 믿을 만한 것은 아닙니다. 한 폴드의 오차로 컨포멀 보정을 하고 90% 구간에 실제 값이 들어온 비율을 세자 여덟 사례가 갈렸습니다. CME 선물, ETF, 미국 주식은 목표인 90% 근처였습니다. S&P500의 두 사례는 목표보다 많이 들어와 구간이 필요 이상으로 넓었습니다. 암호화폐는 목표에 크게, FX는 조금 못 미쳤고, NASDAQ-100은 거의 0까지 떨어졌습니다. 교재는 NASDAQ-100만의 원인을 따로 밝히지 않고, 한 번의 보정은 보정 기간과 평가 기간의 오차가 비슷해야만 성립하는데 그 조건이 쉽게 깨진다고 설명합니다. 이 비율도 책 본문의 값이며, 공개된 재계산 표에서는 여덟 사례 모두 85.5%에서 92.1% 사이입니다.</p>
+<figure class="report-figure" id="fig-coverage"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 42</span><span class="asset-caption__title">90% 구간이 실제로 담은 비율은 네 묶음으로 갈렸다</span></figcaption><img alt="90퍼센트 목표선과 함께 거의 0인 NASDAQ-100, 목표에 못 미친 암호화폐와 FX, 목표 근처의 세 사례, 목표보다 넓은 S&amp;P500 두 사례를 상자로 묶은 그림" src="assets/figs/fig-coverage.svg"/><small class="asset-note">교재가 정확한 비율을 밝힌 묶음만 선 위에 점을 찍었고 나머지는 상자에 방향만 적었다. AIML Quant 도해</small></figure>
+<p>암호화폐와 NASDAQ-100이 눈에 띕니다. 두 곳 모두 IC가 0을 넘었지만 구간은 믿을 수 없었습니다. 종목을 고르는 데는 쓸 수 있어도 그 구간으로 포지션 크기를 정하면 위험합니다. 구간이 한 번의 보정에 크게 좌우되는 것이 문제라면 여러 폴드로 보정합니다. 특정 자산군이나 변동성 국면에서만 빗나간다면 묶음마다 따로 보정합니다(Mondrian 방식). 대신 묶음마다 쓸 수 있는 보정 표본은 줄어듭니다.</p>
+<h3 id="s139-unit-4">직접 예측 대 경로 예측 — 주 단위로 재표본화해도 경로 예측이 직접 회귀를 따라잡지 못합니다</h3>
+<p>경로 예측에서는 날마다의 예측을 복리로 합치는 동안 오차도 함께 쌓입니다. 경로 예측이 약한 이유가 이 누적 때문이라면, 누적이 없게 만들었을 때 따라잡아야 합니다. ETF 21일 예측에서 TSMixer를 경로 방식으로 학습하면 IC가 +0.029였습니다. 진짜 신호이지만 직접 회귀인 NLinear(+0.062)와 Ridge(+0.054)보다 낮았습니다. 교재는 이를 확인하려고 미국 주식 수익률을 겹치지 않는 주간 값으로 바꾸었습니다. 5일 뒤가 한 단계 뒤가 되므로 오차가 쌓일 곳이 없습니다.</p>
+<table class="cmp-table" id="table-weekly" data-deck-use="required" data-source-kind="table" data-source-ref="13.5"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 21</span><span class="asset-caption__title">표 13.5 · 5일 기간이 단일 예측 단계로 줄어드는 비중첩 금요일-금요일 수익률의 주간 빈도 미국 주식 실험</span></div></caption><thead><tr><th>모델</th><th>방식</th><th>평균 IC (4개 폴드)</th></tr></thead><tbody><tr><td>NLinear</td><td>직접 회귀</td><td>+0.018</td></tr><tr><td>LSTM</td><td>직접 회귀</td><td>+0.006</td></tr><tr><td>N-BEATS (Darts)</td><td>한 단계 예측</td><td>−0.013</td></tr></tbody></table>
+<figure class="report-figure" id="fig-direct-path"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 43</span><span class="asset-caption__title">누적이 없는 조건에서도 예측 방식의 N-BEATS가 뒤졌다</span></figcaption><img alt="주간 자료에서 NLinear 0.018, LSTM 0.006은 0의 오른쪽, N-BEATS는 마이너스 0.013으로 왼쪽에 있는 가로 막대그림" src="assets/figs/fig-direct-path.svg"/><small class="asset-note">위 표의 값을 그렸다. 모델의 구조와 학습 방법도 함께 다르므로 방식 하나의 효과로 단정하지 않는다. AIML Quant 도해</small></figure>
+<p>그래도 직접 회귀가 나았습니다. 오차의 누적만이 원인은 아니었다는 뜻입니다. 다만 세 모델은 구조와 학습 방법도 다르므로, 목표를 세우는 방식 하나가 차이를 만들었다고 확정할 수는 없습니다. 일별 1일 레이블에서 GBM이 얻은 +0.032와도 레이블이 달라 직접 비교하지 않습니다.</p>
+<p>이 결론은 종목 순위를 맞히는 목적에 한정됩니다. 목적을 위험 대비 수익과 비용으로 바꾸면 순환 구조와 특성 선택을 섞은 모델이 더 경쟁력 있다는 보고도 있습니다(Saly-Kaufmann 등, 2026). 무엇으로 점수를 매기는지가 승자를 바꿉니다.</p>
+<h3 id="s139-unit-5">IC에서 수익성으로 — 같은 IC라도 학습·추론 비용은 다릅니다</h3>
+<p>마지막으로 모델 계열별 점수를 한눈에 모아 보겠습니다.</p>
+<figure class="report-figure" id="src-13-8" data-deck-use="required" data-source-kind="figure" data-source-ref="13.8"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 44</span><span class="asset-caption__title">그림 13.8 · 사례 연구별 계열(Ridge, GBM, TabM, 최고 딥 모델)의 최고 검증 IC와 마지막 열의 딥 빼기 최고 표 형식 차이.</span></figcaption><img alt="여덟 사례의 Ridge, GBM, TabM, 최고 딥 모델 IC와 딥 빼기 표 형식 차이를 색으로 칠한 표. ETF와 암호화폐의 차이는 양수, CME 선물과 미국 주식은 음수가 크다" src="assets/figs/src-13-8.svg"/><small class="asset-note">파란색이 진할수록 IC가 높다. 마지막 열의 초록은 딥 모델이, 붉은색은 표 형식 모델이 높은 경우다. 교재의 값을 그대로 옮겨 다시 그렸다.</small></figure>
+<p>ETF 줄의 마지막 칸이 초록이어도 앞의 짝지은 비교에서는 0과 구별되지 않았다는 점을 기억해야 합니다. 이 표는 점수의 크기를 보여 줄 뿐 차이가 확실한지는 알려 주지 않습니다.</p>
+<p>IC는 신호의 품질이지 수익이 아닙니다. 매일 종목을 절반씩 바꾸는 신호와 한 달에 한 번 바꾸는 신호가 같은 IC를 낼 수 있습니다. 암호화폐처럼 딥 모델이 나은 곳, 미국 주식과 CME 선물처럼 GBM이 나은 곳을 16장부터 19장에서 비용과 회전율까지 넣어 다시 평가합니다. 두 모델이 구별되지 않는 나머지 다섯 곳에서는 비슷한 신호를 얻으려고 얼마나 다른 학습과 운영 비용을 낼 것인지가 선택의 기준이 됩니다.</p>
+<aside class="callout--insight" id="s139-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>비교표에 차이 열을 넣는다</strong></p><p>모델 비교 보고서에는 모델별 IC와 t만 적지 말고 기준선과의 일별 IC 차이를 날짜별로 계산해 그 평균과 95% 구간을 넣습니다. 구간이 0을 포함하면 더 싸고 설명하기 쉬운 모델을 고릅니다. 커버리지도 한 열을 더해, 순위만 믿을 수 있는 모델과 구간까지 믿을 수 있는 모델을 구분합니다.</p></aside>
+<aside class="verification-note" id="s139-verification" aria-label="13.9 검증 메모"><p><strong>13.9 검증 메모</strong></p><p>교재 그림 13.7에는 수치가 적혀 있지 않아 점과 구간을 그림에서 읽었다. 읽은 중심값은 교재 표 13.4의 차이와 반올림 범위에서 대체로 맞는다. 교재 그림 13.8은 값이 적힌 표를 따라 색을 새로 칠했다.</p><p>교재 안에서 일부 숫자가 어긋난다. FX의 차이는 교재 표 13.4에서 +0.004, 교재 그림 13.8에서 +0.003이다. ETF는 표시된 값으로 0.062−0.054=0.008이지만 차이 칸은 +0.009다. 반올림 전 값의 차이로 볼 수 있으나 확인할 수 없어 각 위치의 표기를 그대로 두었다. 교재 그림 13.8의 CME 선물 Ridge 칸은 비어 있다.</p><p>오차가 경로를 따라 쌓인다는 설명과 구조별 적합성의 이유는 교재의 해석이며 따로 검정된 인과 효과가 아니다. 구간이 0을 포함하는 것은 동등성 검정의 결과가 아니다.</p></aside>
+</section>
+
+<section class="report-section s1310 page-break" id="s1310" data-source-kind="section" data-source-ref="13.10">
+<div class="report-section__kicker">교재 §13.10</div>
+<h1>13.10 요약 — 구조보다 목표 정의가 먼저입니다</h1>
+<div class="section-summary"><div class="section-summary__kicker">핵심 질문</div><div class="section-summary__body"><p>내일부터 내 전략에 시퀀스 모델을 시험해 본다면 첫날, 첫 주에 무엇을 해야 할까요?</p></div></div>
+<p>이 장은 LSTM에서 출발했습니다. 게이트는 기억을 고르게 해 주었지만 하루씩 계산해야 했고 먼 과거의 기울기는 여전히 약했습니다. N-BEATS는 추세와 계절성을 나누는 길을, Transformer는 모든 시점을 한 번에 비교하는 길을 택했습니다. 그러자 한 층짜리 선형 모델이 나타나 그 복잡성이 정말 필요한지 물었습니다. PatchTST와 iTransformer는 더 커지는 대신 무엇을 토큰으로 삼을지를 바꾸어 답했습니다.</p>
+<p>기초 모델은 미리 배운 지식을 가져오지만 금융 수익률에 그대로 쓰기는 어려웠고, 변동성과 위험 예측에서 미세조정했을 때 가능성이 더 컸습니다. 평가도 쉽게 흔들렸습니다. 누출, 튜닝에 쓴 시간, 데이터를 나눈 방식이 순위를 바꾸기 때문입니다. 그래서 시간을 앞으로 미는 검증, 강한 비딥러닝 기준선, 경제적 성과가 모두 필요합니다.</p>
+<p>사례 연구에서는 여덟 곳 가운데 한 곳에서만 시퀀스 모델이 최고의 표 형식 모델을 분명히 이겼고, 그 모델도 한 층짜리 NLinear였습니다. 이 결과를 "딥러닝은 금융에서 통하지 않는다"로 읽으면 과합니다. 이 책이 푼 문제, 곧 사람이 만든 특성이 이미 있고 정답이 기간 수익률 하나인 문제에서의 결과입니다. 문제를 세우는 방식이 달라지면 답도 달라질 수 있습니다.</p>
+<figure class="report-figure" id="fig-goal-first"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 45</span><span class="asset-caption__title">구조 선택은 다섯 단계 가운데 네 번째다</span></figcaption><img alt="목표 정의, 기준선, 시간 순서가 도움이 되는지 확인, 구조 선택, 불확실성의 다섯 상자와 이득이 없으면 기준선으로 돌아가는 점선" src="assets/figs/fig-goal-first.svg"/><small class="asset-note">점선은 이득이 확인되지 않았을 때 기준선을 유지하는 길이다. AIML Quant 도해</small></figure>
+<p>가장 중요한 결론은 순서입니다. <strong>무엇을 맞힐지를 바르게 정한 다음에야 구조가 중요해집니다.</strong> 한 단계씩 이어 가는 예측, 경로를 한 번에 내는 예측, 기간 레이블 하나를 내는 예측, 포트폴리오 비중을 바로 내는 학습은 서로 다른 문제입니다.</p>
+<p>실무의 순서로 옮기면 이렇습니다. 첫날에는 레이블과 날짜 경계를 정하고 Ridge와 LightGBM을 만듭니다. 첫 주에는 NLinear와 작은 LSTM을 같은 날짜에서 돌리고, 시드를 바꾸고, 입력 순서를 섞어 봅니다. 기준선과의 차이가 분명할 때만 더 복잡한 구조로 가고, 포지션 크기에 쓰기 전에 구간을 보정합니다. 14장은 여러 자산의 수익률을 움직이는 숨은 요인을 찾는 잠재 요인 모델로 이어집니다.</p>
+<h3 id="s1310-unit-1">이해를 확인하는 질문</h3>
+<p>아래 세 질문은 교재의 확인 질문을 발표용으로 줄인 것입니다. 답을 펴기 전에 먼저 스스로 생각해 보기를 권합니다.</p>
+<figure class="report-figure" id="fig-check"><figcaption class="asset-caption asset-caption--figure"><span class="asset-caption__chip">그림 46</span><span class="asset-caption__title">세 질문이 확인하는 것과 돌아가 볼 절</span></figcaption><img alt="한 번 이긴 결과, 유의한 IC, 엇갈린 기초 모델이라는 세 질문을 확인할 검사와 해당 절 번호에 연결한 그림" src="assets/figs/fig-check.svg"/><small class="asset-note">오른쪽 번호의 절에서 근거를 찾을 수 있다. AIML Quant 도해</small></figure>
+<p><strong>질문 1.</strong> ETF 21일 수익률에 PatchTST를 한 번 학습했더니 Ridge의 +0.010보다 IC가 높았습니다. 바로 채택해도 될까요? 세 가지를 먼저 요구해야 합니다. 시드를 바꿔 다시 학습하면 한 번의 우연을 걸러 냅니다. 입력 순서를 섞어 보면 순서를 쓰지 않는 모델을 찾아냅니다. 같은 날짜에서 LTSF-Linear와 GBM까지 비교하면 약한 기준선을 이긴 착시를 걸러 냅니다.</p>
+<p><strong>질문 2.</strong> "LSTM이 미국 주식에서 유의한 신호를 찾았다"는 보고에는 무엇이 빠졌을까요? 같은 데이터에서 GBM의 IC가 +0.032라는 사실과, 날짜를 짝지은 차이가 −0.025로 분명히 뒤진다는 사실입니다. 경로 예측으로 바꾸면 나아지리라는 기대도 근거가 약합니다. 누적 오차를 없앤 주간 실험에서도 N-BEATS의 IC는 −0.013이었습니다.</p>
+<p><strong>질문 3.</strong> 제로샷 Chronos는 ETF에서 IC가 −0.015인데, 금융 데이터로 학습한 Chronos small은 샤프 비율이 5.42라고 합니다. 두 결과는 어떻게 함께 성립할까요? 하나는 그대로 썼고 다른 하나는 금융 데이터로 새로 학습했으며, 과제와 지표도 다르기 때문입니다. 내 전략에 옮기기 전에는 어떻게 적응시켰는지, 평가 기간이 사전학습 데이터보다 뒤인지, 내가 풀려는 과제와 같은지를 확인합니다.</p>
+<aside class="callout--insight" id="s1310-quant"><span class="callout__kicker">AIML Quant 보충 · 퀀트에서는</span><p><strong>발표가 끝나고 바로 해 볼 일</strong></p><p>지금 쓰는 신호 하나를 골라 레이블, 예측 시점, 레이블이 확정되는 날을 한 줄로 적어 봅니다. 그다음 같은 날짜에서 Ridge, LightGBM, 작은 LSTM의 IC를 비교합니다. LSTM이 앞서지 않는다면 기준선을 유지합니다. 앞선다면 그때 입력 순서를 섞어 LSTM이 정말 순서를 썼는지 확인하고, 시드를 바꾸어도 차이가 남는지 봅니다.</p></aside>
+<aside class="verification-note" id="s1310-verification" aria-label="13.10 검증 메모"><p><strong>13.10 검증 메모</strong></p><p>세 질문의 답은 교재 본문의 근거를 모아 정리한 보충이며 교재의 공식 해답이 아니다. 첫날과 첫 주의 순서도 교재의 권고(Ridge와 LightGBM으로 시작해 시간 구조의 이득을 시험한 뒤 구조를 고른다)를 일정으로 풀어 쓴 것이다.</p></aside>
+</section>
+
+<section class="report-appendix s-glossary page-break" id="glossary">
+<div class="report-section__kicker">Appendix A · Glossary</div>
+<h1>핵심 용어</h1>
+<table class="cmp-table" id="table-glossary"><caption class="cmp-table__caption asset-caption asset-caption--table"><div class="asset-caption__inner"><span class="asset-caption__chip">표 22</span><span class="asset-caption__title">핵심 용어 사전</span></div></caption><thead><tr><th>용어</th><th>이 장에서의 의미</th></tr></thead><tbody><tr><td>시퀀스 모델</td><td>값의 순서를 그대로 입력받는 모델. LSTM, Transformer, TCN 등이 있다</td></tr><tr><td>에포크</td><td>학습 데이터를 처음부터 끝까지 한 번 보는 것</td></tr><tr><td>시드</td><td>무작위 시작값을 정하는 번호. 시드를 바꾸면 같은 모델도 조금 다른 결과를 낸다</td></tr><tr><td>귀납 편향</td><td>모델이 데이터를 보기 전부터 품고 있는 구조에 대한 가정</td></tr><tr><td>은닉 상태와 셀 상태</td><td>LSTM이 하루씩 넘기는 두 기억. 셀 상태는 오래 남길 내용을, 은닉 상태는 지금 내보낼 내용을 담는다</td></tr><tr><td>게이트</td><td>0과 1 사이의 값으로 정보를 얼마나 통과시킬지 정하는 작은 신경망</td></tr><tr><td>기울기 소실</td><td>학습 신호가 여러 단계를 거슬러 가며 0에 가까워져 먼 과거를 배우지 못하는 현상</td></tr><tr><td>백캐스트</td><td>N-BEATS 블록이 입력받은 과거를 다시 그린 결과. 그 블록이 받은 입력에서 빼고 남은 부분을 다음 블록이 받는다</td></tr><tr><td>토큰과 패치</td><td>토큰은 모델이 한 번에 비교하는 입력 단위이고, 패치는 연속한 며칠을 묶은 토큰이다</td></tr><tr><td>셀프 어텐션</td><td>모든 위치를 서로 비교해 비슷한 정도만큼 값을 섞는 계산</td></tr><tr><td>순열 등변성</td><td>입력의 자리를 바꾸면 출력의 자리도 똑같이 바뀔 뿐 값은 그대로인 성질</td></tr><tr><td>LTSF-Linear</td><td>한 층짜리 선형 예측 모델 셋(Linear, D-Linear, N-Linear). 새 구조가 넘어야 할 기준선</td></tr><tr><td>RevIN</td><td>입력 창마다 평균과 표준편차로 정규화하고 예측에서 되돌리는 방법</td></tr><tr><td>채널 독립성</td><td>계열마다 자기 과거만 보고 예측하되 가중치는 함께 쓰는 방식</td></tr><tr><td>공변량</td><td>예측하려는 값 외에 함께 넣는 입력. 정적 정보, 관측된 과거, 알려진 미래로 나뉜다</td></tr><tr><td>상태 공간 모델과 Mamba</td><td>과거를 압축한 상태를 갱신하는 모델과, 갱신 정도를 입력에 따라 바꾸는 변형</td></tr><tr><td>시계열 기초 모델(TSFM)</td><td>여러 분야의 시계열로 미리 학습한 큰 모델. Chronos, TimesFM 등이 있다</td></tr><tr><td>제로샷과 PEFT</td><td>가중치를 고치지 않고 바로 쓰는 것과, 가중치의 작은 일부만 내 데이터로 고치는 것</td></tr><tr><td>직접 기간 레이블</td><td>미래의 하루하루가 아니라 5일 수익률 같은 최종 값 하나를 정답으로 두는 방식</td></tr><tr><td>IC</td><td>예측 순위와 실제 수익률 순위의 상관. 이 리포트에서는 날짜별 횡단면 순위 상관의 평균이다</td></tr><tr><td>HAC 표준오차</td><td>이웃한 날의 값이 서로 닮은 점을 고려해 구한 표준오차</td></tr><tr><td>커버리지</td><td>예측 구간 안에 실제 값이 들어온 비율</td></tr><tr><td>MC 드롭아웃과 딥 앙상블</td><td>한 모델을 무작위로 흔들어 여러 번 예측하거나, 여러 모델을 따로 학습해 예측의 퍼짐을 얻는 방법</td></tr><tr><td>컨포멀 보정</td><td>학습에 쓰지 않은 기간의 오차로 예측 구간의 폭을 정하는 방법</td></tr></tbody></table>
+</section>
+
+<section class="report-appendix s-refs page-break" id="references">
+<div class="report-section__kicker">Appendix B · References</div>
+<h1>참고 자료와 도형 출처</h1>
+<ol class="references" style="list-style:none;padding:0;">
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[1]</span><span>Stefan Jansen, <i>Machine Learning for Trading</i>, 3판, Chapter 13 “Deep Learning for Time Series”. 교재 해설판은 <a href="../../../../materials/?p=quant/active/machine-learning-for-trading-3e/chapter_13_deep_learning_for_time_series/13_chapter_13_deep_learning_for_time_series_ko_explained.md">스터디 교재 안내</a>에서 연다.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[2]</span><span>동반 실습 가이드 노트북: <a href="../../../../materials/?p=quant/active/machine-learning-for-trading-3e/chapter_13_deep_learning_for_time_series/src/ch13/13_chapter_guide.ipynb">src/ch13/13_chapter_guide.ipynb</a>. 교재의 공식 노트북 열두 개(<code>01_core_architectures</code>~)는 <a href="https://github.com/stefan-jansen/machine-learning-for-trading">공개 코드 저장소</a>의 <code>13_dl_time_series</code> 폴더에 있다. 실습의 코드는 이 저장소에서 가져왔으며 MIT 라이선스(Copyright © 2024-2026 Stefan Jansen)를 따른다. 라이선스 전문은 <a href="assets/lab/ch13_lab.ipynb">실습 노트북</a> 끝에 있다. 가격은 교재와 같은 Yahoo Finance에서 받았다.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[3]</span><span>교재의 공식 보충 자료: <a href="https://ml4trading.io/primer/">ML4Trading Primer</a>. 역전파, 자기상관, 푸리에 변환, 워크포워드 검증, 정상성, 상태 공간 모델, 손실 함수, 불확실성, 컨포멀 예측, 정보 계수 항목을 사용했다.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[4]</span><span>Hochreiter, S., &amp; Schmidhuber, J. (1997). Long Short-Term Memory. <i>Neural Computation</i>, 9(8), 1735–1780.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[5]</span><span>Oreshkin, B. N., et al. (2019). N-BEATS: Neural Basis Expansion Analysis for Interpretable Time Series Forecasting; Challu, C., et al. (2022). N-HiTS: Neural Hierarchical Interpolation for Time Series Forecasting.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[6]</span><span>Vaswani, A., et al. (2017). Attention Is All You Need. <i>NeurIPS 2017</i>.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[7]</span><span>Zeng, A., et al. (2022). Are Transformers Effective for Time Series Forecasting?</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[8]</span><span>Nie, Y., et al. (2023). A Time Series is Worth 64 Words: Long-term Forecasting with Transformers(PatchTST); Liu, Y., et al. (2024). iTransformer: Inverted Transformers Are Effective for Time Series Forecasting.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[9]</span><span>Lim, B., et al. (2021). Temporal Fusion Transformers for Interpretable Multi-horizon Time Series Forecasting; Lim, B., &amp; Zohren, S. (2021). Time-series Forecasting with Deep Learning: A Survey.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[10]</span><span>Bai, S., Kolter, J. Z., &amp; Koltun, V. (2018). 시간 합성곱 신경망; Chen, S.-A., et al. (2023). TSMixer; Gu, A., &amp; Dao, T. (2023). Mamba: Linear-Time Sequence Modeling with Selective State Spaces.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[11]</span><span>Ansari, A. F., et al. (2025). Chronos-2; Liu, X., et al. (2024). Moirai-MoE; Aksu, T., et al. (2024). GIFT-Eval; Rahimikia, E., et al. (2025). 금융 시계열에서의 기초 모델 평가. 수치는 교재가 인용한 값을 사용했다.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[12]</span><span>Gal, Y., &amp; Ghahramani, Z. (2016). Dropout as a Bayesian Approximation; Lakshminarayanan, B., et al. (2017). Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[13]</span><span>Zhang, Z., Zohren, S., &amp; Roberts, S. (2019). DeepLOB; Karadag 등(2025). ms-Mamba; Hu 등(2025). FinMamba; Zou 등(2025). TIME 벤치마크; Saly-Kaufmann 등(2026). 이 다섯 편은 교재의 인용을 따랐고 원문은 대조하지 않았다.</span></li>
+<li style="display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--border);"><span style="min-width:36px;font-weight:800;color:var(--brand-primary);">[14]</span><span>도형 출처: 교재 그림 13.1~13.8과 교재 표 13.1~13.5는 구조와 값을 옮겨 다시 그렸고, 교재 그림 13.7은 원본 판독값을 썼다. 나머지 그림은 본문 설명을 위해 새로 만든 AIML Quant 도해다.</span></li>
+</ol>
+<div class="report-jump-links"><a href="./">발표자료</a><a href="../../">회차 목록</a><a href="#summary">문서 처음</a></div>
+</section>
+  </article>
+  <script src="assets/report.js"></script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/auto-render.min.js"></script>
+  <script defer src="assets/katex/katex-init.js"></script>
+</body>
+</html>
