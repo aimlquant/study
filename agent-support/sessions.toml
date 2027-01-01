@@ -693,7 +693,12 @@ meeting_url = "https://lgehq.webex.com/lgehq-en/j.php?MTID=ma1ce5ea00af4fe4e7279
 title = "Chapter 13. 시계열 딥러닝"
 presenters = ["정세훈"]
 chapters = ["Chapter 13"]
-status = "scheduled"
+status = "materials-published"
+artifacts = [
+  { kind = "report", label = "13장 상세 리포트", url = "studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/report.html" },
+  { kind = "slides", label = "13장 발표 슬라이드", url = "studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/" },
+  { kind = "other", label = "13장 혼자 공부하기", url = "studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/study-guide.html" },
+]
 
 reference_videos = [
   { title = "Ch.13 시계열 딥러닝 · 한국어 참고 해설", youtube_video_id = "6gh6uB-ld84", status = "public", description = "원서 13장과 한국어 해설판을 바탕으로 NotebookLM이 생성한 학습 보조 영상입니다. 예습·복습에 활용하고, 세부 정의와 수치는 원서 및 영상 설명란을 함께 확인해 주세요." },

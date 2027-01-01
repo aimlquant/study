@@ -552,7 +552,23 @@
       "title": "Chapter 14. 잠재 요인 모델"
     },
     {
-      "artifacts": [],
+      "artifacts": [
+        {
+          "kind": "report",
+          "label": "13장 상세 리포트",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/report.html"
+        },
+        {
+          "kind": "slides",
+          "label": "13장 발표 슬라이드",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/"
+        },
+        {
+          "kind": "other",
+          "label": "13장 혼자 공부하기",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/study-guide.html"
+        }
+      ],
       "chapters": [
         "Chapter 13"
       ],
@@ -572,7 +588,7 @@
           "youtube_video_id": "6gh6uB-ld84"
         }
       ],
-      "status": "scheduled",
+      "status": "materials-published",
       "study_id": "machine-learning-for-trading-3e-2026",
       "title": "Chapter 13. 시계열 딥러닝"
     },

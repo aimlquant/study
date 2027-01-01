@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "report_sha256": "5e21fc941e308820cda53ab0561890927f66d820a76848cc7510cdbda57306c0",
+  "deck_sha256": "3e2868fb036e2eb8c9f9a4387bbc35c9e9639ea95b97cd31d88a90d3ce9c9497",
+  "reader": "subagent a38b0efa (independent first-time reader, separate context)",
+  "reader_profile": "1~12장을 읽은 스터디원, 13장과 딥러닝은 처음",
+  "read_basis": "리포트 글 전체와 그림 44개의 글자, 당시 슬라이드 51장(현재 53장)의 글 전체. 1차에서 리포트 막힘 21개와 슬라이드 막힘 7개를 지적했다. 수정본 재확인은 바뀐 부분과 그 앞뒤를 읽었고, 거기서 나온 리포트 막힘 5개도 고쳤다. 리포트 실습을 교재 공식 코드로 바꾼 뒤의 재검토에서 리포트 4개, 슬라이드 4개, 노트북 4개의 막힘이 나왔다. 수정본 재확인에서 리포트와 노트북은 0, 슬라이드는 8번 화면의 한 문장이 남았고 독자가 적어 준 문장으로 고쳤다. 그 뒤 작성자가 바꾼 곳은 슬라이드 9번의 안내 한 줄(넘침 때문에 줄임), 10번의 한 구절과 노트북의 표현 네 곳이며 독자가 다시 읽지는 않았다.",
+  "status": "complete",
+  "remaining_blockers": 0,
+  "introduction": {
+    "status": "complete",
+    "remaining_blockers": 0
+  },
+  "sections": [
+    {
+      "ref": "13.1",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "13.2",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "13.3",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "13.4",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "13.5",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "13.6",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "13.7",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "13.8",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "13.9",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "13.10",
+      "status": "complete",
+      "remaining_blockers": 0
+    }
+  ],
+  "korean_gate": {
+    "method": "korean-review-corpus.md는 저장소 밖에 있어 읽지 못했다. 핵심 원칙(한 문장 한 뜻, 주어와 서술어의 호응, 번역투와 반복 어미 피하기, 낯선 말 첫 사용에 풀기)을 직접 적용했다."
+  },
+  "notes": "독자는 렌더된 화면을 보지 않았다. 화면은 작성자가 별도로 확인했다."
+}

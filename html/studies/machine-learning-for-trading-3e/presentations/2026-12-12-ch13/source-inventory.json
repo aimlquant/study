@@ -1,0 +1,1873 @@
+{
+ "version": 1,
+ "scope": [
+  "13.1",
+  "13.2",
+  "13.3",
+  "13.4",
+  "13.5",
+  "13.6",
+  "13.7",
+  "13.8",
+  "13.9",
+  "13.10"
+ ],
+ "sources": [
+  {
+   "id": "original",
+   "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_13_deep_learning_for_time_series/13_chapter_13_deep_learning_for_time_series.md",
+   "sha256": "135f97bf9478898e82b25366a5212875a09b4cc7c84c7b375943a9e1cf5e0a1d",
+   "lines": [
+    1,
+    653
+   ],
+   "math": [
+    {
+     "offset": 4473,
+     "tex": "$$\r\nC_{t} = f_{t} \\odot C_{t - 1} + i_{t} \\odot \\operatorname { t a n h } ( W_{C} \\cdot [ h_{t - 1} , x_{t} ] + b_{C} )\r\n$$",
+     "report_id": "eq-lstm-cell",
+     "purpose_id": "eq-lstm-cell-note",
+     "symbols_id": "eq-lstm-cell-note",
+     "example_id": "eq-lstm-cell-note"
+    },
+    {
+     "offset": 4606,
+     "tex": "$f_{t}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: f_{t}"
+    },
+    {
+     "offset": 4618,
+     "tex": "$i_{t}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: i_{t}"
+    },
+    {
+     "offset": 10660,
+     "tex": "$\\theta_{f}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\theta_{f}"
+    },
+    {
+     "offset": 10705,
+     "tex": "$\\boldsymbol { g }_{f} \\mathbf { . }$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\boldsymbol { g }_{f} \\mathbf { . }"
+    },
+    {
+     "offset": 10746,
+     "tex": "$$\r\n\\hat { y } = \\sum_{i = 1} ^ { \\left| \\theta_{f} \\right| } \\theta_{f , i} \\cdot g_{f , i}\r\n$$",
+     "report_id": "eq-basis",
+     "purpose_id": "eq-basis-note",
+     "symbols_id": "eq-basis-note",
+     "example_id": "eq-basis-note"
+    },
+    {
+     "offset": 11430,
+     "tex": "$p ,$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: p ,"
+    },
+    {
+     "offset": 11467,
+     "tex": "$$\r\n\\hat { y }_{t r e n d} ( t ) = \\sum_{i = 0} ^ { p } \\theta_{t r e n d , i} \\cdot t^{i}\r\n$$",
+     "report_id": "eq-trend",
+     "purpose_id": "eq-trend-note",
+     "symbols_id": "eq-trend-note",
+     "example_id": "eq-trend-note"
+    },
+    {
+     "offset": 16132,
+     "tex": "$( x_{1} , x_{2} , x_{3} )$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: ( x_{1} , x_{2} , x_{3} )"
+    },
+    {
+     "offset": 16165,
+     "tex": "$( x_{3} , x_{1} , x_{2} )$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: ( x_{3} , x_{1} , x_{2} )"
+    },
+    {
+     "offset": 17186,
+     "tex": "$y_{t + 1}$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 17267,
+     "tex": "$y_{t + 2} ,$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 17299,
+     "tex": "$y_{t + H}$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 17609,
+     "tex": "$( y_{t + 1} , y_{t + 2} , \\dots , y_{t + H} ) .$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 19134,
+     "tex": "$$\r\n\\mathrm{Attention} ( Q , K , V ) = \\mathrm{softmax} \\left( { \\frac { Q K^{T} } { \\sqrt { d_{k} } } } \\right) V\r\n$$",
+     "report_id": "eq-attention",
+     "purpose_id": "eq-attention-note",
+     "symbols_id": "eq-attention-note",
+     "example_id": "eq-attention-note"
+    },
+    {
+     "offset": 28144,
+     "tex": "$L / P$",
+     "report_id": "eq-patches",
+     "purpose_id": "eq-patches-note",
+     "symbols_id": "eq-patches-note",
+     "example_id": "eq-patches-note"
+    },
+    {
+     "offset": 28284,
+     "tex": "$O \\big ( N_{p a t c h e s} ^ { 2 } \\big )$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: O \\big ( N_{p a t c h e s} ^ { 2 } \\big )"
+    },
+    {
+     "offset": 28340,
+     "tex": "$O ( L^{2} )$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: O ( L^{2} )"
+    },
+    {
+     "offset": 39018,
+     "tex": "$$\r\nh_{t} = A h_{t - 1} + B x_{t}\r\n$$",
+     "report_id": "eq-ssm-state",
+     "purpose_id": "eq-ssm-state-note",
+     "symbols_id": "eq-ssm-state-note",
+     "example_id": "eq-ssm-state-note"
+    },
+    {
+     "offset": 39059,
+     "tex": "$$\r\ny_{t} = C h_{t} + D x_{t}\r\n$$",
+     "report_id": "eq-ssm-out",
+     "purpose_id": "eq-ssm-out-note",
+     "symbols_id": "eq-ssm-out-note",
+     "example_id": "eq-ssm-out-note"
+    },
+    {
+     "offset": 39540,
+     "tex": "$B_{t} , C_{t} ,$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: B_{t} , C_{t} ,"
+    },
+    {
+     "offset": 39586,
+     "tex": "$\\Delta_{t}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\Delta_{t}"
+    },
+    {
+     "offset": 39627,
+     "tex": "$x_{t} ;$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: x_{t} ;"
+    },
+    {
+     "offset": 39752,
+     "tex": "$\\Delta_{t}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\Delta_{t}"
+    },
+    {
+     "offset": 49536,
+     "tex": "$R^{2} \\mathrm{of} \\mathrm { - } 1 . 3 7 \\%$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: R^{2} \\mathrm{of} \\mathrm { - } 1 . 3 7 \\%"
+    },
+    {
+     "offset": 55161,
+     "tex": "$t - 2 , . . . , t - k )$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: t - 2 , . . . , t - k )"
+    }
+   ],
+   "images": [
+    {
+     "offset": 3325,
+     "path": "images/4e5e60e31ae2c761f0829d1e5cc8928eaadb69809972b61ccb50c1f5cfddd338.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-1"
+    },
+    {
+     "offset": 5080,
+     "path": "images/509ac5edc8742b361a0625566128b968f76f76fb3ad3c8b570d59d770680d7bb.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-2"
+    },
+    {
+     "offset": 10198,
+     "path": "images/71419e586e2ceaab1eaba40897fd3f5f97576bedfe9c2e5f7db20286cd41926c.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-3"
+    },
+    {
+     "offset": 13969,
+     "path": "images/6f2f583a53df09062d9e25a3aaddf5149d8ab47c9f0848f842097b4f674cea43.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 15622,
+     "path": "images/7a791ed34a92d12ec81a2b2bb4b4301bfa499c64fefc4c6d7f2ec6c8029133eb.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 18331,
+     "path": "images/9d1734102aeb8b62fe803b936801dced933f82965ab26fc80f4a7898dc527538.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-4"
+    },
+    {
+     "offset": 19601,
+     "path": "images/13507cab41ed0c3d693e5055ab8b77cc8117cfbaf6c3d06801781f83138f4569.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-5"
+    },
+    {
+     "offset": 24790,
+     "path": "images/0d7d7ba045a84b12562b55d6bf74eb0421796ddb87935b352ab7db4d89e1e515.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-6"
+    },
+    {
+     "offset": 35369,
+     "path": "images/aa4e3eb39a44b34acb91bcd1f1bc5de105e699a7fa27fae1e70ce68492158e02.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 42717,
+     "path": "images/05173330a3f422719c7c7177cdb4e7cd5bbd0ba59d9ea0b1ee9e598d876e56de.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 53218,
+     "path": "images/353dc03d3c0d92e2426ee69d7f9e575471ec9fa6345df2cca4fc4d365f34a8b1.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 66569,
+     "path": "images/5adb82f946de124f8c5e1600f2d516d5c37456beaef85fdfbeca6c5aa9eff8c7.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 73445,
+     "path": "images/59b13e6b32b616b67618487083c8c82a23d532067ff56de35d5fb3b9380404b2.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 81876,
+     "path": "images/4b8c940c72df6ff524fdc08fef2bf767b47f18a4c8e4ff48c454c7c22e12ed48.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-7"
+    },
+    {
+     "offset": 87691,
+     "path": "images/52e0ee3fda50376c1432bd37050d3ff881240c0b84f3a6aed19bb289340ea3a8.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    }
+   ],
+   "visuals": [
+    {
+     "kind": "figure",
+     "ref": "13.1",
+     "report_id": "src-13-1",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.2",
+     "report_id": "src-13-2",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.3",
+     "report_id": "src-13-3",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.4",
+     "report_id": "src-13-4",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.5",
+     "report_id": "src-13-5",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.6",
+     "report_id": "src-13-6",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.7",
+     "report_id": "src-13-7",
+     "method": "source-reading"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.8",
+     "report_id": "src-13-8",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.1",
+     "report_id": "table-transformers",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.2",
+     "report_id": "table-matrix",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.3",
+     "report_id": "table-libraries",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.4",
+     "report_id": "table-case",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.5",
+     "report_id": "table-weekly",
+     "method": "structural-redraw"
+    }
+   ]
+  },
+  {
+   "id": "explainer",
+   "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_13_deep_learning_for_time_series/13_chapter_13_deep_learning_for_time_series_ko_explained.md",
+   "sha256": "b54e0e3316725056e46dd51a1a3bbebfcc61069c7fd07a23395b5f282d4a6e66",
+   "lines": [
+    1,
+    882
+   ],
+   "math": [
+    {
+     "offset": 3218,
+     "tex": "$$\r\nC_{t} = f_{t} \\odot C_{t - 1} + i_{t} \\odot \\operatorname { t a n h } ( W_{C} \\cdot [ h_{t - 1} , x_{t} ] + b_{C} )\r\n$$",
+     "report_id": "eq-lstm-cell",
+     "purpose_id": "eq-lstm-cell-note",
+     "symbols_id": "eq-lstm-cell-note",
+     "example_id": "eq-lstm-cell-note"
+    },
+    {
+     "offset": 3349,
+     "tex": "$f_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: f_t"
+    },
+    {
+     "offset": 3356,
+     "tex": "$i_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: i_t"
+    },
+    {
+     "offset": 3721,
+     "tex": "$C_{t-1}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: C_{t-1}"
+    },
+    {
+     "offset": 3746,
+     "tex": "$f_t = \\sigma(W_f \\cdot [h_{t-1}, x_t] + b_f)$",
+     "report_id": "eq-lstm-gates",
+     "purpose_id": "eq-lstm-gates-note",
+     "symbols_id": "eq-lstm-gates-note",
+     "example_id": "eq-lstm-gates-note"
+    },
+    {
+     "offset": 3829,
+     "tex": "$i_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: i_t"
+    },
+    {
+     "offset": 3849,
+     "tex": "$\\tilde{C}_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\tilde{C}_t"
+    },
+    {
+     "offset": 3883,
+     "tex": "$C_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: C_t"
+    },
+    {
+     "offset": 3922,
+     "tex": "$o_t = \\sigma(W_o \\cdot [h_{t-1}, x_t] + b_o)$",
+     "report_id": "eq-lstm-gates",
+     "purpose_id": "eq-lstm-gates-note",
+     "symbols_id": "eq-lstm-gates-note",
+     "example_id": "eq-lstm-gates-note"
+    },
+    {
+     "offset": 3986,
+     "tex": "$h_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: h_t"
+    },
+    {
+     "offset": 4003,
+     "tex": "$h_{t-1}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: h_{t-1}"
+    },
+    {
+     "offset": 4014,
+     "tex": "$x_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: x_t"
+    },
+    {
+     "offset": 4198,
+     "tex": "$i_t \\odot \\tilde{C}_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: i_t \\odot \\tilde{C}_t"
+    },
+    {
+     "offset": 5021,
+     "tex": "$z = wx + b$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5035,
+     "tex": "$h = \\max(0, z)$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5053,
+     "tex": "$\\hat y = vh$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5068,
+     "tex": "$x = 2$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5077,
+     "tex": "$w = 1.5$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5088,
+     "tex": "$b = -1$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5098,
+     "tex": "$v = 0.8$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5112,
+     "tex": "$y = 1$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5143,
+     "tex": "$z = 2$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5161,
+     "tex": "$h = 2$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5170,
+     "tex": "$\\hat y = 1.6$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5189,
+     "tex": "$L = \\tfrac{1}{2}(\\hat y - y)^2 = 0.18$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5245,
+     "tex": "$\\partial L/\\partial v = (\\hat y - y)h = 0.6 \\times 2 = 1.2$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5319,
+     "tex": "$\\partial L/\\partial w = (\\hat y - y)\\,v\\,\\mathbf{1}\\{z > 0\\}\\,x = 0.6 \\times 0.8 \\times 1 \\times 2 = 0.96$",
+     "report_id": "eq-backprop",
+     "purpose_id": "eq-backprop-note",
+     "symbols_id": "eq-backprop-note",
+     "example_id": "eq-backprop-note"
+    },
+    {
+     "offset": 5462,
+     "tex": "$z$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: z"
+    },
+    {
+     "offset": 5487,
+     "tex": "$w$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: w"
+    },
+    {
+     "offset": 7370,
+     "tex": "$k$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: k"
+    },
+    {
+     "offset": 7416,
+     "tex": "$k$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: k"
+    },
+    {
+     "offset": 7541,
+     "tex": "$\\pm 1.96/\\sqrt{T}$",
+     "report_id": "eq-acf-band",
+     "purpose_id": "eq-acf-band-note",
+     "symbols_id": "eq-acf-band-note",
+     "example_id": "eq-acf-band-note"
+    },
+    {
+     "offset": 7647,
+     "tex": "$Q(K) = T(T+2)\\sum_{k=1}^{K} \\hat\\rho(k)^2/(T-k)$",
+     "report_id": "eq-ljung",
+     "purpose_id": "eq-ljung-note",
+     "symbols_id": "eq-ljung-note",
+     "example_id": "eq-ljung-note"
+    },
+    {
+     "offset": 9312,
+     "tex": "$r_1 = \\mathbf{x}$",
+     "report_id": "eq-nbeats-residual",
+     "purpose_id": "eq-nbeats-residual-note",
+     "symbols_id": "eq-nbeats-residual-note",
+     "example_id": "eq-nbeats-residual-note"
+    },
+    {
+     "offset": 9332,
+     "tex": "$r_{b+1} = r_b - \\hat{\\mathbf{x}}_b$",
+     "report_id": "eq-nbeats-residual",
+     "purpose_id": "eq-nbeats-residual-note",
+     "symbols_id": "eq-nbeats-residual-note",
+     "example_id": "eq-nbeats-residual-note"
+    },
+    {
+     "offset": 9914,
+     "tex": "$\\mathbf{x}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\mathbf{x}"
+    },
+    {
+     "offset": 9954,
+     "tex": "$\\theta_b$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\theta_b"
+    },
+    {
+     "offset": 9978,
+     "tex": "$\\hat{\\mathbf{x}}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\hat{\\mathbf{x}}"
+    },
+    {
+     "offset": 9999,
+     "tex": "$\\theta_f$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\theta_f"
+    },
+    {
+     "offset": 10021,
+     "tex": "$\\hat{y}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\hat{y}"
+    },
+    {
+     "offset": 10094,
+     "tex": "$\\mathbf{x}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\mathbf{x}"
+    },
+    {
+     "offset": 10118,
+     "tex": "$\\mathbf{x} - \\hat{\\mathbf{x}}_1$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\mathbf{x} - \\hat{\\mathbf{x}}_1"
+    },
+    {
+     "offset": 10160,
+     "tex": "$(\\mathbf{x} - \\hat{\\mathbf{x}}_1) - \\hat{\\mathbf{x}}_2$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: (\\mathbf{x} - \\hat{\\mathbf{x}}_1) - \\hat{\\mathbf{x}}_2"
+    },
+    {
+     "offset": 10232,
+     "tex": "$\\hat{y}_{\\text{stack}} = \\hat{y}_1 + \\hat{y}_2 + \\hat{y}_3$",
+     "report_id": "eq-nbeats-stack",
+     "purpose_id": "eq-nbeats-stack-note",
+     "symbols_id": "eq-nbeats-stack-note",
+     "example_id": "eq-nbeats-stack-note"
+    },
+    {
+     "offset": 10357,
+     "tex": "$t^0, t^1, t^2, \\ldots$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: t^0, t^1, t^2, \\ldots"
+    },
+    {
+     "offset": 10434,
+     "tex": "$\\hat{y} = \\hat{y}_{\\text{trend}} + \\hat{y}_{\\text{seasonality}}$",
+     "report_id": "eq-nbeats-additive",
+     "purpose_id": "eq-nbeats-additive-note",
+     "symbols_id": "eq-nbeats-additive-note",
+     "example_id": "eq-nbeats-additive-note"
+    },
+    {
+     "offset": 10677,
+     "tex": "$\\boldsymbol{g}_f$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\boldsymbol{g}_f"
+    },
+    {
+     "offset": 10704,
+     "tex": "$\\theta_f$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\theta_f"
+    },
+    {
+     "offset": 10726,
+     "tex": "$$\r\n\\hat { y } = \\sum_{i = 1} ^ { \\left| \\theta_{f} \\right| } \\theta_{f , i} \\cdot g_{f , i}\r\n$$",
+     "report_id": "eq-basis",
+     "purpose_id": "eq-basis-note",
+     "symbols_id": "eq-basis-note",
+     "example_id": "eq-basis-note"
+    },
+    {
+     "offset": 11120,
+     "tex": "$p$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: p"
+    },
+    {
+     "offset": 11153,
+     "tex": "$$\r\n\\hat { y }_{t r e n d} ( t ) = \\sum_{i = 0} ^ { p } \\theta_{t r e n d , i} \\cdot t^{i}\r\n$$",
+     "report_id": "eq-trend",
+     "purpose_id": "eq-trend-note",
+     "symbols_id": "eq-trend-note",
+     "example_id": "eq-trend-note"
+    },
+    {
+     "offset": 11680,
+     "tex": "$N$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: N"
+    },
+    {
+     "offset": 11698,
+     "tex": "$X_k = \\sum_{n=0}^{N-1} x_n e^{-i 2\\pi kn/N}$",
+     "report_id": "eq-dft",
+     "purpose_id": "eq-dft-note",
+     "symbols_id": "eq-dft-note",
+     "example_id": "eq-dft-note"
+    },
+    {
+     "offset": 11749,
+     "tex": "$x_n = \\frac{1}{N}\\sum_{k=0}^{N-1} X_k e^{i 2\\pi kn/N}$",
+     "report_id": "eq-dft",
+     "purpose_id": "eq-dft-note",
+     "symbols_id": "eq-dft-note",
+     "example_id": "eq-dft-note"
+    },
+    {
+     "offset": 11860,
+     "tex": "$N/2 + 1$",
+     "report_id": "eq-rfft",
+     "purpose_id": "eq-rfft-note",
+     "symbols_id": "eq-rfft-note",
+     "example_id": "eq-rfft-note"
+    },
+    {
+     "offset": 11891,
+     "tex": "$N$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: N"
+    },
+    {
+     "offset": 11909,
+     "tex": "$\\lfloor N/2 \\rfloor + 1$",
+     "report_id": "eq-rfft",
+     "purpose_id": "eq-rfft-note",
+     "symbols_id": "eq-rfft-note",
+     "example_id": "eq-rfft-note"
+    },
+    {
+     "offset": 12082,
+     "tex": "$f_N = 1/(2\\Delta t)$",
+     "report_id": "eq-nyquist",
+     "purpose_id": "eq-nyquist-note",
+     "symbols_id": "eq-nyquist-note",
+     "example_id": "eq-nyquist-note"
+    },
+    {
+     "offset": 15215,
+     "tex": "$\\{a_k, \\ldots, b_k\\}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\{a_k, \\ldots, b_k\\}"
+    },
+    {
+     "offset": 15254,
+     "tex": "$\\{c_k, \\ldots, d_k\\}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\{c_k, \\ldots, d_k\\}"
+    },
+    {
+     "offset": 15278,
+     "tex": "$b_k < c_k$",
+     "report_id": "eq-walkforward",
+     "purpose_id": "eq-walkforward-note",
+     "symbols_id": "eq-walkforward-note",
+     "example_id": "eq-walkforward-note"
+    },
+    {
+     "offset": 15431,
+     "tex": "$i$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: i"
+    },
+    {
+     "offset": 15436,
+     "tex": "$[s_i, e_i]$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: [s_i, e_i]"
+    },
+    {
+     "offset": 15469,
+     "tex": "$s_j$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: s_j"
+    },
+    {
+     "offset": 15481,
+     "tex": "$e_i + d \\ge s_j$",
+     "report_id": "eq-purge",
+     "purpose_id": "eq-purge-note",
+     "symbols_id": "eq-purge-note",
+     "example_id": "eq-purge-note"
+    },
+    {
+     "offset": 15603,
+     "tex": "$R^2 \\approx 0.19$",
+     "report_id": "eq-regime-r2",
+     "purpose_id": "eq-regime-r2-note",
+     "symbols_id": "eq-regime-r2-note",
+     "example_id": "eq-regime-r2-note"
+    },
+    {
+     "offset": 15641,
+     "tex": "$R^2 \\approx 0.12$",
+     "report_id": "eq-regime-r2",
+     "purpose_id": "eq-regime-r2-note",
+     "symbols_id": "eq-regime-r2-note",
+     "example_id": "eq-regime-r2-note"
+    },
+    {
+     "offset": 16621,
+     "tex": "$\\mathrm{SA}(PX) = P\\,\\mathrm{SA}(X)$",
+     "report_id": "eq-equivariance",
+     "purpose_id": "eq-equivariance-note",
+     "symbols_id": "eq-equivariance-note",
+     "example_id": "eq-equivariance-note"
+    },
+    {
+     "offset": 16721,
+     "tex": "$(x_1, x_2, x_3)$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: (x_1, x_2, x_3)"
+    },
+    {
+     "offset": 16740,
+     "tex": "$(x_3, x_1, x_2)$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: (x_3, x_1, x_2)"
+    },
+    {
+     "offset": 17229,
+     "tex": "$y_{t+1}$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 17259,
+     "tex": "$y_{t+2}$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 17276,
+     "tex": "$y_{t+H}$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 17410,
+     "tex": "$(y_{t+1}, y_{t+2}, \\ldots, y_{t+H})$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 17912,
+     "tex": "$X[t-L:t]$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: X[t-L:t]"
+    },
+    {
+     "offset": 17931,
+     "tex": "$f$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: f"
+    },
+    {
+     "offset": 17939,
+     "tex": "$y[t+1]$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 17969,
+     "tex": "$f$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: f"
+    },
+    {
+     "offset": 17974,
+     "tex": "$y[t+2]$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 17991,
+     "tex": "$y[t+H]$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 18049,
+     "tex": "$y[t+1], \\ldots, y[t+H]$",
+     "report_id": "eq-horizons",
+     "purpose_id": "eq-horizons-note",
+     "symbols_id": "eq-horizons-note",
+     "example_id": "eq-horizons-note"
+    },
+    {
+     "offset": 18103,
+     "tex": "$X_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: X_t"
+    },
+    {
+     "offset": 18536,
+     "tex": "$$\r\n\\mathrm{Attention} ( Q , K , V ) = \\mathrm{softmax} \\left( { \\frac { Q K^{T} } { \\sqrt { d_{k} } } } \\right) V\r\n$$",
+     "report_id": "eq-attention",
+     "purpose_id": "eq-attention-note",
+     "symbols_id": "eq-attention-note",
+     "example_id": "eq-attention-note"
+    },
+    {
+     "offset": 18662,
+     "tex": "$Q$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: Q"
+    },
+    {
+     "offset": 18666,
+     "tex": "$K$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: K"
+    },
+    {
+     "offset": 18670,
+     "tex": "$V$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: V"
+    },
+    {
+     "offset": 18701,
+     "tex": "$K^{T}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: K^{T}"
+    },
+    {
+     "offset": 18722,
+     "tex": "$d_k$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: d_k"
+    },
+    {
+     "offset": 19090,
+     "tex": "$x_1, \\ldots, x_T$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: x_1, \\ldots, x_T"
+    },
+    {
+     "offset": 19110,
+     "tex": "$W_Q$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: W_Q"
+    },
+    {
+     "offset": 19116,
+     "tex": "$W_K$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: W_K"
+    },
+    {
+     "offset": 19122,
+     "tex": "$W_V$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: W_V"
+    },
+    {
+     "offset": 19215,
+     "tex": "$T \\times T$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: T \\times T"
+    },
+    {
+     "offset": 19279,
+     "tex": "$\\sqrt{d_k}$",
+     "report_id": "eq-attention",
+     "purpose_id": "eq-attention-note",
+     "symbols_id": "eq-attention-note",
+     "example_id": "eq-attention-note"
+    },
+    {
+     "offset": 19340,
+     "tex": "$A$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: A"
+    },
+    {
+     "offset": 19347,
+     "tex": "$V$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: V"
+    },
+    {
+     "offset": 19391,
+     "tex": "$O(L^2)$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: O(L^2)"
+    },
+    {
+     "offset": 20342,
+     "tex": "$P(QK^\\top)P^\\top$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: P(QK^\\top)P^\\top"
+    },
+    {
+     "offset": 23216,
+     "tex": "$J(\\lambda) = \\frac{1}{K}\\sum_{k=1}^K J_k(\\lambda)$",
+     "report_id": "eq-hpo-mean",
+     "purpose_id": "eq-hpo-mean-note",
+     "symbols_id": "eq-hpo-mean-note",
+     "example_id": "eq-hpo-mean-note"
+    },
+    {
+     "offset": 23284,
+     "tex": "$J_{\\text{robust}}(\\lambda) = \\bar J(\\lambda) - \\alpha \\cdot \\mathrm{sd}(J_1, \\ldots, J_K)$",
+     "report_id": "eq-hpo-robust",
+     "purpose_id": "eq-hpo-robust-note",
+     "symbols_id": "eq-hpo-robust-note",
+     "example_id": "eq-hpo-robust-note"
+    },
+    {
+     "offset": 23385,
+     "tex": "$K$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: K"
+    },
+    {
+     "offset": 23417,
+     "tex": "$K = 3$",
+     "report_id": "eq-hpo-robust",
+     "purpose_id": "eq-hpo-robust-note",
+     "symbols_id": "eq-hpo-robust-note",
+     "example_id": "eq-hpo-robust-note"
+    },
+    {
+     "offset": 25952,
+     "tex": "$L/P$",
+     "report_id": "eq-patches",
+     "purpose_id": "eq-patches-note",
+     "symbols_id": "eq-patches-note",
+     "example_id": "eq-patches-note"
+    },
+    {
+     "offset": 26034,
+     "tex": "$O(L^2)$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: O(L^2)"
+    },
+    {
+     "offset": 26048,
+     "tex": "$O(N_{patches}^2)$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: O(N_{patches}^2)"
+    },
+    {
+     "offset": 26892,
+     "tex": "$t\\sigma_\\varepsilon^2$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: t\\sigma_\\varepsilon^2"
+    },
+    {
+     "offset": 27004,
+     "tex": "$E[x_t] = \\mu$",
+     "report_id": "eq-stationary",
+     "purpose_id": "eq-stationary-note",
+     "symbols_id": "eq-stationary-note",
+     "example_id": "eq-stationary-note"
+    },
+    {
+     "offset": 27020,
+     "tex": "$\\operatorname{Var}(x_t) = \\sigma^2$",
+     "report_id": "eq-stationary",
+     "purpose_id": "eq-stationary-note",
+     "symbols_id": "eq-stationary-note",
+     "example_id": "eq-stationary-note"
+    },
+    {
+     "offset": 27058,
+     "tex": "$\\operatorname{Cov}(x_t, x_{t-k}) = \\gamma(k)$",
+     "report_id": "eq-stationary",
+     "purpose_id": "eq-stationary-note",
+     "symbols_id": "eq-stationary-note",
+     "example_id": "eq-stationary-note"
+    },
+    {
+     "offset": 27115,
+     "tex": "$x_t = x_{t-1} + \\varepsilon_t$",
+     "report_id": "eq-randomwalk",
+     "purpose_id": "eq-randomwalk-note",
+     "symbols_id": "eq-randomwalk-note",
+     "example_id": "eq-randomwalk-note"
+    },
+    {
+     "offset": 27154,
+     "tex": "$x_t = x_0 + \\sum_{i=1}^t \\varepsilon_i$",
+     "report_id": "eq-randomwalk",
+     "purpose_id": "eq-randomwalk-note",
+     "symbols_id": "eq-randomwalk-note",
+     "example_id": "eq-randomwalk-note"
+    },
+    {
+     "offset": 27196,
+     "tex": "$\\operatorname{Var}(x_t) = t\\sigma_\\varepsilon^2$",
+     "report_id": "eq-randomwalk-var",
+     "purpose_id": "eq-randomwalk-var-note",
+     "symbols_id": "eq-randomwalk-var-note",
+     "example_id": "eq-randomwalk-var-note"
+    },
+    {
+     "offset": 27308,
+     "tex": "$x_t = \\phi x_{t-1} + \\varepsilon_t$",
+     "report_id": "eq-ar1",
+     "purpose_id": "eq-ar1-note",
+     "symbols_id": "eq-ar1-note",
+     "example_id": "eq-ar1-note"
+    },
+    {
+     "offset": 27347,
+     "tex": "$|\\phi| < 1$",
+     "report_id": "eq-ar1",
+     "purpose_id": "eq-ar1-note",
+     "symbols_id": "eq-ar1-note",
+     "example_id": "eq-ar1-note"
+    },
+    {
+     "offset": 27371,
+     "tex": "$\\phi = 1$",
+     "report_id": "eq-ar1",
+     "purpose_id": "eq-ar1-note",
+     "symbols_id": "eq-ar1-note",
+     "example_id": "eq-ar1-note"
+    },
+    {
+     "offset": 27511,
+     "tex": "$R^2$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: R^2"
+    },
+    {
+     "offset": 27621,
+     "tex": "$d \\approx 0.4$",
+     "report_id": "eq-fracdiff",
+     "purpose_id": "eq-fracdiff-note",
+     "symbols_id": "eq-fracdiff-note",
+     "example_id": "eq-fracdiff-note"
+    },
+    {
+     "offset": 32963,
+     "tex": "$$\r\nh_{t} = A h_{t - 1} + B x_{t}\r\n$$",
+     "report_id": "eq-ssm-state",
+     "purpose_id": "eq-ssm-state-note",
+     "symbols_id": "eq-ssm-state-note",
+     "example_id": "eq-ssm-state-note"
+    },
+    {
+     "offset": 33004,
+     "tex": "$$\r\ny_{t} = C h_{t} + D x_{t}\r\n$$",
+     "report_id": "eq-ssm-out",
+     "purpose_id": "eq-ssm-out-note",
+     "symbols_id": "eq-ssm-out-note",
+     "example_id": "eq-ssm-out-note"
+    },
+    {
+     "offset": 33249,
+     "tex": "$B_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: B_t"
+    },
+    {
+     "offset": 33256,
+     "tex": "$C_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: C_t"
+    },
+    {
+     "offset": 33270,
+     "tex": "$\\Delta_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\Delta_t"
+    },
+    {
+     "offset": 33288,
+     "tex": "$x_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: x_t"
+    },
+    {
+     "offset": 33335,
+     "tex": "$\\Delta_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\Delta_t"
+    },
+    {
+     "offset": 33765,
+     "tex": "$x'(t) = Ax(t) + Bu(t)$",
+     "report_id": "eq-ssm-cont",
+     "purpose_id": "eq-ssm-cont-note",
+     "symbols_id": "eq-ssm-cont-note",
+     "example_id": "eq-ssm-cont-note"
+    },
+    {
+     "offset": 33790,
+     "tex": "$y(t) = Cx(t) + Du(t)$",
+     "report_id": "eq-ssm-cont",
+     "purpose_id": "eq-ssm-cont-note",
+     "symbols_id": "eq-ssm-cont-note",
+     "example_id": "eq-ssm-cont-note"
+    },
+    {
+     "offset": 33815,
+     "tex": "$A$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: A"
+    },
+    {
+     "offset": 33845,
+     "tex": "$B$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: B"
+    },
+    {
+     "offset": 33866,
+     "tex": "$C$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: C"
+    },
+    {
+     "offset": 33881,
+     "tex": "$D$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: D"
+    },
+    {
+     "offset": 33940,
+     "tex": "$\\Delta$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\Delta"
+    },
+    {
+     "offset": 33951,
+     "tex": "$\\bar A = e^{\\Delta A}$",
+     "report_id": "eq-ssm-disc",
+     "purpose_id": "eq-ssm-disc-note",
+     "symbols_id": "eq-ssm-disc-note",
+     "example_id": "eq-ssm-disc-note"
+    },
+    {
+     "offset": 34000,
+     "tex": "$A$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: A"
+    },
+    {
+     "offset": 34005,
+     "tex": "$\\Delta$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\Delta"
+    },
+    {
+     "offset": 34127,
+     "tex": "$h_t = \\alpha_t \\odot h_{t-1} + \\beta_t \\odot x_t$",
+     "report_id": "eq-ssm-select",
+     "purpose_id": "eq-ssm-select-note",
+     "symbols_id": "eq-ssm-select-note",
+     "example_id": "eq-ssm-select-note"
+    },
+    {
+     "offset": 40003,
+     "tex": "$R^2$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: R^2"
+    },
+    {
+     "offset": 42825,
+     "tex": "$t-1$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: t-1"
+    },
+    {
+     "offset": 42832,
+     "tex": "$t-2$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: t-2"
+    },
+    {
+     "offset": 42842,
+     "tex": "$t-k$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: t-k"
+    },
+    {
+     "offset": 47443,
+     "tex": "$\\mathbb{E}[Y \\mid X = x]$",
+     "report_id": "eq-loss-targets",
+     "purpose_id": "eq-loss-targets-note",
+     "symbols_id": "eq-loss-targets-note",
+     "example_id": "eq-loss-targets-note"
+    },
+    {
+     "offset": 47492,
+     "tex": "$\\tau$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\tau"
+    },
+    {
+     "offset": 47516,
+     "tex": "$\\mathbb{P}(Y = 1 \\mid X = x)$",
+     "report_id": "eq-loss-targets",
+     "purpose_id": "eq-loss-targets-note",
+     "symbols_id": "eq-loss-targets-note",
+     "example_id": "eq-loss-targets-note"
+    },
+    {
+     "offset": 53653,
+     "tex": "$p(y_{t+h} \\mid \\mathcal{F}_t)$",
+     "report_id": "eq-forecast-mean",
+     "purpose_id": "eq-forecast-mean-note",
+     "symbols_id": "eq-forecast-mean-note",
+     "example_id": "eq-forecast-mean-note"
+    },
+    {
+     "offset": 53692,
+     "tex": "$\\hat y_{t+h|t} = \\mathbb{E}[y_{t+h} \\mid \\mathcal{F}_t]$",
+     "report_id": "eq-forecast-mean",
+     "purpose_id": "eq-forecast-mean-note",
+     "symbols_id": "eq-forecast-mean-note",
+     "example_id": "eq-forecast-mean-note"
+    },
+    {
+     "offset": 53969,
+     "tex": "$\\text{interval width}/(|\\hat y_{t+h|t}| + \\delta)$",
+     "report_id": "eq-relwidth",
+     "purpose_id": "eq-relwidth-note",
+     "symbols_id": "eq-relwidth-note",
+     "example_id": "eq-relwidth-note"
+    },
+    {
+     "offset": 54053,
+     "tex": "$p(h_t \\mid r_{1:t})$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: p(h_t \\mid r_{1:t})"
+    },
+    {
+     "offset": 54083,
+     "tex": "$p(h_t \\mid r_{1:T})$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: p(h_t \\mid r_{1:T})"
+    },
+    {
+     "offset": 55569,
+     "tex": "$M$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: M"
+    },
+    {
+     "offset": 55583,
+     "tex": "$\\hat y_t^{(m)}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\hat y_t^{(m)}"
+    },
+    {
+     "offset": 55608,
+     "tex": "$\\bar y_t = \\frac{1}{M}\\sum_m \\hat y_t^{(m)}$",
+     "report_id": "eq-mc-mean",
+     "purpose_id": "eq-mc-mean-note",
+     "symbols_id": "eq-mc-mean-note",
+     "example_id": "eq-mc-mean-note"
+    },
+    {
+     "offset": 55664,
+     "tex": "$\\frac{1}{M}\\sum_m (\\hat y_t^{(m)} - \\bar y_t)^2$",
+     "report_id": "eq-mc-var",
+     "purpose_id": "eq-mc-var-note",
+     "symbols_id": "eq-mc-var-note",
+     "example_id": "eq-mc-var-note"
+    },
+    {
+     "offset": 55859,
+     "tex": "$\\mu_t^{(k)}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\mu_t^{(k)}"
+    },
+    {
+     "offset": 55877,
+     "tex": "$(\\sigma_t^2)^{(k)}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: (\\sigma_t^2)^{(k)}"
+    },
+    {
+     "offset": 55909,
+     "tex": "$\\frac{1}{K}\\sum_k (\\sigma_t^2)^{(k)}$",
+     "report_id": "eq-ens-var",
+     "purpose_id": "eq-ens-var-note",
+     "symbols_id": "eq-ens-var-note",
+     "example_id": "eq-ens-var-note"
+    },
+    {
+     "offset": 55981,
+     "tex": "$\\frac{1}{K}\\sum_k (\\mu_t^{(k)} - \\bar\\mu_t)^2$",
+     "report_id": "eq-ens-var",
+     "purpose_id": "eq-ens-var-note",
+     "symbols_id": "eq-ens-var-note",
+     "example_id": "eq-ens-var-note"
+    },
+    {
+     "offset": 58440,
+     "tex": "$\\alpha_i = |y_i - \\hat y_i|$",
+     "report_id": "eq-conf-score",
+     "purpose_id": "eq-conf-score-note",
+     "symbols_id": "eq-conf-score-note",
+     "example_id": "eq-conf-score-note"
+    },
+    {
+     "offset": 58478,
+     "tex": "$\\hat q_{1-\\alpha}$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\hat q_{1-\\alpha}"
+    },
+    {
+     "offset": 58499,
+     "tex": "$C(x) = [\\hat y(x) - \\hat q_{1-\\alpha},\\ \\hat y(x) + \\hat q_{1-\\alpha}]$",
+     "report_id": "eq-conf-set",
+     "purpose_id": "eq-conf-set-note",
+     "symbols_id": "eq-conf-set-note",
+     "example_id": "eq-conf-set-note"
+    },
+    {
+     "offset": 58586,
+     "tex": "$\\Pr\\{Y_{n+1} \\in C(X_{n+1})\\} \\ge 1 - \\alpha$",
+     "report_id": "eq-conf-cov",
+     "purpose_id": "eq-conf-cov-note",
+     "symbols_id": "eq-conf-cov-note",
+     "example_id": "eq-conf-cov-note"
+    },
+    {
+     "offset": 58661,
+     "tex": "$n$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: n"
+    },
+    {
+     "offset": 58668,
+     "tex": "$k = \\lceil (n+1)(1-\\alpha) \\rceil$",
+     "report_id": "eq-conf-k",
+     "purpose_id": "eq-conf-k-note",
+     "symbols_id": "eq-conf-k-note",
+     "example_id": "eq-conf-k-note"
+    },
+    {
+     "offset": 58722,
+     "tex": "$k = n + 1$",
+     "report_id": "eq-conf-k",
+     "purpose_id": "eq-conf-k-note",
+     "symbols_id": "eq-conf-k-note",
+     "example_id": "eq-conf-k-note"
+    },
+    {
+     "offset": 58736,
+     "tex": "$\\hat q = +\\infty$",
+     "report_id": "eq-conf-k",
+     "purpose_id": "eq-conf-k-note",
+     "symbols_id": "eq-conf-k-note",
+     "example_id": "eq-conf-k-note"
+    },
+    {
+     "offset": 58777,
+     "tex": "$\\alpha \\ge 1/(n+1)$",
+     "report_id": "eq-conf-k",
+     "purpose_id": "eq-conf-k-note",
+     "symbols_id": "eq-conf-k-note",
+     "example_id": "eq-conf-k-note"
+    },
+    {
+     "offset": 58987,
+     "tex": "$\\alpha_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\alpha_t"
+    },
+    {
+     "offset": 59053,
+     "tex": "$\\alpha_{t+1} = \\alpha_t + \\gamma(\\alpha - \\mathbf{1}\\{Y_t \\notin C_t(X_t)\\})$",
+     "report_id": "eq-aci",
+     "purpose_id": "eq-aci-note",
+     "symbols_id": "eq-aci-note",
+     "example_id": "eq-aci-note"
+    },
+    {
+     "offset": 61172,
+     "tex": "$\\mathrm{IC}_t = 1 - \\frac{6\\sum_{i=1}^N d_i^2}{N(N^2 - 1)}$",
+     "report_id": "eq-ic",
+     "purpose_id": "eq-ic-note",
+     "symbols_id": "eq-ic-note",
+     "example_id": "eq-ic-note"
+    },
+    {
+     "offset": 61237,
+     "tex": "$d_i$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: d_i"
+    },
+    {
+     "offset": 61273,
+     "tex": "$\\sum d_i^2 = 110$",
+     "report_id": "eq-ic",
+     "purpose_id": "eq-ic-note",
+     "symbols_id": "eq-ic-note",
+     "example_id": "eq-ic-note"
+    },
+    {
+     "offset": 61294,
+     "tex": "$1 - 660/990 = 0.333$",
+     "report_id": "eq-ic",
+     "purpose_id": "eq-ic-note",
+     "symbols_id": "eq-ic-note",
+     "example_id": "eq-ic-note"
+    },
+    {
+     "offset": 61485,
+     "tex": "$\\mathrm{IC}_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\mathrm{IC}_t"
+    },
+    {
+     "offset": 61583,
+     "tex": "$\\mathrm{IR} \\approx \\mathrm{IC} \\times \\sqrt{B}$",
+     "report_id": "eq-ir",
+     "purpose_id": "eq-ir-note",
+     "symbols_id": "eq-ir-note",
+     "example_id": "eq-ir-note"
+    },
+    {
+     "offset": 61634,
+     "tex": "$B$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: B"
+    },
+    {
+     "offset": 61738,
+     "tex": "$\\mathrm{IC}_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: \\mathrm{IC}_t"
+    },
+    {
+     "offset": 61802,
+     "tex": "$t = \\overline{\\mathrm{IC}} / \\mathrm{SE}_{\\text{HAC}}$",
+     "report_id": "eq-tstat",
+     "purpose_id": "eq-tstat-note",
+     "symbols_id": "eq-tstat-note",
+     "example_id": "eq-tstat-note"
+    },
+    {
+     "offset": 72030,
+     "tex": "$h_t = Ah_{t-1} + Bx_t$",
+     "report_id": "eq-ssm-state",
+     "purpose_id": "eq-ssm-state-note",
+     "symbols_id": "eq-ssm-state-note",
+     "example_id": "eq-ssm-state-note"
+    },
+    {
+     "offset": 72055,
+     "tex": "$y_t = Ch_t + Dx_t$",
+     "report_id": "eq-ssm-out",
+     "purpose_id": "eq-ssm-out-note",
+     "symbols_id": "eq-ssm-out-note",
+     "example_id": "eq-ssm-out-note"
+    },
+    {
+     "offset": 72083,
+     "tex": "$B_t, C_t, \\Delta_t$",
+     "classification": "symbol",
+     "reason": "계산식이 아닌 기호 표기: B_t, C_t, \\Delta_t"
+    }
+   ],
+   "images": [
+    {
+     "offset": 2129,
+     "path": "images/4e5e60e31ae2c761f0829d1e5cc8928eaadb69809972b61ccb50c1f5cfddd338.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-1"
+    },
+    {
+     "offset": 3559,
+     "path": "images/509ac5edc8742b361a0625566128b968f76f76fb3ad3c8b570d59d770680d7bb.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-2"
+    },
+    {
+     "offset": 5896,
+     "path": "../official-resources/primer/images/training-neural-networks/gradient_flow-8e80faab6a.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 8083,
+     "path": "../official-resources/primer/images/acf-and-pacf-interpretation/acf_pacf_signatures-cc6927ebcd.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 9761,
+     "path": "images/71419e586e2ceaab1eaba40897fd3f5f97576bedfe9c2e5f7db20286cd41926c.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-3"
+    },
+    {
+     "offset": 13737,
+     "path": "images/6f2f583a53df09062d9e25a3aaddf5149d8ab47c9f0848f842097b4f674cea43.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 14643,
+     "path": "images/7a791ed34a92d12ec81a2b2bb4b4301bfa499c64fefc4c6d7f2ec6c8029133eb.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 15933,
+     "path": "../official-resources/primer/images/walk-forward-validation-for-time-series/walk_forward_splits-9f4504463c.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 17771,
+     "path": "images/9d1734102aeb8b62fe803b936801dced933f82965ab26fc80f4a7898dc527538.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-4"
+    },
+    {
+     "offset": 18936,
+     "path": "images/13507cab41ed0c3d693e5055ab8b77cc8117cfbaf6c3d06801781f83138f4569.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-5"
+    },
+    {
+     "offset": 22033,
+     "path": "images/0d7d7ba045a84b12562b55d6bf74eb0421796ddb87935b352ab7db4d89e1e515.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-6"
+    },
+    {
+     "offset": 24022,
+     "path": "../official-resources/primer/images/bayesian-hyperparameter-optimization-under-temporal-dependence/single_vs_walkforward-c20e94be18.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 27975,
+     "path": "../official-resources/primer/images/stationarity-and-unit-roots/stationary_vs_nonstationary-f0e643e1b2.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 31031,
+     "path": "images/aa4e3eb39a44b34acb91bcd1f1bc5de105e699a7fa27fae1e70ce68492158e02.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 34640,
+     "path": "../official-resources/primer/images/state-space-models-from-kalman-intuition-to-mamba/state_space_recurrence_attention_scan-ba28533b40.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 36639,
+     "path": "images/05173330a3f422719c7c7177cdb4e7cd5bbd0ba59d9ea0b1ee9e598d876e56de.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 41757,
+     "path": "images/353dc03d3c0d92e2426ee69d7f9e575471ec9fa6345df2cca4fc4d365f34a8b1.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 48192,
+     "path": "../official-resources/primer/images/loss-functions-error-metrics-and-what-they-hide/loss_function_comparison-32efe21ff4.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 50088,
+     "path": "images/5adb82f946de124f8c5e1600f2d516d5c37456beaef85fdfbeca6c5aa9eff8c7.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 53246,
+     "path": "images/59b13e6b32b616b67618487083c8c82a23d532067ff56de35d5fb3b9380404b2.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    },
+    {
+     "offset": 54440,
+     "path": "../official-resources/primer/images/uncertainty-as-a-feature/uncertainty_as_feature_equal_means_filtered_vs_smoothed-cb4c152cad.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 56545,
+     "path": "../official-resources/primer/images/uncertainty-estimation-and-calibration-for-deep-time-series-models/calibration_coverage-cbe7fe4bac.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 59500,
+     "path": "../official-resources/primer/images/conformal-prediction-in-finance-coverage-exchangeability-and-drift/coverage_drift-064445924f.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 62101,
+     "path": "../official-resources/primer/images/the-information-coefficient/ic_rank_scatter-84d4c79384.png",
+     "classification": "decoration",
+     "reason": "교재 본문 그림이 아니라 공식 Primer의 보충 그림이며, 해당 개념은 본문 설명과 숫자 예로 다룸"
+    },
+    {
+     "offset": 64112,
+     "path": "images/4b8c940c72df6ff524fdc08fef2bf767b47f18a4c8e4ff48c454c7c22e12ed48.jpg",
+     "classification": "correspondence",
+     "report_id": "src-13-7"
+    },
+    {
+     "offset": 67664,
+     "path": "images/52e0ee3fda50376c1432bd37050d3ff881240c0b84f3a6aed19bb289340ea3a8.jpg",
+     "classification": "decoration",
+     "reason": "구현·주의 상자를 표시하는 작은 장식 아이콘"
+    }
+   ],
+   "visuals": [
+    {
+     "kind": "figure",
+     "ref": "13.1",
+     "report_id": "src-13-1",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.2",
+     "report_id": "src-13-2",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.3",
+     "report_id": "src-13-3",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.4",
+     "report_id": "src-13-4",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.5",
+     "report_id": "src-13-5",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.6",
+     "report_id": "src-13-6",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.7",
+     "report_id": "src-13-7",
+     "method": "source-reading"
+    },
+    {
+     "kind": "figure",
+     "ref": "13.8",
+     "report_id": "src-13-8",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.1",
+     "report_id": "table-transformers",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.2",
+     "report_id": "table-matrix",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.3",
+     "report_id": "table-libraries",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.4",
+     "report_id": "table-case",
+     "method": "structural-redraw"
+    },
+    {
+     "kind": "table",
+     "ref": "13.5",
+     "report_id": "table-weekly",
+     "method": "structural-redraw"
+    }
+   ]
+  }
+ ]
+}
