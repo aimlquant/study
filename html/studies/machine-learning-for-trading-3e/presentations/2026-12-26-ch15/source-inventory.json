@@ -1,0 +1,2115 @@
+{
+  "version": 1,
+  "scope": [
+    "15.1",
+    "15.2",
+    "15.3",
+    "15.4",
+    "15.5",
+    "15.6",
+    "15.7",
+    "15.8"
+  ],
+  "sources": [
+    {
+      "id": "original",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_15_causal_machine_learning/15_chapter_15_causal_machine_learning.md",
+      "sha256": "012cdbf41d84fe1b03a5e79de882ca2c99e1ab4158b14b4a87c7b9674926f64a",
+      "lines": [
+        1,
+        707
+      ],
+      "math": [
+        {
+          "offset": 14072,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 14101,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 14122,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 15097,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 15151,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 15158,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 15201,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 15208,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 15243,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 15285,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 15373,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 15455,
+          "tex": "$$\nP \\big ( Y = y \\mid d o ( T = t ) \\big ) = \\sum_{w} P \\left( Y = y \\mid T = t , W = w \\right) P ( W = w )\n$$",
+          "report_id": "eq-backdoor",
+          "purpose_id": "eq-bd-why",
+          "symbols_id": "eq-bd-read",
+          "example_id": "eq-bd-why"
+        },
+        {
+          "offset": 15651,
+          "tex": "$$\n\\operatorname { \\mathbb{E} } [ Y \\mid d o ( T = t ) ] = \\sum_{w} \\operatorname { \\mathbb{E} } \\left[ Y \\mid T = t , W = w \\right] P ( W = w )\n$$",
+          "report_id": "eq-backdoor-mean",
+          "purpose_id": "eq-bde-why",
+          "symbols_id": "eq-bde-read",
+          "example_id": "eq-bde-why"
+        },
+        {
+          "offset": 15805,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 15858,
+          "tex": "$$\n\\begin{array}{r} { \\mathbb{E} [ Y \\mid d o ( T = t ) ] = \\int \\mathbb{E} [ Y \\mid T = t , W = w ] d F_{W} ( w ) } \\end{array}\n$$",
+          "report_id": "eq-backdoor-int",
+          "purpose_id": "eq-bdi-why",
+          "symbols_id": "eq-bdi-read",
+          "example_id": "eq-bdi-why"
+        },
+        {
+          "offset": 16085,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 16227,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 16323,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 16547,
+          "tex": "$\\mathbb{E}[Y \\mid T=t,W=w]$",
+          "report_id": "eq-backdoor-mean",
+          "purpose_id": "eq-bde-why",
+          "symbols_id": "eq-bde-read",
+          "example_id": "eq-bde-why"
+        },
+        {
+          "offset": 16817,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 17042,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 17996,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 21472,
+          "tex": "$Z$",
+          "classification": "symbol",
+          "reason": "도구변수 기호"
+        },
+        {
+          "offset": 21498,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 21526,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 21633,
+          "tex": "$Z$",
+          "classification": "symbol",
+          "reason": "도구변수 기호"
+        },
+        {
+          "offset": 21656,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 21692,
+          "tex": "$Z$",
+          "classification": "symbol",
+          "reason": "도구변수 기호"
+        },
+        {
+          "offset": 21737,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 21770,
+          "tex": "$Z$",
+          "classification": "symbol",
+          "reason": "도구변수 기호"
+        },
+        {
+          "offset": 21796,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 21815,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 22249,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 34073,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 34105,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 34201,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 34236,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 34243,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 34770,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 34783,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 34835,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 34858,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 34910,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 34917,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 34964,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 35156,
+          "tex": "$g(X)=\\mathbb{E}[Y\\mid X]$",
+          "report_id": "eq-dml-outcome",
+          "purpose_id": "eq-g-why",
+          "symbols_id": "eq-g-read",
+          "example_id": "eq-g-why"
+        },
+        {
+          "offset": 35266,
+          "tex": "$\\tilde{Y}=Y-\\hat{g}(X)$",
+          "report_id": "eq-dml-outcome",
+          "purpose_id": "eq-g-why",
+          "symbols_id": "eq-g-read",
+          "example_id": "eq-g-why"
+        },
+        {
+          "offset": 35335,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 35416,
+          "tex": "$m(X)=\\mathbb{E}[T\\mid X]$",
+          "report_id": "eq-dml-treatment",
+          "purpose_id": "eq-m-why",
+          "symbols_id": "eq-m-read",
+          "example_id": "eq-m-why"
+        },
+        {
+          "offset": 35457,
+          "tex": "$\\tilde{T}=T-\\widehat{m}(X)$",
+          "report_id": "eq-dml-treatment",
+          "purpose_id": "eq-m-why",
+          "symbols_id": "eq-m-read",
+          "example_id": "eq-m-why"
+        },
+        {
+          "offset": 35532,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 35609,
+          "tex": "$\\tilde{Y}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 35624,
+          "tex": "$\\tilde{T}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 35754,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 35761,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 39621,
+          "tex": "$t\\approx+2.6$",
+          "report_id": "eq-tstat",
+          "purpose_id": "eq-t-why",
+          "symbols_id": "eq-t-read",
+          "example_id": "eq-t-why"
+        },
+        {
+          "offset": 42287,
+          "tex": "$( z = - 4 . 1 )$",
+          "report_id": "eq-placebo-z",
+          "purpose_id": "eq-z-why",
+          "symbols_id": "eq-z-read",
+          "example_id": "eq-z-why"
+        },
+        {
+          "offset": 42421,
+          "tex": "$z = - 6 . 2 ,$",
+          "report_id": "eq-placebo-z",
+          "purpose_id": "eq-z-why",
+          "symbols_id": "eq-z-read",
+          "example_id": "eq-z-why"
+        },
+        {
+          "offset": 43054,
+          "tex": "$( t = - 0 . 6 3 , p = 0 . 5 3 )$",
+          "report_id": "eq-interaction",
+          "purpose_id": "eq-int-why",
+          "symbols_id": "eq-int-read",
+          "example_id": "eq-int-why"
+        },
+        {
+          "offset": 51491,
+          "tex": "$w_{i,t}^{\\mathrm{base}}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 51565,
+          "tex": "$i$",
+          "classification": "symbol",
+          "reason": "단위 첨자"
+        },
+        {
+          "offset": 51577,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 51594,
+          "tex": "$\\sum_i\\left|w_{i,t}^{\\mathrm{base}}\\right|=1$",
+          "report_id": "eq-gross",
+          "purpose_id": "eq-gross-why",
+          "symbols_id": "eq-gross-read",
+          "example_id": "eq-gross-why"
+        },
+        {
+          "offset": 51672,
+          "tex": "$$\nw_{i , t} = w_{i , t} ^ { \\mathrm{base} } s ( r_{t} )\n$$",
+          "report_id": "eq-regime-weight",
+          "purpose_id": "eq-w-why",
+          "symbols_id": "eq-w-read",
+          "example_id": "eq-w-why"
+        },
+        {
+          "offset": 51739,
+          "tex": "$s ( r_{t} )$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 68508,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 68551,
+          "tex": "$$\nh ( W ) = \\operatorname { t r } ( e^{W \\circ W} ) - d = 0\n$$",
+          "report_id": "eq-notears",
+          "purpose_id": "eq-h-why",
+          "symbols_id": "eq-h-read",
+          "example_id": "eq-h-why"
+        },
+        {
+          "offset": 68622,
+          "tex": "$d$",
+          "classification": "symbol",
+          "reason": "변수의 수"
+        },
+        {
+          "offset": 71935,
+          "tex": "$p<0.05$",
+          "report_id": "eq-multiplicity",
+          "purpose_id": "eq-mult-why",
+          "symbols_id": "eq-mult-read",
+          "example_id": "eq-mult-why"
+        },
+        {
+          "offset": 80165,
+          "tex": "$p$",
+          "classification": "symbol",
+          "reason": "p-값 기호"
+        },
+        {
+          "offset": 80252,
+          "tex": "$|t|>1.96$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 80289,
+          "tex": "$p_{\\mathrm{ref}}<0.05$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 80507,
+          "tex": "$t_{HAC}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 80626,
+          "tex": "$p_{\\mathrm{ref}}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 81823,
+          "tex": "$t_{HAC}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 81942,
+          "tex": "$p_{\\mathrm{ref}}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 84076,
+          "tex": "$\\left( | t | > 1 . 9 6 \\right)$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 84149,
+          "tex": "$( p_{\\mathrm{ref} } < 0 . 0 5 )$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 86098,
+          "tex": "$p$",
+          "classification": "symbol",
+          "reason": "p-값 기호"
+        },
+        {
+          "offset": 86119,
+          "tex": "$|t|$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 86175,
+          "tex": "$p_{\\mathrm{ref}}<0.05$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 86203,
+          "tex": "$|t_{HAC}|>1.96$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 86518,
+          "tex": "$t_{H A C} = + 0 . 4 2$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 86546,
+          "tex": "$p_{\\mathrm{ref} } = 0 . 3 0$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 87682,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 88944,
+          "tex": "$t_{H A C}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        }
+      ],
+      "images": [
+        {
+          "offset": 7686,
+          "path": "images/40f97a07bf1f560235c6cc67faf49460faecbd3f96a2856008d998046d8ac4d2.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 21224,
+          "path": "images/cbded4114898a9533cc185c60e8db0ac174a4f62bd8940deb458bb888214b3b9.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-15-1"
+        },
+        {
+          "offset": 33202,
+          "path": "images/d7c9ac409c3b8d2e81f6a52e90066397fce3d68a13939c8d0d8d45b45f038689.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 36129,
+          "path": "images/ac99152a9c91ddc28f1667b680cad24d9c13e15f659def8eda91085d757dbbfd.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-15-2"
+        },
+        {
+          "offset": 39861,
+          "path": "images/a0316f4cc64c95ec0b7e9e3b4b48d247ac34910252d75d0abd24f631a7657955.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 49645,
+          "path": "images/cff0f4ff86de98f55b9c71132f12505f3983ed7f295e3a1f7b8e56a8cdf7f856.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 63378,
+          "path": "images/ab2745a63399bffce1b8ab4dbd6a44bc3dcadc6416473eb45183331d360b3790.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 77206,
+          "path": "images/eba611a2e8a920cfe5c469165ce36876c062fe82731a2e845c22838a0186a9dd.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 77853,
+          "path": "images/30316b4f7bbdef67de2d37cabed3dbc704f22eb55f29a2ead54072368ebbbc15.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 78793,
+          "path": "images/bee34d04b15c1e209f0159ab6d5465a4dbb130b434b82d6aee09fba3833f706c.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 85963,
+          "path": "images/5d5f5fd3a28c2ec0ae628267e253286df92944d1882c6bfe4acfe7868efca9cd.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-15-4"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "table",
+          "ref": "15.1",
+          "report_id": "tab-src-15-1",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.2",
+          "report_id": "tab-src-15-2",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "15.1",
+          "report_id": "fig-src-15-1",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "15.2",
+          "report_id": "fig-src-15-2",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.3",
+          "report_id": "tab-src-15-3",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "15.3",
+          "report_id": "fig-src-15-3",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.4",
+          "report_id": "tab-src-15-4",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.5",
+          "report_id": "tab-src-15-5",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.6",
+          "report_id": "tab-src-15-6",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "15.4",
+          "report_id": "fig-src-15-4",
+          "method": "source-reading"
+        }
+      ]
+    },
+    {
+      "id": "explainer",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_15_causal_machine_learning/15_chapter_15_causal_machine_learning_ko_explained.md",
+      "sha256": "d2e7645c5605df3b2717e17e225158e77a4cbd05932b6e7b62fa3e6fc213ec8e",
+      "lines": [
+        1,
+        848
+      ],
+      "math": [
+        {
+          "offset": 4885,
+          "tex": "$X \\leftarrow C \\rightarrow Y$",
+          "classification": "symbol",
+          "reason": "DAG의 화살표 표기이며 그림과 본문에서 풀었다"
+        },
+        {
+          "offset": 4932,
+          "tex": "$X \\rightarrow M \\rightarrow Y$",
+          "classification": "symbol",
+          "reason": "DAG의 화살표 표기이며 그림과 본문에서 풀었다"
+        },
+        {
+          "offset": 4981,
+          "tex": "$X \\rightarrow K \\leftarrow Y$",
+          "classification": "symbol",
+          "reason": "DAG의 화살표 표기이며 그림과 본문에서 풀었다"
+        },
+        {
+          "offset": 5100,
+          "tex": "$P(Y \\mid X = x) \\neq P(Y \\mid do(X = x))$",
+          "report_id": "eq-obsdo",
+          "purpose_id": "eq-obsdo-why",
+          "symbols_id": "eq-obsdo-read",
+          "example_id": "eq-obsdo-why"
+        },
+        {
+          "offset": 7680,
+          "tex": "$i$",
+          "classification": "symbol",
+          "reason": "단위 첨자"
+        },
+        {
+          "offset": 7700,
+          "tex": "$Y_i(1)$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 7725,
+          "tex": "$Y_i(0)$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 7749,
+          "tex": "$Y_i = T_i Y_i(1) + (1 - T_i) Y_i(0)$",
+          "report_id": "eq-po",
+          "purpose_id": "eq-po-why",
+          "symbols_id": "eq-po-read",
+          "example_id": "eq-po-why"
+        },
+        {
+          "offset": 7860,
+          "tex": "$\\text{ATE} = \\mathbb{E}[Y(1) - Y(0)]$",
+          "report_id": "eq-estimands",
+          "purpose_id": "eq-est-why",
+          "symbols_id": "eq-est-read",
+          "example_id": "eq-est-why"
+        },
+        {
+          "offset": 7900,
+          "tex": "$\\text{ATT} = \\mathbb{E}[Y(1) - Y(0) \\mid T = 1]$",
+          "report_id": "eq-estimands",
+          "purpose_id": "eq-est-why",
+          "symbols_id": "eq-est-read",
+          "example_id": "eq-est-why"
+        },
+        {
+          "offset": 7951,
+          "tex": "$\\text{CATE}(x) = \\mathbb{E}[Y(1) - Y(0) \\mid X = x]$",
+          "report_id": "eq-estimands",
+          "purpose_id": "eq-est-why",
+          "symbols_id": "eq-est-read",
+          "example_id": "eq-est-why"
+        },
+        {
+          "offset": 8031,
+          "tex": "$T_{i,t} = 1$",
+          "report_id": "eq-po",
+          "purpose_id": "eq-po-why",
+          "symbols_id": "eq-po-read",
+          "example_id": "eq-po-why"
+        },
+        {
+          "offset": 8049,
+          "tex": "$i$",
+          "classification": "symbol",
+          "reason": "단위 첨자"
+        },
+        {
+          "offset": 8057,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 8078,
+          "tex": "$Y_{i,t+21}$",
+          "report_id": "eq-po",
+          "purpose_id": "eq-po-why",
+          "symbols_id": "eq-po-read",
+          "example_id": "eq-po-why"
+        },
+        {
+          "offset": 8245,
+          "tex": "$(Y(1), Y(0)) \\perp T \\mid X$",
+          "classification": "symbol",
+          "reason": "조건부 독립을 나타내는 관계 표기이며 본문에서 말로 풀었다"
+        },
+        {
+          "offset": 8280,
+          "tex": "$0 < \\Pr(T = 1 \\mid X = x) < 1$",
+          "report_id": "eq-positivity",
+          "purpose_id": "eq-pos-why",
+          "symbols_id": "eq-pos-read",
+          "example_id": "eq-pos-why"
+        },
+        {
+          "offset": 8408,
+          "tex": "$Y(1)$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 8416,
+          "tex": "$Y(0)$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 10448,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 10457,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 10466,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 10952,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 10957,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 10963,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 10976,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 11012,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 11034,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 11039,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 11092,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 11151,
+          "tex": "$$\nP \\big ( Y = y \\mid d o ( T = t ) \\big ) = \\sum_{w} P \\left( Y = y \\mid T = t , W = w \\right) P ( W = w )\n$$",
+          "report_id": "eq-backdoor",
+          "purpose_id": "eq-bd-why",
+          "symbols_id": "eq-bd-read",
+          "example_id": "eq-bd-why"
+        },
+        {
+          "offset": 11306,
+          "tex": "$$\n\\operatorname { \\mathbb{E} } [ Y \\mid d o ( T = t ) ] = \\sum_{w} \\operatorname { \\mathbb{E} } \\left[ Y \\mid T = t , W = w \\right] P ( W = w )\n$$",
+          "report_id": "eq-backdoor-mean",
+          "purpose_id": "eq-bde-why",
+          "symbols_id": "eq-bde-read",
+          "example_id": "eq-bde-why"
+        },
+        {
+          "offset": 11455,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 11484,
+          "tex": "$$\n\\begin{array}{r} { \\mathbb{E} [ Y \\mid d o ( T = t ) ] = \\int \\mathbb{E} [ Y \\mid T = t , W = w ] d F_{W} ( w ) } \\end{array}\n$$",
+          "report_id": "eq-backdoor-int",
+          "purpose_id": "eq-bdi-why",
+          "symbols_id": "eq-bdi-read",
+          "example_id": "eq-bdi-why"
+        },
+        {
+          "offset": 11643,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 11683,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 11745,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 11789,
+          "tex": "$P(Y = y \\mid T = t, W = w)$",
+          "report_id": "eq-backdoor",
+          "purpose_id": "eq-bd-why",
+          "symbols_id": "eq-bd-read",
+          "example_id": "eq-bd-why"
+        },
+        {
+          "offset": 11821,
+          "tex": "$w$",
+          "classification": "symbol",
+          "reason": "층의 값"
+        },
+        {
+          "offset": 11832,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 11851,
+          "tex": "$P(W = w)$",
+          "report_id": "eq-backdoor",
+          "purpose_id": "eq-bd-why",
+          "symbols_id": "eq-bd-read",
+          "example_id": "eq-bd-why"
+        },
+        {
+          "offset": 11876,
+          "tex": "$do(T = t)$",
+          "report_id": "eq-backdoor",
+          "purpose_id": "eq-bd-why",
+          "symbols_id": "eq-bd-read",
+          "example_id": "eq-bd-why"
+        },
+        {
+          "offset": 11896,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 11909,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 11979,
+          "tex": "$\\mathbb{E}[Y \\mid T=t,W=w]$",
+          "report_id": "eq-backdoor-mean",
+          "purpose_id": "eq-bde-why",
+          "symbols_id": "eq-bde-read",
+          "example_id": "eq-bde-why"
+        },
+        {
+          "offset": 12124,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 12217,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 12869,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 12906,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 12942,
+          "tex": "$S$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 12966,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 12982,
+          "tex": "$\\mathbb{E}[Y(t)] = \\mathbb{E}[\\mathbb{E}[Y \\mid T = t, S]]$",
+          "report_id": "eq-backdoor-po",
+          "purpose_id": "eq-bdp-why",
+          "symbols_id": "eq-bdp-read",
+          "example_id": "eq-bdp-why"
+        },
+        {
+          "offset": 13062,
+          "tex": "$t = 1$",
+          "report_id": "eq-backdoor-po",
+          "purpose_id": "eq-bdp-why",
+          "symbols_id": "eq-bdp-read",
+          "example_id": "eq-bdp-why"
+        },
+        {
+          "offset": 13071,
+          "tex": "$t = 0$",
+          "report_id": "eq-backdoor-po",
+          "purpose_id": "eq-bdp-why",
+          "symbols_id": "eq-bdp-read",
+          "example_id": "eq-bdp-why"
+        },
+        {
+          "offset": 13107,
+          "tex": "$(Y(1), Y(0)) \\perp T \\mid S$",
+          "classification": "symbol",
+          "reason": "조건부 독립을 나타내는 관계 표기이며 본문에서 말로 풀었다"
+        },
+        {
+          "offset": 13165,
+          "tex": "$V_t$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 13234,
+          "tex": "$M_{t+1}$",
+          "report_id": "eq-finance-roles",
+          "purpose_id": "eq-roles-why",
+          "symbols_id": "eq-roles-read",
+          "example_id": "eq-roles-why"
+        },
+        {
+          "offset": 13276,
+          "tex": "$U_t$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 13306,
+          "tex": "$C_{t+1}$",
+          "report_id": "eq-finance-roles",
+          "purpose_id": "eq-roles-why",
+          "symbols_id": "eq-roles-read",
+          "example_id": "eq-roles-why"
+        },
+        {
+          "offset": 13366,
+          "tex": "$t-1$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 13377,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 13400,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 13500,
+          "tex": "$S_1$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 13506,
+          "tex": "$S_2$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 14496,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 16112,
+          "tex": "$W \\to T$",
+          "classification": "symbol",
+          "reason": "DAG의 화살표 표기이며 그림과 본문에서 풀었다"
+        },
+        {
+          "offset": 16123,
+          "tex": "$W \\to Y$",
+          "classification": "symbol",
+          "reason": "DAG의 화살표 표기이며 그림과 본문에서 풀었다"
+        },
+        {
+          "offset": 16134,
+          "tex": "$T \\to Y$",
+          "classification": "symbol",
+          "reason": "DAG의 화살표 표기이며 그림과 본문에서 풀었다"
+        },
+        {
+          "offset": 16178,
+          "tex": "$Z \\to T \\to Y$",
+          "classification": "symbol",
+          "reason": "DAG의 화살표 표기이며 그림과 본문에서 풀었다"
+        },
+        {
+          "offset": 16204,
+          "tex": "$U$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 16210,
+          "tex": "$Z$",
+          "classification": "symbol",
+          "reason": "도구변수 기호"
+        },
+        {
+          "offset": 16216,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 16531,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 16544,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 16571,
+          "tex": "$Z$",
+          "classification": "symbol",
+          "reason": "도구변수 기호"
+        },
+        {
+          "offset": 16626,
+          "tex": "$Z$",
+          "classification": "symbol",
+          "reason": "도구변수 기호"
+        },
+        {
+          "offset": 16631,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 16683,
+          "tex": "$Z$",
+          "classification": "symbol",
+          "reason": "도구변수 기호"
+        },
+        {
+          "offset": 16688,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 16743,
+          "tex": "$Z$",
+          "classification": "symbol",
+          "reason": "도구변수 기호"
+        },
+        {
+          "offset": 16748,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 16760,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 16951,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 22000,
+          "tex": "$R^2$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 24094,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 24116,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 24186,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 24191,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 24197,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 24475,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 24483,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 24506,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 24524,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 24542,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 24579,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 24584,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 24680,
+          "tex": "$g(X)=\\mathbb{E}[Y\\mid X]$",
+          "report_id": "eq-dml-outcome",
+          "purpose_id": "eq-g-why",
+          "symbols_id": "eq-g-read",
+          "example_id": "eq-g-why"
+        },
+        {
+          "offset": 24750,
+          "tex": "$\\tilde{Y}=Y-\\hat{g}(X)$",
+          "report_id": "eq-dml-outcome",
+          "purpose_id": "eq-g-why",
+          "symbols_id": "eq-g-read",
+          "example_id": "eq-g-why"
+        },
+        {
+          "offset": 24776,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 24831,
+          "tex": "$m(X)=\\mathbb{E}[T\\mid X]$",
+          "report_id": "eq-dml-treatment",
+          "purpose_id": "eq-m-why",
+          "symbols_id": "eq-m-read",
+          "example_id": "eq-m-why"
+        },
+        {
+          "offset": 24869,
+          "tex": "$\\tilde{T}=T-\\widehat{m}(X)$",
+          "report_id": "eq-dml-treatment",
+          "purpose_id": "eq-m-why",
+          "symbols_id": "eq-m-read",
+          "example_id": "eq-m-why"
+        },
+        {
+          "offset": 24899,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 24954,
+          "tex": "$\\tilde{Y}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 24967,
+          "tex": "$\\tilde{T}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 25015,
+          "tex": "$T$",
+          "classification": "symbol",
+          "reason": "처치 변수 기호"
+        },
+        {
+          "offset": 25020,
+          "tex": "$Y$",
+          "classification": "symbol",
+          "reason": "결과 변수 기호"
+        },
+        {
+          "offset": 25506,
+          "tex": "$\\hat{Y} = g(X)$",
+          "report_id": "eq-dml-outcome",
+          "purpose_id": "eq-g-why",
+          "symbols_id": "eq-g-read",
+          "example_id": "eq-g-why"
+        },
+        {
+          "offset": 25527,
+          "tex": "$\\tilde{Y} = Y - \\hat{Y}$",
+          "report_id": "eq-dml-outcome",
+          "purpose_id": "eq-g-why",
+          "symbols_id": "eq-g-read",
+          "example_id": "eq-g-why"
+        },
+        {
+          "offset": 25566,
+          "tex": "$\\hat{T} = m(X)$",
+          "report_id": "eq-dml-treatment",
+          "purpose_id": "eq-m-why",
+          "symbols_id": "eq-m-read",
+          "example_id": "eq-m-why"
+        },
+        {
+          "offset": 25587,
+          "tex": "$\\tilde{T} = T - \\hat{T}$",
+          "report_id": "eq-dml-treatment",
+          "purpose_id": "eq-m-why",
+          "symbols_id": "eq-m-read",
+          "example_id": "eq-m-why"
+        },
+        {
+          "offset": 25634,
+          "tex": "$\\tilde{Y} \\sim \\theta \\cdot \\tilde{T}$",
+          "classification": "symbol",
+          "reason": "회귀 관계 표기이며 잔차 회귀 식에서 풀었다"
+        },
+        {
+          "offset": 25695,
+          "tex": "$\\theta$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 26594,
+          "tex": "$Y = \\theta_0 T + g_0(X) + \\varepsilon$",
+          "report_id": "eq-plm",
+          "purpose_id": "eq-plm-why",
+          "symbols_id": "eq-plm-read",
+          "example_id": "eq-plm-why"
+        },
+        {
+          "offset": 26635,
+          "tex": "$T = m_0(X) + \\nu$",
+          "report_id": "eq-plm",
+          "purpose_id": "eq-plm-why",
+          "symbols_id": "eq-plm-read",
+          "example_id": "eq-plm-why"
+        },
+        {
+          "offset": 26711,
+          "tex": "$\\theta_0$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 26739,
+          "tex": "$N^{-1/2}$",
+          "report_id": "eq-rate",
+          "purpose_id": "eq-rate-why",
+          "symbols_id": "eq-rate-read",
+          "example_id": "eq-rate-why"
+        },
+        {
+          "offset": 26761,
+          "tex": "$\\sqrt{N}$",
+          "report_id": "eq-rate",
+          "purpose_id": "eq-rate-why",
+          "symbols_id": "eq-rate-read",
+          "example_id": "eq-rate-why"
+        },
+        {
+          "offset": 26906,
+          "tex": "$\\psi = (T - m(X))\\,(Y - \\ell(X) - \\theta\\,(T - m(X)))$",
+          "report_id": "eq-score",
+          "purpose_id": "eq-score-why",
+          "symbols_id": "eq-score-read",
+          "example_id": "eq-score-why"
+        },
+        {
+          "offset": 27072,
+          "tex": "$g_0$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 27114,
+          "tex": "$\\ell_0(X) = \\mathbb{E}[Y \\mid X]$",
+          "report_id": "eq-score",
+          "purpose_id": "eq-score-why",
+          "symbols_id": "eq-score-read",
+          "example_id": "eq-score-why"
+        },
+        {
+          "offset": 27155,
+          "tex": "$\\ell$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 27183,
+          "tex": "$N^{-1/2}$",
+          "report_id": "eq-rate",
+          "purpose_id": "eq-rate-why",
+          "symbols_id": "eq-rate-read",
+          "example_id": "eq-rate-why"
+        },
+        {
+          "offset": 27233,
+          "tex": "$N^{-1/2}$",
+          "report_id": "eq-rate",
+          "purpose_id": "eq-rate-why",
+          "symbols_id": "eq-rate-read",
+          "example_id": "eq-rate-why"
+        },
+        {
+          "offset": 28551,
+          "tex": "$X$",
+          "classification": "symbol",
+          "reason": "통제변수 또는 첫째 변수 기호"
+        },
+        {
+          "offset": 29531,
+          "tex": "$t\\approx+2.6$",
+          "report_id": "eq-tstat",
+          "purpose_id": "eq-t-why",
+          "symbols_id": "eq-t-read",
+          "example_id": "eq-t-why"
+        },
+        {
+          "offset": 31052,
+          "tex": "$(z = -4.1)$",
+          "report_id": "eq-placebo-z",
+          "purpose_id": "eq-z-why",
+          "symbols_id": "eq-z-read",
+          "example_id": "eq-z-why"
+        },
+        {
+          "offset": 31109,
+          "tex": "$z = -6.2$",
+          "report_id": "eq-placebo-z",
+          "purpose_id": "eq-z-why",
+          "symbols_id": "eq-z-read",
+          "example_id": "eq-z-why"
+        },
+        {
+          "offset": 31475,
+          "tex": "$(t = -0.63, p = 0.53)$",
+          "report_id": "eq-interaction",
+          "purpose_id": "eq-int-why",
+          "symbols_id": "eq-int-read",
+          "example_id": "eq-int-why"
+        },
+        {
+          "offset": 35636,
+          "tex": "$w_{i,t}^{\\mathrm{base}}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 35666,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 35674,
+          "tex": "$i$",
+          "classification": "symbol",
+          "reason": "단위 첨자"
+        },
+        {
+          "offset": 35696,
+          "tex": "$\\sum_i\\left|w_{i,t}^{\\mathrm{base}}\\right|=1$",
+          "report_id": "eq-gross",
+          "purpose_id": "eq-gross-why",
+          "symbols_id": "eq-gross-read",
+          "example_id": "eq-gross-why"
+        },
+        {
+          "offset": 35778,
+          "tex": "$$\nw_{i , t} = w_{i , t} ^ { \\mathrm{base} } s ( r_{t} )\n$$",
+          "report_id": "eq-regime-weight",
+          "purpose_id": "eq-w-why",
+          "symbols_id": "eq-w-read",
+          "example_id": "eq-w-why"
+        },
+        {
+          "offset": 35843,
+          "tex": "$s(r_{t})$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 35965,
+          "tex": "$q_r$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 35993,
+          "tex": "$1 + 0.5 \\times (q_r / \\max_s |q_s|)$",
+          "report_id": "eq-scale",
+          "purpose_id": "eq-s-why",
+          "symbols_id": "eq-s-read",
+          "example_id": "eq-s-why"
+        },
+        {
+          "offset": 39657,
+          "tex": "$Y_i(T_i, T_{-i}) = Y_i(T_i)$",
+          "report_id": "eq-sutva",
+          "purpose_id": "eq-sutva-why",
+          "symbols_id": "eq-sutva-read",
+          "example_id": "eq-sutva-why"
+        },
+        {
+          "offset": 39693,
+          "tex": "$i$",
+          "classification": "symbol",
+          "reason": "단위 첨자"
+        },
+        {
+          "offset": 39712,
+          "tex": "$T_{-i}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 41274,
+          "tex": "$y_t = \\mu_t + x_t^\\top \\beta + \\varepsilon_t$",
+          "report_id": "eq-bsts-obs",
+          "purpose_id": "eq-obs-why",
+          "symbols_id": "eq-obs-read",
+          "example_id": "eq-obs-why"
+        },
+        {
+          "offset": 41329,
+          "tex": "$\\mu_t$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 41351,
+          "tex": "$\\mu_{t+1} = \\mu_t + \\delta_t + \\eta_{\\mu,t}$",
+          "report_id": "eq-bsts-state",
+          "purpose_id": "eq-state-why",
+          "symbols_id": "eq-state-read",
+          "example_id": "eq-state-why"
+        },
+        {
+          "offset": 41402,
+          "tex": "$\\delta_{t+1} = \\delta_t + \\eta_{\\delta,t}$",
+          "report_id": "eq-bsts-state",
+          "purpose_id": "eq-state-why",
+          "symbols_id": "eq-state-read",
+          "example_id": "eq-state-why"
+        },
+        {
+          "offset": 41499,
+          "tex": "$x_t^\\top \\beta$",
+          "classification": "symbol",
+          "reason": "DAG의 화살표 표기이며 그림과 본문에서 풀었다"
+        },
+        {
+          "offset": 41593,
+          "tex": "$y_t^{\\text{cf}} = \\tilde{\\mu}_t + x_t^\\top \\tilde{\\beta}$",
+          "report_id": "eq-bsts-effect",
+          "purpose_id": "eq-cf-why",
+          "symbols_id": "eq-cf-read",
+          "example_id": "eq-cf-why"
+        },
+        {
+          "offset": 41658,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 41667,
+          "tex": "$\\tau_t = y_t^{\\text{obs}} - y_t^{\\text{cf}}$",
+          "report_id": "eq-bsts-effect",
+          "purpose_id": "eq-cf-why",
+          "symbols_id": "eq-cf-read",
+          "example_id": "eq-cf-why"
+        },
+        {
+          "offset": 41733,
+          "tex": "$\\tau_t$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 41755,
+          "tex": "$x_{j,t}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 41770,
+          "tex": "$\\alpha_j$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 41788,
+          "tex": "$\\hat{\\tau}_t \\approx \\tau_t^{\\text{true}}(1 - \\beta_j \\alpha_j)$",
+          "report_id": "eq-contamination",
+          "purpose_id": "eq-cont-why",
+          "symbols_id": "eq-cont-read",
+          "example_id": "eq-cont-why"
+        },
+        {
+          "offset": 41855,
+          "tex": "$0 < \\beta_j \\alpha_j < 1$",
+          "report_id": "eq-contamination",
+          "purpose_id": "eq-cont-why",
+          "symbols_id": "eq-cont-read",
+          "example_id": "eq-cont-why"
+        },
+        {
+          "offset": 41970,
+          "tex": "$\\beta_j \\alpha_j$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 42222,
+          "tex": "$\\beta_j \\alpha_j$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 45679,
+          "tex": "$p(\\theta \\mid y) \\propto p(y \\mid \\theta)\\,p(\\theta)$",
+          "classification": "symbol",
+          "reason": "사후분포의 비례 관계 표기이며 사후분포 설명에서 말로 풀었다"
+        },
+        {
+          "offset": 45750,
+          "tex": "$r_t = \\exp(h_t/2)\\varepsilon_t$",
+          "report_id": "eq-sv",
+          "purpose_id": "eq-sv-why",
+          "symbols_id": "eq-sv-read",
+          "example_id": "eq-sv-why"
+        },
+        {
+          "offset": 45784,
+          "tex": "$h_t = \\mu + \\phi(h_{t-1} - \\mu) + \\eta_t$",
+          "report_id": "eq-sv",
+          "purpose_id": "eq-sv-why",
+          "symbols_id": "eq-sv-read",
+          "example_id": "eq-sv-why"
+        },
+        {
+          "offset": 45846,
+          "tex": "$(\\mu, \\phi, \\sigma_h)$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 45882,
+          "tex": "$(h_1, \\ldots, h_T)$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 46147,
+          "tex": "$t$",
+          "classification": "symbol",
+          "reason": "시점 또는 처치 수준 기호"
+        },
+        {
+          "offset": 46223,
+          "tex": "$\\hat R \\approx 1$",
+          "report_id": "eq-rhat",
+          "purpose_id": "eq-rhat-why",
+          "symbols_id": "eq-rhat-read",
+          "example_id": "eq-rhat-why"
+        },
+        {
+          "offset": 49367,
+          "tex": "$W$",
+          "classification": "symbol",
+          "reason": "처치 전 공변량 또는 인접 행렬 기호"
+        },
+        {
+          "offset": 49404,
+          "tex": "$$\nh ( W ) = \\operatorname { t r } ( e^{W \\circ W} ) - d = 0\n$$",
+          "report_id": "eq-notears",
+          "purpose_id": "eq-h-why",
+          "symbols_id": "eq-h-read",
+          "example_id": "eq-h-why"
+        },
+        {
+          "offset": 49473,
+          "tex": "$d$",
+          "classification": "symbol",
+          "reason": "변수의 수"
+        },
+        {
+          "offset": 49504,
+          "tex": "$e^{W \\circ W}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 49557,
+          "tex": "$d$",
+          "classification": "symbol",
+          "reason": "변수의 수"
+        },
+        {
+          "offset": 51062,
+          "tex": "$p<0.05$",
+          "report_id": "eq-multiplicity",
+          "purpose_id": "eq-mult-why",
+          "symbols_id": "eq-mult-read",
+          "example_id": "eq-mult-why"
+        },
+        {
+          "offset": 55214,
+          "tex": "$p$",
+          "classification": "symbol",
+          "reason": "p-값 기호"
+        },
+        {
+          "offset": 55261,
+          "tex": "$|t|>1.96$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 55282,
+          "tex": "$p_{\\mathrm{ref}}<0.05$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 55358,
+          "tex": "$t_{HAC}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 55383,
+          "tex": "$p_{\\mathrm{ref}}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 56096,
+          "tex": "$\\left( | t | > 1 . 9 6 \\right)$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 56143,
+          "tex": "$( p_{\\mathrm{ref} } < 0 . 0 5 )$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 57644,
+          "tex": "$|t_{HAC}|<1.96$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 57673,
+          "tex": "$p$",
+          "classification": "symbol",
+          "reason": "p-값 기호"
+        },
+        {
+          "offset": 57685,
+          "tex": "$|t|$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 58581,
+          "tex": "$t_{HAC} = +0.42$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 58600,
+          "tex": "$p_{\\mathrm{ref}} = 0.30$",
+          "report_id": "eq-gates",
+          "purpose_id": "eq-gate-why",
+          "symbols_id": "eq-gate-read",
+          "example_id": "eq-gate-why"
+        },
+        {
+          "offset": 59239,
+          "tex": "$p_{\\mathrm{ref}}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 59892,
+          "tex": "$t_{HAC}$",
+          "classification": "symbol",
+          "reason": "본문의 대응 식 풀이에서 뜻을 설명한 단독 기호"
+        },
+        {
+          "offset": 61384,
+          "tex": "$\\hat{\\tau}_t \\approx \\tau_t^{\\text{true}}(1 - \\beta_j \\alpha_j)$",
+          "report_id": "eq-contamination",
+          "purpose_id": "eq-cont-why",
+          "symbols_id": "eq-cont-read",
+          "example_id": "eq-cont-why"
+        },
+        {
+          "offset": 63672,
+          "tex": "$h(W) = \\operatorname{tr}(e^{W \\circ W}) - d = 0$",
+          "report_id": "eq-notears",
+          "purpose_id": "eq-h-why",
+          "symbols_id": "eq-h-read",
+          "example_id": "eq-h-why"
+        }
+      ],
+      "images": [
+        {
+          "offset": 4036,
+          "path": "images/40f97a07bf1f560235c6cc67faf49460faecbd3f96a2856008d998046d8ac4d2.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 5594,
+          "path": "../official-resources/primer/images/causality-confounding-and-why-good-signals-can-be-misleading/causal_structures_dag-2f7617a0d2.png",
+          "classification": "correspondence",
+          "report_id": "fig-15-2-roles"
+        },
+        {
+          "offset": 13867,
+          "path": "../official-resources/primer/images/backdoor-adjustment-and-control-selection-in-causal-dags/finance_dag-27150c27f3.png",
+          "classification": "correspondence",
+          "report_id": "fig-15-2-finance-dag"
+        },
+        {
+          "offset": 15953,
+          "path": "images/cbded4114898a9533cc185c60e8db0ac174a4f62bd8940deb458bb888214b3b9.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-15-1"
+        },
+        {
+          "offset": 23577,
+          "path": "images/d7c9ac409c3b8d2e81f6a52e90066397fce3d68a13939c8d0d8d45b45f038689.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 25314,
+          "path": "images/ac99152a9c91ddc28f1667b680cad24d9c13e15f659def8eda91085d757dbbfd.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-15-2"
+        },
+        {
+          "offset": 27662,
+          "path": "../official-resources/primer/images/why-orthogonalization-works-the-mechanism-behind-double-machine-learning/bias_comparison-c5ac348803.png",
+          "classification": "duplicate",
+          "report_id": "eq-rate",
+          "reason": "Primer의 소박한 추정과 DML의 편향 비교를 표본 10,000개의 숫자 예와 식으로 설명했다"
+        },
+        {
+          "offset": 29657,
+          "path": "images/a0316f4cc64c95ec0b7e9e3b4b48d247ac34910252d75d0abd24f631a7657955.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 34416,
+          "path": "images/cff0f4ff86de98f55b9c71132f12505f3983ed7f295e3a1f7b8e56a8cdf7f856.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 42353,
+          "path": "../official-resources/primer/images/what-the-bsts-counterfactual-actually-learns/bsts_counterfactual-608d347edf.png",
+          "classification": "duplicate",
+          "report_id": "fig-src-15-3",
+          "reason": "관측 경로와 무개입 경로의 간극이라는 같은 구성을 교재 그림 15.3에서 설명했다"
+        },
+        {
+          "offset": 46758,
+          "path": "images/ab2745a63399bffce1b8ab4dbd6a44bc3dcadc6416473eb45183331d360b3790.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 53605,
+          "path": "images/eba611a2e8a920cfe5c469165ce36876c062fe82731a2e845c22838a0186a9dd.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 53952,
+          "path": "images/30316b4f7bbdef67de2d37cabed3dbc704f22eb55f29a2ead54072368ebbbc15.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 54465,
+          "path": "images/bee34d04b15c1e209f0159ab6d5465a4dbb130b434b82d6aee09fba3833f706c.jpg",
+          "classification": "decoration",
+          "reason": "구현 노트북을 가리키는 작은 아이콘이며 학습 정보가 없다. 노트북 이름과 내용은 본문에 적었다"
+        },
+        {
+          "offset": 57488,
+          "path": "images/5d5f5fd3a28c2ec0ae628267e253286df92944d1882c6bfe4acfe7868efca9cd.jpg",
+          "classification": "correspondence",
+          "report_id": "fig-src-15-4"
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "table",
+          "ref": "15.1",
+          "report_id": "tab-src-15-1",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.2",
+          "report_id": "tab-src-15-2",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "15.1",
+          "report_id": "fig-src-15-1",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "15.2",
+          "report_id": "fig-src-15-2",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.3",
+          "report_id": "tab-src-15-3",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "15.3",
+          "report_id": "fig-src-15-3",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.4",
+          "report_id": "tab-src-15-4",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.5",
+          "report_id": "tab-src-15-5",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "table",
+          "ref": "15.6",
+          "report_id": "tab-src-15-6",
+          "method": "structural-redraw"
+        },
+        {
+          "kind": "figure",
+          "ref": "15.4",
+          "report_id": "fig-src-15-4",
+          "method": "source-reading"
+        }
+      ]
+    }
+  ]
+}

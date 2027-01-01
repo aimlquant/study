@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="ko" class="theme-light" data-deck-template="study-deck-v1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>인과 머신러닝</title>
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/deck.css">
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+</head>
+<body>
+  <a class="skip-link" href="#deck">발표자료로 건너뛰기</a>
+  <div class="deck-settings" aria-label="설정">
+    <button id="settingsToggle" class="deck-settings-toggle" type="button" aria-label="설정 열기" aria-controls="settingsPanel" aria-expanded="false" title="설정">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.04 2.34 2.34 0 0 0 0 3.82 2.34 2.34 0 0 1-2.33 4.04 2.34 2.34 0 0 0-3.32 1.91 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.91 2.34 2.34 0 0 1-2.33-4.04 2.34 2.34 0 0 0 0-3.82 2.34 2.34 0 0 1 2.33-4.04 2.34 2.34 0 0 0 3.32-1.91"/></svg>
+    </button>
+    <div id="settingsPanel" class="deck-settings-panel" aria-hidden="true">
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">화면</span><button id="themeButton" type="button" aria-label="화면 테마 전환">☀</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">발표</span><button class="deck-settings-action" type="button" id="fullscreenButton">Fullscreen</button></div>
+      <div class="deck-settings-panel__group"><span class="deck-settings-panel__label">이동</span><nav class="deck-quick-links" aria-label="회차 링크"><a href="../../">Index</a><a href="./" aria-current="page">Slides</a><a href="report.html">Report</a></nav></div>
+    </div>
+  </div>
+  <main class="stage" id="deck" aria-live="polite" data-report-source="report.html" data-caption-scope="deck" data-figure-captions="none">
+    <section class="slide slide--cover" id="slide-cover" aria-label="표지" data-report-refs="summary">
+      <header class="cover-brand"><span class="brand-name">AIML Quant</span><span class="brand-sub">STUDY PRESENTATION</span></header>
+      <div class="cover-hero">
+        <p class="eyebrow">트레이딩을 위한 머신러닝 3판</p>
+        <h1>인과 머신러닝</h1>
+        <p class="cover-subtitle">예측 신호가 인과 주장이 되기까지: 식별, 반박, 이중 머신러닝(DML), 베이지안 구조적 시계열(BSTS), 인과 발견</p>
+      </div>
+      <dl class="cover-meta">
+        <div><dt>발표자</dt><dd>원미</dd></div>
+        <div><dt>범위</dt><dd>Chapter 15</dd></div>
+        <div><dt>발표일</dt><dd>2027-01-09</dd></div>
+      </dl>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-opening" aria-label="신호와 원인은 다르다" data-report-refs="summary s152 fig-15-2-simpson">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Chapter 15</span></header>
+      <h1>수익률을 잘 맞히는 신호도 원인이 아닐 수 있습니다</h1>
+      <p class="lead">신호가 높은 달은 평균 +0.5%, 낮은 달은 −3.3%입니다. 국면별로 나눠 보면 순서가 바뀝니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="국면 안에서는 고신호의 수익률이 낮지만, 합치면 높아진다" class="deck-report-figure"><img src="assets/figs/fig-15-2-simpson.svg" alt="평온 국면과 스트레스 국면 안에서는 고신호가 0.2%p씩 낮지만 합친 평균은 고신호 0.5%, 저신호 마이너스 3.3%로 뒤집히는 막대 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>국면별로 보면</h2><p>평온한 시기와 스트레스 시기 모두 고신호가 0.2%p 낮습니다.</p></article>
+            <article><h2>합쳐서 보면</h2><p>고신호의 90%가 평온한 달에 몰려 있어 평균이 높게 나옵니다.</p></article>
+            <article><h2>오늘의 질문</h2><p>이 차이를 신호의 효과라고 하려면 무엇을 더 확인해야 할까요?</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">수익률 차이는 시장 상태(국면)의 비중에서 나왔습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-2-simpson">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-roadmap" aria-label="오늘의 흐름" data-report-refs="summary table-overview">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Chapter 15</span></header>
+      <h1>식별과 검증을 먼저 보고, 추정기 세 가지를 살펴봅니다</h1>
+      <p class="lead">비교가 잘못되면 추정기가 정교해도 엉뚱한 질문에 답하게 됩니다.</p>
+      <div class="slide-body">
+        <div class="teaching-rows">
+          <article><h2>15.1–15.3 기초</h2><p>어떻게 비교해야 효과를 알 수 있는지 정하고(식별), 그 주장이 틀렸는지 검사합니다(반박).</p></article>
+          <article><h2>15.4–15.6 추정</h2><p>연속 처치에는 이중 머신러닝(DML, Double Machine Learning), 날짜가 있는 사건에는 베이지안 구조적 시계열(BSTS, Bayesian Structural Time Series), 구조를 모를 때는 인과 발견을 씁니다.</p></article>
+          <article><h2>15.7–15.8 판단</h2><p>아홉 사례에 두 가지 통과 기준을 똑같이 적용하고, 예측 신호와 인과 효과를 따로 판정합니다.</p></article>
+        </div>
+      </div>
+      <p class="takeaway">세 추정기 모두 앞에서 정한 식별 가정이 맞아야 쓸 수 있습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#table-overview">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-numbers" aria-label="숫자의 출처 세 가지" data-report-refs="summary">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Chapter 15</span></header>
+      <h1>오늘 나오는 숫자는 출처가 세 가지입니다</h1>
+      <p class="lead">저자가 공개한 노트북의 저장 출력은 책과 여러 곳에서 다릅니다.</p>
+      <div class="slide-body">
+        <div class="teaching-columns">
+          <article><h2>책 수치</h2><p>원서에 인쇄된 값입니다. 별도 표시가 없으면 책 수치입니다.</p></article>
+          <article><h2>공식 저장 출력</h2><p>공개 노트북의 고정 판에 남아 있는 값입니다. 15.7절에서는 판정도 달라집니다.</p></article>
+          <article><h2>이번 실행</h2><p>합성 자료 실습과 공식 노트북 01·09를 직접 돌린 값입니다. 저장 출력과 같았습니다.</p></article>
+        </div>
+      </div>
+      <p class="takeaway">값이 달라 해석이 바뀌는 곳에서는 둘 다 보여 드립니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#summary">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-div-1" aria-label="15.1 설계가 먼저" data-report-refs="s151" data-source-refs="section:15.1" data-section-divider="15.1" data-source-title="section:15.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.1</span></header>
+      <h1>이론에서 추정으로 — 설계가 먼저, 알고리즘은 그다음</h1>
+      <p class="lead">인과 추정은 어떤 순서로 진행해야 할까요?</p>
+      <div class="slide-body">
+        <div class="section-number" aria-hidden="true">15.1</div>
+      </div>
+      <p class="takeaway">설계부터 추정까지 순서대로 보겠습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s151">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-pipeline" aria-label="식별에서 반박까지의 순서" data-report-refs="s151 fig-15-1-pipeline" data-source-refs="section:15.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.1</span></header>
+      <h1>머신러닝은 네 번째 단계에서 씁니다</h1>
+      <p class="lead">앞의 세 단계는 자료를 모델에 넣기 전에 끝냅니다.</p>
+      <div class="slide-body">
+        <div class="teaching-wide-visual">
+          <figure data-deck-figure-title="식별을 마친 뒤 추정한다" class="deck-report-figure"><img src="assets/figs/fig-15-1-pipeline.svg" alt="방향성 비순환 그래프 지정, 조정 집합 식별, 추정대상 유도, 머신러닝 기반 추정, 반박 검정이 차례로 이어지고 취약하면 설계로 돌아가는 흐름"></figure>
+          <p class="figure-reading">방향성 비순환 그래프(DAG, Directed Acyclic Graph)와 조정 집합으로 무엇과 비교할지 정하고, 무엇을 잴지 적은 다음 모델을 적합합니다. 마지막에 반박 검사를 하고, 결과가 취약하면 설계부터 다시 합니다.</p>
+        </div>
+      </div>
+      <p class="takeaway">비교할 대상이 없는 자료라면 머신러닝을 써도 비교 대상이 생기지 않습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-1-pipeline">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-methods" aria-label="질문에 맞는 추정기 고르기" data-report-refs="s151 tab-src-15-1 s151-u2" data-source-refs="section:15.1 table:15.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.1 · 표 15.1</span></header>
+      <h1>질문에 따라 쓰는 추정기가 다릅니다</h1>
+      <p class="lead">앞의 세 줄은 방향성 비순환 그래프(DAG)를 방어할 수 있을 때, 마지막 줄은 구조를 모를 때 씁니다.</p>
+      <div class="slide-body">
+        <table class="teaching-table"><caption><span data-deck-caption="table">표 1</span> 질문과 추정기의 대응</caption>
+          <thead><tr><th>질문</th><th>주어진 것</th><th>추정기</th><th>라이브러리</th></tr></thead>
+          <tbody>
+            <tr><td>관측한 교란을 맞춰도 차이가 존재하는가?</td><td>이진·연속 처치</td><td>백도어 조정</td><td>DoWhy</td></tr>
+            <tr><td>모멘텀이 1단위 커지면 수익률은 얼마나 바뀌는가?</td><td>연속 처치</td><td>이중 머신러닝(DML)</td><td>EconML</td></tr>
+            <tr><td>발표가 없었다면 채권 상장지수펀드(ETF) 가격은 얼마였는가?</td><td>날짜가 있는 사건</td><td>베이지안 구조적 시계열(BSTS)</td><td>tfp-causalimpact</td></tr>
+            <tr><td>어느 수익률이 먼저 움직이는가?</td><td>구조를 모름</td><td>인과 발견 알고리즘</td><td>Tigramite·causal-learn</td></tr>
+          </tbody></table>
+      </div>
+      <p class="takeaway">교란을 모두 관측한 합성 자료(정답 수치 0.02)에서 EconML은 0.0286, DoWhy는 0.0288이었습니다(이번 실행).</p>
+      <p class="slide-terms"><b>용어</b> DAG = Directed Acyclic Graph · DML = Double Machine Learning · ETF = Exchange Traded Fund · BSTS = Bayesian Structural Time Series</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#tab-src-15-1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-div-2" aria-label="15.2 식별" data-report-refs="s152" data-source-refs="section:15.2" data-section-divider="15.2" data-source-title="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2</span></header>
+      <h1>식별과 검증 — 계산하기 전에 학습 가능한 효과인지 판단하기</h1>
+      <p class="lead">어떤 변수를 통제해야 예측과 원인을 구별할 수 있을까요?</p>
+      <div class="slide-body">
+        <div class="section-number" aria-hidden="true">15.2</div>
+      </div>
+      <p class="takeaway">먼저 제3의 변수가 하는 역할을 구별합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s152">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-roles" aria-label="교란·매개·충돌의 차이" data-report-refs="s152 fig-15-2-roles" data-source-refs="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2</span></header>
+      <h1>변수의 역할에 따라 통제한 결과가 정반대로 나옵니다</h1>
+      <p class="lead">화살표가 나가는지, 지나가는지, 모이는지 보면 구별할 수 있습니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="변수의 역할에 따라 통제한 결과가 다르다" class="deck-report-figure"><img src="assets/figs/fig-15-2-roles.svg" alt="교란변수에서 X와 Y로 화살표가 나가고, X가 매개변수를 거쳐 Y로 가고, X와 Y가 충돌변수로 모이는 세 구조와 각각을 조정했을 때의 결과"></figure>
+          <div class="teaching-rows">
+            <article><h2>교란변수: 통제</h2><p>처치와 결과의 공통 원인입니다. 예시로 시장 스트레스가 있습니다.</p></article>
+            <article><h2>매개변수: 제외</h2><p>처치의 효과가 지나가는 변수입니다. 통제하면 효과 일부가 사라집니다.</p></article>
+            <article><h2>충돌변수: 제외</h2><p>처치와 결과가 함께 만든 변수입니다. 통제하면 없던 연관이 생깁니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">통제변수는 인과 구조를 보고 고릅니다. 예측력은 기준이 되지 않습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-2-roles">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-potential" aria-label="관측되지 않는 결과" data-report-refs="s152 s152-u1 fig-15-2-missing eq-estimands" data-source-refs="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2</span></header>
+      <h1>처치를 받은 결과와 받지 않은 결과를 동시에 볼 수는 없습니다</h1>
+      <p class="lead">종목 A가 편입되어 3% 올랐습니다. 편입되지 않았다면 얼마였을까요?</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="두 잠재적 결과 중 하나는 항상 관측할 수 없다" class="deck-report-figure"><img src="assets/figs/fig-15-2-missing.svg" alt="네 관측마다 Y(1)과 Y(0) 가운데 하나만 채워지고 개별 효과는 모두 물음표인 표"></figure>
+          <div class="teaching-rows">
+            <article><h2>Y(1)과 Y(0)</h2><p>처치를 받았을 때와 받지 않았을 때의 결과입니다. 둘 중 하나만 관측됩니다.</p></article>
+            <article><h2>평균으로 재기</h2><p>개별 효과 대신 평균 처치효과(ATE), 처치집단 평균 처치효과(ATT), 상태별 조건부 평균 처치효과(CATE)를 잽니다.</p></article>
+            <article><h2>미리 정할 것</h2><p>대상, 시점, 기간, 비교 기준을 모델보다 먼저 적습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">편입된 둘의 효과가 2%, 나머지가 0%라면 평균 처치효과는 1%, 처치집단 평균 처치효과는 2%입니다.</p>
+      <p class="slide-terms"><b>용어</b> ATE = Average Treatment Effect · ATT = Average Treatment Effect on the Treated · CATE = Conditional Average Treatment Effect</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s152-u1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-assumptions" aria-label="인과라고 부르기 위한 네 가정" data-report-refs="s152 s152-u1 eq-positivity" data-source-refs="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2</span></header>
+      <h1>인과 효과라고 말하려면 네 가정이 필요합니다</h1>
+      <p class="lead">시장에서는 네 가정 모두 쉽게 깨집니다.</p>
+      <div class="slide-body">
+        <table class="teaching-table"><caption><span data-deck-caption="table">표 2</span> 네 가정과 시장에서 깨지는 모습</caption>
+          <thead><tr><th>가정</th><th>뜻</th><th>시장에서 깨지는 예시</th></tr></thead>
+          <tbody>
+            <tr><td>일관성</td><td>받은 처치의 결과가 그 처치의 잠재적 결과와 같다</td><td>“편입”의 비중이 펀드마다 다름</td></tr>
+            <tr><td>중첩</td><td>처치·비처치 표본이 모두 있다</td><td>스트레스 시기에 전 종목이 편입됨</td></tr>
+            <tr><td>간섭 없음</td><td>한 종목의 처치가 다른 종목의 결과를 바꾸지 않는다</td><td>편입 자금이 빠진 종목의 가격도 움직임</td></tr>
+            <tr><td>조건부 교환가능성</td><td>통제변수가 같으면 처치는 무작위나 다름없다</td><td>잴 수 없는 투자 심리가 남아 있음</td></tr>
+          </tbody></table>
+      </div>
+      <p class="takeaway">가정이 맞다고 전제하지 말고, 다른 사람이 검토할 수 있게 적어 둡니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#eq-positivity">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-backdoor" aria-label="층을 맞춘 비교" data-report-refs="s152 s152-u2 fig-15-2-backdoor-calc" data-source-refs="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2</span></header>
+      <h1>국면별로 비교하면 차이가 1.4%p에서 0.2%p로 줄어듭니다</h1>
+      <p class="lead">처치된 50건 중 45건이 평온한 시기에 몰려 있는 예시입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="층 안에서 비교하고 모집단 비중으로 평균하면 국면 차이가 제거된다" class="deck-report-figure"><img src="assets/figs/fig-15-2-backdoor-calc.svg" alt="평온과 스트레스 층에서 처치 차이는 각각 0.2%p이고, 원시 비교는 1.4%p, 층을 맞춘 비교는 0.2%p인 계산표"></figure>
+          <div class="teaching-rows">
+            <article><h2>원시 비교</h2><p>0.8%와 −0.6%를 그대로 비교하면 국면 차이까지 처치 효과로 계산됩니다.</p></article>
+            <article><h2>층을 맞춘 비교</h2><p>국면마다 차이를 구한 다음 전체 비중 0.6과 0.4로 평균합니다.</p></article>
+            <article><h2>백도어 기준</h2><p>처치로 들어오는 뒷문 경로를 모두 막고, 처치 때문에 생긴 변수는 넣지 않습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">평균을 낼 때는 처치군의 비중 대신 모집단 전체의 비중을 씁니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-2-backdoor-calc">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-adjust-formula" aria-label="조정 공식 읽기" data-report-refs="s152 s152-u2 eq-backdoor-mean eq-bde-read" data-source-refs="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2</span></header>
+      <h1>조정 공식은 층별 평균에 전체 비중을 곱해 더한 값입니다</h1>
+      <p class="lead">앞 슬라이드의 초록 상자를 식으로 쓴 것입니다.</p>
+      <div class="slide-body">
+        <div class="formula-main">\[\mathbb{E}[Y \mid do(T = t)] = \sum_{w} \mathbb{E}\left[Y \mid T = t, W = w\right] P(W = w)\]</div>
+        <div class="teaching-rows">
+          <article><h2>do(T = t)</h2><p>모두의 처치를 t로 맞췄다는 뜻입니다. 처치가 t인 표본만 고르는 것과는 다릅니다.</p></article>
+          <article><h2>계산</h2><p>t=1이면 1.0×0.6+(−1.0)×0.4=0.2%, t=0이면 0.8×0.6+(−1.2)×0.4=0.0%입니다.</p></article>
+          <article><h2>방법의 차이</h2><p>회귀, 매칭, 이중 머신러닝(DML, Double Machine Learning)은 층 안의 평균을 구하는 방법만 다릅니다.</p></article>
+        </div>
+      </div>
+      <p class="takeaway">W가 올바른 조정 집합일 때만 이 값을 인과 효과로 읽을 수 있습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#eq-backdoor-mean">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-badcontrol-code" aria-label="실습: 나쁜 통제" data-report-refs="s152 nb-bad-control" data-source-refs="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2 · 실습 코드</span></header>
+      <h1>정답을 아는 자료에 나쁜 통제를 넣어 봅니다</h1>
+      <p class="lead">합성 자료 6,000건입니다. 총효과는 1.0, 직접효과는 0.2로 정했습니다.</p>
+      <div class="slide-body">
+        <pre data-code-language="Python"><code># 준비(생략): numpy as np, LinearRegression, n15 = 6000, rng15
+a15, b15, c15, d15 = rng15.normal(size=(4, n15))
+
+mediator15 = a15 + b15                      # 처치가 만드는 중간 변수
+med_y15 = .2 * a15 + .8 * mediator15 + c15  # 총효과 1.0
+direct15 = LinearRegression().fit(
+    np.column_stack([a15, mediator15]), med_y15).coef_[0]
+
+collider15 = a15 + b15 + d15                # a15와 b15의 공통 결과
+bad_control15 = LinearRegression().fit(
+    np.column_stack([a15, collider15]), b15).coef_[0]</code></pre>
+        <p class="explain-line">a15와 b15는 서로 관계가 없습니다. 충돌변수를 넣으면 어떻게 될까요?</p>
+      </div>
+      <p class="takeaway">다음 슬라이드에서 통제 전후의 계수를 비교합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#nb-bad-control">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-badcontrol-result" aria-label="실습 결과: 없던 연관" data-report-refs="s152 nb-bad-control nb-bad-control-output tab-nb-bad-control" data-source-refs="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2 · 실습 결과</span></header>
+      <h1>충돌변수를 넣으니 없던 관계가 −0.51로 나왔습니다</h1>
+      <p class="lead">앞 코드의 출력입니다(이번 실행, 저장 출력과 같음).</p>
+      <div class="slide-body">
+        <table class="teaching-table"><caption><span data-deck-caption="table">표 3</span> 통제 여부에 따른 회귀계수</caption>
+          <thead><tr><th>회귀</th><th>추정 계수</th><th>모집단 값</th><th>읽는 법</th></tr></thead>
+          <tbody>
+            <tr><td>매개변수를 넣지 않음</td><td>0.999</td><td>1.0</td><td>총효과</td></tr>
+            <tr><td>매개변수를 통제</td><td>0.233</td><td>0.2</td><td>직접효과만 남음</td></tr>
+            <tr><td>독립인 두 변수</td><td>−0.009</td><td>0.0</td><td>관계 없음</td></tr>
+            <tr><td>충돌변수를 통제</td><td>−0.513</td><td>−0.5</td><td>가짜 연관이 생김</td></tr>
+          </tbody></table>
+        <p class="explain-line">매개변수를 통제하면 직접효과만 재게 됩니다. 계산이 틀린 것은 아닙니다. −0.5는 이 생성식에서 나온 값입니다.</p>
+      </div>
+      <p class="takeaway">변수를 더 넣는다고 추정이 안전해지지는 않습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#nb-bad-control-output">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-timing" aria-label="시점 규율" data-report-refs="s152 s152-u2 fig-15-2-finance-dag" data-source-refs="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2</span></header>
+      <h1>통제변수는 처치 전에 알려진 값이어야 합니다</h1>
+      <p class="lead">배분을 결정한 날 t보다 앞선 변수만 통제 후보입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="처치 시점을 기준으로 통제할 변수와 뺄 변수를 나눈다" class="deck-report-figure"><img src="assets/figs/fig-15-2-finance-dag.svg" alt="처치 전의 변동성과 유동성은 처치와 결과로, 처치는 결과와 혼잡과 관심 표시로 향하고, 관측 불가능한 심리는 관심 표시와 결과로 점선을 보내는 시간순 방향성 비순환 그래프"></figure>
+          <div class="teaching-rows">
+            <article><h2>좋은 통제</h2><p>전날 시가총액, 공시된 레버리지, 사건 전 수익률의 변동성</p></article>
+            <article><h2>나쁜 통제</h2><p>사건 뒤 실적, 애널리스트 수정, 실현 스프레드, 미래 수익률로 계산한 변수</p></article>
+            <article><h2>이것만으로는 부족</h2><p>처치 전 변수라도 과거 성과와 관심이 함께 만든 충돌변수일 수 있습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">시점을 먼저 확인하고, 최종 판단은 방향성 비순환 그래프(DAG, Directed Acyclic Graph)로 합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-2-finance-dag">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-designs" aria-label="대안 식별 설계" data-report-refs="s152 s152-u3 fig-src-15-1" data-source-refs="section:15.2 figure:15.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2 · 그림 15.1</span></header>
+      <h1>교란을 제대로 통제할 수 없으면 다른 비교 방법을 찾습니다</h1>
+      <p class="lead">설계마다 비교 기준이 다릅니다. 도구변수의 ×는 Z에서 Y로 바로 가는 경로가 없어야 한다는 뜻입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="그림 15.1 · 대안적 식별 설계들은 서로 다른 비교를 사용해 인과 효과를 분리합니다" class="deck-report-figure"><img src="assets/figs/fig-src-15-1.svg" alt="백도어 조정, 도구변수, 이중차분, 회귀불연속, 사건 연구 반사실, 설계 선택의 여섯 칸으로 된 비교 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>백도어</h2><p>비슷한 표본끼리 비교합니다.</p></article>
+            <article><h2>도구변수 · 이중차분</h2><p>외부 충격이나 통제 집단의 추세를 이용합니다.</p></article>
+            <article><h2>회귀불연속 · 사건 연구</h2><p>경계기준값 건너편이나 과거 관계로 만든 경로와 비교합니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">교란이 전혀 없다고 가정하는 대신, 특정한 변동에 대한 가정을 세웁니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-15-1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-design-calc" aria-label="네 설계의 계산과 위협" data-report-refs="s152 s152-u4 s152-u5 s152-u6 s152-u7 s152-u8" data-source-refs="section:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.2</span></header>
+      <h1>설계마다 계산 방법과 먼저 의심할 점이 다릅니다</h1>
+      <p class="lead">숫자는 이해를 돕기 위해 만든 예시입니다.</p>
+      <div class="slide-body">
+        <table class="teaching-table"><caption><span data-deck-caption="table">표 4</span> 네 설계의 계산 예시와 전제</caption>
+          <thead><tr><th>설계</th><th>계산 예시</th><th>전제</th><th>먼저 의심할 것</th></tr></thead>
+          <tbody>
+            <tr><td>도구변수</td><td>0.2%p ÷ 10%p = 2%p</td><td>도구는 처치를 거쳐서만 작용</td><td>다른 경로(관심·유동성)</td></tr>
+            <tr><td>이중차분</td><td>(16−10) − (11−9) = 4bp, 곧 0.04%p</td><td>처치가 없었다면 나란한 추세</td><td>섹터 충격, 변하는 베타</td></tr>
+            <tr><td>회귀불연속</td><td>경계기준값 양쪽의 간격</td><td>경계에서 매끄러운 잠재적 결과</td><td>순위 조작, 적은 표본</td></tr>
+            <tr><td>사건 연구</td><td>실제 경로 − 무사건 경로</td><td>안정적 관계, 오염 없는 통제</td><td>통제로 번진 충격</td></tr>
+          </tbody></table>
+      </div>
+      <p class="takeaway">항상 더 나은 설계는 없습니다. 설계를 바꾸면 필요한 가정도 바뀝니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s152-u8">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-div-3" aria-label="15.3 반박" data-report-refs="s153" data-source-refs="section:15.3" data-section-divider="15.3" data-source-title="section:15.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.3</span></header>
+      <h1>검증과 반박 — 주장이 어떻게 틀릴 수 있는지 묻기</h1>
+      <p class="lead">추정치가 틀렸는지 어떤 검사로 확인할 수 있을까요?</p>
+      <div class="slide-body">
+        <div class="section-number" aria-hidden="true">15.3</div>
+      </div>
+      <p class="takeaway">검사로 주장의 약점은 찾을 수 있지만, 인과를 증명할 수는 없습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s153">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-checks" aria-label="세 가지 반박 질문" data-report-refs="s153 fig-15-3-three-checks" data-source-refs="section:15.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.3</span></header>
+      <h1>세 검사는 서로 다른 문제를 찾습니다</h1>
+      <p class="lead">하나를 통과해도 나머지 검사가 필요합니다.</p>
+      <div class="slide-body">
+        <div class="teaching-wide-visual">
+          <figure data-deck-figure-title="세 검사는 서로 다른 문제를 찾는다" class="deck-report-figure"><img src="assets/figs/fig-15-3-three-checks.svg" alt="없어야 할 효과는 플라시보와 음성 대조, 누락 교란의 크기는 민감도 분석, 지속성은 안정성 검사로 이어지고 각각 실패했을 때 의심할 것이 적힌 그림"></figure>
+          <p class="figure-reading">플라시보 검정은 임의로 섞은 처치나 사건이 없던 날짜로, 음성 대조는 반응할 수 없는 결과로 분석 방법을 시험합니다. 민감도 분석은 관측되지 않은 교란의 강도를, 안정성 검사는 표본·명세·결과를 바꿔 봅니다.</p>
+        </div>
+      </div>
+      <p class="takeaway">통과하면 “검토한 범위에서는 믿을 만하다”, 탈락하면 “아직 가설이다”라고 적습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-3-three-checks">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-placebo" aria-label="플라시보와 음성 대조 읽기" data-report-refs="s153 s153-u1 fig-15-3-placebo eq-placebo-z" data-source-refs="section:15.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.3</span></header>
+      <h1>플라시보 처치로도 비슷한 값이 나오면 증거가 되지 못합니다</h1>
+      <p class="lead">점은 플라시보 처치(임의로 섞은 처치)로 얻은 추정치, 세로선은 원래 추정치입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="원래 추정치가 플라시보 분포에서 떨어져 있어야 한다" class="deck-report-figure"><img src="assets/figs/fig-15-3-placebo.svg" alt="왼쪽은 원래 추정치가 플라시보 추정치 점들의 바깥에 있고 오른쪽은 점들 한가운데에 있는 두 패널"></figure>
+          <div class="teaching-rows">
+            <article><h2>거리 계산</h2><p>상장지수펀드(ETF, Exchange Traded Fund) 모멘텀: (−0.0506+0.0003)÷0.0133 ≈ −3.8 표준편차(공식 저장 출력)</p></article>
+            <article><h2>음성 대조</h2><p>펀딩 프리미엄이 이미 끝난 과거 수익률과 더 크게 연관됐습니다. 크기는 본 효과의 약 3배입니다.</p></article>
+            <article><h2>해석</h2><p>막지 못한 경로가 남아 있다는 신호입니다. 원인까지는 알 수 없습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">플라시보 효과가 꼭 0일 필요는 없습니다. 원래 추정치가 점들에서 얼마나 떨어져 있는지 봅니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s153-u1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-sensitivity" aria-label="민감도와 안정성" data-report-refs="s153 s153-u2 s153-u3 fig-15-3-sensitivity" data-source-refs="section:15.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.3</span></header>
+      <h1>관측되지 않은 교란이 얼마나 강하면 결론이 뒤집힐까요?</h1>
+      <p class="lead">선형 예시입니다. 숨은 원인이 처치를 a, 결과를 b만큼 움직이면 추정치에 a×b가 섞입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="결론이 뒤집히는 교란의 강도를 찾는다" class="deck-report-figure"><img src="assets/figs/fig-15-3-sensitivity.svg" alt="가로축은 관측되지 않은 교란의 강도 a 곱하기 b, 세로축은 교란을 뺀 효과. 추정치 0.40은 강도 0.3에서도 0.10으로 양수이고 추정치 0.20은 강도 0.20에서 0이 된 뒤 음수로 바뀌는 선 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>추정치가 0.20이면</h2><p>a와 b가 0.5씩이면 0.20−0.25=−0.05가 되어 부호가 바뀝니다.</p></article>
+            <article><h2>추정치가 0.40이면</h2><p>같은 크기의 교란을 빼도 0.15가 남습니다.</p></article>
+            <article><h2>안정성</h2><p>기간·국면, 통제·학습기, 결과도 하나씩 바꿔 봅니다. 한 국면에서만 나타나면 “그 국면에서”라고 적습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">교란이 약한데도 결론이 뒤집히면 인과 효과의 증거로 쓰지 않고 가설로 남겨 둡니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s153-u2">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-div-4" aria-label="15.4 이중 머신러닝" data-report-refs="s154" data-source-refs="section:15.4" data-section-divider="15.4" data-source-title="section:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4</span></header>
+      <h1>이중 머신러닝(DML)으로 요인 효과 분리하기 — 두 번 예측하고 남는 것을 회귀하기</h1>
+      <p class="lead">교란변수가 많을 때 한 요인의 효과만 어떻게 구할까요?</p>
+      <div class="slide-body">
+        <div class="section-number" aria-hidden="true">15.4</div>
+      </div>
+      <p class="takeaway">표본을 칸으로 나누는 대신, 교란변수로 설명되는 부분을 예측해서 뺍니다.</p>
+      <p class="slide-terms">해설판 제목: DML로 요인 효과 분리하기 — 두 번 예측하고 남는 것을 회귀하기 · DML = Double Machine Learning</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s154">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-residual" aria-label="잔차끼리의 비교" data-report-refs="s154 s154-u1 fig-15-4-residual eq-dml-slope" data-source-refs="section:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4</span></header>
+      <h1>예측하고 남은 부분끼리 비교합니다</h1>
+      <p class="lead">변동성으로 모멘텀과 수익률을 각각 예측합니다. 실제 값과 예측의 차이를 잔차라고 합니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="예측하고 남은 부분끼리 비교한다" class="deck-report-figure"><img src="assets/figs/fig-15-4-residual.svg" alt="두 관측치의 처치와 결과에 대해 관측값, 예측값, 잔차를 적고 잔차의 곱과 제곱으로 기울기 0.4를 구하는 계산 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>결과의 잔차</h2><p>수익률이 5.0%이고 예측이 4.6%이면, 변동성으로 설명되지 않는 부분은 0.4입니다.</p></article>
+            <article><h2>처치의 잔차</h2><p>모멘텀이 3이고 예측이 2이면 남는 부분은 1입니다.</p></article>
+            <article><h2>기울기</h2><p>처치가 1 움직일 때 결과가 0.4 움직입니다. 이 값이 이중 머신러닝(DML, Double Machine Learning) 추정치입니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">통제변수로 처치를 거의 다 예측할 수 있으면 분모가 작아져 추정이 불안정해집니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-4-residual">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-dml-flow" aria-label="이중 머신러닝의 전체 흐름" data-report-refs="s154 s154-u1 fig-src-15-2 fig-15-4-crossfit" data-source-refs="section:15.4 figure:15.2">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4 · 그림 15.2</span></header>
+      <h1>학습에 쓰는 표본과 잔차를 계산하는 표본을 나눕니다</h1>
+      <p class="lead">두 예측 모델에서 나온 잔차로 직교 회귀를 합니다.</p>
+      <div class="slide-body">
+        <div class="teaching-wide-visual">
+          <figure data-deck-figure-title="그림 15.2 · 이중 머신러닝 워크플로: 처치와 결과를 모두 교란변수에 대해 직교화한 뒤 잔차를 회귀합니다" class="deck-report-figure"><img src="assets/figs/fig-src-15-2.svg" alt="관측 데이터가 결과 모델과 처치 모델로 갈라지고 두 잔차가 직교 회귀를 거쳐 신뢰구간이 있는 인과 효과가 되며 교차 적합이 두 모델에 점선으로 연결된 흐름도"></figure>
+          <p class="figure-reading">교차 적합(점선)은 자료를 여러 묶음(폴드)으로 나누어, 과적합이 잔차에 섞이지 않게 합니다. 시계열에서는 과거로 학습하고, 맞히려는 답(레이블)이 겹치지 않게 간격을 둡니다.</p>
+        </div>
+      </div>
+      <p class="takeaway">월요일과 화요일의 21일 수익률은 20일이 겹칩니다. 무작위로 나누면 답을 미리 보게 됩니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-15-2">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-score" aria-label="예측 오차에 둔감한 이유" data-report-refs="s154 s154-u1 eq-score eq-rate" data-source-refs="section:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4</span></header>
+      <h1>예측 오차는 제곱 크기로만 효과에 섞입니다</h1>
+      <p class="lead">두 예측이 각각 0.1만큼 틀리고 표본이 10,000개일 때의 예시입니다.</p>
+      <div class="slide-body">
+        <div class="formula-main">\[\psi = (T - m(X))\,\big(Y - \ell(X) - \theta\,(T - m(X))\big)\]</div>
+        <div class="teaching-rows">
+          <article><h2>점수 ψ</h2><p>처치의 잔차에 결과의 남은 부분을 곱합니다. 이 값의 평균을 0으로 만드는 θ가 추정치입니다.</p></article>
+          <article><h2>오차의 크기</h2><p>예측을 그대로 대입하는 방식은 편향 0.1이 남습니다. 이중 머신러닝(DML, Double Machine Learning)은 오차의 곱과 제곱인 0.01 크기만 남고, 이는 우연한 오차와 같은 수준입니다.</p></article>
+          <article><h2>조건</h2><p>신뢰구간이 맞으려면 예측 오차가 이보다 빨리 줄어야 합니다. 예측이 부정확하면 이 조건을 채우지 못합니다.</p></article>
+        </div>
+      </div>
+      <p class="takeaway">직교 점수로 추정 오차는 줄일 수 있지만, 식별이 잘못된 문제는 고칠 수 없습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#eq-score">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-hidden-code" aria-label="실습: 관측되지 않은 교란" data-report-refs="s154 nb-hidden-confounder" data-source-refs="section:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4 · 실습 코드</span></header>
+      <h1>관측되지 않은 교란이 있을 때 이중 머신러닝(DML)을 돌려 봅니다</h1>
+      <p class="lead">합성 자료 6,000건이고 정답 수치는 0.4입니다. 독립 표본이라 무작위 5폴드를 씁니다.</p>
+      <div class="slide-body">
+        <pre data-code-language="Python"><code># 준비(생략): import, rng15 = np.random.default_rng(15), n15 = 6000, tau15 = .4
+w15, u15, v15, e15 = rng15.normal(size=(4, n15))
+t15 = .8 * w15 + u15 + v15                     # 두 교란이 처치를 움직인다
+y15 = tau15 * t15 + 1.2 * w15 + 2 * u15 + e15  # 정답 수치 0.4
+
+folds15 = list(KFold(5, shuffle=True, random_state=15).split(w15))
+naive15 = LinearRegression().fit(t15[:, None], y15).coef_[0]
+omit15 = cross_fitted_plr(w15[:, None], t15, y15, folds15)   # u15 누락
+observe15 = cross_fitted_plr(
+    np.column_stack([w15, u15]), t15, y15, folds15)</code></pre>
+        <p class="explain-line">cross_fitted_plr은 폴드마다 두 예측을 다시 적합하고, 잔차끼리 회귀한 기울기를 돌려줍니다.</p>
+      </div>
+      <p class="takeaway">u15를 통제하지 않아도 이중 머신러닝(DML, Double Machine Learning)으로 0.4에 가까운 값이 나올까요?</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#nb-hidden-confounder">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-hidden-result" aria-label="실습 결과: 이중 머신러닝도 틀린다" data-report-refs="s154 nb-hidden-confounder nb-hidden-output fig-15-4-hidden" data-source-refs="section:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4 · 실습 결과</span></header>
+      <h1>교차 적합을 해도 관측되지 않은 교란은 남습니다</h1>
+      <p class="lead">앞 코드의 출력입니다(이번 실행, 저장 출력과 같음).</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="이중 머신러닝은 관측한 교란만 통제한다" class="deck-report-figure"><img src="assets/figs/fig-15-4-hidden.svg" alt="정답 수치 0.4에 대해 naive regression 1.505, W만 통제한 이중 머신러닝 1.402, W와 U를 모두 통제한 이중 머신러닝 0.395를 비교한 막대 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>W만 통제</h2><p>1.402로 정답 수치 0.4의 3.5배입니다. 아무것도 통제하지 않은 1.505와 큰 차이가 없습니다.</p></article>
+            <article><h2>U까지 통제</h2><p>0.395로 정답 수치에 가까워집니다.</p></article>
+            <article><h2>해석</h2><p>추정 절차는 같은데 무엇을 통제했는지에 따라 값이 달라졌습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">이중 머신러닝(DML, Double Machine Learning)은 추정 문제를 다룹니다. 식별 문제는 따로 해결해야 합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#nb-hidden-output">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-momentum" aria-label="ETF 모멘텀의 효과" data-report-refs="s154 s154-u2 fig-15-4-ci fig-15-4-nuisance" data-source-refs="section:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4</span></header>
+      <h1>교란을 빼고 나니 음의 효과가 더 커졌습니다</h1>
+      <p class="lead">처치는 6개월 모멘텀 점수, 결과는 이후 21일 수익률입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="교란을 통제하니 음의 효과가 더 커졌다" class="deck-report-figure"><img src="assets/figs/fig-15-4-ci.svg" alt="naive regression(보통최소제곱) 마이너스 0.0385와 EconML 이중 머신러닝 마이너스 0.0537의 95% 신뢰구간, 수동 이중 머신러닝 마이너스 0.0494의 점 추정치를 비교한 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>naive regression(교란 미통제)</h2><p>크기가 이중 머신러닝(DML, Double Machine Learning)보다 약 28% 작습니다. 교란 때문에 효과가 작아 보였습니다.</p></article>
+            <article><h2>학습기 민감도</h2><p>두 예측 모델(뉴선스)을 바꾸면 −0.055에서 −0.088까지 1.6배 차이가 납니다.</p></article>
+            <article><h2>남은 의심</h2><p>저장 출력에서 처치를 미래 값으로 바꿔도 본 효과의 70%가 넘는 효과가 나왔습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">부호는 그대로지만 크기는 모델과 시기에 따라 달라집니다.</p>
+      <p class="slide-terms"><b>용어</b> OLS = Ordinary Least Squares</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-4-ci">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-outcome" aria-label="결과 변수의 선택" data-report-refs="s154 s154-u3 fig-15-4-outcome tab-src-15-3" data-source-refs="section:15.4 table:15.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4 · 표 15.3</span></header>
+      <h1>메커니즘에 가까운 결과가 반박 검사에서 더 안정적입니다</h1>
+      <p class="lead">무기한 선물이 현물보다 유난히 비싼 순간(프리미엄이 평균보다 표준편차의 2배 넘게 높음)을 처치로 봅니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="메커니즘에 가까운 결과의 추정치가 더 안정적이다" class="deck-report-figure"><img src="assets/figs/fig-15-4-outcome.svg" alt="극단적 펀딩 프리미엄이 차익거래 유인을 거쳐 프리미엄 회귀로 이어지는 실선 경로와 심리·레버리지가 처치와 수익률을 함께 움직이는 점선 경로, 그리고 두 결과의 드리프트와 플라시보 비율 막대"></figure>
+          <div class="teaching-rows">
+            <article><h2>프리미엄 회귀</h2><p>차익거래가 프리미엄을 낮추는 쪽으로 작용합니다. 비용·유동성·자금이 허락할 때입니다.</p></article>
+            <article><h2>선행 수익률</h2><p>심리, 레버리지, 변동성이 함께 영향을 줍니다.</p></article>
+            <article><h2>지표의 뜻</h2><p>드리프트는 다른 구간에서 값이 바뀐 비율, 플라시보 비율은 플라시보 효과 ÷ 원래 효과입니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">프리미엄 회귀의 드리프트 51%도 작은 값은 아닙니다. 평범한 평균 회귀도 섞여 있습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-4-outcome">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-scaling" aria-label="국면별 영향과 포지션 크기" data-report-refs="s154 s154-u4 fig-15-4-scaling eq-scale" data-source-refs="section:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4</span></header>
+      <h1>국면별 영향에 따라 포지션 크기를 바꿉니다</h1>
+      <p class="lead">학습 기간(2007-01–2022-11)에 정한 규칙을 이후 기간에 그대로 적용합니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="국면별 영향이 포지션 승수로 바뀌는 과정" class="deck-report-figure"><img src="assets/figs/fig-15-4-scaling.svg" alt="저변동성 0.17, 중간 변동성 0.55, 고변동성 마이너스 0.97을 최대 절댓값으로 나눈 뒤 승수 1.09, 1.28, 0.50이 되는 계산 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>국면별 영향</h2><p>저변동성 +0.019, 중간 +0.043, 고변동성 −0.066입니다. 고변동성에서만 음수입니다.</p></article>
+            <article><h2>승수</h2><p>1 + 0.5 × (비율 ÷ 최대 절댓값)으로 구하고, 0.5와 1.5 사이로 제한합니다.</p></article>
+            <article><h2>분모의 뜻</h2><p>국면 안에서 영향이 흩어진 정도입니다. 추정의 표준오차와는 다릅니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">영향이 음수인 국면에서는 절반으로 줄이고, 영향이 뚜렷한 국면에서는 늘립니다.</p>
+      <p class="slide-terms"><b>용어</b> CATE = Conditional Average Treatment Effect</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-4-scaling">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-sharpe" aria-label="테스트 기간의 성적" data-report-refs="s154 s154-u4 fig-15-4-sharpe" data-source-refs="section:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.4</span></header>
+      <h1>인과 전략의 성적이 가장 나았지만 샤프 비율은 음수입니다</h1>
+      <p class="lead">2022-12–2025-12 테스트 기간의 샤프 비율이며, 거래 비용 0.10%를 뺐습니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="인과 전략의 샤프 비율이 셋 중 가장 높지만 0보다 작다" class="deck-report-figure"><img src="assets/figs/fig-15-4-sharpe.svg" alt="학습 기간 샤프 비율은 단순 0.12, 인과 0.23, 휴리스틱 0.20이고 테스트 기간은 각각 마이너스 0.18, 마이너스 0.05, 마이너스 0.11인 막대 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>결과</h2><p>테스트 기간 −0.05로 셋 중 가장 높지만 0보다 작습니다.</p></article>
+            <article><h2>이유</h2><p>모멘텀의 정보계수(IC, Information Coefficient)가 +0.023에서 −0.053으로 바뀌었습니다.</p></article>
+            <article><h2>주의할 점</h2><p>이 표본에서 나온 결과입니다. 겹치는 21일 수익률로 계산한 대용 지표라 실제 운용 성과와 다릅니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">포지션 크기를 조절해 손실은 줄일 수 있지만, 신호의 방향이 뒤집히면 수익을 내지 못합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-4-sharpe">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-div-5" aria-label="15.5 베이지안 구조적 시계열" data-report-refs="s155" data-source-refs="section:15.5" data-section-divider="15.5" data-source-title="section:15.5">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.5</span></header>
+      <h1>베이지안 구조적 시계열로 사건 영향 측정하기 — synthetic twin과의 차이</h1>
+      <p class="lead">비교할 대상이 없는 한 번뿐인 사건은 어떻게 평가할까요?</p>
+      <div class="slide-body">
+        <div class="section-number" aria-hidden="true">15.5</div>
+      </div>
+      <p class="takeaway">사건이 없었을 때의 경로를 자료로 추정합니다.</p>
+      <p class="slide-terms">해설판 제목: 베이지안 구조적 시계열로 사건 영향 측정하기 — 합성 쌍둥이와의 간극</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s155">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-bsts" aria-label="synthetic twin을 만드는 원리" data-report-refs="s155 s155-u1 fig-src-15-3 eq-bsts-effect" data-source-refs="section:15.5 figure:15.3">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.5 · 그림 15.3</span></header>
+      <h1>발표가 없었을 때의 가격을 추정해 실제 가격과 비교합니다</h1>
+      <p class="lead">대상은 미국 중기 국채(IEF)입니다. 발표 전 60거래일로 학습하고, 발표 후 20거래일을 비교합니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="그림 15.3 · 베이지안 구조적 시계열은 사건 전 통제 관계에서 반사실을 구성한 뒤, 관측 계열과 투영 계열의 간극을 인과 영향으로 잽니다" class="deck-report-figure"><img src="assets/figs/fig-src-15-3.svg" alt="사전 60일 동안 겹쳐 움직이던 실제 경로와 반사실 경로가 연방공개시장위원회 발표 뒤 20일 동안 벌어지고 빗금 친 간격에 추정 인과 영향 플러스 0.68%가 적힌 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>만드는 법</h2><p>대상의 흐름(수준·추세)에 통제와 함께 움직인 정도를 더한 경로가 synthetic twin입니다.</p></article>
+            <article><h2>재는 것</h2><p>synthetic twin이 101이고 실제가 103이면 그날의 효과는 2입니다. 20일을 더하면 누적 효과입니다.</p></article>
+            <article><h2>두 가정</h2><p>이전에 학습한 관계가 유지되고, 발표가 통제에 영향을 주지 않아야 합니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">+0.68%는 원서 그림에 적힌 예시 값입니다. 뒤에 나오는 네 발표와는 다른 숫자입니다.</p>
+      <p class="slide-terms"><b>용어</b> FOMC = Federal Open Market Committee · BSTS = Bayesian Structural Time Series</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-15-3">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-contam" aria-label="통제가 오염되면" data-report-refs="s155 s155-u1 fig-15-5-contam eq-contamination" data-source-refs="section:15.5">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.5</span></header>
+      <h1>통제가 오염되면 추정치가 작아지거나 커지고, 부호도 바뀔 수 있습니다</h1>
+      <p class="lead">추정치 ≈ 실제 효과 × (1 − β×α). β는 통제의 반응 계수, α는 통제로 번진 비율입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="통제가 오염되면 추정치가 작아지거나 커지거나 부호가 바뀐다" class="deck-report-figure"><img src="assets/figs/fig-15-5-contam.svg" alt="가로축 베타 곱하기 알파가 음수이면 과장, 0과 1 사이이면 감쇠, 1을 넘으면 부호 반전이 되는 직선 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>0.5이면</h2><p>synthetic twin이 효과의 절반을 따라가서 추정치도 절반이 됩니다.</p></article>
+            <article><h2>−0.5이면</h2><p>추정치가 1.5배로 커집니다.</p></article>
+            <article><h2>1.5이면</h2><p>부호가 반대로 나옵니다. 오염되면 항상 작게 나온다고 생각하면 안 됩니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">연방공개시장위원회(FOMC, Federal Open Market Committee) 발표는 통제 자산에도 영향을 줄 수 있어, 처치를 받지 않은 자산이라고 보기 어렵습니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-5-contam">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-validation" aria-label="네 발표의 검증" data-report-refs="s155 s155-u2 s155-u3 s155-u4 fig-15-5-validation" data-source-refs="section:15.5">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.5</span></header>
+      <h1>네 발표가 모두 유의했지만, 발표가 없던 날도 절반 넘게 유의했습니다</h1>
+      <p class="lead">누적 효과 +0.59, −0.28, −0.09, −0.29. 95% 구간이 모두 0을 벗어났습니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="비사건일의 절반 넘게 유의하고, 통제도 대부분 반응했다" class="deck-report-figure"><img src="assets/figs/fig-15-5-validation.svg" alt="왼쪽은 플라시보 날짜 12개 중 7개가 0을 배제한 점 그림, 오른쪽은 선진국 주식·유럽·호주·극동 주식·원자재 세 통제와 네 발표의 12칸 중 10칸이 반응한 격자"></figure>
+          <div class="teaching-rows">
+            <article><h2>플라시보</h2><p>발표가 없던 12일 중 7일에서도 유의했습니다. false positive가 58%입니다.</p></article>
+            <article><h2>통제 검사</h2><p>통제를 대상으로 놓고 돌려도 12칸 중 10칸이 반응했습니다.</p></article>
+            <article><h2>결론</h2><p>이 통제로 만든 베이지안 구조적 시계열(BSTS)은 연방공개시장위원회(FOMC) 발표를 평가하기에 적절하지 않습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">검증 결과를 먼저 확인합니다. 설계가 탈락하면 개별 추정치는 해석하지 않습니다.</p>
+      <p class="slide-terms"><b>용어</b> BSTS = Bayesian Structural Time Series · FOMC = Federal Open Market Committee</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-5-validation">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-units" aria-label="입력 단위의 함정" data-report-refs="s155 s155-u3 s155-u4 fig-15-5-units" data-source-refs="section:15.5">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.5</span></header>
+      <h1>무엇을 더했는지에 따라 2%도 되고 21%도 됩니다</h1>
+      <p class="lead">매일 0.1%씩 더 오른 같은 사건을 두 가지 방법으로 더한 예시입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="무엇을 더하는지에 따라 같은 사건이 2%나 21%가 된다" class="deck-report-figure"><img src="assets/figs/fig-15-5-units.svg" alt="매일 0.001인 일별 로그수익률 차이의 합은 0.02이고 점점 커지는 로그가격 수준 차이의 합은 0.21인 두 막대 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>수익률 차이의 합</h2><p>마지막 날의 가격 차이와 같은 2%입니다.</p></article>
+            <article><h2>가격 수준 차이의 합</h2><p>21%는 두 경로 사이의 면적입니다. 수익률로 읽으면 안 됩니다.</p></article>
+            <article><h2>공식 저장 출력</h2><p>입력을 일별 수익률로 바꾸니 사건은 1/4, 플라시보는 0/12만 유의했습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">0/12라고 해서 false positive가 없다고 단정할 수는 없습니다. 입력 단위부터 확인합니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-5-units">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-div-6" aria-label="15.6 인과 발견" data-report-refs="s156" data-source-refs="section:15.6" data-section-divider="15.6" data-source-title="section:15.6">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.6</span></header>
+      <h1>관측 데이터로부터의 인과 발견(Causal discovery) — 인과 구조를 사람이 정하지 않고 데이터로부터 추론하기</h1>
+      <p class="lead">변수 사이의 인과 관계를 데이터에서 찾을 수 있을까요?</p>
+      <div class="slide-body">
+        <div class="section-number" aria-hidden="true">15.6</div>
+      </div>
+      <p class="takeaway">여기서 얻은 답은 검증이 필요한 가설로 다룹니다.</p>
+      <p class="slide-terms">해설판 제목: 관측 데이터로부터의 인과 발견(Causal discovery) — 구조를 부과하는 대신 추론하기</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s156">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-granger" aria-label="그랜저와 PCMCI" data-report-refs="s156 s156-u1 fig-15-6-granger-pcmci fig-15-6-pcmci-steps" data-source-refs="section:15.6">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.6</span></header>
+      <h1>공통 원인을 알면 가짜 연결(edge)을 걸러낼 수 있습니다</h1>
+      <p class="lead">D가 1일 뒤에 A를, 2일 뒤에 B를 움직이는 상황입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="공통 원인을 알면 가짜 연결을 걸러낼 수 있다" class="deck-report-figure"><img src="assets/figs/fig-15-6-granger-pcmci.svg" alt="공통 원인 D가 하루 뒤 A와 이틀 뒤 B를 움직일 때 쌍만 보는 그랜저는 A에서 B로 연결을 긋고 부모에 조건화한 PCMCI는 연결을 끊는 두 패널"></figure>
+          <div class="teaching-rows">
+            <article><h2>그랜저</h2><p>A의 과거로 B를 더 잘 예측할 수 있으면 연결(edge)을 긋습니다. 예측이 나아지는지만 봅니다.</p></article>
+            <article><h2>피터–클라크 순간 조건부 독립(PCMCI)</h2><p>부모 후보를 먼저 추리고, 양쪽 부모를 조건으로 넣어 다시 검정합니다.</p></article>
+            <article><h2>한계</h2><p>D가 자료에 없으면 피터–클라크 순간 조건부 독립(PCMCI)로도 걸러내지 못합니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">숨은 공통 원인이 없고 충실성과 정상성이 성립할 때만 인과로 해석할 수 있습니다.</p>
+      <p class="slide-terms"><b>용어</b> PCMCI = Peter and Clark Momentary Conditional Independence</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-6-granger-pcmci">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-discovery-table" aria-label="네 방법의 전제" data-report-refs="s156 s156-u2 tab-src-15-5 eq-notears" data-source-refs="section:15.6 table:15.5">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.6 · 표 15.5</span></header>
+      <h1>네 방법은 사용하는 단서가 다릅니다</h1>
+      <p class="lead">결과 그래프가 다르면 각 방법의 전제부터 비교합니다.</p>
+      <div class="slide-body">
+        <table class="teaching-table"><caption><span data-deck-caption="table">표 5</span> 인과 발견 방법의 단서와 한계</caption>
+          <thead><tr><th>방법</th><th>쓰는 단서</th><th>찾는 것</th><th>핵심 한계</th></tr></thead>
+          <tbody>
+            <tr><td>그랜저</td><td>예측의 개선</td><td>쌍별 선행 관계</td><td>공통 원인 구별 못 함</td></tr>
+            <tr><td>피터–클라크 순간 조건부 독립(PCMCI)</td><td>조건부 독립</td><td>여러 시차의 연결</td><td>강한 가정, 보수적일 수 있음</td></tr>
+            <tr><td>벡터 자기회귀 선형 비가우스 비순환 모델(VAR-LiNGAM)</td><td>오차의 비가우스성</td><td>시차·같은 날의 방향</td><td>선형, 숨은 원인 없음</td></tr>
+            <tr><td>비순환 그래프 연속 최적화(NOTEARS)</td><td>순환 없음 h(W)=0</td><td>같은 날의 구조</td><td>선형, 시차를 보지 않음</td></tr>
+          </tbody></table>
+      </div>
+      <p class="takeaway">NOTEARS의 연결(edge)은 같은 날의 관계입니다. 하루 먼저 움직인다는 뜻은 없습니다.</p>
+      <p class="slide-terms"><b>용어</b> PCMCI = Peter and Clark Momentary Conditional Independence · VAR-LiNGAM = Vector Autoregressive Linear Non-Gaussian Acyclic Model · NOTEARS = Non-combinatorial Optimization via Trace Exponential and Augmented lagRangian for Structure learning</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#tab-src-15-5">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-counts" aria-label="방법마다 다른 그래프" data-report-refs="s156 s156-u3 fig-15-6-counts tab-src-15-4 eq-multiplicity fig-15-6-consensus" data-source-refs="section:15.6 table:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.6 · 표 15.4</span></header>
+      <h1>같은 자료를 써도 연결(edge) 수가 1개에서 42개까지 다릅니다</h1>
+      <p class="lead">일곱 상장지수펀드(ETF, Exchange Traded Fund)의 2015–2024년 일별 수익률을 썼습니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="같은 자료를 써도 연결 수가 1개부터 42개까지 다르다" class="deck-report-figure"><img src="assets/figs/fig-15-6-counts.svg" alt="그랜저 26개, PCMCI 42개, NOTEARS 5개, VAR-LiNGAM 라이브러리 1개와 직접 구현 11개를 비교한 가로 막대 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>세는 대상</h2><p>그랜저는 42쌍, 피터–클라크 순간 조건부 독립(PCMCI)은 147개 시차 연결 중에서 골랐습니다.</p></article>
+            <article><h2>우연히 나온 연결(edge)</h2><p>147개를 5%로 검정하면 우연만으로 약 7개가 나옵니다. 보정하면 42개가 25개로 줍니다(저장 출력).</p></article>
+            <article><h2>효과 크기</h2><p>42개의 중앙값은 약 0.06으로 작습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">금융 섹터(XLF)→대형주(SPY)는 네 방법에서 모두 나왔지만, 하루 시차의 부호는 음수입니다(저장 출력).</p>
+      <p class="slide-terms"><b>용어</b> PCMCI = Peter and Clark Momentary Conditional Independence · NOTEARS = Non-combinatorial Optimization via Trace Exponential and Augmented lagRangian for Structure learning · VAR-LiNGAM = Vector Autoregressive Linear Non-Gaussian Acyclic Model</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-6-counts">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-adia" aria-label="박스 15.1 대회의 교훈" data-report-refs="s156 box-15-1 fig-15-6-adia" data-source-refs="section:15.6 box:15.1">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.6 · 박스 15.1</span></header>
+      <h1>대회에는 정답 그래프가 있지만 시장에는 없습니다</h1>
+      <p class="lead">지도 학습과 혼합 방식이 고전적 발견 알고리즘을 크게 앞선 대회입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-wide-visual">
+          <figure data-deck-figure-title="대회의 조건은 시장에 없다" class="deck-report-figure"><img src="assets/figs/fig-15-6-adia.svg" alt="대회에서는 같은 시뮬레이터의 자료와 정답 방향성 비순환 그래프로 지도 학습해 역할을 예측하고, 시장에서는 관측되지 않은 교란과 구조 변화 속에서 검증할 가설만 얻는 두 흐름"></figure>
+          <p class="figure-reading">지도 모델은 정답이 있는 합성 자료에서 통계 패턴과 변수의 역할을 연결하는 법을 학습합니다. 작은 재현(이번 실행)에서 분류기는 75.5%, 단순 규칙은 16.6%였습니다.</p>
+        </div>
+      </div>
+      <p class="takeaway">벤치마크 점수가 높아도, 그 벤치마크의 규칙성을 학습한 결과일 수 있습니다.</p>
+      <p class="slide-terms"><b>용어</b> DAG = Directed Acyclic Graph</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#box-15-1">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-div-7" aria-label="15.7 아홉 사례" data-report-refs="s157" data-source-refs="section:15.7" data-section-divider="15.7" data-source-title="section:15.7">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.7</span></header>
+      <h1>사례 연구 인과 증거 — 아홉 처치, 두 가지 통과 기준</h1>
+      <p class="lead">같은 기준을 적용하면 어떤 요인이 남을까요?</p>
+      <div class="slide-body">
+        <div class="section-number" aria-hidden="true">15.7</div>
+      </div>
+      <p class="takeaway">효과의 유의성과 반박을 따로 확인합니다.</p>
+      <p class="slide-terms">해설판 제목: 사례 연구 인과 증거 — 아홉 처치, 두 관문</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s157">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-matrix" aria-label="통과 기준의 네 칸" data-report-refs="s157 s157-u1 fig-15-7-matrix tab-src-15-6 eq-gates" data-source-refs="section:15.7 table:15.6">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.7 · 표 15.6</span></header>
+      <h1>두 가지 통과 기준을 모두 충족한 처치는 아홉 개 중 넷입니다</h1>
+      <p class="lead">t 기준은 이분산·자기상관 일치(HAC) 표준오차로 계산한 |t|>1.96, 반박 기준은 처치를 섞은 검정의 p<0.05입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="한 기준을 통과해도 다른 기준을 확인해야 한다" class="deck-report-figure"><img src="assets/figs/fig-15-7-matrix.svg" alt="t 기준의 통과와 탈락을 열로, 반박 기준의 통과와 탈락을 행으로 놓고 넷, 둘, 하나, 둘의 사례를 배치한 2x2 표"></figure>
+          <div class="teaching-rows">
+            <article><h2>t 기준만 통과</h2><p>NASDAQ-100은 처치를 섞어도 11%에서 비슷한 값이 나옵니다.</p></article>
+            <article><h2>반박만 통과</h2><p>암호자산은 추정 오차가 커서 효과가 0일 가능성을 배제하지 못합니다.</p></article>
+            <article><h2>둘 다 보는 이유</h2><p>t 기준은 오차의 크기를, 반박 기준은 우연히 나올 수 있는 값인지를 봅니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">한 기준을 통과했다고 다른 기준을 생략할 수는 없습니다.</p>
+      <p class="slide-terms"><b>용어</b> HAC = Heteroskedasticity and Autocorrelation Consistent · ETF = Exchange Traded Fund · FX = Foreign Exchange · CME = Chicago Mercantile Exchange</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-7-matrix">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-dashboard" aria-label="신뢰성 대시보드" data-report-refs="s157 s157-u1 s157-u2 fig-src-15-4 fig-15-7-bias" data-source-refs="section:15.7 figure:15.4">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.7 · 그림 15.4</span></header>
+      <h1>통과 여부와 함께 경계기준값까지의 거리도 봅니다</h1>
+      <p class="lead">가로축은 t, 음영은 |t|<1.96, 파란 마름모는 반박 통과입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="그림 15.4 · 인과 신뢰성 대시보드: 아홉 사례 연구의 이분산·자기상관 일치(이분산·자기상관 일치(HAC)) t-통계량과 반박 판정" class="deck-report-figure"><img src="assets/figs/fig-src-15-4.svg" alt="아홉 사례를 세로로 놓고 t-통계량을 가로축에, 반박 통과를 파란 마름모로, 탈락을 붉은 점으로 표시하고 절댓값 1.96 안쪽을 음영으로 칠한 점 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>경계기준값에서 먼 값</h2><p>상장지수펀드(ETF, Exchange Traded Fund) 모멘텀의 t는 −9.84입니다.</p></article>
+            <article><h2>경계기준값에 가까운 값</h2><p>미국 기업은 1.98로 경계기준값 1.96을 겨우 넘었습니다.</p></article>
+            <article><h2>편향</h2><p>통제 전후 추정치 차이의 중앙값은 59.7%이고, 다섯 사례에서 50%를 넘습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">통과와 탈락만 적으면 경계기준값에 가까운 사례를 놓치기 쉽습니다.</p>
+      <p class="slide-terms"><b>용어</b> CPZ = Chen–Pelger–Zhu · CME = Chicago Mercantile Exchange · FX = Foreign Exchange</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-src-15-4">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-horizon" aria-label="기간이 바꾸는 부호" data-report-refs="s157 s157-u3 fig-15-7-horizon" data-source-refs="section:15.7">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.7</span></header>
+      <h1>5일과 21일에서 모멘텀 효과의 부호가 다릅니다</h1>
+      <p class="lead">같은 상장지수펀드(ETF, Exchange Traded Fund) 모멘텀에서 결과를 재는 기간만 바꿨습니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="결과를 재는 기간에 따라 효과의 부호가 다르다" class="deck-report-figure"><img src="assets/figs/fig-15-7-horizon.svg" alt="ETF 모멘텀의 효과가 5일 기간에서는 플러스 0.025, 21일 기간에서는 마이너스 0.058이고 21일만 두 가지 통과 기준을 통과한 비교 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>5일</h2><p>+0.025로 양수이고 t 기준만 통과합니다.</p></article>
+            <article><h2>21일</h2><p>−0.058로 음수이고 두 기준을 모두 통과합니다.</p></article>
+            <article><h2>다른 사례</h2><p>SP500 옵션도 다섯 기간 중 만기 보유만 두 기준을 통과했습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">레이블을 어떻게 만드느냐에 따라 결론이 달라집니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-7-horizon">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-version" aria-label="책과 공식 저장 출력" data-report-refs="s157 s157-u3 fig-15-7-version" data-source-refs="section:15.7">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.7 · AIML Quant 대조</span></header>
+      <h1>다른 실행에서는 대표 사례의 판정이 달라집니다</h1>
+      <p class="lead">회색은 책의 t, 파란색은 저자가 공개한 노트북 저장 출력의 t입니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="책과 공식 저장 출력에서 두 사례의 판정이 다르다" class="deck-report-figure"><img src="assets/figs/fig-15-7-version.svg" alt="아홉 사례의 책에 인쇄된 t와 공식 저장 출력의 t를 이은 점 그림으로 ETF와 SP500 옵션만 음영 밖에서 안으로 크게 이동함"></figure>
+          <div class="teaching-rows">
+            <article><h2>상장지수펀드(ETF) 모멘텀</h2><p>−9.84에서 +0.36으로 바뀌어 두 기준 모두 통과하지 못합니다.</p></article>
+            <article><h2>SP500 옵션</h2><p>−4.69에서 +0.70으로 바뀝니다.</p></article>
+            <article><h2>둘 다 통과한 사례</h2><p>미국 기업과 미국 주식뿐입니다. 두 실행이 왜 다른지는 확인하지 못했습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">“인과가 확인된 요인” 대신 “책의 명세에서 통과한 요인”이라고 적습니다.</p>
+      <p class="slide-terms"><b>용어</b> ETF = Exchange Traded Fund · CME = Chicago Mercantile Exchange · FX = Foreign Exchange</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-7-version">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-signal" aria-label="예측 신호와 인과 효과" data-report-refs="s157 s157-u4 fig-15-7-signal" data-source-refs="section:15.7">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.7</span></header>
+      <h1>통과 기준을 충족하지 못해도 예측에는 쓸 수 있습니다</h1>
+      <p class="lead">온도계로 아이스크림 판매를 예측할 수는 있지만, 온도계를 데운다고 판매가 늘지는 않습니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="예측 신호와 인과 효과는 질문과 용도가 다르다" class="deck-report-figure"><img src="assets/figs/fig-15-7-signal.svg" alt="예측 신호는 순위를 맞히는지 물어 정보계수로 재고 16장 전략의 입력이 되며, 인과 효과는 바꾸면 달라지는지 물어 이중 머신러닝과 두 가지 통과 기준으로 재고 신뢰도 판단의 근거가 되는 두 기둥"></figure>
+          <div class="teaching-rows">
+            <article><h2>예측에만 쓰는 경우</h2><p>암호자산의 정보계수(IC, Information Coefficient)는 작은 양수지만, 인과 효과의 구간은 0을 포함합니다.</p></article>
+            <article><h2>기준만 통과한 경우</h2><p>두 기준을 통과해도 종목 순위 모델이 없으면 거래 신호로 쓸 수 없습니다.</p></article>
+            <article><h2>쓰는 법</h2><p>예측에는 계속 쓰되, “바꾸면 이만큼 변한다”고 말하지 않습니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">예측 성능과 인과 효과는 따로 판정하고 따로 기록합니다.</p>
+      <p class="slide-terms"><b>용어</b> DML = Double Machine Learning</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-7-signal">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching chapter-divider" id="slide-div-8" aria-label="15.8 요약" data-report-refs="s158" data-source-refs="section:15.8" data-section-divider="15.8" data-source-title="section:15.8">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.8</span></header>
+      <h1>요약 — 가정을 밝히고, 검정하고, 취약한 곳을 알기</h1>
+      <p class="lead">실제 연구에서는 어떤 순서로 방법을 고를까요?</p>
+      <div class="slide-body">
+        <div class="section-number" aria-hidden="true">15.8</div>
+      </div>
+      <p class="takeaway">가정을 얼마나 방어할 수 있는지를 기준으로 고릅니다.</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s158">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching slide--teaching-visual" id="slide-choose" aria-label="방법을 고르는 순서" data-report-refs="s158 fig-15-8-fragility fig-15-8-pipeline" data-source-refs="section:15.8">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.8</span></header>
+      <h1>방어할 수 있는 가정에 맞춰 방법을 고릅니다</h1>
+      <p class="lead">위에서부터 보면서 처음 “예”가 나오는 줄을 씁니다.</p>
+      <div class="slide-body">
+        <div class="teaching-visual">
+          <figure data-deck-figure-title="방어할 수 있는 가정에 맞춰 방법을 고른다" class="deck-report-figure"><img src="assets/figs/fig-15-8-fragility.svg" alt="방향성 비순환 그래프와 조정 집합을 방어할 수 있으면 이중 머신러닝, 이산 사건이면 베이지안 구조적 시계열, 둘 다 아니면 PCMCI와 NOTEARS로 내려가며 각각 먼저 확인할 가정이 적힌 결정 그림"></figure>
+          <div class="teaching-rows">
+            <article><h2>자료에 맞는 방법</h2><p>깨끗한 패널에 쓴 이중 머신러닝(DML)이 짧고 잡음 많은 시계열에 쓴 피터–클라크 순간 조건부 독립(PCMCI)보다 믿을 만합니다.</p></article>
+            <article><h2>간단한 선별부터</h2><p>7.5절의 이변량 선별로 먼저 줄이고, 남은 특성에만 인과 추정을 씁니다.</p></article>
+            <article><h2>이어지는 장</h2><p>17장의 요인 가중과 19장의 리스크 관리에서 씁니다.</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="takeaway">방법이 얼마나 정교한지보다 가정이 자료에 맞는지가 중요합니다.</p>
+      <p class="slide-terms"><b>용어</b> DML = Double Machine Learning · PCMCI = Peter and Clark Momentary Conditional Independence · DAG = Directed Acyclic Graph · BSTS = Bayesian Structural Time Series · NOTEARS = Non-combinatorial Optimization via Trace Exponential and Augmented lagRangian for Structure learning</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#fig-15-8-fragility">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-checkpoint" aria-label="이해를 확인하는 질문" data-report-refs="s158 s158-check s152-u2 s155-u4 s157-u4" data-source-refs="section:15.8">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">교재 §15.8 · 확인 질문</span></header>
+      <h1>배운 내용으로 세 질문에 답해 보세요</h1>
+      <p class="lead">어떤 가정과 검사를 근거로 삼았는지도 함께 말해 보세요.</p>
+      <div class="slide-body">
+        <div class="teaching-rows">
+          <article><h2>나쁜 통제</h2><p>보유 중 회전율, 사후 애널리스트 수정, 유동성 상위 필터는 각각 어떤 역할의 변수일 수 있을까요?</p></article>
+          <article><h2>읽는 순서</h2><p>네 사건이 모두 유의하고 플라시보도 7/12이 유의합니다. 결론을 어떻게 쓰시겠습니까?</p></article>
+          <article><h2>통과 기준</h2><p>암호자산 프리미엄을 인과 주장 없이 예측에만 써도 되는 이유는 무엇일까요?</p></article>
+        </div>
+      </div>
+      <p class="takeaway">힌트: 백도어 기준, 플라시보부터 확인하기, 예측과 인과 구분하기</p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#s158-check">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+
+    <section class="slide slide--teaching" id="slide-closing" aria-label="정리와 질의응답" data-report-refs="summary s158 references glossary">
+      <header class="slide-header"><span class="brand-name">AIML Quant</span><span class="section-tag">Chapter 15 · Q&amp;A</span></header>
+      <h1>비교의 근거를 밝히고 반박 검사를 거쳐야 인과를 말할 수 있습니다</h1>
+      <p class="lead">여러분이 연구하는 요인에서 가장 방어하기 어려운 가정은 무엇인가요?</p>
+      <div class="slide-body">
+        <div class="teaching-rows">
+          <article><h2>식별이 먼저</h2><p>역할과 시점을 보고 통제변수를 고릅니다. 이중 머신러닝(DML, Double Machine Learning)을 써도 관측되지 않은 교란은 남습니다.</p></article>
+          <article><h2>검증을 먼저 읽기</h2><p>플라시보 검사에서 탈락하면, 유의하게 나온 사건도 해석하지 않습니다.</p></article>
+          <article><h2>판정을 나눠 적기</h2><p>예측 신호, t 기준, 반박 기준의 결과를 따로 적고, 어느 실행의 숫자인지도 적습니다.</p></article>
+        </div>
+      </div>
+      <p class="takeaway">자료: <a href="report.html">상세 리포트</a> · <a href="../../">회차 목록</a></p>
+      <footer class="slide-footer"><a class="report-ref" href="report.html#references">상세 설명 ↗</a><span><b data-slide-number></b> / <b data-slide-total></b></span></footer>
+    </section>
+  </main>
+
+  <button class="toc-button control" id="tocButton" type="button" aria-label="목차 열기" aria-expanded="false">☰</button>
+  <aside class="toc" id="toc" aria-label="슬라이드 목차" aria-hidden="true"><h2>목차</h2><div id="tocItems"></div></aside>
+  <nav class="deck-controls" aria-label="슬라이드 제어">
+    <button type="button" id="prevButton" aria-label="이전 슬라이드">←</button><span id="deckCounter" aria-live="polite">1 / 1</span><button type="button" id="nextButton" aria-label="다음 슬라이드">→</button>
+  </nav>
+  <div class="deck-progress" aria-hidden="true"><span id="progress"></span></div>
+  <script src="assets/deck.js"></script>
+  <script src="assets/deck-lightbox.js"></script>
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/auto-render.min.js"></script>
+  <script defer src="assets/katex/katex-init.js"></script>
+</body>
+</html>

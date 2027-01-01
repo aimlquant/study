@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "verdict": "reviewed",
+  "review_basis": "작성자 자가 대조. 독립 독자의 덱 전체 읽기는 아직 수행하지 않았다.",
+  "report_sha256": "485b324af828729ac0fbbec860c717777b1f5c55ccd6ba4905d04cd6270d79a6",
+  "deck_sha256": "0d8581fae155b6dbd7d2f10b7a3f2c1a1781ed12ec4534adf3d8f8f0f9e3b022",
+  "units": [
+    {
+      "question": "예측 신호를 원인이라고 부르려면 무엇이 더 필요한가?",
+      "explanation": "심프슨의 역설로 관측 평균과 국면 안의 비교가 뒤집히는 과정을 보이고, 식별→검증→추정의 학습 순서와 숫자의 출처를 밝힌다",
+      "evidence": "고신호 0.5%, 저신호 −3.3%와 국면별 수익률(그림), 절별 흐름",
+      "conditions": "숫자는 공식 Primer의 설명용 예이며 실측 자료가 아니다",
+      "report_refs": [
+        "summary",
+        "fig-15-2-simpson",
+        "table-overview"
+      ],
+      "slide_ids": [
+        "slide-cover",
+        "slide-opening",
+        "slide-roadmap",
+        "slide-numbers"
+      ]
+    },
+    {
+      "question": "어떤 순서로 추정하고 어떤 추정기를 고르는가?",
+      "explanation": "식별·추정·검증의 순서와 처치 유형에 따른 추정기 선택을 설명한다",
+      "evidence": "파이프라인 그림, 교재 표 15.1의 대응, 합성 자료 실행값 0.0286과 0.0288",
+      "conditions": "교란을 모두 관측했다는 조건에서만 두 도구가 비슷한 답을 낸다",
+      "report_refs": [
+        "s151",
+        "fig-15-1-pipeline",
+        "tab-src-15-1"
+      ],
+      "slide_ids": [
+        "slide-div-1",
+        "slide-pipeline",
+        "slide-methods"
+      ]
+    },
+    {
+      "question": "어떤 변수를 통제해야 하는가?",
+      "explanation": "세 역할의 정의와 통제 결과, 시점 규율과 그 한계를 설명한다",
+      "evidence": "세 구조 그림, 배분 DAG, 나쁜 통제 실습의 계수 0.233과 −0.513",
+      "conditions": "충돌변수의 편향은 U가 결과에도 영향을 줄 때 생긴다. −0.5는 생성식의 값이다",
+      "report_refs": [
+        "s152",
+        "fig-15-2-roles",
+        "fig-15-2-finance-dag",
+        "nb-bad-control",
+        "nb-bad-control-output"
+      ],
+      "slide_ids": [
+        "slide-div-2",
+        "slide-roles",
+        "slide-timing",
+        "slide-badcontrol-code",
+        "slide-badcontrol-result"
+      ]
+    },
+    {
+      "question": "무엇을 재는가, 어떤 가정이 필요한가?",
+      "explanation": "잠재적 결과와 세 추정대상, 네 가정을 정의한다",
+      "evidence": "편입 예의 결측표, ATE 1%와 ATT 2% 계산, 가정별 시장 예",
+      "conditions": "가정은 자료로 완전히 확인할 수 없다",
+      "report_refs": [
+        "s152-u1",
+        "fig-15-2-missing",
+        "eq-estimands",
+        "eq-positivity"
+      ],
+      "slide_ids": [
+        "slide-potential",
+        "slide-assumptions"
+      ]
+    },
+    {
+      "question": "조정은 어떤 계산인가?",
+      "explanation": "층별 비교와 모집단 가중 평균을 숫자와 식으로 잇는다",
+      "evidence": "1.4%p와 0.2%p 계산 그림, 조정 공식",
+      "conditions": "W가 허용 가능한 조정 집합일 때만 인과로 읽는다",
+      "report_refs": [
+        "s152-u2",
+        "fig-15-2-backdoor-calc",
+        "eq-backdoor-mean"
+      ],
+      "slide_ids": [
+        "slide-backdoor",
+        "slide-adjust-formula"
+      ]
+    },
+    {
+      "question": "교란을 관측하지 못하면 어떻게 하는가?",
+      "explanation": "네 대안 설계의 비교 원천과 계산을 설명한다",
+      "evidence": "교재 그림 15.1 재작도, 2%p와 4bp 계산 예",
+      "conditions": "각 설계의 핵심 가정과 위협을 함께 제시한다. 숫자는 이해용 예다",
+      "report_refs": [
+        "s152-u3",
+        "fig-src-15-1",
+        "s152-u4",
+        "s152-u5",
+        "s152-u6",
+        "s152-u7",
+        "s152-u8"
+      ],
+      "slide_ids": [
+        "slide-designs",
+        "slide-design-calc"
+      ]
+    },
+    {
+      "question": "주장이 틀릴 가능성을 어떻게 나누어 확인하는가?",
+      "explanation": "플라시보·음성 대조·민감도·안정성이 각각 묻는 것과 실패의 뜻을 설명한다",
+      "evidence": "세 검사 그림, z≈−3.8 계산, 음성 대조 3배 사례",
+      "conditions": "검사는 인과를 증명하지 않으며 실패의 원인을 특정하지 않는다. 분포와 선은 개념 그림이다",
+      "report_refs": [
+        "s153",
+        "fig-15-3-three-checks",
+        "s153-u1",
+        "fig-15-3-placebo",
+        "s153-u2",
+        "s153-u3",
+        "fig-15-3-sensitivity"
+      ],
+      "slide_ids": [
+        "slide-div-3",
+        "slide-checks",
+        "slide-placebo",
+        "slide-sensitivity"
+      ]
+    },
+    {
+      "question": "DML은 어떻게 한 요인의 효과를 분리하는가?",
+      "explanation": "두 예측·잔차·기울기, 교차 적합, 직교 점수가 오차를 곱과 제곱의 크기로 줄이는 원리를 설명한다",
+      "evidence": "0.4 계산 그림, 교재 그림 15.2, 오차 0.1×0.1 예",
+      "conditions": "시간 순서와 간격을 지켜야 하고 뉴선스가 충분히 정확해야 한다",
+      "report_refs": [
+        "s154",
+        "s154-u1",
+        "fig-15-4-residual",
+        "fig-src-15-2",
+        "fig-15-4-crossfit",
+        "eq-score",
+        "eq-rate"
+      ],
+      "slide_ids": [
+        "slide-div-4",
+        "slide-residual",
+        "slide-dml-flow",
+        "slide-score"
+      ]
+    },
+    {
+      "question": "DML이 해결하지 못하는 것은 무엇인가?",
+      "explanation": "숨은 교란을 뺀 실험으로 추정과 식별을 구별한다",
+      "evidence": "실행 결과 1.505, 1.402, 0.395",
+      "conditions": "독립 합성 표본이므로 무작위 폴드를 쓴다. 금융 시계열에 그대로 옮기지 않는다",
+      "report_refs": [
+        "nb-hidden-confounder",
+        "nb-hidden-output",
+        "fig-15-4-hidden"
+      ],
+      "slide_ids": [
+        "slide-hidden-code",
+        "slide-hidden-result"
+      ]
+    },
+    {
+      "question": "실제 요인에서는 무엇을 얻는가?",
+      "explanation": "ETF 모멘텀 효과, 학습기 민감도, 결과 변수의 선택을 설명한다",
+      "evidence": "−0.0385와 −0.0537의 구간, 1.6배 차이, 드리프트와 플라시보 비율",
+      "conditions": "저장 출력의 시점 플라시보와 평균 회귀라는 한계를 함께 밝힌다",
+      "report_refs": [
+        "s154-u2",
+        "fig-15-4-ci",
+        "fig-15-4-nuisance",
+        "s154-u3",
+        "fig-15-4-outcome",
+        "tab-src-15-3"
+      ],
+      "slide_ids": [
+        "slide-momentum",
+        "slide-outcome"
+      ]
+    },
+    {
+      "question": "추정한 효과가 거래에 도움이 되는가?",
+      "explanation": "국면 승수의 계산과 보류 기간 비교를 설명한다",
+      "evidence": "승수 1.09/1.28/0.50, 샤프 −0.18/−0.05/−0.11, IC 반전",
+      "conditions": "대용 지표이며 실제 운용 성과가 아니다",
+      "report_refs": [
+        "s154-u4",
+        "fig-15-4-scaling",
+        "eq-scale",
+        "fig-15-4-sharpe"
+      ],
+      "slide_ids": [
+        "slide-scaling",
+        "slide-sharpe"
+      ]
+    },
+    {
+      "question": "사건이 없었을 때의 경로를 어떻게 만들고 얼마나 믿는가?",
+      "explanation": "쌍둥이의 구성, 효과 정의, 두 가정과 오염의 방향을 설명한다",
+      "evidence": "교재 그림 15.3, 103−101 예, 오염 배율 그림",
+      "conditions": "안정적 관계와 파급 없음은 직접 확인할 수 없다",
+      "report_refs": [
+        "s155",
+        "s155-u1",
+        "fig-src-15-3",
+        "eq-bsts-effect",
+        "fig-15-5-contam",
+        "eq-contamination"
+      ],
+      "slide_ids": [
+        "slide-div-5",
+        "slide-bsts",
+        "slide-contam"
+      ]
+    },
+    {
+      "question": "네 발표의 결과를 믿을 수 있는가?",
+      "explanation": "플라시보와 통제 검사를 먼저 읽는 순서, 누적 단위의 차이를 설명한다",
+      "evidence": "7/12, 10/12, 0.02와 0.21 계산, 저장 출력 1/4과 0/12",
+      "conditions": "책과 저장 출력은 입력 단위가 다른 별개의 분석이다",
+      "report_refs": [
+        "s155-u2",
+        "s155-u3",
+        "s155-u4",
+        "fig-15-5-validation",
+        "fig-15-5-units"
+      ],
+      "slide_ids": [
+        "slide-validation",
+        "slide-units"
+      ]
+    },
+    {
+      "question": "구조를 모를 때 자료에서 화살표를 찾을 수 있는가?",
+      "explanation": "네 방법의 단서와 가정, 공통 원인 문제를 설명한다",
+      "evidence": "공통 원인 그림, 교재 표 15.5의 비교",
+      "conditions": "인과 충분성·충실성·정상성이 필요하다",
+      "report_refs": [
+        "s156",
+        "s156-u1",
+        "fig-15-6-granger-pcmci",
+        "fig-15-6-pcmci-steps",
+        "s156-u2",
+        "tab-src-15-5",
+        "eq-notears"
+      ],
+      "slide_ids": [
+        "slide-div-6",
+        "slide-granger",
+        "slide-discovery-table"
+      ]
+    },
+    {
+      "question": "방법마다 다른 결과를 어떻게 읽는가?",
+      "explanation": "간선 수·분모·우연의 몫·효과 크기와 벤치마크의 한계를 설명한다",
+      "evidence": "26/42/5/1/11개, 147×0.05≈7, 75.5%와 16.6%",
+      "conditions": "합의한 방법들도 같은 자료의 숨은 원인에 함께 속을 수 있다",
+      "report_refs": [
+        "s156-u3",
+        "fig-15-6-counts",
+        "tab-src-15-4",
+        "eq-multiplicity",
+        "fig-15-6-consensus",
+        "box-15-1",
+        "fig-15-6-adia"
+      ],
+      "slide_ids": [
+        "slide-counts",
+        "slide-adia"
+      ]
+    },
+    {
+      "question": "아홉 사례에서 무엇이 남는가?",
+      "explanation": "두 관문이 묻는 것의 차이와 문턱까지의 거리, 교란 편향을 설명한다",
+      "evidence": "4/1/2/2 분류, 교재 그림 15.4, 중앙값 59.7%",
+      "conditions": "단위가 달라 효과 크기끼리는 비교하지 않는다",
+      "report_refs": [
+        "s157",
+        "s157-u1",
+        "fig-15-7-matrix",
+        "tab-src-15-6",
+        "eq-gates",
+        "fig-src-15-4",
+        "s157-u2",
+        "fig-15-7-bias"
+      ],
+      "slide_ids": [
+        "slide-div-7",
+        "slide-matrix",
+        "slide-dashboard"
+      ]
+    },
+    {
+      "question": "판정은 얼마나 안정적인가?",
+      "explanation": "기간과 실행 판에 따라 부호와 판정이 바뀌는 것을 보인다",
+      "evidence": "+0.025와 −0.058, t −9.84와 +0.36",
+      "conditions": "책과 저장 출력이 다른 원인은 확인하지 못했다",
+      "report_refs": [
+        "s157-u3",
+        "fig-15-7-horizon",
+        "fig-15-7-version"
+      ],
+      "slide_ids": [
+        "slide-horizon",
+        "slide-version"
+      ]
+    },
+    {
+      "question": "두 관문에서 떨어진 특성은 버려야 하는가?",
+      "explanation": "예측과 인과의 질문·근거·용도를 구별한다",
+      "evidence": "온도계 예, 암호자산과 SP500 주식+옵션 사례",
+      "conditions": "예측에 쓰되 인과 크기를 주장하지 않는다",
+      "report_refs": [
+        "s157-u4",
+        "fig-15-7-signal"
+      ],
+      "slide_ids": [
+        "slide-signal"
+      ]
+    },
+    {
+      "question": "어떤 순서로 방법을 고르고 무엇을 기억할 것인가?",
+      "explanation": "가정 방어 가능성에 따른 선택, 확인 질문, 세 가지 정리를 제시한다",
+      "evidence": "선택 순서 그림, 7.5절에서 17·19장으로 이어지는 흐름, 본문 사례의 질문",
+      "conditions": "확인 질문은 원서에 없는 항목이다",
+      "report_refs": [
+        "s158",
+        "fig-15-8-fragility",
+        "fig-15-8-pipeline",
+        "s158-check",
+        "references",
+        "glossary"
+      ],
+      "slide_ids": [
+        "slide-div-8",
+        "slide-choose",
+        "slide-checkpoint",
+        "slide-closing"
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "report_id": "nb-bad-control",
+      "code_slides": [
+        "slide-badcontrol-code"
+      ],
+      "result_slides": [
+        "slide-badcontrol-result"
+      ],
+      "interpretation_slides": [
+        "slide-badcontrol-result"
+      ],
+      "interpretation": "매개변수 통제는 다른 질문의 답을, 충돌변수 통제는 가짜 연관을 만든다"
+    },
+    {
+      "report_id": "nb-hidden-confounder",
+      "code_slides": [
+        "slide-hidden-code"
+      ],
+      "result_slides": [
+        "slide-hidden-result"
+      ],
+      "interpretation_slides": [
+        "slide-hidden-result"
+      ],
+      "interpretation": "DML은 추정의 문제를 풀고 식별의 문제는 남긴다"
+    }
+  ],
+  "report_assets": [
+    {
+      "report_id": "fig-15-1-pipeline",
+      "title": "식별을 마친 뒤 추정한다",
+      "slides": [
+        "slide-pipeline"
+      ]
+    },
+    {
+      "report_id": "fig-15-1-three-questions",
+      "title": "질문에 따라 추정기를 고른다",
+      "omitted": "같은 대응을 slide-methods의 표로 설명"
+    },
+    {
+      "report_id": "fig-15-2-roles",
+      "title": "변수의 역할에 따라 통제한 결과가 다르다",
+      "slides": [
+        "slide-roles"
+      ]
+    },
+    {
+      "report_id": "fig-15-2-simpson",
+      "title": "국면 안에서는 고신호의 수익률이 낮지만, 합치면 높아진다",
+      "slides": [
+        "slide-opening"
+      ]
+    },
+    {
+      "report_id": "fig-15-2-missing",
+      "title": "두 잠재적 결과 중 하나는 항상 관측할 수 없다",
+      "slides": [
+        "slide-potential"
+      ]
+    },
+    {
+      "report_id": "fig-15-2-backdoor-calc",
+      "title": "층 안에서 비교하고 모집단 비중으로 평균하면 국면 차이가 제거된다",
+      "slides": [
+        "slide-backdoor"
+      ]
+    },
+    {
+      "report_id": "fig-15-2-finance-dag",
+      "title": "처치 시점을 기준으로 통제할 변수와 뺄 변수를 나눈다",
+      "slides": [
+        "slide-timing"
+      ]
+    },
+    {
+      "report_id": "fig-src-15-1",
+      "title": "그림 15.1 · 대안적 식별 설계들은 서로 다른 비교를 사용해 인과 효과를 분리합니다",
+      "slides": [
+        "slide-designs"
+      ]
+    },
+    {
+      "report_id": "fig-15-2-iv",
+      "title": "도구가 만든 결과의 변화를 처치의 변화로 나눈다",
+      "omitted": "계산을 slide-design-calc의 표 첫 줄에 수록"
+    },
+    {
+      "report_id": "fig-15-2-did",
+      "title": "처치 집단의 변화에서 통제 집단의 변화를 뺀다",
+      "omitted": "계산을 slide-design-calc의 표 둘째 줄에 수록"
+    },
+    {
+      "report_id": "fig-15-2-rd",
+      "title": "경계기준값 바로 옆의 간격만 처치 효과로 본다",
+      "omitted": "교재 그림 15.1의 같은 칸과 slide-design-calc로 설명"
+    },
+    {
+      "report_id": "fig-15-2-event",
+      "title": "과거 관계로 만든 무사건 경로와 실제 경로의 차이를 잰다",
+      "omitted": "교재 그림 15.1과 15.3에서 같은 구성을 설명"
+    },
+    {
+      "report_id": "fig-15-2-choice",
+      "title": "방어할 수 있는 전제에 맞춰 설계를 고른다",
+      "omitted": "slide-design-calc의 가정·위협 열로 설명"
+    },
+    {
+      "report_id": "fig-15-3-three-checks",
+      "title": "세 검사는 서로 다른 문제를 찾는다",
+      "slides": [
+        "slide-checks"
+      ]
+    },
+    {
+      "report_id": "fig-15-3-placebo",
+      "title": "원래 추정치가 플라시보 분포에서 떨어져 있어야 한다",
+      "slides": [
+        "slide-placebo"
+      ]
+    },
+    {
+      "report_id": "fig-15-3-sensitivity",
+      "title": "결론이 뒤집히는 교란의 강도를 찾는다",
+      "slides": [
+        "slide-sensitivity"
+      ]
+    },
+    {
+      "report_id": "fig-15-3-stability",
+      "title": "표본·명세·결과를 하나씩 바꿔 본다",
+      "omitted": "slide-sensitivity의 안정성 문장으로 설명"
+    },
+    {
+      "report_id": "fig-15-4-residual",
+      "title": "예측하고 남은 부분끼리 비교한다",
+      "slides": [
+        "slide-residual"
+      ]
+    },
+    {
+      "report_id": "fig-src-15-2",
+      "title": "그림 15.2 · 이중 머신러닝 워크플로: 처치와 결과를 모두 교란변수에 대해 직교화한 뒤 잔차를 회귀합니다",
+      "slides": [
+        "slide-dml-flow"
+      ]
+    },
+    {
+      "report_id": "fig-15-4-crossfit",
+      "title": "시계열의 교차 적합은 과거로 학습하고 간격을 둔 뒤 잔차를 낸다",
+      "omitted": "slide-dml-flow의 본문과 정리에서 시간 간격을 설명"
+    },
+    {
+      "report_id": "fig-15-4-hidden",
+      "title": "이중 머신러닝은 관측한 교란만 통제한다",
+      "slides": [
+        "slide-hidden-result"
+      ]
+    },
+    {
+      "report_id": "fig-15-4-nuisance",
+      "title": "뉴선스 모델만 바꿔도 효과가 1.6배까지 달라집니다",
+      "omitted": "slide-momentum의 학습기 민감도 문장에 수치 수록"
+    },
+    {
+      "report_id": "fig-15-4-ci",
+      "title": "교란을 통제하니 음의 효과가 더 커졌다",
+      "slides": [
+        "slide-momentum"
+      ]
+    },
+    {
+      "report_id": "fig-15-4-outcome",
+      "title": "메커니즘에 가까운 결과의 추정치가 더 안정적이다",
+      "slides": [
+        "slide-outcome"
+      ]
+    },
+    {
+      "report_id": "fig-15-4-scaling",
+      "title": "국면별 영향이 포지션 승수로 바뀌는 과정",
+      "slides": [
+        "slide-scaling"
+      ]
+    },
+    {
+      "report_id": "fig-15-4-sharpe",
+      "title": "인과 전략의 샤프 비율이 셋 중 가장 높지만 0보다 작다",
+      "slides": [
+        "slide-sharpe"
+      ]
+    },
+    {
+      "report_id": "fig-src-15-3",
+      "title": "그림 15.3 · 베이지안 구조적 시계열은 사건 전 통제 관계에서 반사실을 구성한 뒤, 관측 계열과 투영 계열의 간극을 인과 영향으로 잽니다",
+      "slides": [
+        "slide-bsts"
+      ]
+    },
+    {
+      "report_id": "fig-15-5-contam",
+      "title": "통제가 오염되면 추정치가 작아지거나 커지거나 부호가 바뀐다",
+      "slides": [
+        "slide-contam"
+      ]
+    },
+    {
+      "report_id": "fig-15-5-setup",
+      "title": "발표가 통제에는 영향을 주지 않아야 한다",
+      "omitted": "slide-bsts의 도입 문장에 설정 수록"
+    },
+    {
+      "report_id": "fig-15-5-four-events",
+      "title": "네 발표의 추정 누적 효과",
+      "omitted": "slide-validation의 도입 문장에 네 값을 수록"
+    },
+    {
+      "report_id": "fig-15-5-units",
+      "title": "무엇을 더하는지에 따라 같은 사건이 2%나 21%가 된다",
+      "slides": [
+        "slide-units"
+      ]
+    },
+    {
+      "report_id": "fig-15-5-validation",
+      "title": "비사건일의 절반 넘게 유의하고, 통제도 대부분 반응했다",
+      "slides": [
+        "slide-validation"
+      ]
+    },
+    {
+      "report_id": "fig-15-5-posterior",
+      "title": "사후확률은 값의 분포로, 부호 빈도는 날짜 수로 계산한다",
+      "omitted": "해석 보충이라 시간상 생략, 리포트 15.5절에서 설명"
+    },
+    {
+      "report_id": "fig-15-6-granger-pcmci",
+      "title": "공통 원인을 알면 가짜 연결을 걸러낼 수 있다",
+      "slides": [
+        "slide-granger"
+      ]
+    },
+    {
+      "report_id": "fig-15-6-pcmci-steps",
+      "title": "후보를 여유 있게 고른 뒤 다시 검정한다",
+      "omitted": "slide-granger의 PCMCI 문장으로 설명"
+    },
+    {
+      "report_id": "fig-15-6-notears",
+      "title": "순환이 생기면 h(W)가 0보다 커진다",
+      "omitted": "slide-discovery-table에 조건 h(W)=0만 수록, 계산은 리포트에서 설명"
+    },
+    {
+      "report_id": "fig-15-6-counts",
+      "title": "같은 자료를 써도 연결 수가 1개부터 42개까지 다르다",
+      "slides": [
+        "slide-counts"
+      ]
+    },
+    {
+      "report_id": "fig-15-6-consensus",
+      "title": "금융 섹터→대형주는 네 방법에서 거듭 나타나지만 부호는 시차에 따라 다르다",
+      "omitted": "slide-counts의 정리 문장에 간선과 하루 시차의 음수 부호를 수록"
+    },
+    {
+      "report_id": "fig-15-6-adia",
+      "title": "대회의 조건은 시장에 없다",
+      "slides": [
+        "slide-adia"
+      ]
+    },
+    {
+      "report_id": "fig-15-7-matrix",
+      "title": "한 기준을 통과해도 다른 기준을 확인해야 한다",
+      "slides": [
+        "slide-matrix"
+      ]
+    },
+    {
+      "report_id": "fig-src-15-4",
+      "title": "그림 15.4 · 인과 신뢰성 대시보드: 아홉 사례 연구의 이분산·자기상관 일치(HAC) t-통계량과 반박 판정",
+      "slides": [
+        "slide-dashboard"
+      ]
+    },
+    {
+      "report_id": "fig-15-7-bias",
+      "title": "아홉 사례 중 다섯에서 통제 전후 추정치의 차이가 50%를 넘는다",
+      "omitted": "slide-dashboard의 편향 문장에 중앙값 수록"
+    },
+    {
+      "report_id": "fig-15-7-horizon",
+      "title": "결과를 재는 기간에 따라 효과의 부호가 다르다",
+      "slides": [
+        "slide-horizon"
+      ]
+    },
+    {
+      "report_id": "fig-15-7-version",
+      "title": "책과 공식 저장 출력에서 두 사례의 판정이 다르다",
+      "slides": [
+        "slide-version"
+      ]
+    },
+    {
+      "report_id": "fig-15-7-signal",
+      "title": "예측 신호와 인과 효과는 질문과 용도가 다르다",
+      "slides": [
+        "slide-signal"
+      ]
+    },
+    {
+      "report_id": "fig-15-8-fragility",
+      "title": "방어할 수 있는 가정에 맞춰 방법을 고른다",
+      "slides": [
+        "slide-choose"
+      ]
+    },
+    {
+      "report_id": "fig-15-8-pipeline",
+      "title": "비용이 적은 검사를 통과한 특성에만 인과 추정을 쓴다",
+      "omitted": "slide-choose의 거르기·쓰이는 곳 문장으로 설명"
+    }
+  ]
+}

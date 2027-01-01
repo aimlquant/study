@@ -724,7 +724,11 @@ url_date = "2026-12-26"
 title = "Chapter 15. 인과 머신러닝"
 presenters = ["원미"]
 chapters = ["Chapter 15"]
-status = "scheduled"
+status = "materials-published"
+artifacts = [
+  { kind = "report", label = "15장 상세 리포트", url = "studies/machine-learning-for-trading-3e/presentations/2026-12-26-ch15/report.html" },
+  { kind = "slides", label = "15장 발표 슬라이드", url = "studies/machine-learning-for-trading-3e/presentations/2026-12-26-ch15/" },
+]
 
 reference_videos = [
   { title = "Ch.15 인과 머신러닝 · 한국어 참고 해설", youtube_video_id = "_f8J8axMwLc", status = "public", description = "원서 15장과 한국어 해설판을 바탕으로 NotebookLM이 생성한 학습 보조 영상입니다. 예습·복습에 활용하고, 세부 정의와 수치는 원서 및 영상 설명란을 함께 확인해 주세요." },

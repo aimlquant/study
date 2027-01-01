@@ -492,7 +492,18 @@
       "title": "Chapter 4. 도구 사용과 함수 호출"
     },
     {
-      "artifacts": [],
+      "artifacts": [
+        {
+          "kind": "report",
+          "label": "15장 상세 리포트",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-12-26-ch15/report.html"
+        },
+        {
+          "kind": "slides",
+          "label": "15장 발표 슬라이드",
+          "url": "studies/machine-learning-for-trading-3e/presentations/2026-12-26-ch15/"
+        }
+      ],
       "chapters": [
         "Chapter 15"
       ],
@@ -511,7 +522,7 @@
           "youtube_video_id": "_f8J8axMwLc"
         }
       ],
-      "status": "scheduled",
+      "status": "materials-published",
       "study_id": "machine-learning-for-trading-3e-2026",
       "title": "Chapter 15. 인과 머신러닝"
     },

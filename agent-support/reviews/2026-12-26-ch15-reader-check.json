@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "report_sha256": "485b324af828729ac0fbbec860c717777b1f5c55ccd6ba4905d04cd6270d79a6",
+  "reader": "원미(발표자). 리포트 본문은 Claude가 작성했고, 원미는 표현 수정을 지시한 뒤 최종본을 읽었다",
+  "read_basis": "2027-01-01 최종본 전체(도입, 15.1–15.8)를 읽었고 남은 막힘이 없다고 발표자가 확인했다. 이 파일은 그 확인을 받아 Claude가 옮겨 적었다. 30문단 블라인드 표본과 발표자료 독립 읽기는 이 기록에 포함되지 않는다.",
+  "status": "complete",
+  "remaining_blockers": 0,
+  "introduction": {
+    "status": "complete",
+    "remaining_blockers": 0
+  },
+  "sections": [
+    {
+      "ref": "15.1",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "15.2",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "15.3",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "15.4",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "15.5",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "15.6",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "15.7",
+      "status": "complete",
+      "remaining_blockers": 0
+    },
+    {
+      "ref": "15.8",
+      "status": "complete",
+      "remaining_blockers": 0
+    }
+  ]
+}

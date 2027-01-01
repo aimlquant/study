@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "verdict": "reviewed",
+  "review_basis": "작성자가 원서 Markdown·PDF·한국어 번역·해설판·정오 원장·공식 저장 출력을 절별로 대조한 내용 검토다. 작성하지 않은 사람의 전체 읽기(full-v1 독자 검수)와 동료 내용 검토는 아직 수행하지 않았다.",
+  "reviewer": "Claude Opus 5.6(작성자 자가 대조)",
+  "reviewed_at": "2027-01-01",
+  "report_sha256": "485b324af828729ac0fbbec860c717777b1f5c55ccd6ba4905d04cd6270d79a6",
+  "sources": [
+    {
+      "role": "original",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_15_causal_machine_learning/15_chapter_15_causal_machine_learning.md",
+      "sha256": "012cdbf41d84fe1b03a5e79de882ca2c99e1ab4158b14b4a87c7b9674926f64a",
+      "revision": "700f5207382e3328f47868fe00cb57cc8d2716e0"
+    },
+    {
+      "role": "original-pdf",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_15_causal_machine_learning/15_chapter_15_causal_machine_learning.pdf",
+      "sha256": "0131a50f409dbad1c2cdbdbfe26d7420081b7bdacd80c9961d36da5626c6bfe8",
+      "revision": "700f5207382e3328f47868fe00cb57cc8d2716e0"
+    },
+    {
+      "role": "outline",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_15_causal_machine_learning/15_chapter_15_causal_machine_learning_ko_explained.md",
+      "sha256": "d2e7645c5605df3b2717e17e225158e77a4cbd05932b6e7b62fa3e6fc213ec8e",
+      "revision": "700f5207382e3328f47868fe00cb57cc8d2716e0"
+    },
+    {
+      "role": "translation",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_15_causal_machine_learning/15_chapter_15_causal_machine_learning_ko.md",
+      "sha256": "5570be7a46f0fd2bd3bdfe1f0c86563053e15bf1753eb7be5c072f4d71bbd857",
+      "revision": "700f5207382e3328f47868fe00cb57cc8d2716e0"
+    },
+    {
+      "role": "notebook",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/chapter_15_causal_machine_learning/src/ch15/15_chapter_guide.ipynb",
+      "sha256": "5794751687ef810e56eed59b95b57a05cc68564c5c7db03e76332dd260d12ff6",
+      "revision": "700f5207382e3328f47868fe00cb57cc8d2716e0"
+    },
+    {
+      "role": "errata",
+      "path": "materials/quant/active/machine-learning-for-trading-3e/errata.toml",
+      "sha256": "1e80873864f74330c95d803de9016839824b9be261295d1eb475b90fde01174a",
+      "revision": "700f5207382e3328f47868fe00cb57cc8d2716e0"
+    }
+  ],
+  "sections": [
+    {
+      "ref": "15.1",
+      "report_id": "s151",
+      "explanation": "식별→추정→검증의 순서와 네 방해물(교란·선택·예상·파급), 처치 유형에 따른 세 추정기를 설명한다",
+      "evidence": "교재 표 15.1, 공식 노트북 01의 합성 자료 실행(0.028640, 0.028835)",
+      "limits": "머신러닝은 식별을 만들지 못한다. NOTEARS·VAR-LiNGAM을 신경망으로 묶은 원서 분류는 메모로 분리",
+      "visuals": "파이프라인과 세 질문 도해 2장"
+    },
+    {
+      "ref": "15.2",
+      "report_id": "s152",
+      "explanation": "세 구조적 역할, 잠재적 결과와 ATE·ATT·CATE, 네 가정, 백도어 조정의 세 식, 시점 규율, 네 대안 설계를 정의와 계산으로 설명한다",
+      "evidence": "심프슨 역설 수치(Primer), 교재 표 15.2와 그림 15.1, 나쁜 통제 실습 실행",
+      "limits": "충돌변수 편향의 조건(U→Y)을 명시. 도구변수 칸의 배제 표시를 본문 정의에 맞춰 옮겼고 메모에 기록",
+      "visuals": "역할·심프슨·결측표·층별 계산·배분 DAG·그림 15.1·설계별 도해 11장"
+    },
+    {
+      "ref": "15.3",
+      "report_id": "s153",
+      "explanation": "플라시보·음성 대조·민감도·안정성이 각각 묻는 것과 실패의 뜻을 설명한다",
+      "evidence": "원서 본문. 숫자 예는 공식 저장 출력 03(z −3.78)과 02(음성 대조 297%)",
+      "limits": "검사는 인과를 증명하지 않는다. 저장 출력의 순열 단위가 거래일이 아님을 메모에 기록",
+      "visuals": "세 검사·플라시보 분포·민감도·안정성 도해 4장"
+    },
+    {
+      "ref": "15.4",
+      "report_id": "s154",
+      "explanation": "두 예측·잔차·직교 점수·교차 적합의 원리, 모멘텀과 암호화폐 결과, 결과 선택, 국면 승수와 보류 성과를 설명한다",
+      "evidence": "원서 수치(PDF로 구간 확인), 교재 그림 15.2와 표 15.3, 관측되지 않은 교란 실습 실행",
+      "limits": "책과 저장 출력의 차이, 행 단위 분할, CATE 표준편차의 뜻, 겹치는 수익률 대용 지표를 구분",
+      "visuals": "잔차 계산·그림 15.2·교차 적합·관측되지 않은 교란·민감도·구간·결과 선택·승수·샤프 도해 9장"
+    },
+    {
+      "ref": "15.5",
+      "report_id": "s155",
+      "explanation": "synthetic twin의 구성과 두 가정, 오염의 방향, 네 발표의 결과와 검증, 누적 단위, 사후확률과 부호 빈도를 설명한다",
+      "evidence": "교재 그림 15.3(PDF 399쪽 대조), 원서의 7/12와 통제 반응, 동반 가이드의 단위 검산",
+      "limits": "로그가격 수준 누적은 면적이며 경제적 크기를 해석하지 않음. 저장 출력(1/4, 0/12)과 섞지 않음",
+      "visuals": "그림 15.3·오염·설정·네 사건·단위·검증·사후확률 도해 7장"
+    },
+    {
+      "ref": "15.6",
+      "report_id": "s156",
+      "explanation": "인과 발견의 세 가정, 그랜저·PCMCI·VAR-LiNGAM·NOTEARS의 단서와 한계, 결과 비교, 박스 15.1을 설명한다",
+      "evidence": "교재 표 15.4와 15.5, h(W) 계산 실행, 공식 노트북 09 실행(75.5%, 16.6%)",
+      "limits": "세는 단위와 다중 검정 보정의 차이, 직접 구현의 실체(ridge VAR)를 메모에 기록. 하루 시차 연결의 음수 부호는 원서에 없어 저장 출력 출처를 밝히고 본문에 서술",
+      "visuals": "공통 원인·PCMCI 단계·순환·간선 수·합의·대회 도해 6장"
+    },
+    {
+      "ref": "15.7",
+      "report_id": "s157",
+      "explanation": "두 가지 통과 기준의 뜻, 네 칸 분류, 교란 편향의 부호 읽기, 기간과 실행 판에 따른 변화, 예측과 인과의 구별을 설명한다",
+      "evidence": "교재 표 15.6과 그림 15.4, 공식 저장 출력 10의 아홉 사례",
+      "limits": "인쇄된 반박 p 0.00은 1을 더하는 식에서 나올 수 없어 본문과 메모에 읽는 법을 기록. 책과 저장 출력의 판정이 ETF와 SP500 옵션에서 다르며 원인은 확인하지 못했다고 명시. 윈저화 사례의 반박 판정은 제외",
+      "visuals": "네 칸·그림 15.4·편향·기간·실행 판 비교·예측과 인과 도해 6장"
+    },
+    {
+      "ref": "15.8",
+      "report_id": "s158",
+      "explanation": "가정을 방어할 수 있는 정도로 방법을 고르는 순서와 뒤 장으로의 연결을 설명한다",
+      "evidence": "원서 §15.8",
+      "limits": "“가장 강한 유한 표본 보장”은 근거 조건이 없어 옮기지 않음. 확인 질문은 원서에 없는 보충",
+      "visuals": "선택 순서와 파이프라인 도해 2장"
+    }
+  ],
+  "experiments": [
+    {
+      "status": "executed",
+      "scope": "매개변수·충돌변수 통제의 합성 실험(6,000건)",
+      "source": "15_chapter_guide.ipynb 셀 16(experiments/ch15.py 2절), 2027-01-01 재실행",
+      "report_ids": [
+        "nb-bad-control",
+        "nb-bad-control-output"
+      ],
+      "interpretation": "같은 통제 연산이 역할에 따라 직접효과를 남기거나 가짜 연관을 만든다"
+    },
+    {
+      "status": "executed",
+      "scope": "관측되지 않은 교란을 뺀 PLR-DML 합성 실험(6,000건, 참 효과 0.4)",
+      "source": "15_chapter_guide.ipynb 셀 16(experiments/ch15.py 1절), 2027-01-01 재실행",
+      "report_ids": [
+        "nb-hidden-confounder",
+        "nb-hidden-output"
+      ],
+      "interpretation": "교차 적합은 관측하지 않은 교란을 제거하지 못한다"
+    },
+    {
+      "status": "executed",
+      "scope": "NOTEARS h(W), 누적 단위 0.02/0.21, 행·날짜 분할 간격",
+      "source": "15_chapter_guide.ipynb 셀 16(3–5절), 2027-01-01 재실행",
+      "report_ids": [
+        "eq-notears",
+        "fig-15-5-units",
+        "s154-verification"
+      ],
+      "interpretation": "정의와 단위를 검산한 결과이며 금융 효과의 증거가 아니다"
+    },
+    {
+      "status": "executed",
+      "scope": "공식 노트북 01·09(합성 자료)",
+      "source": "official-resources 01_library_overview.py, 09_adia_causal_benchmark.py, 공식 uv.lock 버전, 2027-01-01 실행",
+      "report_ids": [
+        "s151-verification",
+        "box-15-1",
+        "s156-verification"
+      ],
+      "interpretation": "저장 출력과 같은 값을 얻었다. 라이브러리 우열이나 시장에서의 발견 정확도를 뜻하지 않는다"
+    },
+    {
+      "status": "stored-output",
+      "scope": "공식 노트북 02·03·04·05·06·07·08·10·11",
+      "source": "커밋 649ca4efe2b4584857dd3efd8a76d5b8ffd5d819의 .ipynb 저장 출력",
+      "report_ids": [
+        "s153-verification",
+        "s154-verification",
+        "s155-verification",
+        "s156-verification",
+        "s157-verification",
+        "fig-15-7-version"
+      ],
+      "interpretation": "책 수치와 구분해 대조했다. ETF·암호화폐·사례 연구 자료와 전용 환경이 없어 재실행하지 않았다"
+    }
+  ]
+}
