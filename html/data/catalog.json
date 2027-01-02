@@ -533,8 +533,7 @@
       ],
       "date": "2027-01-02",
       "id": "2026-12-19-ml4t-ch14",
-      "meeting_status": "available",
-      "meeting_url": "https://lgehq.webex.com/lgehq-en/j.php?MTID=ma1ce5ea00af4fe4e72792e9c0ec6efa7",
+      "meeting_status": "ended",
       "page_url": "https://aimlquant.github.io/study/sessions/2026-12-19-ml4t-ch14/",
       "presenters": [
         "한재연"
@@ -547,9 +546,11 @@
           "youtube_video_id": "2y7_ew1PZDw"
         }
       ],
-      "status": "scheduled",
+      "status": "video-public",
       "study_id": "machine-learning-for-trading-3e-2026",
-      "title": "Chapter 14. 잠재 요인 모델"
+      "title": "Chapter 14. 잠재 요인 모델",
+      "youtube_url": "https://www.youtube.com/watch?v=8kHYfAFbhjw",
+      "youtube_video_id": "8kHYfAFbhjw"
     },
     {
       "artifacts": [
@@ -574,8 +575,7 @@
       ],
       "date": "2027-01-02",
       "id": "2026-12-12-ml4t-ch13",
-      "meeting_status": "available",
-      "meeting_url": "https://lgehq.webex.com/lgehq-en/j.php?MTID=ma1ce5ea00af4fe4e72792e9c0ec6efa7",
+      "meeting_status": "ended",
       "page_url": "https://aimlquant.github.io/study/sessions/2026-12-12-ml4t-ch13/",
       "presenters": [
         "정세훈"
@@ -588,9 +588,11 @@
           "youtube_video_id": "6gh6uB-ld84"
         }
       ],
-      "status": "materials-published",
+      "status": "video-public",
       "study_id": "machine-learning-for-trading-3e-2026",
-      "title": "Chapter 13. 시계열 딥러닝"
+      "title": "Chapter 13. 시계열 딥러닝",
+      "youtube_url": "https://www.youtube.com/watch?v=ODk6CFKo4co",
+      "youtube_video_id": "ODk6CFKo4co"
     },
     {
       "artifacts": [

@@ -689,11 +689,12 @@ id = "2026-12-12-ml4t-ch13"
 study_id = "machine-learning-for-trading-3e-2026"
 date = "2027-01-02"
 url_date = "2026-12-12"
-meeting_url = "https://lgehq.webex.com/lgehq-en/j.php?MTID=ma1ce5ea00af4fe4e72792e9c0ec6efa7"
 title = "Chapter 13. 시계열 딥러닝"
 presenters = ["정세훈"]
 chapters = ["Chapter 13"]
-status = "materials-published"
+status = "video-public"
+meeting_status = "ended"
+youtube_video_id = "ODk6CFKo4co"
 artifacts = [
   { kind = "report", label = "13장 상세 리포트", url = "studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/report.html" },
   { kind = "slides", label = "13장 발표 슬라이드", url = "studies/machine-learning-for-trading-3e/presentations/2026-12-12-ch13/" },
@@ -711,11 +712,12 @@ date = "2027-01-02"
 url_date = "2026-12-19"
 start_time = "09:00"
 end_time = "10:00"
-meeting_url = "https://lgehq.webex.com/lgehq-en/j.php?MTID=ma1ce5ea00af4fe4e72792e9c0ec6efa7"
 title = "Chapter 14. 잠재 요인 모델"
 presenters = ["한재연"]
 chapters = ["Chapter 14"]
-status = "scheduled"
+status = "video-public"
+meeting_status = "ended"
+youtube_video_id = "8kHYfAFbhjw"
 
 reference_videos = [
   { title = "Ch.14 잠재 요인 모델 · 한국어 참고 해설", youtube_video_id = "2y7_ew1PZDw", status = "public", description = "원서 14장과 한국어 해설판을 바탕으로 NotebookLM이 생성한 학습 보조 영상입니다. 예습·복습에 활용하고, 세부 정의와 수치는 원서 및 영상 설명란을 함께 확인해 주세요." },
